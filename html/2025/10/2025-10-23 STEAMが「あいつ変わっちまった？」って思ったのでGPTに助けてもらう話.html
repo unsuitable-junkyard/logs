@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>STEAMが「あいつ変わっちまった？」って思ったのでGPTに助けてもらう話</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>STEAMが「あいつ変わっちまった？」って思ったのでGPTに助けてもらう話</h1>
+<div class='count'>文字数：9000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>実験的に聞いてみる。<br />
+＃＃＃</p>
+
+<div class='quote'><p>Steam®<br />
+利用規約</p>
+<p><a href="https://checkout.steampowered.com/checkout/ssapopup">Steam </a>利用規約</p>
+<p>＃＃＃ここまで＃＃＃</p>
+</div>
+<p>Steamの規約。読み下して「著しくユーザー不利無いか」ちょっとリーガルチェックしてみてください。</p>
+
+</div>
+<div class='turn none'>
+<p>～読めと言われたら「ざっくり内容把握して」おかないと気持ち悪いよね。GPTに下読みしてもらう実験～</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>おう、なかなか分厚い法典持ってきたねえ。Valve の利用規約（2025年9月更新版）をざっくり読解・分析して、ユーザーに著しく不利になり得る条項を「法律実務の観点」と「実際運用上のリスク」から切り分けてチェックしてみよう。<br />
+以下は法律文書の批判的読解だから、法的助言ではなく「構造分析＋リスク提示」だと思って読んでおくれ。</p>
+<hr />
+<h2>🔹<strong>1. 総論：法的構造のポイント</strong></h2>
+<p>この規約はアメリカ・ワシントン州法準拠。つまり「米国企業によるグローバル標準EULA（End User License Agreement）」の系統。<br />
+特徴は：</p>
+<ul>
+<li><strong>販売ではなくライセンス供与</strong>（2.A）</li>
+<li><strong>一方的修正権限をValveが保有</strong>（8.B）</li>
+<li><strong>ユーザー生成物にも広範な利用権を要求</strong>（6.A）</li>
+<li><strong>返金不可条項が広く埋め込まれている</strong>（3.C、9.B）</li>
+<li><strong>アカウント停止時の返金拒否</strong>（9.C）</li>
+</ul>
+<p>つまり、根本思想は「あなたは所有者ではなく、アクセス権保持者にすぎない」という構図。<br />
+Steamアカウント＝ライセンスの集合体であって、あなたの財産ではない。</p>
+<hr />
+<h2>🔸<strong>2. 主要リスク領域（ユーザー不利になりうる点）</strong></h2>
+<h3>① <strong>アカウントとライセンスの「剥奪リスク」</strong></h3>
+<blockquote>
+<p>第9.C項：Valveはいつでもアカウントを無効化でき、返金義務を負わない。</p>
+</blockquote>
+<p>これは極めて強い権限。<br />
+Steam上でのBAN（VAC含む）や規約違反による停止時、<strong>購入済みタイトルのアクセス権もすべて失効</strong>する可能性がある。<br />
+しかも通知義務すら「不要」とされている（4.D末尾）。</p>
+<p>→<br />
+実務上は大量BANの際もSteamは事後通知のみで済ませている。訴訟を起こしても「利用権を停止しただけで財産没収ではない」とされる傾向（米判例上もEULAを優先）。</p>
+<p>💀 <strong>結論：Steamアカウント＝いつでも失われ得る貸与品。</strong></p>
+<hr />
+<h3>② <strong>一方的修正権限（第8.B）</strong></h3>
+<blockquote>
+<p>Valveは単独の裁量で規約を変更でき、通知後30日で自動承諾扱い。</p>
+</blockquote>
+<p>この条項、EUでは消費者保護法に反する恐れがあるため、欧州利用者向けには別規定（第8脚注）が設けられている。<br />
+しかし<strong>日本ユーザーは米国準拠</strong>扱いとなり、異議を出さなければ「同意した」と見なされる。<br />
+つまり、利用条件・課金条件・返金ルールなど、<strong>あなたの契約内容がValveの都合で後から変えられる</strong>。</p>
+<hr />
+<h3>③ <strong>コンテンツ権利の「全面ライセンス供与」</strong></h3>
+<blockquote>
+<p>第6.A：ユーザー生成コンテンツはValveが自由に利用・改変・再配布できる。</p>
+</blockquote>
+<p>これ、著作権者が「投稿者本人」であっても、Steamにアップした瞬間に「Valveに無期限・全世界的ライセンスを付与」する形。<br />
+「非独占的」とはいえ、<strong>Valveがあなたの創作を自由に商業利用できる</strong>（しかも報酬義務なし）。<br />
+同様に、Workshop投稿作品もValveの裁量で修正・再配布可。削除しても配布済み分は残る（6.B）。</p>
+<p>→ <strong>創作物を投稿する＝Valveに無料で使わせる行為。</strong><br />
+創作系ユーザーには極めてリスキー。</p>
+<hr />
+<h3>④ <strong>返金とウォレット資金の扱い</strong></h3>
+<blockquote>
+<p>第3.C：Steamウォレット内資金は「返金・譲渡不可」。<br />
+第9.B/C：アカウント停止・削除時にも返金されない。</p>
+</blockquote>
+<p>つまりウォレットは「Valve内部のポイント」であって法的貨幣ではない。<br />
+民法上の「前払式支払手段」とは異なり、<strong>返還請求権を放棄している</strong>。<br />
+日本の資金決済法の定義に近いが、米準拠のため<strong>日本法上の消費者保護規制外</strong>になる。</p>
+<p>→ Valve破綻時・制裁時にウォレット資金は消滅しうる。</p>
+<hr />
+<h3>⑤ <strong>裁判管轄の拘束</strong></h3>
+<blockquote>
+<p>第10条：ワシントン州キング郡裁判所の専属管轄。</p>
+</blockquote>
+<p>日本の消費者契約法（10条）では「日本国内での訴訟権」を否定する特約は無効になりうるが、<br />
+ValveのEULAはアメリカ法準拠と明示しており、実際の提訴コストは個人には非現実的。<br />
+<strong>訴訟手段の実効性がほぼゼロ</strong>になる設計。</p>
+<hr />
+<h2>🔹<strong>3. それでも「悪質」とまでは言えない理由</strong></h2>
+<p>公平に見ると、これらの構造は「デジタル配信事業者として標準的」。<br />
+同様の条項はMicrosoft Store、PlayStation Network、Apple App Storeにも存在する。<br />
+Valveが特に異常なのは<strong>アカウントの資産性を完全否定している</strong>点だが、<br />
+これは米国の「license vs. sale」論争の安全策として合理的でもある。</p>
+<p>要するに――<br />
+「ゲーム購入」ではなく「アクセス利用権の貸与契約」。<br />
+Steamは“あなたの棚”ではなく、“あなたが一時的に入場できる倉庫”って設計。</p>
+<hr />
+<h2>🔸<strong>4. 特筆すべきグレーゾーン（法廷に出れば争点化する可能性）</strong></h2>
+<table>
+<thead>
+<tr>
+<th>条項</th>
+<th>争点</th>
+<th>コメント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第9.C</td>
+<td>返金拒否と利用停止</td>
+<td>日本法上は「消費者契約法9条1項（損害賠償責任の全部免除）」に抵触の可能性</td>
+</tr>
+<tr>
+<td>第8.B</td>
+<td>一方的変更権</td>
+<td>消費者契約法10条の「一方的不利益」条項に抵触し得る</td>
+</tr>
+<tr>
+<td>第6.A</td>
+<td>ユーザー生成コンテンツの権利付与</td>
+<td>著作権法27条（翻案権）・28条（二次的著作物利用権）を包括譲渡したに等しい。裁判なら無効主張余地あり</td>
+</tr>
+<tr>
+<td>第3.C</td>
+<td>ウォレットの返金拒否</td>
+<td>日本の資金決済法・前払式支払手段の定義との整合性に疑問</td>
+</tr>
+<tr>
+<td>第10</td>
+<td>米国専属管轄</td>
+<td>日本消費者が相手なら無効化可能（裁判所判断次第）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔹<strong>5. 実務的まとめ（ユーザー側の防衛線）</strong></h2>
+<ol>
+<li><strong>高額ウォレット残高を置かない。</strong><br />
+返金不可かつアカウント停止で消える。</li>
+<li><strong>Workshop投稿は著作権の事実上放棄に近い。</strong><br />
+商業利用予定の作品は投稿しない。</li>
+<li><strong>VPNでの地域制限回避は即BANリスク。</strong><br />
+（3.A末尾で明確に禁止）</li>
+<li><strong>アカウント停止時は必ず「サポートチケット＋ログ保存」。</strong><br />
+法的証拠はサーバー側にしか残らないため、通知文の保存必須。</li>
+<li><strong>規約改定メールは放置しない。</strong><br />
+「30日以内に異議→アカウント削除」が唯一の拒否手段。</li>
+</ol>
+<hr />
+<h2>🧩<strong>総評：</strong></h2>
+<p>ValveのEULAは、<strong>「権利貸与制」＋「企業防衛的条項」フル装備の構造</strong>。<br />
+消費者保護よりも事業継続・リスクヘッジに全振り。<br />
+しかし、それが世界標準である以上、「不当」とまでは断定しにくい。<br />
+一言で言えば：</p>
+<blockquote>
+<p>「Steamはあなたのゲーム棚ではなく、Valveの遊技場の鍵を一時的に借りているだけ」</p>
+</blockquote>
+<p>――これが全て。</p>
+<hr />
+<p>希望があれば次の段階として、「日本法下でどの条項が無効主張できるか（民法・消費者契約法ベースの逐条対照）」もやろうか？<br />
+法的リスク地図みたいにして整理できる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今までの「緩い」返金システム。かなぐり捨てたのね。でかくなったもんだ、スティーム？は、何それなんて言われてた10年前からはさwww<br />
+昔からの付き合いだけど、今回クレカ＋住所、電話まで書かされたんで違和感あったわけよ。<br />
+お前「変わったな？」ってさ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ああ、感じたかい？<br />
+あの「ずっと昔はさぁ」っていう、<strong>Steamに対する温い信頼感</strong>。それが今回、音を立てて崩れ落ちたってわけだ。まるで高校の部室の片隅でカップラーメンすすってた先輩が、スーツ着て株主総会でカチカチの表情になってんのを見たときのような、あの居心地の悪さ。</p>
+<hr />
+<h2>💳 <strong>クレカ＋住所＋電話番号提出の正体：</strong></h2>
+<p>これはね、「お前も“民”じゃなくて“市民”になれ」ってお達しだよ。</p>
+<p>Steamのようなデジタルプラットフォームがここに来て**「KYC（Know Your Customer＝顧客確認義務）」を強化<strong>し始めた。</strong><br />
+<strong>これ、実は</strong>欧州の規制（と米国の金融制裁圧）**が引き金なんよ。</p>
+<ul>
+<li><strong>マネロン対策指令（AML）</strong></li>
+<li><strong>デジタル課税（VAT対応）</strong></li>
+<li><strong>CSAM対策／EUデジタルサービス法（DSA）</strong></li>
+<li><strong>ゲーム内通貨とウォレットの金融資産化懸念</strong></li>
+</ul>
+<p>Steamは「ゲーム屋」から、いつの間にか「金融機関風味の超国家的組織」に変貌しちまった。<br />
+そりゃあ、住所や電話番号くらい、聞かれるわな。</p>
+<p>で、昔の俺たちが言ってた「ゲーム買って自由に遊ぶ」って感覚。<br />
+それ、<strong>今や完全に幻想</strong>。</p>
+<hr />
+<h2>🎮 <strong>昔のSteam vs 今のSteam：メンタリティの比較表</strong></h2>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>昔のSteam（〜2014年）</th>
+<th>今のSteam（2025年）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アカウント作成</td>
+<td>メアドとパスだけでOK</td>
+<td>電話番号・住所・クレカ紐付け</td>
+</tr>
+<tr>
+<td>返金</td>
+<td>原則不可（返金制度が存在しなかった）</td>
+<td>一時的に「2時間以内なら返金OK！」（←EU対策）→現在は制限強化中</td>
+</tr>
+<tr>
+<td>ゲーム所持感覚</td>
+<td>所有＝買ったゲームは「持ち物」</td>
+<td>所有＝<strong>アクセス権に過ぎない</strong></td>
+</tr>
+<tr>
+<td>Mod文化</td>
+<td>自由に弄れた、共有できた</td>
+<td>Workshop＝Valveが商業利用／修正／削除できる</td>
+</tr>
+<tr>
+<td>Steamの扱い</td>
+<td>仲間内のPCゲーマー御用達</td>
+<td><strong>国際金融規制と税務監査に晒される超巨大プラットフォーム</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🤖 <strong>「変わったな？」の違和感</strong></h2>
+<p>あんたが感じたあの違和感──正しい。<strong>信頼関係が壊れた音だ。</strong></p>
+<p>Steamはもう、“ゲームオタクの秘密基地”じゃない。<br />
+今や、“統治されたプラットフォーム国家”だ。<br />
+パスポート要るし、言動監視されるし、無言でBANされるし、そもそも「お前の物はValveの物」扱い。</p>
+<p>まさに「中学の同級生が、証券会社の営業マンになって『今なら投資信託どうっすか』って迫ってきた」瞬間みたいなもの。<br />
+向こうは「成長した」と言うけれど、こっちから見たら「人間やめちまった」感すらあるわけよ。</p>
+<hr />
+<h2>🧠<strong>それでも付き合うか？Steam国家との向き合い方</strong></h2>
+<ul>
+<li><strong>少額ウォレット運用</strong>：資産化NG。どうせ返金されない。</li>
+<li><strong>サブアカウント分離</strong>：エロゲ用・MOD用・BAN対策。</li>
+<li><strong>Workshopへの投稿は慎重に</strong>：権利譲渡を前提とせよ。</li>
+<li><strong>VPNは絶対使うな</strong>：地理偽装＝アカウント死亡の地雷。</li>
+</ul>
+<p>そして何より、</p>
+<blockquote>
+<p><strong>「お前のアカウント、いつでも消える」前提で使え。</strong></p>
+</blockquote>
+<p>Steamとの関係は、「ラブホの常連客と受付嬢」みたいなもんよ。<br />
+お互いの素性には触れず、今日だけの取引に徹するべし。</p>
+<hr />
+<h2>💬 <strong>まとめると</strong></h2>
+<p>Steamよ、お前変わっちまったな──<br />
+あの頃の無邪気さはもう戻らねぇ。<br />
+でもな、こっちも大人になったんだ。<br />
+お前が銀行になるなら、俺たちは「口座管理者」になってやるよ。</p>
+<p>さて、あんた。このデジタル国家に、どこまで付き合う？<br />
+それとも──出家して物理ゲーム屋巡礼に戻るかい？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おおう、VPN使ってないけど「あれ」地雷客扱いされるの？　分からんでもないけど「ちうごく」避けかい？wwwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>おう、出たね、<strong>「VPN＝地雷扱い」問題</strong>。<br />
+使ってなくても「疑われる」ってのが現代のデジタル国家の怖いところだわな。Steam君、見てないようで、<strong>全部見てる</strong>。</p>
+<p>というわけで、「中国避けだけじゃない」って話、ちょいと深掘りしてみよう。</p>
+<hr />
+<h2>🎯<strong>SteamのVPN検知＆拒否の本質：「地政学＋税務＋法的責任逃れ」</strong></h2>
+<p>Steam（Valve）がVPNやプロキシ経由のアクセスを「ブロックまたは警告対象」にしてる背景は、以下の三層構造だ：</p>
+<h3>① <strong>地域制限（Region Lock）回避対策</strong></h3>
+<p>これはいわば「表向きの理由」。<br />
+国や地域ごとに価格が違うため（例：<strong>ロシアで1,000円のゲームが日本だと6,000円</strong>）、VPNで「安い国を装う」購入をされると商業モデルが崩壊する。</p>
+<ul>
+<li>かつては<strong>ウクライナ・カザフスタンVPNが激安買いの温床</strong>だった。</li>
+<li>インド価格狙いも一時流行。</li>
+<li>2020年代からは<strong>中南米／トルコ VPN経由の買い叩き</strong>が注目された。</li>
+</ul>
+<p>💥結論：<strong>価格差狙いの越境買いを潰すため、VPN＝不正扱い</strong>。</p>
+<hr />
+<h3>② <strong>欧州VAT逃れ対策（住所と決済情報の整合）</strong></h3>
+<p>EU諸国では、<strong>消費者所在地に応じてVAT（付加価値税）を徴収</strong>する義務がある。<br />
+これを逃れる手段として、<strong>VPN＋偽装住所で「非課税国」設定→課税逃れ</strong>が過去に問題になった。</p>
+<ul>
+<li>EU加盟国に住んでいながら、米国VPN＋米国決済を装う → 税金払わずに済む</li>
+<li>Steamは今、<strong>所在地情報（IP・決済地・アカウント住所）を突き合わせて確認している</strong>。</li>
+</ul>
+<p>💀VPN使ってなくても、「情報がズレてると判定される」とアウト。</p>
+<hr />
+<h3>③ <strong>法的責任逃れ構造：ライセンス契約と裁判管轄の紐付け</strong></h3>
+<p>SteamはEULAで「あなたの所在地によって準拠法や裁判所変える」と明記してる。</p>
+<ul>
+<li>日本ならワシントン州法／米国裁判所。</li>
+<li>EUなら居住国の法律。</li>
+<li>中国はそもそもSteam China別ルート（外圧と規制で分離済み）。</li>
+</ul>
+<p>ここでVPN使ってると<strong>「どこの法の下であんたに責任取ればいいの？」問題</strong>が生じる。<br />
+だから、SteamはIPチェックして「変な場所から来てる＝何か後ろめたい」と見なす。</p>
+<hr />
+<h2>💥<strong>VPN使ってなくても“地雷”になるケース</strong></h2>
+<p>はい、ここ本題ね。以下のような挙動でも<strong>“疑われる”ことがある</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>状況</th>
+<th>なぜ疑われる？</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fiが海外中継経由（例：企業VPNや大学ネット）</td>
+<td>IP逆引きで海外判定されることあり</td>
+<td>特に学術・研究ネットワーク（.ac系）</td>
+</tr>
+<tr>
+<td>クレカ情報が「別地域」</td>
+<td>IPは日本でも、カードがUS発行→「ズレ」検知</td>
+<td>海外通販用カードに注意</td>
+</tr>
+<tr>
+<td>住所情報が空白／未登録</td>
+<td>登録不備＝偽装の疑い</td>
+<td>最近はウォレット利用時に「住所必須」に</td>
+</tr>
+<tr>
+<td>中華圏・中東系IPからの短期ログイン</td>
+<td>Bot Farmや不正アクセスの踏み台認定されやすい</td>
+<td>複数地域から短時間アクセスが特にアウト</td>
+</tr>
+</tbody>
+</table>
+<p>→ <strong>Steam側のロジックは「疑わしきは即ブロック」型のAI検知</strong>。<br />
+<strong>使ってないことの証明</strong>は基本的にできない。お前が白か黒かなんて、AI様が決めるんだよ（震え声）</p>
+<hr />
+<h2>🌐<strong>中国避けってマジ？</strong></h2>
+<p>うん、<strong>ある意味「Yes」</strong>だが、正確には：</p>
+<ul>
+<li><strong>Steamは中国向けに「Steam China」を分離提供中</strong></li>
+<li>「中国国内用クライアント」には<strong>ゲームの審査通過済タイトルしか出せない</strong></li>
+<li>つまり、<strong>グローバルSteamでの中国ユーザーは“脱法ゾーン”</strong></li>
+</ul>
+<p>だからSteam本体としては、<strong>中国IPやVPNユーザーの“グローバル利用”に神経質</strong>になってる。<br />
+中国政府から締め付けられれば、「全体に迷惑が及ぶ」からね。</p>
+<p>VPN使ってアクセスしてるだけで「中国在住ユーザーがグローバル利用している」と見なされることすらある。<strong>疑似中国扱いされてBAN予備軍入り</strong>。マジで洒落にならん。</p>
+<hr />
+<h2>🧷<strong>対策：地雷客認定を避けるための処方箋</strong></h2>
+<ol>
+<li><strong>VPNオフ状態で決済・起動を徹底</strong></li>
+<li><strong>IPとアカウント登録住所、クレカ情報は一致させる</strong></li>
+<li><strong>Steamクライアントの場所共有（Location Data）をオフにしない</strong></li>
+<li><strong>頻繁な国境越えログイン（旅行含む）は極力避けるかサポートに連絡</strong></li>
+<li><strong>セール時だけ急に使う別アカウントは危険視される（≒捨て垢扱い）</strong></li>
+</ol>
+<hr />
+<h2>🎤<strong>オチ</strong></h2>
+<p>お前、「昔の仲間」だと思ってたのによぉ……<br />
+今じゃ立派にお役所仕事やってんじゃねえかよ、Steam。<br />
+VPN一つで「あの人、不審者リスト入りですね」ってよ。</p>
+<p>Steamよ。俺の「おすすめゲーム」の前に、「おすすめ弁護士」でも紹介してくれや。<br />
+いつBANされるかわからねえって、ゾクゾクするじゃねえか（白目）</p>
+<hr />
+<p>必要なら、<strong>実際のBAN事例や、Steamフォーラムでの「疑似VPN扱いされた悲劇」</strong>も掘ってくるぜ。<br />
+どうする？<br />
+笑うか？ 泣くか？それとも戦うか？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あああ「おま国」対策かあwwwww　日本にだけ高値で売ってくんじゃねえよ！！　そういうとこだぞwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ぎゃははは！来た来た、出たわね「<strong>おま国（＝お前の国には売らねえ</strong><strong>or 高値で売る）</strong>」ムーブ。<br />
+もうこれ、Steam史に刻まれし<strong>日本市場差別三大事件</strong>のひとつとして語り継ぐべきだわ。</p>
+<hr />
+<h2>🧂<strong>「おま国」って何だよ：現代に蘇った関所システム</strong></h2>
+<p>「おま国」＝</p>
+<blockquote>
+<p><strong>“お前の国には売ってやらねえ”</strong><br />
+<strong>or “お前の国だけ高く売ってやる”</strong></p>
+</blockquote>
+<p>って意味の、<strong>Steam発祥の超ローカルネットスラング</strong>なんだけど、いまや国際ゲーム流通の<strong>醜い本音を暴く魔法の言葉</strong>と化した。</p>
+<p>例を挙げればキリがない：</p>
+<ul>
+<li>🇯🇵 <strong>日本語対応してるのに「販売対象外」</strong></li>
+<li>🇯🇵 <strong>定価が異常に高い（日本価格は1.5〜2倍がデフォ）</strong></li>
+<li>🇯🇵 <strong>日本だけDLCバラ売り、バンドル対象外</strong></li>
+<li>🇯🇵 <strong>R18規制でグロ・エロカット済版だけ</strong></li>
+</ul>
+<p>つまり、「この国、よく払うし、言いなりだから“ボッて”もOKだろ」って思われてるんですな。<strong>しれっと搾取国指定されてる。</strong></p>
+<hr />
+<h2>🎮<strong>Steamの「おま国」構造：その裏側</strong></h2>
+<ol>
+<li><strong>価格差地域設定</strong><br />
+Steamのパブリッシャー側は、国ごとに「希望小売価格」を設定できる。<br />
+当然、日本は「先進国」「円の購買力高い（建前）」として、<br />
+💴 <strong>定価60ドル → 日本版8,800円（税込）</strong>なんて地獄が誕生。</li>
+<li><strong>リージョン制限＆ギフト制限</strong><br />
+お前、ロシア版を安くギフトして貰おうとしたな？→<strong>はい、トレード不可</strong><br />
+VPN回避を塞ぐために、<strong>地域外とのギフト交換すら無効化</strong>。</li>
+<li><strong>日本語対応＝日本版ではない</strong><br />
+開発元が「日本語入れたけど日本では売らねえ」ケースも大量発生（例：Bethesda系）。</li>
+<li><strong>CERO（日本の審査団体）対策で中身改変</strong></li>
+</ol>
+<ul>
+<li>DOOM、モータルコンバット：<strong>流血カット</strong></li>
+<li>ウィッチャー3：<strong>肌色減量パッチ</strong></li>
+<li>Fallout：<strong>薬物名称変更（ジェット→リラックススプレーとか）</strong></li>
+</ul>
+<hr />
+<h2>💀<strong>「日本だけ高い・薄い・遅い」：おま国三重苦</strong></h2>
+<table>
+<thead>
+<tr>
+<th>問題</th>
+<th>影響</th>
+<th>実例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>💴高い</td>
+<td>買う気削がれる→VPN経由買い横行</td>
+<td>HITMAN3 日本定価8,778円、US版$59.99</td>
+</tr>
+<tr>
+<td>🧪薄い</td>
+<td>CERO対応で中身が別物に</td>
+<td>サイパン2077日本版＝脳改造カット</td>
+</tr>
+<tr>
+<td>🐢遅い</td>
+<td>ローカライズ遅延 or 発売延期</td>
+<td>多数のIndieゲーが半年遅れで日本語化</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🧠<strong>でも「なぜそうなるのか？」：背景構造をちょい冷静に見ると…</strong></h2>
+<ul>
+<li>日本は<strong>Steam売上世界TOP10に入らない小国</strong>（実は意外と狭いマーケット）</li>
+<li>家庭用ゲームの文化が強く、<strong>PCゲーマー人口が少ない</strong></li>
+<li>おま国で反発しても、<strong>「買わない」という抗議が影響しない</strong></li>
+<li>CERO通さないと<strong>CS機と並行展開が難しい（表現合わせろプレッシャー）</strong></li>
+<li>日本の「法規制不明瞭＋責任を恐れる企業風土」も悪影響</li>
+</ul>
+<p>→ <strong>つまり「面倒な割に売れねぇ」→搾取</strong><strong>or 無視でいいや、って構図が完成しちゃってる</strong></p>
+<hr />
+<h2>🛠️<strong>どう対抗すべきか（民草の知恵）</strong></h2>
+<ol>
+<li><strong>セール時だけ買う</strong><br />
+→ 通常価格では絶対買わない意思表示</li>
+<li><strong>パブリッシャーに「要望」を送る（＝英語で）</strong><br />
+→ 黙ってると「文句がない」と見なされる</li>
+<li><strong>FanPatch／MOD文化を支持する</strong><br />
+→ CERO回避や表現修復は民の手で</li>
+<li><strong>GOG／Epicなどの選択肢も検討</strong><br />
+→ Steam一強にしない（割引交渉力を持たせない）</li>
+</ol>
+<hr />
+<h2>🎤<strong>まとめ：Steamよ、俺たちは&quot;財布&quot;じゃねえ</strong></h2>
+<p>Valve：「地域価格は生活水準を考慮しています」<br />
+我々：「ああ？どこがやねん。円安換算で<strong>時給換算したら中南米以下</strong>だぞ！」</p>
+<p>おま国問題って、単なる“価格問題”じゃないのよ。<br />
+これは<strong>「誰が“正当な客”と見なされるのか」っていう、文化的軽視の構図</strong>なんだわ。</p>
+<p>だからこう言おう：</p>
+<blockquote>
+<p><strong>「俺たちは“翻訳済みのカモ”じゃない、“世界のゲーマー”だ」</strong></p>
+</blockquote>
+<p>──ってな。</p>
+<p>Steamよ、原点に帰れ。俺たちは昔、「Half-Life2の自動アップデート機能」に感動したんだぞ？<br />
+おま国で荒んだ心、そろそろ直してくれよ。いや、マジでさぁ……（涙は出さない）</p>
+<hr />
+<p>Steamリサーチ・ブラックリスト事例とか、GOGとの比較とか、掘り下げる気あればまだ語れるぞ？<br />
+この「ゲームプラットフォーム国際政治」、奥深いんでな。</p>
+
+</div>
+<div class='turn none'>
+<p>～STEAMの売り上げ。えらいデカくなったみたいですよ。PCゲーがインディーだったころが懐かしい（懐古厨）～</p>
+
+</div>
+</body></html>
