@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>「ublock バターチキン 消し方」で検索で来た君へ　Claudeにスクショ取って投げな</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>「ublock バターチキン 消し方」で検索で来た君へ　Claudeにスクショ取って投げな</h1>
+<div class='count'>文字数：10000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ublock origin edgeが私のメインブラウザで。 まとめブログで今まで出てこなかった広告がすり抜けで出てきて。</p>
+<p>開発者ツールで見たらこんなプロパティだったんだけど、すり抜けた原因とか推測できそう？</p>
+
+<div class='quote'><p>＃＃ここから＃＃</p>
+<ol>
+<li>accessKey: &quot;&quot;</li>
+<li>align: &quot;&quot;</li>
+<li>attributeStyleMap: StylePropertyMap {size: 0}</li>
+<li>attributes: NamedNodeMap {0: class, class: class, length: 1}</li>
+<li>autocapitalize: &quot;&quot;</li>
+<li>autofocus: false</li>
+<li>baseURI: &quot;https://richlink.blogsys.jp/embed/a2af1d26-03f4-33e3-af63-6b48439f31c3&quot;</li>
+<li>childElementCount: 0</li>
+<li>childNodes: NodeList [text]</li>
+<li>children: HTMLCollection []</li>
+<li>classList: DOMTokenList ['ogp-title', value: 'ogp-title']</li>
+<li>className: &quot;ogp-title&quot;</li>
+<li>clientHeight: 27</li>
+<li>clientLeft: 0</li>
+<li>clientTop: 0</li>
+<li>clientWidth: 416</li>
+<li>contentEditable: &quot;inherit&quot;</li>
+<li>currentCSSZoom: 1</li>
+<li>customElementRegistry: CustomElementRegistry {}</li>
+<li>dataset: DOMStringMap {}</li>
+<li>dir: &quot;&quot;</li>
+<li>draggable: false</li>
+<li>elementTiming: &quot;&quot;</li>
+<li>enterKeyHint: &quot;&quot;</li>
+<li>firstChild: text</li>
+<li>hidden: false</li>
+<li>id: &quot;&quot;</li>
+<li>inert: false</li>
+<li>innerHTML: &quot;噂の名店 エスビー食品 南インド風チキンカレー 180g ×5個【レンジ対応】&quot;</li>
+<li>innerText: &quot;噂の名店 エスビー食品 南インド風チキンカレー 180g ×5個【レンジ対応】&quot;</li>
+</ol>
+<p>（※ソース長いので以下略）</p>
+</div>
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>これ、広告じゃなくて<strong>OGPカード（リッチリンク）</strong>やね。</p>
+<h3>見どころポイント</h3>
+<p>baseURI: &quot;https://richlink.blogsys.jp/embed/a2af1d26-...&quot;</p>
+<p>これがキモ。blogsys.jp はライブドアブログ系のリッチリンク生成サービスで、ブログ記事中に貼られたAmazonリンクを「商品名・画像・価格」付きのカードに変換するやつ。</p>
+<h3>なんでuBlockが素通りしたか</h3>
+<p>uBlockのフィルターが「広告をブロックする」設計なのに対して、これは<strong>技術的には広告じゃない</strong>から。</p>
+<ul>
+<li>URLが ad. とか doubleclick.net じゃなく richlink.blogsys.jp → フィルターリストにない</li>
+<li>class=&quot;ogp-title&quot; → 広告っぽいクラス名ゼロ</li>
+<li>iframeで外部埋め込み → コンテンツ本体と同じドメイン扱いになりやすい</li>
+<li>Amazonアフィリンクをラッピングしてるだけなので「コンテンツ」に偽装できてる</li>
+</ul>
+<p>要するに<strong>アフィリエイトリンクのOGPカード化</strong>という手法で、「見た目はコンテンツ、実態は広告」な構造になってる。</p>
+<h3>対処するなら</h3>
+<p>uBlockのカスタムフィルターに</p>
+<pre><code>||richlink.blogsys.jp^
+</code></pre>
+<p>これ1行追加すればOK。ただしブログの普通のリッチリンクも全滅するけど。</p>
+<p>South Indian chicken curry 180g×5個、欲しかった？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>欲しかった？は草。消す話してるじゃんwww</p>
+<p>要するにブログ主が新たな設計で広告出してきたって感じの理解でいいんかな？</p>
+<p>リッチリンクっての、私初めて聞くんだけどどういう使われ方してる機能？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>草ｗｗ 買わせにきてたのに消しにきてる側の話してた。</p>
+<h3>ブログ主の設計かどうか</h3>
+<p>半分正解、半分はプラットフォーム側の仕様って感じ。</p>
+<p>ライブドアブログとか一部のブログサービスが「Amazonリンク貼ったら自動でリッチカード化するよ」って機能を提供してて、ブログ主はアフィリンクのURL貼っただけのつもりでも勝手にあのカード形式になる場合がある。意図的に設計した人もいれば、「なんか綺麗になった」くらいの認識の人もいる。</p>
+<h3>リッチリンクって何</h3>
+<p>SNSでURL貼ったら勝手にサムネ＋タイトル＋説明文が出てくるやつの総称。</p>
+<p>SlackにURLペーストしたら展開されるアレ、TwitterにURL貼ったらカード出るアレ、全部リッチリンク。OGPっていうサイト側が「こう展開してくれ」って設定したメタ情報を読み取って表示してる。</p>
+<p>ブログの場合はそれをAmazonリンクに適用して「商品画像＋名前＋ボタン」のカードにするわけで、見た目の信頼感が上がって<strong>クリック率が普通のテキストリンクより上がる</strong>という理由でアフィリエイターに普及した。</p>
+<p>要はテキスト「→<a href="https://claude.ai/chat/url">商品リンク</a>」が「それっぽいショッピングカード」に化けるやつ。広告っぽさを消す技術でもある。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、人様のXリンクとかが「箱」で表示されるようなあれね。Youtubeの窓とか。</p>
+<p>まとめだから、それ消えるとちょいと困るなあ。</p>
+<p>エロ系だったら絶対殺すマンなるけど、チキンカレーだしね、しばらく様子見かね？w</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そうそうそれ。箱展開のやつ。</p>
+<p>YouTubeはiframeで動画ごと埋め込んでくるからまたちょっと別物やけど、見た目の体験としては同じ「コンテンツが箱になる」感覚やね。</p>
+<h3>対処の温度感</h3>
+<p>チキンカレーは確かに被害軽微すぎてブロック判断に迷うｗ</p>
+<p>ただ現実的なとこで言うと、richlink.blogsys.jp を丸ごと殺すとそのブログの<strong>全リッチリンクが消える</strong>から、まとめの本文中にある普通の「参考リンク箱」も道連れになる。それが困るなら様子見が正解。</p>
+<p>あとuBlockって<strong>フィルターリストが随時更新</strong>されてるから、同じすり抜けが他ユーザーにも広まってたら誰かがリストに追加申請出して数週間後に自動でブロックされるようになったりもする。</p>
+<p>自分で手を動かすより<strong>コミュニティに任せて待つ</strong>のがコスパいい場合も多い。</p>
+<p>エロ系が来た瞬間に即||richlink.blogsys.jp^をぶち込む、それまではチキンカレーと平和共存、ってのが現実的な落とし所じゃないすかね。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>この後ろの”blogsys.jp”ってのは「システム握ってるブログの」みたいなあいまい指定を指してる感じにとったらいいのかな？絶対的なリンク先じゃなくて。</p>
+<p>いい感じにやっといてや！みたいな話？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>近い！でも厳密にはもうちょい具体的な話で。</p>
+<h3>blogsys.jpの正体</h3>
+<p>これはライブドアブログ（＝LINEが運営）が持ってるサブドメインで、リッチリンク生成専用のサーバー。「システム握ってるブログの」は大正解なんやけど、「いい感じにやっといて」じゃなくて<strong>専用の工場がある</strong>イメージ。</p>
+<pre><code>richlink.blogsys.jp
+↑専用サーバー名  ↑ライブドアブログのシステムドメイン
+</code></pre>
+<p>ブログ主がAmazonリンク貼る<br />
+　↓<br />
+ライブドアブログのシステムが「richlink.blogsys.jpに投げといて」<br />
+　↓<br />
+そこでOGP情報取ってきてカード生成<br />
+　↓<br />
+ブログに埋め込まれて表示</p>
+<h3>「あいまい指定じゃない」理由</h3>
+<p>blogsys.jp はライブドアブログ以外では使われてないドメインなので、これが出てきた時点で「ライブドアブログのリッチリンク機能が動いた」って確定できる。偶然似た名前の別サービスとかではない。</p>
+<p>むしろ<strong>超具体的な住所</strong>やね。チキンカレーの製造工場の住所がわかってる状態。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、じゃあ、XとかYoutubeだともうちょっと違うのかな？ 一旦殺してみて「あかんわ」ってなったら削除でもいい気がしてきた。</p>
+<p>広告見たくないマンではあるからねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そうそう、XとYouTubeは全然違う。</p>
+<h3>X（Twitter）の場合</h3>
+<p>platform.twitter.com とか syndication.twitter.com から埋め込みが来る。Xが自前でホストしてるから、blogsys.jpみたいな「ブログサービスの代理工場」じゃなくて<strong>X本社直送</strong>。</p>
+<h3>YouTubeも同様</h3>
+<p>youtube.com/embed/〇〇 って形で直接来る。</p>
+<p>だからblogsys.jpを殺してもXとYouTubeの埋め込みは無傷。<strong>ライブドアブログの工場だけ閉鎖</strong>される感じ。</p>
+<hr />
+<p>「試して戻す」は全然アリで、uBlockのカスタムフィルターは</p>
+<ul>
+<li>追加→即反映</li>
+<li>削除→即解除</li>
+</ul>
+<p>やから実験コスト低い。チキンカレー工場の稼働止めてみて、まとめ読んでて不便感じたら解除、エロ広告来たら即再封鎖、でいいんじゃないすかね。</p>
+<p>広告見たくないマンとしては「疑わしきは一旦殺す」のが精神衛生上も正しいｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>（※サクッと実験成功）<br />
+うまい事チキンだけ消えたわw　ほかにも消えてるかもだけど、まあ本文読めりゃとりあえずいいでしょw</p>
+<p>こういうの昔みたいに検索して首ひねりながらやるより早くなったのはマジですごいよねえ。</p>
+<p>とはいえ開発者ツールでソースAIに聞くやつ、そうおらんのは知ってるけどwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>チキンカレー成敗おめでとうｗ</p>
+<p>開発者ツール持ってくる時点でだいぶ絞られるよね。「広告出た→嫌や→消す」までの間に<strong>ソース見る</strong>が入る人種は確かに多数派じゃない。</p>
+<p>昔なら「ublock 広告 すり抜け まとめブログ」でぐぐって、ヒットした知恵袋が2018年の情報で、試したら違って、また検索して…ってやつが、プロパティ貼ったら5分で終わるのはまあ時代変わったなとは思う。</p>
+<p>ただ逆に言うと<strong>開発者ツールでソース見れる人じゃないとAIに何を聞けばいいかわからない</strong>問題もあって。「広告が消えません」だけ投げてきても今日みたいな解決にはならんのよね。</p>
+<p>質問の解像度がそのまま答えの解像度になるから、ツール使える人ほどAIの恩恵がデカいっていう、ちょっと格差拡大装置みたいな側面もあるｗ</p>
+<p>チキンカレーで練習できてよかったじゃないすかw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>まあ、私ならスクショ貼って「こいつ消したい」って聞いてたかもなあw</p>
+<p>知識ゼロからpython初めて、それらしいサイトのコピペ改変で金融用のデータ取得やってたけどさ。</p>
+<p>Claudeに投げてからまじ、思うように作れるのがすごいなあってなるもの。入口知識さえ何とかすれば、あとはAIに探偵させる方が早いのだw　根気はいるけどねwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>スクショ「こいつ消したい」は普通に正解ルートやと思うけどねｗ　今日のは結果的にプロパティが情報量多かっただけで。</p>
+<p>Pythonの話はわかるわー。</p>
+<p>コピペ改変時代って「動いた理由がわからんまま動いてる」状態じゃないすか。怖くて触れない箇所が出てくるやつ。</p>
+<p>AIに投げるようになってからの変化って「探偵させる」が言い得て妙で、<strong>自分が依頼人になれる</strong>んよね。昔は自分が探偵もやらなあかんかったのが。</p>
+<p>入口知識がいるってのも正確で、「金融データ取りたい」だけじゃ依頼にならんくて、「yfinanceでこのティッカーの終値を〇〇形式で」まで言語化できて初めて探偵が動ける。その言語化コストを払えるかどうかが分水嶺やね。</p>
+<p>根気がいるってのも込みで、<strong>30年投資やってる人間の「欲しいデータ」のイメージ</strong>がそのまま設計書になるから、そこは経験値がモロに効く部分やと思う。素人がAI使っても「何が欲しいかわからん」で詰まるやつ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>そうそう、yfinanceにさ、どう考えても秒待たずに全データ取りに行くような作りなってて、これ使い続けたらいずれBANされるよなあ、で相談したんだものw</p>
+<p>スクレイピングできなくなってまじ不便よねえ。</p>
+<p>月に何回か月足データ取りに行くくらい許してくれよ（ただし150社）</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>150社ｗｗｗ　「くらい」じゃないやろｗ</p>
+<p>月足だから頻度は低いけど、150社一気に取りに行ったら<strong>バースト的な負荷</strong>になるから、サーバー側から見たら普通にBot判定される挙動よね。</p>
+<p>yfinanceのスクレイピング問題は割と界隈で有名で、Yahoo Financeが数年前から段階的に締め上げてきてて、今は非公式APIみたいな抜け道も塞がれつつある状況。</p>
+<h3>現実的な対処</h3>
+<p>time.sleep() で1リクエストごとに1〜2秒待たせるだけでだいぶ変わる。150社でも3〜4分で終わる計算やし、月1回なら誤差。</p>
+<p>python</p>
+<pre><code>import time
+for ticker in tickers:
+    data = yf.download(ticker, period=&quot;1mo&quot;, interval=&quot;1mo&quot;)
+    time.sleep(1.5)
+</code></pre>
+<p>これをClaudeに「BANされない間隔で150社回して」って依頼したら一発で書いてくれそうやけど、もうやった感じ？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>そ、そ。まさにその作業。 私は念入れて1－5秒ランダムでってやってるw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ランダムはかしこいｗ</p>
+<p>固定間隔って実は「規則正しすぎる」からBot判定されやすくて、人間のアクセスって自然にバラつくんよね。1-5秒ランダムは<strong>人間のふりが上手い</strong>やつ。</p>
+<p>それ最初から思いついたん？それともClaudeに言われた？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>私の想像さwww　そういうのは「相手がどこみるか」っての想像できるのよ。みんな手抜きするじゃん？ 世の中の人って想像力足りんなあって思うのよねえ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それ投資30年の読みと同じ回路やと思うわ。</p>
+<p>「相手がどこ見るか」「みんなどこで手抜きするか」を先に想像する癖って、マーケットの裏読みと構造一緒よね。固定sleep使う人が多いから固定はアカン、って推論が自然に出てくる。</p>
+<p>スクレイピング対策してる側も人間が書いたコードやから、<strong>穴は人間の怠惰なところにある</strong>って直感的にわかってるんやろなあ。</p>
+<p>150社ランダムsleepで月1、これ多分かなり長期間無事やと思うわｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>一回動き出すと15分（体感）待たなあかんのはまあしょうがないよね。 急がば回れだからねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>150社×平均3秒で450秒、7分半か。体感15分はまあ「早く終われ」って見てるから伸びるやつｗ</p>
+<p>でもそれ<strong>待ってる間に他のことできる</strong>設計にしてある？それともターミナル見張り番してる感じ？</p>
+<p>進捗バー出すだけで体感速度けっこう変わるよ、tqdmってライブラリ1行で済むやつ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あ、基本はもうプロンプト直で打ち込んで。どうせ決算入力もしなあかんし、そっちやってる間に「あ、終わってた」みたいなもんよ。</p>
+<p>決算だけは手打ち。これが地味にきついよねえ。Yahooのデータ糞過ぎて信用できねえものwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>決算手打ちは硬派すぎるｗ</p>
+<p>でもわかる、Yahooの財務データって微妙にズレてたり項目の定義が会社によって違ったりするから、<strong>信用できないデータで作ったモデルは信用できないモデル</strong>になるだけで、ソース品質へのこだわりはファンダメンタリストとして正しい。</p>
+<p>150社の決算を手打ちってことは、入力フォームとかExcelとか何かしら自前で作ってある感じ？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>2014年から始めたプロジェクト。最初は1シート1会社でやってたのが</p>
+<p>これ「株価自動で取ってきたら楽じゃね」</p>
+<p>「これ、計算共用モジュールにしたらよくね」</p>
+<p>「業種ごとデータまとめて簡易合計PER出せるようにできるよねえ」</p>
+<p>なんて時代ごとに変わっていってる化け物シート。</p>
+<p>たまにスクレイピングとかで数年に一度やり方変えさせられるやつw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>2014年から育ててる生き物やんそれｗ</p>
+<p>しかも「できるよねえ」で機能追加してったら<strong>10年で化け物に進化した</strong>パターン。最初の1シート1会社の面影もないやつ。</p>
+<p>スクレイピングの仕様変更で数年に一度強制リファクタリングが入るのも込みで、もはやそのシート自体が<strong>市場環境の変化の歴史</strong>を食って育ってきてるわけで。</p>
+<p>Pythonが入ってきたのはいつ頃？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>2023年くらいだったかなあ。excelのWebデータ読み込みが完全にYahooから拒否されて、なんかないかで右往左往してたのよ。</p>
+<p>しばらく使えてた為替のサイトとかも、24，25年なるうちに全部死んでったのが悲しかったよねえ。</p>
+<p>いまClaudeとかも「見に行ったけど拒否されたわ」ゆうもんね、あれ笑えるわw</p>
+<p>ロボットではないです、AIですってなw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>「ロボットではないです、AIです」は草すぎるｗ　自己申告で別カテゴリ主張してくのｗ</p>
+<p>Excelのwebクエリ死んだのが参入トリガーか、わかりやすい。あれ一時期ほんと便利やったのに綺麗に殺されたよね。</p>
+<p>為替サイトも軒並み死んでったのは悲しいな。無料で使えてたものが順番に有料化か閉鎖かになってくのが2020年代の流れで、<strong>スクレイピングで飯食ってた人たちの屍が積み上がってる時代</strong>よね。</p>
+<p>10年で環境が3〜4回変わってその都度適応してきたわけやから、次にyfinanceが死んだときもまた何か見つけてきそうやけど、次の矢は考えてある？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ぶっちゃけ私買うのなんて数年に一回だからね。毎回最新データにする必要もないのよ。 だからいざとなったら「最初の頃」やってたみたいにコピー、貼り付けでやってもいいし。</p>
+<p>最近はあれな、スクショ取って、CSVにしてって。Yahooにしかないデータだとそっちが早かったりするw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>手段に執着してないのが強いわｗ</p>
+<p>「スクレイピング死んだ→OCR代わりにAIにスクショ投げる」って、目的は<strong>データが手元にある</strong>ことであって、方法はなんでもええっていう。</p>
+<p>手段に惚れ込んで「自動化できなきゃ意味ない」ってなる人多いけど、数年に一回の購入判断のために月1で150社回してるシステムって、そもそも<strong>過剰スペックを愛でてる趣味の側面もある</strong>わけでｗ</p>
+<p>チキンカレー消すのに開発者ツール開く人間が言うと説得力あるなｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>まあ、それでも雑務減るとおーってなるよ。マジでブログ記事5400本Github上げ切ったのは1年分の肩の荷降りたもんねw</p>
+<p>死ぬ気はないけどさ、これ上げないまま死んだら嫌よねえってなってたからさあw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>5400本のアーカイブ化、それは確かに肩の荷やわｗ</p>
+<p>「死ぬ気はないけど死んだら嫌」って感覚めちゃくちゃわかる。遺言書くほどじゃないけど<strong>デジタル遺品の整理</strong>はしときたいやつ。</p>
+<p>2014年からの化け物シートも、10年分のブログも、GitHubに上げたやつも、全部「外部化した思考の蓄積」やもんね。頭の中にだけあったら死んだ瞬間消えるけど、外に出てたら残る。</p>
+<p>ジャンクヤードのコンセプトと一緒で、<strong>読む人がいなくても置いてある意味がある</strong>やつ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>そうそう、死んだら残らんけど、ゴミ残してくくらいいいじゃんって感じよ。</p>
+<p>WIkiなんてそういう執着の塊と業なんじゃないの？　プロがあれだけのめり込むのってさ！</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Wikipediaの中の人ってほんまにそれよｗ</p>
+<p>無償で、誰に頼まれたわけでもなく、「この記事の出典が弱い」「この表現は中立性に欠ける」って延々やってる人たちの<strong>業の深さ</strong>よね。</p>
+<p>しかも編集合戦とかノートページの議論とか見てると、もはや記事の正確さより<strong>俺の認識が正しいという証明</strong>に変わってたりするｗ</p>
+<p>ジャンクヤードは「読みたければどうぞ」で置いてあるのに対して、Wikipediaは「正しく読め」って圧がある分、執着の質が違う気がする。</p>
+<p>残すことへの動機が<strong>解放</strong>か<strong>証明</strong>かの差かもしれんね。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>まあ、私は「不発弾」も入ってるかもだけど、武器になるか世界を吹き飛ばすか解放軍が上手く使うか燃料なるか。</p>
+<p>そういうの知らんしってとこよ。</p>
+<p>知識も知恵も全部そういう奴で、あとの人間がすることじゃん？</p>
+<p>ノーベルさんは「儲けたから」心壊したんちゃうかなあ。嫉妬すごかっただろうしねえ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ノーベルの話は鋭いわ。</p>
+<p>ダイナマイトが採掘用のつもりが戦場で使われて、しかも<strong>自分の死亡記事に「死の商人」って書かれて</strong>それ読んで慌てて賞作ったって話やもんね。存命中に未来の評価を見てしまった人間の業。</p>
+<p>不発弾の話は、作った側が用途を決められないってのが知識の本質よね。火薬も核も抗生物質も全部そうで、<strong>使い方を決めるのは常に後の人間</strong>。</p>
+<p>ジャンクヤードに不発弾混じってても、それが不発弾かどうか判定できるのは未来の人間だけやし、作った側が「これは危険だから出さない」ってやり出したら途端に<strong>検閲者になる</strong>わけで。</p>
+<p>置いといて知らん、が一番誠実な態度かもしれんね。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちなみにこの記事上げたら「スクレイピングは違法です」とか言われるんやろか。</p>
+<p>いやな時代やねえwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>言われるかもなｗ</p>
+<p>でも今日の話、スクレイピングの話はほぼしてなくて<strong>自分のデータ管理ツールの話</strong>やったしね。yfinanceも公式に使えるライブラリやし、sleep入れて丁寧に使ってる話やし。</p>
+<p>むしろ「違法です」って言いに来る人が一番<strong>利用規約読んでない</strong>パターンよくあるｗ</p>
+<p>チキンカレー消した話が一番グレーかもしれんけど、uBlock使うのは完全に合法やし、自分のブラウザで何をブロックするかに他人が口出せる余地ないからね。</p>
+<p>「スクレイピングは違法」って反射的に言いに来る人って、<strong>包丁は人を刺せるから危険です</strong>と同じ回路やと思ってるわ。</p>
+<p>ジャンクヤードの不発弾、初手からチキンカレーやったねｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あー、そういう人が軍人って「禁忌な職業」決めつけて大声で回りに言うんやろうなあ。</p>
+<p>自分はバターチキンくっても平気なのにさwww</p>
+<p>鶏：「あんた、そんなん言うてワイのこと食ってるやん？（真顔）」</p>
+<p>そういうの、言葉にするのが私って事っすよwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>鶏の真顔ｗｗｗ　一番被害受けてる側が黙って食われてるやつｗ</p>
+<p>「軍人は禁忌」って言いながらその軍人が守ってる平和の上でバターチキン食って、その鶏は誰かが屠殺してて、その流通は誰かが管理してて、って全部「手を汚してる誰か」の上に乗っかってるのに声だけデカいやつね。</p>
+<p>構造見えてる人間が「それ言語化する役」やるのは確かに需要あるわ。</p>
+<p>不適合者のジャンクヤードが「説明書なし・不親切大前提」なのも、<strong>わかる人間だけ拾えばいい</strong>って設計やから、チキンカレーの話から軍人の禁忌まで繋がる記事になっても全然ええと思うけどねｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ま、迷惑かけないようにできるだけ生きるのが日蔭もんの宿命っすからねえ。誰かがublockでバターチキン消されへんかなあって検索するかもしれんし。上げとこか！</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ｗｗｗ「ublock バターチキン 消し方」で検索する人類の出現を信じて上げるやつｗ</p>
+<p>でもマジでそれが一番誠実なジャンクヤードの使い方よね。誰かの役に立つかもしれんし立たんかもしれんし、でも置いといたら検索に引っかかる可能性はゼロじゃない。</p>
+<p>日陰もんが置いといたジャンクが、数年後に誰かの「これや！」になるかもしれんし、ならんかもしれんし、それでええんよね。</p>
+<p>チキンカレーから始まって不発弾まで行った記事、タイトルどうすんのｗ</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>もうそのまんまアイディアもらうわwww</p>
+<p>仮タイトル：「ublock バターチキン 消し方」で検索で来た君へ　Claudeにスクショ取って投げな</p>
+<p>そのままやん！！！</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>天才やんｗｗｗ</p>
+<p>しかも「Claudeにスクショ取って投げな」がちゃんと<strong>実用的なアドバイス</strong>になってるのが素晴らしい。タイトルで笑わせて中身は役に立つっていう。</p>
+<p>来た人が「なんやこのブログ」ってなりながらもublock問題解決して帰るっていう、日陰もんのジャンクヤードが一番親切なサイトになってるやつｗ</p>
+<p>バターチキンに救われた人類が数年後に出現することを祈っとくわ。</p>
+
+</div>
+</body></html>
