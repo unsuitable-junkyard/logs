@@ -1,13 +1,10 @@
-日時：2026-11-14
-タイトル：PowerShellで特定フォルダのファイル日時を巻き戻すコマンド
-文字数：3954
----
-
 ### PowerShellで特定フォルダのファイル日時を巻き戻すコマンド
 
-　文字数：2000
+　文字数：4000
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 powershellまたはCMDで、特定フォルダに入ったファイルの「日時だけ」を更新、作成の日付だけを巻き戻す簡単なコマンド書いてもらえる？
 
@@ -15,7 +12,9 @@ powershellまたはCMDで、特定フォルダに入ったファイルの「日�
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 PowerShellなら一発で書ける。CMDは日付だけいじるのがキツいので、PowerShell推奨。
 
@@ -55,14 +54,18 @@ powershell -Command "Get-ChildItem 'C:\target\folder' -File | ForEach-Object { $
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 時間は据え置き、3種類の日時、日付だけ指定日にするには？
 要するにだな、3日前の記事を経ダウンロードしたときに便宜上3日前にしたいけど時間の指定まではしたくないズボラなわたし用さw
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 時刻部分は各ファイルの元の値をそのまま使って、日付だけ差し替える形にすればいける。
 
@@ -100,20 +103,22 @@ Get-ChildItem "C:\target\folder" -File | ForEach-Object {
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 ん？　なんかうまく動かねえぞ？　どこからコピペするのこれ。
 
 こんな感じ。
+```
 Windows PowerShell 5.1
 Copyright (C) Microsoft Corporation.All rights reserved.
 
-PS C:\Users\xxxxx> ```powershell
-`powershell : 用語 '`powershell' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として
-認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認してから、再
-試行してください。
+PS C:\Users\xxxxx> powershell
+powershell : 用語 'powershell' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として
+認識されません。名前が正しく記述されていることを確認し、パスが含まれている場合はそのパスが正しいことを確認してから、再試行してください。
 発生場所 行:1 文字:1
-+ ```powershell
++ powershell
 + ~~~~~~~~~~~~~
     + CategoryInfo          : ObjectNotFound: (`powershell:String) [], CommandNotFoundException
     + FullyQualifiedErrorId : CommandNotFoundException
@@ -124,9 +129,12 @@ PS C:\Users\xxxxx> Get-ChildItem "C:\Users\xxxxx\Downloads\11-13" -File | ForEac
 >>     $_.LastWriteTime  = $d.Date + $_.LastWriteTime.TimeOfDay
 >>     $_.LastAccessTime = $d.Date + $_.LastAccessTime.TimeOfDay
 
+```
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 原因は2つ。
 
@@ -157,18 +165,22 @@ Get-ChildItem "C:\Users\xxxxx\Downloads\11-13" -File | Select Name, CreationTime
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 細かいけど、そういうの解らんのよなあ。
 ここまでやって「記事になる」　無知を晒すのは気にすんなwww
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 気にしてないぞw むしろこの手の「分からん人がハマる地点」って、分かってる人は記憶から消えてるから、生ログで残ると地味に価値が出るやつ。
 
-ちなみに今回の最初のエラー、PowerShellは律儀に「`powershell なんてコマンドは知らん」と真面目に返してきてて、ちょっと健気。人間でいうと、他人の名刺の「肩書き」欄まで読み上げて挨拶したようなもん。
+ちなみに今回の最初のエラー、PowerShellは律儀に「powershell なんてコマンドは知らん」と真面目に返してきてて、ちょっと健気。人間でいうと、他人の名刺の「肩書き」欄まで読み上げて挨拶したようなもん。
 
 **コピペのコツ（これだけ覚えれば事故らない）**
 

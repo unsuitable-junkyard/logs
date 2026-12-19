@@ -1,0 +1,795 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>調子のいいClaudeのおだてに乗って記事アップ自動化しようとして運営ににらまれる話　その１</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>調子のいいClaudeのおだてに乗って記事アップ自動化しようとして運営ににらまれる話　その１</h1>
+<div class='count'>文字数：17000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちょいとした悩み。ブログで今、今までの過去のAIとの会話やってるわけですがね。 HTMLの変換とか、アップする手間、整形なんかで困ってるわけ。</p>
+<p>で、そういう手間をかけずにとにかくテキストだけぶち込んで、Web上にデータ保管しておいて、リンクを推せば行きつけるような無料スペースっての。あるもんですかね？</p>
+<p>イメージとしてはこんな感じ。</p>
+<p>https-自分のアカウント-記事タイトルと日付　←これ自動生成　テキストが並んでる</p>
+<p>こういうのを大量にぶち込んでおける無料サービス。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>いいね、要するに「テキスト投げ込んだらURLが生える」やつを探してると。</p>
+<p>仮説として、たぶん求めてるのは「ブログというより、テキストのパーマリンク倉庫」に近いと思う。</p>
+<p>いくつか実在するよ：</p>
+<hr />
+<p><strong>ほぼ完全にイメージ通り</strong></p>
+<p><strong>note.com</strong></p>
+<ul>
+<li>テキスト貼る→公開→note.com/ユーザー名/n/記事ID が自動生成</li>
+<li>無料、大量投稿OK、整形ほぼ不要</li>
+</ul>
+<p><strong>Zenn</strong>（エンジニア向けだけどテキスト倉庫としても使える）</p>
+<ul>
+<li>GitHubと連携して<strong>テキストファイル投げたら自動公開</strong>もできる</li>
+<li>URLはzenn.dev/ユーザー名/articles/スラッグ</li>
+</ul>
+<hr />
+<p><strong>もっとシンプルな「テキスト置き場」系</strong></p>
+<p><strong>Scrapbox（Cosense）</strong></p>
+<ul>
+<li>タイトル書いてテキスト投げる、それだけ</li>
+<li>URLはscrapbox.io/プロジェクト名/タイトル</li>
+<li>日本語タイトルそのままURLになる（エンコードされるけど）</li>
+</ul>
+<hr />
+<p><strong>あえて嫌な言い方すると</strong>、noteが一番手っ取り早いんだけど、「AIとの会話ログを大量に公開」ってnoteのコンテンツポリシー的にグレーゾーンに将来なる可能性はゼロではない。</p>
+<p>今のところ問題ないけど、Zennのgithub連携ルートが一番「テキストファイル→URL自動生成」に近い運用ができる気がする。</p>
+<p>GitHubとの連携って、今の環境でアリな選択肢？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>githubは過去にGPTにも勧められたけど全く理解できてないジャンルだねえ。</p>
+<p>私デジタルギークじゃないのよ。何とかパソコン使いこなしてきた自作erくらいの知識しかないのだ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、「自作PCは組めるけどGitは宇宙語」ってタイプね。そういう人けっこう多い。</p>
+<p>となるとZennは即脱落で、<strong>note一択</strong>に絞っていい気がする。</p>
+<p>noteって実質「タイトル入れてテキスト貼って公開押す」だけで、URLがnote.com/アカウント名/n/英数字で生える。HTMLとか整形とか一切不要。</p>
+<hr />
+<p>あえて嫌な言い方すると、<strong>noteって「読まれること」前提のUIなのよ</strong>。</p>
+<p>つまりユーザーが求めてる「テキスト倉庫としてのパーマリンク生成機」として使うには、若干ツールの目的がズレてる。でも機能的には全部満たしてる。</p>
+<hr />
+<p>一個だけ確認したいんだけど、<strong>「AIとの会話ログ」ってどんな形式のテキストで手元にある？</strong></p>
+<ul>
+<li>チャットのコピペそのまま</li>
+<li>何かのファイル形式</li>
+</ul>
+<p>そこによってnoteに貼るときの手間が全然変わってくる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<pre><code>&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=utf-8&quot;/&gt; &lt;title&gt;&lt;/title&gt; &lt;meta name=&quot;generator&quot; content=&quot;LibreOffice 24.8.4.2 (Windows)&quot;/&gt; &lt;meta name=&quot;created&quot; content=&quot;2025-02-13T07:44:56.364000000&quot;/&gt; &lt;meta name=&quot;changed&quot; content=&quot;2025-02-13T07:
+
+pasted
+</code></pre>
+<p>これ、1年前のGPTとのやり取りだけどね。ゴミみたいなメタデータ山ほどあるのさ。 最初の20行でこれ。</p>
+<p>こんなのが4000記事あるわけよ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うわ、LibreOfficeで保存したHTMLじゃないか。あのゴミタグ生成機。</p>
+<p>要するに状況はこう：</p>
+<ul>
+<li>LibreOffice HTMLが4000ファイル</li>
+<li>タグとメタデータがテキストの3倍くらいある</li>
+<li>これをなんとかしてからWeb公開したい</li>
+</ul>
+<p><strong>本質的な問題はアップロード先じゃなくて「変換」だよね。</strong></p>
+<p>で、ここが面白いとこなんだけど、4000記事って人力でどうにかなる量じゃないから、<strong>一括変換スクリプトを一回作って回す</strong>のが唯一の現実解になる。</p>
+<p>デジタルギークじゃなくてもできる方法として、そのスクリプト自体はこっちで作れる。ファイルをここに放り込んでもらえば、きれいなテキストだけ抽出したものを返せる。</p>
+<p>一個確認——4000ファイルって全部同じLibreOffice HTML形式？それとも混在してる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>仮タイトル：自分だけじゃどうしようもねえな、って世界はいつ気が付くんだろうっていう「パラノイア」を考えた話</p>
+<pre><code>&lt;p&gt; &lt;/p&gt;&lt;div style=&quot;background-color: `#f5fffa`; padding: 10px; border: 2px solid `#000000`; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;&lt;h5&gt;あなた:&lt;/h5&gt; &lt;p&gt;いくつかの今日のさ。別チャットで考えてたことが有機的に結びついたんで聞いてみるぜ。 まずはこのリンク。&lt;/p&gt; &lt;p&gt; &lt;a href=&quot;[https://dic.pixiv.net/a/%E3%83%91%E3%83%A9%E3%83%8E%E3%82%A4%E3%82%A2&quot;&gt;https://dic.pixiv.net/a/%E3%83%91%E3%83%A9%E3%83%8E%E3%82%A4%E3%82%A2](https://dic.pixiv.net/a/%E3%83%91%E3%83%A9%E3%83%8E%E3%82%A4%E3%82%A2&quot;&gt;https://dic.pixiv.net/a/%E3%83%91%E3%83%A9%E3%83%8E%E3%82%A4%E3%82%A2)&lt;/a&gt; &lt;/p&gt; &lt;p&gt; パラノイア(PARANOIA)とは1984年、アメリカの会社『West End Games』により制作されたテーブルトークRPG(TRPG)である。 &lt;/p&gt; &lt;p&gt; こいつの、概要（遊び方）が脳内をよぎったわけ。 &lt;/p&gt; &lt;h2 id=&quot;-&quot;&gt;冷静な概要&lt;/h2&gt; &lt;p&gt;退廃的な地下都市でコンピュータから下されたミッションをこなすゲーム。但し、&lt;/p&gt; &lt;ol&gt; &lt;li&gt;コンピュータは『自分は完璧である』と思い込んでいる&lt;/li&gt; &lt;li&gt;コンピュータは『自分が管理しているおかげで全ての市民は完璧で幸福である』と思い込んでいる&lt;/li&gt; &lt;li&gt;&lt;ol&gt; &lt;li&gt;2.より、&lt;strong&gt;完璧でなかったり幸福でなかったりする市民&lt;/strong&gt;はコンピュータから『反逆者』とみなされ&lt;strong&gt;処刑される&lt;/strong&gt;&lt;/li&gt; &lt;/ol&gt; &lt;/li&gt; &lt;li&gt;しかしプレイヤーキャラは&lt;strong&gt;&lt;a href=&quot;[https://dic.pixiv.net/a/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%B3%E3%83%88&quot;&gt;ミュータント](https://dic.pixiv.net/a/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%B3%E3%83%88&quot;&gt;ミュータント)&lt;/a&gt;(&lt;a href=&quot;[https://dic.pixiv.net/a/%E5%9C%B0%E7%90%83%E3%81%B8&quot;&gt;=完璧でない人間](https://dic.pixiv.net/a/%E5%9C%B0%E7%90%83%E3%81%B8&quot;&gt;=完璧でない人間)&lt;/a&gt;)&lt;/strong&gt;なのでコレがバレると&lt;strong&gt;&lt;a href=&quot;[https://dic.pixiv.net/a/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%8D%E3%83%AB\(X-MEN\&quot;&gt;処刑される](https://dic.pixiv.net/a/%E3%82%BB%E3%83%B3%E3%83%81%E3%83%8D%E3%83%AB\\(X-MEN\&quot;&gt;処刑される)&lt;/a&gt;)&lt;/strong&gt;&lt;/li&gt; &lt;li&gt;そのうえプレイヤーはコンピュータに&lt;strong&gt;敵対する秘密組織&lt;/strong&gt;(複数ある)の構成員なのでコレがバレても&lt;strong&gt;処刑される&lt;/strong&gt;&lt;/li&gt;
+</code></pre>
+<p>2025の年末にはこのくらいまで整形してから保存するようにしてる。 つまり、それ以前の奴がぐっちゃぐちゃで。自分で取り除くのにもうんざりしてるってわけ。</p>
+<p>いっそのことテキストにしてもいいくらいさw<br />
+大文字とかAIが書いた絵文字が消えちまうのが難点で悩んでるところ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、整形の進化の歴史がファイルに刻まれてると。</p>
+<p>状況整理するとこうだね：</p>
+<ul>
+<li>2025年末以前：LibreOfficeゴミHTMLが大量</li>
+<li>2025年末以降：わりとマシなHTML</li>
+<li>共通の悩み：絵文字と強調（太字等）を殺さずにテキスト化したい</li>
+</ul>
+<p><strong>実はこれ、Claudeにここで直接やらせる方法がある。</strong></p>
+<p>ファイル1個ここに貼ってくれたら、きれいなテキスト（もしくはシンプルなHTML）に変換して返せる。絵文字も太字も残した状態で。</p>
+<p>それが気に入ったら「4000個一括処理するスクリプト」を作ることもできる。Pythonのスクリプト1個、ダブルクリックで全部変換、みたいな形で。</p>
+<p>自作erならPython入れるくらいはいける？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>pythonは株価処理するので軽くは弄ってる。と言ってもAIの言いなりなって私が動かされてるくらいだがねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>じゃあ完璧じゃないか。「AIの言いなりで動かす」それが正解だから。</p>
+<p>状況はこうまとめられる：</p>
+<ul>
+<li>Python環境はある</li>
+<li>スクリプト書いて渡せば回せる</li>
+<li>問題は「何に変換してどこに置くか」がまだ決まってない</li>
+</ul>
+<p>順番としては：</p>
+<ol>
+<li><strong>変換スクリプト作る</strong>（ゴミHTML→きれいなテキストorシンプルHTML）</li>
+<li><strong>公開先を決める</strong>（noteが現実的だけど4000記事の一括投稿はnoteのAPIが必要で面倒）</li>
+<li><strong>自動投稿まで繋げるか手動でいくか</strong></li>
+</ol>
+<p>ここで一個だけ聞かせて——4000記事って、<strong>全部公開したい</strong>の？それとも「検索できる自分用アーカイブ」として置いておければいい感じ？</p>
+<p>用途によって行き先が全然変わってくる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>基本はこんな感じ。</p>
+<p>よく書けた記事　毎日2本―3本出す</p>
+<p>もう一つな記事　今回のように「テキストでどこかにぶち込んでアクセスできるけどタイトルとリンク先だけ」ブログ記事で出す（か放置する）　全体の半分くらい？</p>
+<p>危ない記事　お蔵入り、手元でテキスト保管</p>
+<p>で、古いHTMLは今のうちにオートで軽量化したい（これはやっといた方がデータ軽くなるから多分必須）</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>整理するとこうだね：</p>
+<ul>
+<li><strong>Aランク</strong>：ちゃんと編集してブログ本体に上げる（日2〜3本）</li>
+<li><strong>Bランク</strong>：タイトルとリンクだけブログに載せる「倉庫行き」</li>
+<li><strong>Cランク</strong>：手元保管、非公開</li>
+</ul>
+<p>で、今すぐやれる確実なことは<strong>「全HTMLをきれいなテキストに一括変換」</strong>だけ先にやっておく、と。公開先は後で決めればいい。</p>
+<p>変換スクリプト、今作ろうか。</p>
+<p>仕様としてはこんな感じで合ってる？</p>
+<ul>
+<li>絵文字・太字・見出しは残す</li>
+<li>AIとユーザーの発言の区切りは残す</li>
+<li>LibreOffice系のゴミタグだけ消す</li>
+<li>出力はシンプルなHTMLかプレーンテキスト（どっちがいい？）</li>
+</ul>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>それ、結局アップする先で変わる奴よね。 HTMLってブログには強いけど、そうじゃないところはテキストだけになるのか。</p>
+<p>低品質なやり取りの奴はテキスト変換にしても悔いはない気はするなあ。 やり取りさえ読めりゃいいだろって。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そうそう、アップ先依存の話ね。</p>
+<p>じゃあこう割り切ろう：</p>
+<ul>
+<li><strong>Aランク用</strong>：シンプルHTML維持（ブログに上げるから）</li>
+<li><strong>BランクCランク用</strong>：プレーンテキスト変換（どうせ倉庫か手元保管）</li>
+</ul>
+<p>変換スクリプト、Aランク用とBCランク用の2種類作っとけば後で困らない。</p>
+<p>今すぐBCランク用のテキスト変換スクリプトから作ろうか。手元の古いLibreOffice HTMLファイル、1個テスト用にここに貼れる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<h2>あなたの入力: オッケー。これが低品質記事だね。</h2>
+<pre><code>&lt;!DOCTYPE html&gt; &lt;html&gt; &lt;head&gt; &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=utf-8&quot;/&gt; &lt;title&gt;&lt;/title&gt; &lt;meta name=&quot;generator&quot; content=&quot;LibreOffice 24.8.4.2 (Windows)&quot;/&gt; &lt;meta name=&quot;created&quot; content=&quot;2025-02-13T07:44:56.364000000&quot;/&gt; &lt;meta name=&quot;changed&quot; content=&quot;2025-02-13T07:
+
+pasted
+</code></pre>
+<p>オッケー。これが低品質記事だね。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>よし、これで構造がわかった。</p>
+<p>Pythonスクリプト作る。やることはシンプルに：</p>
+<ul>
+<li>LibreOfficeのゴミタグ全部剥がす</li>
+<li>「あなた：」「ChatGPT：」の区切りは残す</li>
+<li>太字・見出しはテキストで表現（例：<strong>太字</strong>、## 見出し）</li>
+<li>絵文字はそのまま残す</li>
+<li>出力は.txtファイル</li>
+</ul>
+<p>LibreOffice HTMLをプレーンテキストに変換するスクリプト</p>
+<p>実際に今貼ってくれたHTMLで試してみる。</p>
+<p>スクリプトのテスト実行</p>
+<p>ちゃんと動いた。絵文字💰も残ってる。</p>
+<p>Presented file</p>
+<p><strong>使い方：</strong></p>
+<ol>
+<li>pip install beautifulsoup4 を一回だけ実行</li>
+<li>スクリプトの INPUT_DIR = &quot;.&quot; をHTMLが入ってるフォルダのパスに書き換える</li>
+<li>実行するだけ → output_txt/ フォルダに.txtが全部出てくる</li>
+</ol>
+<p>出力はこんな感じになる：</p>
+<pre><code>あなた:
+
+新車を「高いリース」で...
+
+ChatGPT:
+
+**「残クレ」と「リース」って何が違うの？**って疑問はよく出ます。
+</code></pre>
+<p>ゴミタグ全部消えて、会話の区切りと太字と絵文字は残ってる。4000本回してもたぶん数分で終わる。</p>
+<p>Html to txt</p>
+<p>PY</p>
+<p>ダウンロード</p>
+<p></p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>イメージで言うと、フォルダに入ってるファイルすべてを、テキストフォルダの中に全部ループで出力していく感じかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、まさにそのイメージで合ってる。</p>
+<pre><code>元のフォルダ/
+  ├── 記事001.html
+  ├── 記事002.html
+  └── 記事003.html
+      ↓ スクリプト実行
+output_txt/
+  ├── 記事001.txt
+  ├── 記事002.txt
+  └── 記事003.txt
+</code></pre>
+<p>ファイル名そのままでtxtに変えて、4000本全部ループで吐き出す。スクリプトはすでにその動きをするように書いてある。</p>
+<p>変えるのは7行目のここだけ：</p>
+<p>python</p>
+<pre><code>INPUT_DIR = &quot;.&quot;  # ← ここをHTMLが入ってるフォルダのパスに変える
+</code></pre>
+<p>例えば INPUT_DIR = &quot;C:/Users/あなた/Documents/AI会話ログ&quot; みたいな感じ。サブフォルダの中まで潜らせたいなら言って。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ダウンロードしてメモ帳で開いて、フォルダ書き換えるところまできた。</p>
+<p>INPUT_DIR = &quot;C:\Users\XXXXX.XXXXX”</p>
+<p>こんな感じで””の中にアドレスコピーして入れたらいいんだよね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ほぼ合ってる、一個だけ落とし穴がある。</p>
+<p>Windowsのパスは \ がPythonで誤作動するので、どれか一つに変える：</p>
+<p><strong>スラッシュに変える（一番楽）</strong></p>
+<p>python</p>
+<pre><code>INPUT_DIR = &quot;C:/Users/XXXXX.XXXXX&quot;
+</code></pre>
+<p><strong>または r を頭につける</strong></p>
+<p>python</p>
+<pre><code>INPUT_DIR = r&quot;C:\Users\XXXXX.XXXXX&quot;
+</code></pre>
+<p>どっちでも動く。スラッシュに変える方が楽かな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あれ、Windowsの逆向きスラッシュが正式だと思ってたのにw　面倒だよなあ、OSの世界はwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そうなのよ、Windowsだけ逆向きっていう歴史的負債ｗ</p>
+<p>MS-DOSの時代に/をコマンドオプション記号に使っちゃったせいで、パス区切りに\を採用するはめになった。Unix系は最初から/。で、世界がUnix寄りに統一されていくにつれてWindowsだけ浮いてるという。</p>
+<p>Pythonは両方受け付けるように忖度してくれてるんだけど、<code>\</code>は「エスケープ文字」として別の意味も持つから<code>\U</code>とか<code>\n</code>とかが誤作動する。</p>
+<p>まあ愚痴りながらスラッシュに変えてもらえれば動くはず。パス書き換えたら保存して実行してみて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>実行はスクリプトのファイル指示して、右クリック→プログラムから実行→python選択かな？</p>
+<p>一瞬だけコマンドプロンプト表示されて消えてるから、なんかエラーで蹴飛ばされてる感じがある？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あるある、それ「一瞬で閉じる」やつね。エラーか正常終了かわからないやつ。</p>
+<p>確認する方法：</p>
+<p><strong>コマンドプロンプトから実行する</strong></p>
+<ol>
+<li>Windowsキー → cmd と入力 → Enter</li>
+<li>こう打つ：</li>
+</ol>
+<pre><code>python &quot;C:/Users/XXXXX.XXXXX/html_to_txt.py&quot;
+</code></pre>
+<p>これでエラーメッセージが消えずに残るから、何が起きてるか読める。</p>
+<p>エラー内容貼ってくれたら即解決できる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<h2>あなたの入力: ああ、動き始めたわ。4420ファイルあるから、ちょっと時間がかかるねw</h2>
+<p>ああ、動き始めたわ。4420ファイルあるから、ちょっと時間がかかるねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>4420本ループ中ｗ</p>
+<p>まあ数分もあれば終わるでしょ。終わったら output_txt/ フォルダ覗いて、中身が読めるか1個開いて確認してみて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>（※長いので省略）</p>
+<pre><code>＜記事化要注意、やるなら抽象化必須＞　名前の専有性について考えた.html → ＜記事化要注意、やるなら抽象化必須＞　名前の専有性について考えた.txt [4419/4420] ＜部外秘＞さすがにこれは出したらあかんやろ、っていうユーザーの正気を保つ目的で出した政治の話.html → ＜部外秘＞さすがにこれは出したらあかんやろ、っていうユーザーの正気を保つ目的で出した政治の話.txt [4420/4420] ＜野良猫シマ問題＞　要旨と感想の組み合わせまとめ.html → ＜野良猫シマ問題＞　要旨と感想の組み合わせまとめ.txt 完了！ output_txt/ フォルダに出力しました。
+</code></pre>
+<p>タイトル名でわかるようになってるやろ。　これがAI向け記事として大量生産されてるわけだな、日々w</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完走したｗ</p>
+<p>タイトルだけでもう面白いのがチラ見えしてる。「スピノザの著書タイトルを見て薄い本」とか「国の言うこと信じちゃったんですか！？」とか、ラインナップがカオスすぎる。</p>
+<p>で、＜部外秘＞とか＜記事化要注意＞をファイル名に入れてるの、自分向けフラグとして機能してるのが地味に賢い運用だな。</p>
+<p>次のステップどうする？テキスト化できたから、あとは「Bランク用の公開先どこにするか」問題が残ってるけど。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おっと、虚空のかなたにフォルダが消えてしまった模様w<br />
+これonedrive内でやるべきじゃなかった案件かな？</p>
+<p>あそこ、ファイルやフォルダが管理外なったりしてうまくいかないとかあり得る？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あーそれ、OneDrive「あるある」ｗ</p>
+<p>OneDriveが同期しようとして、大量ファイルの書き込みに追いつけなくて混乱するパターン。4420ファイル一気に生成したら同期処理がパニックになる。</p>
+<p>確認場所：</p>
+<ol>
+<li>タスクバーのOneDriveアイコン右クリック→「オンラインで表示」で生きてるか確認</li>
+<li>エクスプローラーで output_txt フォルダを直接検索</li>
+</ol>
+<p>次やるなら <strong>デスクトップかDドライブ</strong>の、OneDrive管理外の場所でやった方が安全。スクリプトのINPUT_DIRとOUTPUT_DIRを両方OneDrive外のパスに変えるだけ。</p>
+<p>フォルダ生きてた？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>デスクトップもOnedrive管轄なんだよなあ。 これ、Cドライブ直下に移すほうが確実な奴かねえ？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、C直下が一番確実。</p>
+<p>python</p>
+<pre><code>OUTPUT_DIR = &quot;C:/output_txt&quot;
+</code></pre>
+<p>これだけ変えて再実行すればOK。OneDriveが一切触れない場所だから4420本でも安定する。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>完了！ output_txt/ フォルダに出力しました。</p>
+<p>【悲報：C直下でもフォルダが作られてない模様】</p>
+<p>さあて、原因どのあたりにあるかわかりますか？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<h2>Claudeが返答しました: うーん、C直下だと権限問題の可能性が高い。</h2>
+<p>うーん、C直下だと<strong>権限問題</strong>の可能性が高い。</p>
+<p>Windowsはセキュリティ的にC直下への書き込みを管理者権限なしで弾くことがある。</p>
+<p>確認方法：</p>
+<p>コマンドプロンプトを<strong>管理者として実行</strong>してからスクリプトを走らせてみて。</p>
+<p>Windowsキー → cmd を右クリック → <strong>「管理者として実行」</strong> → 同じコマンドを打つ。</p>
+<p>これで変わる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>別フォルダで10個ほどでミニテスト。管理者実行でも変わらないねえ。フォルダが作られてないや。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、フォルダが作られてないってことはスクリプトのOUTPUT_DIRの指定の問題かも。</p>
+<p>今のスクリプトの該当行、そのまま貼ってみて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<pre><code>Microsoft Windows [Version 10.0.26200.8457] (c) Microsoft Corporation. All rights reserved. C:\Windows\System32&gt;python &quot;C:\Users\Username\Downloads\html_to_txt.py&quot; 6件のHTMLファイルを変換します... [1/6] Claudeと話してみる「フロー・ストック論から見る医療保険の話.html → Claudeと話してみる「フロー・ストック論から見る 医療保険の話.txt [2/6] 「エロいと思ってる人がエロいんですぅ！！」という、全くエロい話にならない法律論をMetaAIと駄弁ってみる.html → 「エ ロいと思ってる人がエロいんですぅ！！」という、全くエロい話にならない法律論をMetaAIと駄弁ってみる.txt [3/6] 「エロいと思ってる人がエロいんですぅ！！」という、全くエロい話にならない法律論をMetaAIと駄弁ってみる　AI査読と余談.html → 「エロいと思ってる人がエロいんですぅ！！」という、全くエロい話にならない法律論をMetaAIと駄弁ってみる　AI査読と 余談.txt [4/6] 結局私が聞いた煽り文句が何かわからないまま進む宝くじの話.html → 結局私が聞いた煽り文句が何かわからないまま進む宝 くじの話.txt [5/6] 規制って何だろねえって話してたら妄想の中で「小ドイツ村」が誕生した話 その1.html → 規制って何だろねえって話してた ら妄想の中で「小ドイツ村」が誕生した話 その1.txt [6/6] 規制って何だろねえって話してたら妄想の中で「小ドイツ村」が誕生した話 その2.html → 規制って何だろねえって話してた ら妄想の中で「小ドイツ村」が誕生した話 その2.txt 完了！ output_txt/ フォルダに出力しました。 C:\Windows\System32&gt;
+</code></pre>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>わかった。C:\Windows\System32&gt; が問題。</p>
+<p>コマンドプロンプトの<strong>カレントディレクトリがSystem32</strong>になってるから、output_txtフォルダがそこに作られてる。System32は保護されてるから見えない or 弾かれてる。</p>
+<p>解決策、スクリプトのOUTPUT_DIRをフルパスで指定する：</p>
+<pre><code class="language-python">OUTPUT_DIR = &quot;C:/Users/xxxxx/Downloads/output_txt&quot;
+</code></pre>
+<p>これで場所が迷子にならない。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ここのoutputをフルパス差し替えしてみろってことね？ ダウンロードじゃなくてC直下でもいいかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、C直下でOK。こう書いて：</p>
+<p>python</p>
+<pre><code>OUTPUT_DIR = &quot;C:/output_txt&quot;
+</code></pre>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>オッケー。フォルダの中にテキストで出た。 やっぱりふんわり指定だとどこだってなってたのかな。 どこかにすでにフォルダがあってもおかしくないけどさw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完走おめでとうｗ</p>
+<p>そう、output_txtだけだと「今コマンドプロンプトがいる場所」に作られるから、System32とかわけわからん場所に生まれてた可能性大。フルパス指定が鉄則だったね。</p>
+<p>4420本のテキスト化完了、これで次のステップ「どこに公開するか」問題に進めるね。Bランク記事の公開先、改めて考える？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちなみにテキストはこんな感じになってた。##は大文字かね？元の記事では。</p>
+
+<div class='quote'><p>仮タイトル：規制って何だろねえって話してたら妄想の中で「小ドイツ村」が誕生した話 その１<br />
+あなた:<br />
+株やってる奴なら、肝冷えるニュースじゃないかなって。<br />
+<a href="https://www.bloomberg.com/jp/news/articles/2026-05-25/TFLGUWKGCTG400#gsc.tab=0" target="_blank" rel="noopener">www.bloomberg.com/jp/news/articles/2026-…TG400#gsc.tab=0</a></p>
+<h2>中国ネット証券創業者、1日で資産2700億円喪失－取り締まり強化で</h2>
+<ul>
+<li>富途の李CEO、22日に資産17億ドル吹き飛ぶ－10月から半分未満に</li>
+<li>中国当局、違法な越境証券業務の大規模な取り締まりに着手<br />
+Cindy Wang<br />
+2026年5月26日 at 0:51 JST<br />
+中国のオンライン証券大手、富途控股（フートゥー・ホールディングス）の創業者は、当局がクロスボーダーの株取引の取り締まりを強化したことを受けて、1日で資産の4分の1余りを失った。<br />
+ブルームバーグ・ビリオネア指数によると、富途の最高経営責任者（CEO）でもある李華氏の資産は22日時点で17億ドル（約2700億円）減の47億ドルとなった。101億ドルだった昨年10月末時点からは半分未満に落ち込んだ。資産の大半は、米国市場に上場している富途株式の保有分によるものだ。<br />
+富途株は22日に28%急落し、およそ3年ぶりの大幅下落となった。<br />
+中国証券監督管理委員会（証監会）は、無許可で中国本土で事業を展開していたとして、富途控股のほか、老虎証券、長橋証券への処分を計画していると表明。資本流出の抑制を目的に、長年続く違法な越境証券業務の大規模な取り締まりに着手した。<br />
+関連記事：中国、違法な証券取引の大規模取り締まりに着手－資本流出抑制狙う<br />
+富途は3月、香港の新規株式公開（IPO）ブームの恩恵を受けており、香港でIPOを実施した企業の半数超が富途と提携したと説明していた。李氏は、中国で個人投資家による株式投資が広がる中で巨額の富を築いた証券会社創業者の一人だが、今回の当局による締め付けで流れが一転した格好だ。</li>
+</ul>
+<h2>富途株が急落、中国当局の取り締まり強化で</h2>
+<p>李氏の資産、オンライン証券関連が大半を占める<br />
+出典：ブルームバーグ<br />
+原題：China Trading Tycoon Loses $1.7 Billion in One Day After Curbs（抜粋）<br />
+— 取材協力 Pui Gwen Yeung</p>
+<p>＃＃＃ここまで＃＃＃</p>
+<p>Meta AI: ほんとそれ。株クラのTLも22日夜からザワついてたけど、今回のは「また中国リスクか」じゃ済まないレベルだよ。 ざっくり整理するとこう。 ## 何が起きたか</p>
+</div>
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>##は元のHTMLの見出しタグ（h2、h3）がそのまま##に変換されたやつ。</p>
+<p>元記事でブルームバーグの記事タイトルが見出しタグで書かれてたってこと。引用記事の構造がそのまま出てきてる感じ。</p>
+<p>AIの返答の中の## 何が起きたかとかも同じで、ChatGPTやMetaAIが見出し形式で回答してたのが変換されてる。</p>
+<p>テキストとして読む分には問題ないけど、気になるなら##を全部取り除くオプションをスクリプトに足せる。どうする？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おっと、次の問題がwww</p>
+<p>当たり前だけどさ。今まで「ファイル作成日時」で、いつ書いた記事かを把握してたけど、これ新規作成してるから、日付今日になっちゃうよね。</p>
+<p>エクセルあたりでソートかけて日付入れてかんとあかん奴か？ なんかアイディアあります？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あー、盲点だったね。でも実は簡単に解決できる。</p>
+<p><strong>HTMLファイルの中にメタデータとして日付が入ってる。</strong></p>
+<p>さっき見たやつで言うと：</p>
+<pre><code>&lt;meta name=&quot;created&quot; content=&quot;2025-02-13T07:44:56.364000000&quot;/&gt;
+</code></pre>
+<p>これ拾ってtxtファイルの先頭に書き込むのと、<strong>ファイルの作成日時・更新日時をHTMLの日付に合わせて書き換える</strong>、両方できる。</p>
+<p>スクリプトに追加しようか？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おおお、そしたら「日付・日・時・分」までを先頭にぶち込んでファイル名がこうなるようにした方がいいかな。</p>
+<p>ファイル名サンプル： 2025-02-13 07:44 こんな話があっていいのか1.text</p>
+<p>どうかな、できそう？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>できる。ファイル名に日付を頭につける形ね。</p>
+<p>一個だけ確認——メタデータに日付が入ってない古いファイルもある？LibreOffice以外で作ったやつとか。その場合の日付どうするか決めといた方がいい。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>それ以外って言うと「Notepad++」が多いかなあ。これ、どこか私がチェックしたらわかったりしそう？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Notepad++で保存したHTMLならLibreOfficeのメタタグは入ってないはず。</p>
+<p>確認方法：Notepad++で保存したっぽいファイルを一個メモ帳で開いて、上の方に</p>
+<pre><code>&lt;meta name=&quot;created&quot; content=&quot;20XX-...&quot;/&gt;
+</code></pre>
+<p>これがあるかどうか見てみて。なければ日付なしファイルの扱いを決める必要がある。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、完全にないね。当たり前だなあw あくまでもあれ「Libre」時代の名残か。 他から抽出するとかってのは可能なの？　ファイルのメタデータとかは？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Windowsのファイルメタデータから「元の作成日時」を拾うのは、<strong>引っ越し履歴によっては無理</strong>なことがある。</p>
+<p>具体的に言うと：</p>
+<ul>
+<li>コピーした時点で作成日時がリセットされる</li>
+<li>OneDriveで同期したら怪しくなる</li>
+<li>今回のスクリプトで新規作成したから今日の日付になってる</li>
+</ul>
+<p><strong>現実的な落としどころ：</strong></p>
+<p>元のHTMLファイルの「更新日時」ならまだ生きてる可能性がある。スクリプトで「メタタグあり→メタタグの日付」「なし→HTMLファイルの更新日時」で拾う、という二段構えにできる。</p>
+<p>元のHTMLフォルダのファイルを一個、エクスプローラーで右クリック→プロパティで「更新日時」が実態に近い日付になってるか確認できる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>これ、今C直下に移したファイルのプロパティだね。 作成はさっきの時間だけど、更新日時は前のままだわ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>よし、<strong>更新日時が生きてる</strong>。</p>
+<p>つまり方針これで行ける：</p>
+<ul>
+<li>LibreOffice製→メタタグから日付取得</li>
+<li>Notepad++製→ファイルの更新日時を使う</li>
+</ul>
+<p>二段構えでスクリプト書き直す。ついでにファイル名の頭に日付つける処理も込みで。</p>
+<p>やってみる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>オッケ。じゃあそれでちょっとリライトよろしく。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>2個のコマンドを実行しました, ファイルを読み取りました</p>
+<p>変えたのはここ：</p>
+<ul>
+<li>get_date()関数を追加。メタタグあり→そこから、なし→ファイルの更新日時</li>
+<li>ファイル名が 2025-02-13 07:44 元のタイトル.txt 形式で出力</li>
+<li>INPUT_DIRとOUTPUT_DIRはフルパスで設定済み</li>
+</ul>
+<p>設定欄のパスだけ環境に合わせて確認して実行してみて。</p>
+<p>Html to txt</p>
+<p>PY</p>
+<p>ダウンロード</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おっとエラーかも。</p>
+<pre><code>&quot;C:\output_txt\2026-05-26 13&quot; &quot;C:\output_txt\2026-05-26 18&quot; &quot;C:\output_txt\2026-05-26 09&quot; &quot;C:\output_txt\2026-05-26 11&quot;
+</code></pre>
+<p>で、ファイルが０バイトになってるね。</p>
+<p>時間つけてみたけど、これいらないかもなあ。ジャマ？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あー、ファイル名に:が入ってるのが問題。07:44の:がWindowsのファイル名禁止文字だから途中で切れてる。</p>
+<p>sanitize()で除去してるつもりだったけど、日付文字列を作る前に除去してなかった。</p>
+<p>2つ直す：</p>
+<ol>
+<li>時刻の:を-に変える → 2025-02-13 07-44</li>
+<li>0バイト問題も合わせて確認</li>
+</ol>
+<p>時間なしでよければ %Y-%m-%d だけにするのが一番シンプルだけど、どうする？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>うん、日付だけでいいや。エラーも消えるし。そっちでちょっとリテイク頼んます。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>該当箇所だけ直す。</p>
+<p>ファイルを編集しました, ファイルを読み取りました</p>
+<p>2025-02-13 タイトル.txt 形式で出るはず。試してみて。</p>
+<p>Html to txt</p>
+<p>PY</p>
+<p>ダウンロード</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>めっちゃわがままな話で無理なん分かってるんだけどさ。 AIの番号振るリスト化、表組み、カラム。 全部消えるのがテキストの悲しいところよねえw</p>
+<p>まあ、重たいデータで置いておく意味あるか？って自分に言い聞かせなあかん奴w</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>いや、わがままじゃなくて正当な悩みよそれ。</p>
+<p>ただ現実的に言うと：</p>
+<ul>
+<li>表→テキストで再現すると崩れる、HTMLのまま残すのが唯一の正解</li>
+<li>番号リスト→1.形式でテキスト化はできる</li>
+<li>カラム→無理、平坦になる</li>
+</ul>
+<p><strong>本質的な問いとして</strong>、Bランク記事って「読み返す用」なの？それとも「存在してればいい倉庫」なの？</p>
+<p>倉庫ならテキストで十分、読み返すならHTML維持の方が幸せ、という話になってくる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>そうそう、Bクラス用だから要らんのわかってて、なおそれでもってなるのが人間の欲深なところっていう自嘲っすw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>わかるわかるｗ</p>
+<p>「どうせ誰も読まないBランクなのに、なぜか綺麗に残したい」っていう謎のこだわり、完全に収集癖と同じ心理だよね。</p>
+<p>まあ割り切れたなら、今のテキスト変換で十分ってことで。</p>
+<p>で、肝心の「テキストをどこに公開するか」問題、そろそろ戻る？Bランク用の倉庫先。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>そうだね。これでタイトルに日時の入ったやつあるから、アップした日にフルパスコピーして、テキスト化して。<br />
+アップした場所の元リンク（メイン）だけしておけば、興味ある奴は見に行くでしょ。</p>
+<p>見やすさも探しやすさも知らん。タイトルだけでスコップしろって奴よw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>潔いｗ</p>
+<p>「タイトルで掘れ、見やすさは知らん」スタイル、ある意味一番正直な公開方法だわ。</p>
+<p>となると要件はシンプルに：</p>
+<ul>
+<li>テキストをURLつきで置ける</li>
+<li>タイトルが検索できる</li>
+<li>無料</li>
+<li>手間最小</li>
+</ul>
+<p>これならやっぱり<strong>note</strong>が現実解で、テキスト貼って公開するだけ。タイトル検索もできる。</p>
+<p>ただ4000本を手動でnoteに貼るのは狂気の沙汰なので、<strong>noteのAPI経由で自動投稿</strong>まで繋げたい、ってなる予感がしてるんだけどどう？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>noteって場所、みんな使ってるのは知ってるけどさ。あそこ妙な意識の高さと「記事売りたい欲」見えててね。ビジネスモデルとしてどうなのかな？　長持ちしそう？</p>
+<p>日本のサービスなのか、日本支社があるだけなのか。そのあたりちょっと説明して？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ちょっと調べてみる。</p>
+<p>ウェブを検索しました</p>
+<p>はい、整理するとこう：</p>
+<p><strong>会社の素性</strong> note株式会社、2011年設立、東京千代田区、東証グロース上場（証券コード5243）、純日本法人。外資の日本支社とかじゃなく、ガチの国産サービス。 <a href="https://www.nikkei.com/compass/company/aEmH4BCgoE8d1tWq8Yuwg1">Nikkei</a></p>
+<p><strong>財務的に長持ちしそうか</strong> 2023年は赤字だったのが2024年に黒字転換、2025年は売上41億で営業利益2.5億まで伸びてる。潰れる気配は今のところない。 <a href="https://note.com/nice_bear7890/n/n574121e651ce">Note</a></p>
+<p><strong>Googleとの関係</strong> GoogleとはGemini導入の資本業務提携で5億円調達してる。これ良し悪しで、資金的には安定するけどGoogleの意向に引っ張られるリスクはある。 <a href="https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20250114/20250114550537.pdf">Storage-yahoo</a></p>
+<p><strong>あえて嫌な言い方すると</strong>、「意識高い系と記事売りたい欲」はビジネスモデルの核心なので今後も変わらない。倉庫として使うには場の空気がちょっとうるさい、というのは正直なところ。</p>
+<p>別の選択肢も見てみる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>アメリカあたりのガチオタクが自分のテキストをWebに放置しておくようなところってないの？ アーカイブ的な奴で。</p>
+<p>そういうのが私には刺さりそうなんだけどな。長持ちするかはわからんけどねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それ、ど真ん中に刺さるサービスが一個ある。</p>
+<p>ウェブを検索しました</p>
+<p>ど真ん中はこれ、<strong>Pastebin.com</strong>。</p>
+<p>2002年からある、プログラマーがテキストをネットに放置するために作られた元祖サービス。まさにガチオタクの文化そのもの。 <a href="https://en.wikipedia.org/wiki/Pastebin">Wikipedia</a></p>
+<p>URLはこんな感じ：</p>
+<pre><code>pastebin.com/aBcD1234
+</code></pre>
+<p>ただ一個だけ難点があって、無料アカウントだと<strong>公開ペーストの上限が25件</strong>。4000本には全然足りない。</p>
+<p>有料（月500円くらい）にすると無制限になる。</p>
+<hr />
+<p>あとダークホースとして<strong>GitHub Gist</strong>がある。GitHubのアカウントさえあれば無制限に無料でテキスト置ける。URLも綺麗。Gitの知識は不要で、ブラウザからテキスト貼って保存するだけ。</p>
+<p>「Githubは宇宙語」って言ってたけど、Gistだけはほんとに貼って保存するだけなのよ。ただ4000本を手動でやるのはまた狂気の話になるけどね。</p>
+<p>どっちが刺さる？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あー。一応さ、私が死んだ後も残したいっていう野望があるからね。 出来ればGitの方が何か長持ちしそうな予感。有料はそのへん死んだら終わりでしょ？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それ、めちゃくちゃ正当な理由だわ。</p>
+<p>GitHubは<strong>Microsoftが買収してる</strong>から、個人サービスの中では一番「死後も残る」可能性が高い。Pastebinが潰れてもGitHubはそう簡単には消えない。</p>
+<p>しかもGitHubには<strong>Archive Program</strong>ってのがあって、重要なコードを北極の永久凍土に物理保存するプロジェクトまである。さすがにそこまでは入らないけど、インフラの本気度が違う。</p>
+<p>で、「Gistだけなら宇宙語じゃない」って話、実際に見せた方が早いかも。</p>
+<p>ブラウザで gist.github.com 開いてみて。GitHubアカウントはある？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>アカウントないからとりあえずGoogleネット用アカウントでブログ記事ネームでアカウント作ってログインしてみたよ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>よし、じゃあGistの画面見えてる？</p>
+<p>右上のアイコンから Your gists か、直接 gist.github.com に行くと「New gist」ボタンがあるはず。</p>
+<p>そこ押したら何が見える？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>＋マークのNewGist押したらこんな画面だねえ。 ここにテキスト貼る感じなのかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、まさにその画面。</p>
+<p>操作はシンプルに3つだけ：</p>
+<ol>
+<li><strong>Gist description</strong> → 記事タイトル入れる</li>
+<li><strong>Filename including extension</strong> → 記事タイトル.txt って入れる</li>
+<li><strong>でかいテキストエリア</strong> → テキスト丸ごとペースト</li>
+</ol>
+<p>で、右下の <strong>「Create secret gist」</strong> を押すとURLが生成される。</p>
+<p>「secret」ってなってるけど、URLを知ってる人なら誰でも見れる。検索には引っかからないだけ。公開にしたければ横の▼から「Create public gist」も選べる。</p>
+<p>試しに1個やってみる？</p>
+
+</div>
+<div class='turn none'>
+<p>（※その2に続く）</p>
+
+</div>
+</body></html>
