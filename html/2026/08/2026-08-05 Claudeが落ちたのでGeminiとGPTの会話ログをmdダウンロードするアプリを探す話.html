@@ -1,0 +1,1898 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Claudeが落ちたのでGeminiとGPTの会話ログをmdダウンロードするアプリを探す話</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>Claudeが落ちたのでGeminiとGPTの会話ログをmdダウンロードするアプリを探す話</h1>
+<div class='count'>文字数：37000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちょいとClaudeが落ちちゃったので一時的に引っ越し。<br />
+Geminiとの会話チャットを一本単位ですべて落とすフリーアプリがあるかチェック頼んます。</p>
+<p>条件は次の通り<br />
+・Gitで落ちていて、中身が見れる状態<br />
+・Gemini専用<br />
+・python またはWebブラウザで完結</p>
+<p>捜索、よろしくです。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>調べてみた。結論から言うと、<strong>「Gemini専用」「GitHubでソース公開」「無料」「ローカル動作」</strong>という条件なら、現状ではこれが一番良さそう。</p>
+<ol>
+<li><strong>AI Chat Exporter</strong> ← 一番おすすめ</li>
+</ol>
+<p>GitHub: <a href="https://github.com/amazingpaddy/ai-chat-exporter" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter</a> <a href="https://github.com/amazingpaddy/ai-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter…rce=chatgpt.com</a></p>
+<p>特徴</p>
+<ul>
+<li>✅ Apache-2.0ライセンス</li>
+<li>✅ GitHubで中身が全部見られる</li>
+<li>✅ Chrome拡張</li>
+<li>✅ Gemini専用のDOM解析を実装</li>
+<li>✅ Markdownへ出力</li>
+<li>✅ 数式・コード・表も保持</li>
+<li>✅ 長いチャットも自動スクロールして最後まで取得</li>
+<li>✅ 完全ローカル動作</li>
+</ul>
+<p>これ、2026年版でかなり完成度が高い。<br />
+v4からクリップボード方式を捨ててDOM解析になったので、昔よりかなり安定しているらしい。<a href="https://github.com/amazingpaddy/ai-chat-exporter" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter</a> <a href="https://github.com/amazingpaddy/ai-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter…rce=chatgpt.com</a></p>
+<hr />
+<ol>
+<li>Gemini Chat Exporter</li>
+</ol>
+<p>Chrome Store版<br />
+<a href="https://chromewebstore.google.com/detail/gemini-chat-exporter/jeljphodifjgpkcplmjcophjbbnkmmfn?hl=en-US" target="_blank" rel="noopener">chromewebstore.google.com/detail/gemini-…nkmmfn?hl=en-US</a> <a href="https://chromewebstore.google.com/detail/gemini-chat-exporter/jeljphodifjgpkcplmjcophjbbnkmmfn?hl=en-US&amp;utm_source=chatgpt.com" target="_blank" rel="noopener">chromewebstore.google.com/detail/gemini-…rce=chatgpt.com</a></p>
+<p>こちらも</p>
+<ul>
+<li>Markdown</li>
+<li>HTML</li>
+<li>バッチ削除</li>
+<li>ローカル処理</li>
+</ul>
+<p>対応。</p>
+<p>ただしGitHub公開が前面に出ていないので、「中身が全部見える」が条件なら1位にはしない。<a href="https://chromewebstore.google.com/detail/gemini-chat-exporter/jeljphodifjgpkcplmjcophjbbnkmmfn?hl=en-US" target="_blank" rel="noopener">chromewebstore.google.com/detail/gemini-…nkmmfn?hl=en-US</a> <a href="https://chromewebstore.google.com/detail/gemini-chat-exporter/jeljphodifjgpkcplmjcophjbbnkmmfn?hl=en-US&amp;utm_source=chatgpt.com" target="_blank" rel="noopener">chromewebstore.google.com/detail/gemini-…rce=chatgpt.com</a></p>
+<hr />
+<ol>
+<li>revivalstack/ai-chat-exporter</li>
+</ol>
+<p>GitHub <a href="https://github.com/revivalstack/ai-chat-exporter" target="_blank" rel="noopener">github.com/revivalstack/ai-chat-exporter</a> <a href="https://github.com/revivalstack/ai-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/revivalstack/ai-chat-exporter…rce=chatgpt.com</a></p>
+<p>これもOSS。</p>
+<p>特徴</p>
+<ul>
+<li>Markdown</li>
+<li>JSON</li>
+<li>TOC生成</li>
+<li>YAMLメタデータ</li>
+<li>Gemini対応</li>
+</ul>
+<p>ただし</p>
+<blockquote>
+<p>ChatGPT Claude Gemini Grok Copilot</p>
+</blockquote>
+<p>全部入り。</p>
+<p>Gemini専用ではない。<a href="https://github.com/revivalstack/ai-chat-exporter" target="_blank" rel="noopener">github.com/revivalstack/ai-chat-exporter</a> <a href="https://github.com/revivalstack/ai-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/revivalstack/ai-chat-exporter…rce=chatgpt.com</a></p>
+<hr />
+<ol>
+<li>ChatGPT Chat Exporter</li>
+</ol>
+<p>GitHub <a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>これもGemini対応が追加された。</p>
+<p>特徴</p>
+<ul>
+<li>ブラウザだけ</li>
+<li>Markdown</li>
+<li>PDF</li>
+<li>コード保持</li>
+</ul>
+<p>こちらもマルチAI対応。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<hr />
+<h3>Pythonだけでやる系は？</h3>
+<p>かなり探したけど、</p>
+<p><strong>Gemini専用で会話を全部吸い出すPythonツールは、ほぼ見当たらない。</strong></p>
+<p>理由は単純で、</p>
+<ul>
+<li>Gemini APIでは「チャット履歴」は取得できない</li>
+<li>ブラウザDOMを読むしかない</li>
+<li>だからChrome拡張やUserscriptばかりになる</li>
+</ul>
+<p>という事情。Redditでも「結局ブラウザ拡張しかまともな手段がない」という声が多い。<a href="https://www.reddit.com/r/GeminiAI/comments/1qlvx7k/export_of_gemini_conversation_history/" target="_blank" rel="noopener">www.reddit.com/r/GeminiAI/comments/1qlvx…rsation_history</a> <a href="https://www.reddit.com/r/GeminiAI/comments/1qlvx7k/export_of_gemini_conversation_history/?utm_source=chatgpt.com" target="_blank" rel="noopener">www.reddit.com/r/GeminiAI/comments/1qlvx…rce=chatgpt.com</a> <a href="https://www.reddit.com/r/GeminiAI/comments/1rp8kav/seriously_no_option_for_exporting_entire_chat/" target="_blank" rel="noopener">www.reddit.com/r/GeminiAI/comments/1rp8k…ing_entire_chat</a> <a href="https://www.reddit.com/r/GeminiAI/comments/1rp8kav/seriously_no_option_for_exporting_entire_chat/?utm_source=chatgpt.com" target="_blank" rel="noopener">www.reddit.com/r/GeminiAI/comments/1rp8k…rce=chatgpt.com</a></p>
+<hr />
+<h3>自分ならこれを使う</h3>
+<p>一択で</p>
+<blockquote>
+<p><strong>AI Chat Exporter（amazingpaddy版）</strong></p>
+</blockquote>
+<p>これ。</p>
+<p>理由は</p>
+<ul>
+<li>OSS</li>
+<li>GitHub公開</li>
+<li>Gemini対応が一番新しい</li>
+<li>DOM解析なので安定</li>
+<li>Markdownがきれい</li>
+<li>完全ローカル</li>
+<li>無料</li>
+</ul>
+<p>という条件を全部満たしているから。</p>
+<p>人類は2026年になっても「自分のチャットを自分のPCへ保存する」という原始的な欲求を満たすために拡張機能を掘り当てる必要がある。文明とは案外、遠回りなものだ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><h1>AI Chat Exporter</h1>
+<p>Export your Gemini and ChatGPT conversations to perfectly formatted</p>
+<p>Markdown<br />
+files with complete preservation of LaTeX math, code blocks, tables, and all formatting. Version 4.0.0 introduces DOM-based extraction for<br />
+Gemini—eliminating clipboard dependencies for more reliable, privacy-friendly exports.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>DOM-based extraction for Gemini (v4.0.0+)</strong>: Direct HTML parsing without clipboard dependency using Turndown library</li>
+<li>Export your full Gemini or ChatGPT chat conversation to Markdown, preserving formatting (code, tables, LaTeX, etc.)</li>
+<li>Dedicated &quot;Export Chat&quot; button appears automatically on every Gemini and ChatGPT chat page</li>
+<li>Option to hide the export button via the extension popup</li>
+<li><strong>Granular message selection</strong>: Use checkboxes next to each message to select exactly what to export</li>
+<li><strong>Selection presets</strong>: Instantly select all, none, or only AI responses with a dropdown</li>
+<li><strong>Export to clipboard or file</strong>: Copy your chat as Markdown directly to your clipboard—no file download needed, or save as .md file</li>
+<li><strong>Custom filename (optional)</strong>: Enter a filename, or leave blank to use the chat title or a timestamp</li>
+<li><strong>Automatic lazy-loading</strong>: Scrolls to load all messages in long conversations before export</li>
+<li><strong>Citation removal</strong>: Automatically strips Gemini citation markers from exported content</li>
+<li><strong>Math formula support</strong>: Preserves LaTeX equations from Gemini's data-math attributes</li>
+<li>Dark mode support: Export controls display correctly in both light and dark themes</li>
+<li>No build step required</li>
+<li>Open source under the Apache License 2.0</li>
+</ul>
+<h2>Installation</h2>
+<ol>
+<li><strong>Download the latest release</strong></li>
+</ol>
+<ul>
+<li>Go to the <a href="https://github.com/amazingpaddy/gemini-chat-exporter/releases">Releases</a> page</li>
+<li>Download the gemini-chat-exporter.zip file from the latest release</li>
+<li>Unzip the file to a folder on your computer</li>
+</ul>
+<ol start="2">
+<li><strong>Load the extension in Chrome</strong></li>
+</ol>
+<ul>
+<li>Open chrome://extensions in your Chrome browser</li>
+<li>Enable &quot;Developer mode&quot; (toggle in the top right)</li>
+<li>Click &quot;Load unpacked&quot; and select the folder where you unzipped the extension files</li>
+</ul>
+<ol start="3">
+<li><strong>You're done!</strong></li>
+</ol>
+<ul>
+<li>The &quot;Export Chat&quot; button will now appear on every Gemini and ChatGPT chat page</li>
+</ul>
+<p>Support for other LLMs like DeepSeek, Claude, and Grok will be added in future updates.</p>
+<h2>What's New in v4.0.0</h2>
+<h3>🎉 DOM-Based Extraction for Gemini</h3>
+<ul>
+<li><strong>No more clipboard dependency</strong>: Gemini exports now use direct DOM parsing with the Turndown library</li>
+<li><strong>More reliable</strong>: Eliminates clipboard race conditions and retry logic</li>
+<li><strong>Better formatting</strong>: Direct HTML-to-Markdown conversion preserves complex formatting</li>
+<li><strong>Math formula support</strong>: Extracts LaTeX equations from Gemini's data-math attributes</li>
+<li><strong>Enhanced privacy</strong>: Clipboard access no longer required for Gemini</li>
+</ul>
+<h3>Technical Improvements</h3>
+<ul>
+<li>Integrated <a href="https://github.com/mixmark-io/turndown">Turndown.js</a> for robust HTML→Markdown conversion</li>
+<li>Custom Turndown rules for math blocks, inline math, and tables</li>
+<li>Improved citation removal algorithm</li>
+<li>Fallback to manual DOM traversal if Turndown unavailable</li>
+</ul>
+<h3>Migration Notes</h3>
+<ul>
+<li>Old clipboard-based implementation preserved as gemini_old.js</li>
+<li>ChatGPT export unchanged (still uses clipboard method)</li>
+<li>All UI features maintained (checkboxes, selection presets, custom filenames)</li>
+</ul>
+<h2>Usage</h2>
+<h3>Gemini</h3>
+<ol>
+<li>Go to <a href="https://gemini.google.com/">Gemini</a> and open any chat conversation.</li>
+<li>Click the <strong>Export Chat</strong> button at the top right of the page.</li>
+<li>In the export menu, use the <strong>Select messages</strong> dropdown to quickly select &quot;All&quot;, &quot;Only answers&quot; (AI responses), or &quot;None&quot;. You can also manually check/uncheck any message using the checkboxes on the right of each message. If you make a custom selection, the dropdown will show &quot;Custom&quot;.</li>
+<li>Choose your export mode:</li>
+</ol>
+<ul>
+<li><strong>Export as file</strong> (default): Downloads a Markdown (.md) file</li>
+<li><strong>Export to clipboard</strong>: Copies the conversation to your clipboard for pasting elsewhere</li>
+</ul>
+<ol start="5">
+<li><strong>(Optional)</strong> Enter a custom filename, or leave blank to automatically use the conversation title or timestamp.</li>
+<li>Click <strong>Export Chat</strong> again to start. The button will show &quot;Exporting...&quot; during the process.</li>
+<li>The extension will:</li>
+</ol>
+<ul>
+<li>Automatically scroll to load all messages in the conversation (including lazy-loaded older messages)</li>
+<li>Extract content directly from the DOM (no clipboard needed!)</li>
+<li>Convert formatting, tables, code blocks, and math formulas to Markdown</li>
+<li>Remove Gemini citation markers like [cite_start] and [cite:1,2,3]</li>
+</ul>
+<ol start="8">
+<li>Your exported file will be named: &lt;conversation_title&gt;_YYYY-MM-DD_HHMMSS.md (e.g., My_Conversation_2026-01-18_153012.md)</li>
+</ol>
+<p><strong>Supported formatting:</strong></p>
+<ul>
+<li>✅ Text formatting (bold, italics, inline code)</li>
+<li>✅ Headings (H1-H6)</li>
+<li>✅ Code blocks with syntax highlighting markers</li>
+<li>✅ Tables (converted to Markdown tables)</li>
+<li>✅ Lists (ordered and unordered)</li>
+<li>✅ Blockquotes</li>
+<li>✅ Horizontal rules</li>
+<li>✅ Math formulas (LaTeX from data-math attributes)</li>
+<li>✅ Line breaks</li>
+</ul>
+<p><strong>Not supported:</strong></p>
+<ul>
+<li>❌ Canvas/drawing responses</li>
+<li>❌ Embedded images</li>
+<li>❌ File attachments</li>
+</ul>
+<p><strong>Note:</strong> All content is extracted directly from the DOM using the Turndown library, ensuring accurate formatting preservation without clipboard dependencies.</p>
+<h3>ChatGPT</h3>
+<ol>
+<li>Go to <a href="https://chatgpt.com/">ChatGPT</a> and open any chat conversation.</li>
+<li>Click the <strong>Export Chat</strong> button at the top right of the page.</li>
+<li>Use the checkboxes and selection dropdown to choose which messages to export, just like in Gemini.</li>
+<li><strong>(Optional)</strong> Enter a custom filename, or leave blank to use the chat title or timestamp.</li>
+<li>Choose your export mode:</li>
+</ol>
+<ul>
+<li><strong>Export as file</strong> (default): Downloads a Markdown (.md) file</li>
+<li><strong>Export to clipboard</strong>: Copies the conversation to your clipboard</li>
+</ul>
+<ol start="6">
+<li>Click <strong>Export Chat</strong> again to start. The button will show &quot;Exporting...&quot; during the process.</li>
+<li>The extension will:</li>
+</ol>
+<ul>
+<li>Automatically scroll to load all messages in the conversation</li>
+<li>Use ChatGPT's built-in copy button to extract formatted content</li>
+<li>Compile all selected messages into Markdown format</li>
+</ul>
+<ol start="8">
+<li>Your exported file will be named: &lt;chat_title&gt;_YYYY-MM-DD_HHMMSS.md (e.g., My_Chat_Title_2026-01-18_153012.md)</li>
+</ol>
+<p><strong>Note:</strong> ChatGPT export uses clipboard-based extraction via the platform's native copy button to ensure perfect formatting preservation.</p>
+<h2>Permissions</h2>
+<p>This extension requires <strong>storage</strong> permission for extension settings and <strong>clipboardRead</strong> permission for ChatGPT exports.</p>
+<p><strong>Important change in v4.0.0:</strong> Gemini exports no longer require clipboard access! The extension now uses direct DOM-based extraction with the Turndown library to convert Gemini's HTML responses to Markdown. This provides:</p>
+<ul>
+<li>✅ More reliable extraction (no clipboard race conditions)</li>
+<li>✅ Better formatting preservation (direct HTML→Markdown conversion)</li>
+<li>✅ Enhanced privacy (no clipboard access needed for Gemini)</li>
+</ul>
+<p>ChatGPT still requires clipboard access as it uses the built-in copy button for reliable content extraction.</p>
+<h2>Contributing</h2>
+<p>Contributions are welcome! Please open an issue or submit a pull request.</p>
+<h2>License</h2>
+<p>This project is licensed under the <a href="LICENSE">Apache License 2.0</a>.</p>
+<h2>Attribution</h2>
+<p>Extension icons are generated using Gemini AI.</p>
+<p>＃＃ここまで＃＃</p>
+</div>
+<p><a href="https://github.com/amazingpaddy/ai-chat-exporter/blob/main/README.md" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter/blob/main/README.md</a></p>
+<p>リンク踏んでいってみた。ざっくり翻訳かけて、何をすれば動くかっての読みだしてくんないかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>読んだ。導入自体はかなり簡単。GitHubからZIPを取ってきてChromeに読み込ませるだけだ。Pythonも不要。人類は「開発者モード」を押すだけで急にプログラマー気分になるのが好きらしい。</p>
+<p>手順はこんな感じ。</p>
+<p>まずGitHubのReleaseページへ行く。</p>
+<ul>
+<li>gemini-chat-exporter.zip</li>
+<li>これをダウンロードする。</li>
+</ul>
+<p>ZIPを適当なフォルダへ展開（解凍）する。<br />
+例えば</p>
+<pre><code>D:\Tools\AIChatExporter\
+</code></pre>
+<p>みたいな場所でOK。</p>
+<p>次にChrome（Edgeでもたぶん動く）で</p>
+<pre><code>chrome://extensions
+</code></pre>
+<p>を開く。</p>
+<p>そこで</p>
+<pre><code>デベロッパーモード（Developer Mode）
+</code></pre>
+<p>をON。</p>
+<p>すると</p>
+<pre><code>パッケージ化されていない拡張機能を読み込む
+（Load unpacked）
+</code></pre>
+<p>というボタンが出る。</p>
+<p>そこから</p>
+<pre><code>さっき解凍したフォルダ
+</code></pre>
+<p>を指定するだけ。</p>
+<p>これでインストール終了。</p>
+<hr />
+<h3>使い方</h3>
+<p>Geminiでいつものチャットを開く。</p>
+<p>すると画面右上付近に</p>
+<pre><code>Export Chat
+</code></pre>
+<p>というボタンが勝手に増える。</p>
+<p>押すと</p>
+<h3>① 出力対象</h3>
+<p>全部</p>
+<pre><code>All
+</code></pre>
+<p>AIだけ</p>
+<pre><code>Only answers
+</code></pre>
+<p>全部解除</p>
+<pre><code>None
+</code></pre>
+<p>さらにチェックボックスで</p>
+<pre><code>この発言だけ外す
+</code></pre>
+<p>みたいな細かい指定も可能。</p>
+<hr />
+<h3>② 出力方法</h3>
+<p>二種類。</p>
+<h4>Markdownファイル</h4>
+<pre><code>Export as file
+</code></pre>
+<p>これが普通。</p>
+<p>保存すると</p>
+<pre><code>会話タイトル_2026-08-05_203012.md
+</code></pre>
+<p>みたいな名前になる。</p>
+<hr />
+<h4>クリップボード</h4>
+<pre><code>Export to clipboard
+</code></pre>
+<p>Markdownをそのままコピーする。</p>
+<p>ObsidianとかVSCodeへ貼る用途。</p>
+<hr />
+<h3>Gemini側でやってくれること</h3>
+<p>Exportを押すと勝手に</p>
+<ul>
+<li>一番上までスクロール</li>
+<li>古い会話を全部読み込む</li>
+<li>HTML解析</li>
+<li>Markdownへ変換</li>
+<li>引用番号を削除</li>
+<li>数式をLaTeX化</li>
+<li>テーブル変換</li>
+<li>コードブロック保持</li>
+</ul>
+<p>全部自動。</p>
+<p>だから長いチャットでも放置でいい。</p>
+<hr />
+<h3>保存されるもの</h3>
+<p>かなり優秀。</p>
+<p>✅ 見出し</p>
+<p>✅ 太字</p>
+<p>✅ イタリック</p>
+<p>✅ コード</p>
+<p>✅ コードブロック</p>
+<p>✅ 表</p>
+<p>✅ 箇条書き</p>
+<p>✅ 引用</p>
+<p>✅ LaTeX数式</p>
+<p>✅ 改行</p>
+<hr />
+<h3>保存されないもの</h3>
+<p>これは無理。</p>
+<p>❌ Canvas</p>
+<p>❌ 添付画像</p>
+<p>❌ 添付ファイル</p>
+<hr />
+<h3>権限</h3>
+<p>Geminiでは</p>
+<p><strong>クリップボード不要。</strong></p>
+<p>v4からHTMLを直接読む方式になった。</p>
+<p>一方</p>
+<p>ChatGPTだけは</p>
+<pre><code>clipboardRead
+</code></pre>
+<p>権限を使う。</p>
+<p>これはChatGPT側の「コピー」ボタンを押して取得しているため。</p>
+<hr />
+<h2>あと一つ気になった点</h2>
+<p>READMEを見る限り、この拡張は<strong>「現在ブラウザに表示できる会話」</strong>をエクスポートする仕組みだ。</p>
+<p>つまり、</p>
+<ul>
+<li>Geminiの一覧を全部巡回</li>
+<li>全チャットを自動保存</li>
+</ul>
+<p>という機能は<strong>入っていない</strong>。</p>
+<p>なので大量のチャットがある場合は、</p>
+<ol>
+<li>チャットを開く</li>
+<li>Export</li>
+<li>次のチャットを開く</li>
+<li>Export</li>
+</ol>
+<p>という流れになる。</p>
+<p>ここは少し惜しい。ただ、ソースがApache 2.0で公開されているので、自動巡回機能を後付けする余地は十分ありそうだ。もしGeminiのDOM構造が安定しているなら、「チャット一覧を順番に開いてMarkdown化する」スクリプトは、PlaywrightやSeleniumを使えば実装できるレベルだ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あー、とりあえずこの一本落とせればいいなら十分かな？　試してみるわ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>その用途なら十分アリだと思う。</p>
+<p>一本だけなら、</p>
+<ol>
+<li>Geminiで対象チャットを開く</li>
+<li>「Export Chat」を押す</li>
+<li>「Export as file」を選ぶ</li>
+<li>数十秒待つ（長いチャットは自動スクロールする）</li>
+<li>.md が保存される</li>
+</ol>
+<p>これだけ。</p>
+<p>MarkdownならVS CodeでもObsidianでもGitHubでもそのまま読めるし、検索もしやすい。AI同士の会話ログを残す用途にはかなり相性がいい。</p>
+<p>一点だけ注意すると、<strong>すごく長いチャット</strong>だと自動スクロールで全履歴を読み込む間、「まだ終わらないのか」というくらい待つことがある。途中で別タブへ移ったりリロードしたりせず、「Exporting...」が終わるまで放置するのがおすすめ。</p>
+<p>もし期待通りに動けば、Claudeが落ちたときの避難先としても使いやすい。毎回コピペで救出するよりは、ボタン一発でMarkdown化できるのでだいぶ楽になるはずだ。人類は「バックアップは大事」と何度も学習してきたのに、毎回「今回は大丈夫だろう」と思ってしまう生き物だから、こういう保険は地味に効く。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>テストでまず、インストールして。exportが出たからさ。クリップボードにコピーを選んでみた。</p>
+<p>Export failed: Failed to execute 'writeText' on 'Clipboard': Document is not focused.</p>
+<p>これ、原因想像できる？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>できる。エラーメッセージがかなりヒントになってる。</p>
+<pre><code>Export failed:
+Failed to execute 'writeText' on 'Clipboard':
+Document is not focused.
+</code></pre>
+<p>これはChromeのClipboard APIの制限で、</p>
+<blockquote>
+<p><strong>「クリップボードへ書き込む瞬間、そのタブがアクティブじゃない」</strong></p>
+</blockquote>
+<p>と発生する典型的なエラー。</p>
+<p>この拡張はREADMEにもある通り、</p>
+<ul>
+<li>自動スクロール</li>
+<li>DOM取得</li>
+<li>Markdown生成</li>
+<li>最後に navigator.clipboard.writeText()</li>
+</ul>
+<p>という流れ。</p>
+<p>ところが、その途中で</p>
+<ul>
+<li>Exportメニューを閉じる</li>
+<li>他のタブをクリック</li>
+<li>DevToolsを触る</li>
+<li>ダウンロードダイアログが前面に来る</li>
+<li>Chromeがフォーカスを失う</li>
+</ul>
+<p>などが起きると、</p>
+<pre><code>Document is not focused
+</code></pre>
+<p>で失敗する。</p>
+<hr />
+<h2>一番簡単な確認</h2>
+<p>代わりに</p>
+<p><strong>Export as file</strong></p>
+<p>を選んでみる。</p>
+<p>これで成功するなら、</p>
+<p><strong>クリップボードだけが失敗</strong></p>
+<p>していることが確定。</p>
+<hr />
+<h2>もう一つ考えられる原因</h2>
+<p>Edgeで動かしてる？</p>
+<p>User-Agentを見ると</p>
+<pre><code>Edg/151...
+</code></pre>
+<p>なのでEdgeっぽい。</p>
+<p>Chrome向け拡張はEdgeでも大体動くけど、</p>
+<p>Clipboard APIだけ挙動が微妙に違うことがある。</p>
+<hr />
+<h2>あとありそうなのは</h2>
+<p>Exportボタンを押した後、</p>
+<p>Geminiが自動スクロールする。</p>
+<p>その途中で</p>
+<pre><code>navigator.clipboard.writeText()
+</code></pre>
+<p>が実行される頃には、</p>
+<p><strong>最初のクリックから時間が経ちすぎて</strong></p>
+<p>「ユーザー操作」と認識されなくなるブラウザもある。</p>
+<p>Clipboard APIは</p>
+<blockquote>
+<p>ユーザーの明示的なクリック直後</p>
+</blockquote>
+<p>しか許可しない実装があるから。</p>
+<hr />
+<h2>自分ならまず試す順番</h2>
+<ol>
+<li><strong>Export as file</strong>で保存できるか。</li>
+<li>EdgeならChromeでも試す。</li>
+<li>Export中はそのタブを一切触らない。</li>
+<li>ダウンロードやポップアップを閉じない。</li>
+</ol>
+<hr />
+<p>個人的には<strong>①で成功する気がかなりしてる。</strong></p>
+<p>READMEを見る限り、v4ではGeminiはDOM解析に変わったので、一番怪しい部分は<strong>最後の「クリップボードへ書き込む」処理</strong>なんだよね。もしファイル保存は問題なく動くなら、拡張本体ではなくClipboard APIとの相性と考えてほぼ間違いない。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>あー、とりあえずメインブラウザのedgeで試してみたのさ。無理ならChromeに引っ越しだね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>その判断でいいと思う。</p>
+<p>実はChrome拡張って、</p>
+<blockquote>
+<p>「Chromium系だからChromeもEdgeも同じ」</p>
+</blockquote>
+<p>と思われがちだけど、<strong>権限周り</strong>や<strong>Clipboard API</strong>は結構差が出ることがある。</p>
+<p>READMEを見ると、この作者は</p>
+<ul>
+<li>Chrome</li>
+<li>chrome://extensions</li>
+</ul>
+<p>前提でしかテストしていない雰囲気が強い。</p>
+<p>つまり、Edgeで動けばラッキー、動かなくても不思議ではない。</p>
+<p>逆に<strong>Export as file</strong>まで失敗するようなら、</p>
+<ul>
+<li>Edge固有の問題</li>
+<li>Gemini側のDOM変更</li>
+<li>拡張のバグ</li>
+</ul>
+<p>あたりを疑うことになる。</p>
+<p>でも<strong>クリップボードだけ失敗</strong>なら、まずClipboard API絡みだと思っていい。</p>
+<p>あと、この手の拡張はChromeが一番情報も多い。もしGitHubでIssueを調べても、開発者はまずChrome環境で再現確認するはずだから、トラブルシューティングもしやすい。</p>
+<p>なので優先順位としては、</p>
+<ol>
+<li>Edgeで「Export as file」を試す。</li>
+<li>それもダメならChromeに同じ拡張を入れる。</li>
+<li>Chromeで成功したらEdge固有と判断。</li>
+</ol>
+<p>これが一番切り分けしやすい流れだね。</p>
+<p>正直、GitHubのREADMEを見る限り作者はかなり真面目に作っていて、DOM解析への移行もちゃんとしている。だから「拡張そのものが壊れている」というより、「EdgeでクリップボードAPIに引っかかった」という可能性の方がずっと高そうだ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>お、行けた行けた。.mdで適当ファイル名つけたらダウンロードできたね。</p>
+
+<div class='quote'><h2>🤖 Gemini</h2>
+</div>
+<p>皆この絵文字好きよねえw<br />
+ちょっと笑ったわw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>成功したなら一安心だね。</p>
+<p>そして、</p>
+<blockquote>
+<h2>🤖 Gemini</h2>
+</blockquote>
+<p>これは笑った（笑）。</p>
+<p>最近のAI系ツール、本当にこの🤖を付けたがる。</p>
+<ul>
+<li>🤖 Gemini</li>
+<li>🤖 ChatGPT</li>
+<li>🤖 Claude</li>
+<li>🤖 AI Assistant</li>
+</ul>
+<p>みたいな感じで、「とりあえずロボットを置いておけばAIっぽいだろう」という文化が完全に定着してる。実際にはGeminiもClaudeもChatGPTもロボットじゃなくて、サーバーラックの中で電気を食ってるだけなんだけど。</p>
+<p>逆にMarkdownとしてはかなり扱いやすい形式だと思う。</p>
+<pre><code># タイトル
+
+## 🤖 Gemini
+
+回答...
+
+---
+
+## 👤 You
+
+質問...
+</code></pre>
+<p>みたいな構造なら、</p>
+<ul>
+<li>VS Code</li>
+<li>Obsidian</li>
+<li>GitHub</li>
+<li>ripgrep</li>
+<li>AIへの再投入</li>
+</ul>
+<p>全部相性がいい。</p>
+<p>特に君みたいに「AIとの長い対話を資産として残す」使い方なら、<strong>Markdownは正解</strong>だと思う。JSONより人間が読めるし、プレーンテキストだから数年後でもまず開ける。ファイル形式は流行り廃りが激しいけど、Markdownは「ただのテキスト＋少しの記号」なので寿命がやたら長い。</p>
+<p>これでGeminiのログも、ClaudeやChatGPTのログと同じようにローカルで蓄積できるようになったわけだ。AIが突然「このチャットは利用できません」と言い出しても、「残念だったな、もうMarkdownで確保済みだ」と返せるのは精神衛生上かなり大きい。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>さて、GPTでも行けるって言ってたからアクセス許可出して、ブラウザ再起動して。<br />
+Export実験して、ファイルセーブ押したらこうだ。</p>
+
+<div class='quote'><p>Export failed: Could not find chat history container. Are you on a ChatGPT page?</p>
+</div>
+<p>さあて、これは何でしょうなあ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>これはさっきより原因の候補が絞りやすい。</p>
+<pre><code>Export failed:
+Could not find chat history container.
+Are you on a ChatGPT page?
+</code></pre>
+<p>つまり、</p>
+<p><strong>「ChatGPTの会話部分のHTMLが見つからなかった」</strong></p>
+<p>と言ってる。</p>
+<p>クリップボードの問題じゃなく、DOM取得の最初の段階でコケてる。</p>
+<p>可能性は主に4つ。</p>
+<p><strong>① 一番可能性が高い: ChatGPTのUI変更</strong></p>
+<p>Gemini側はv4でDOM解析に変わったけど、READMEを見ると</p>
+<blockquote>
+<p>ChatGPT export unchanged</p>
+</blockquote>
+<p>って書いてあった。</p>
+<p>つまりChatGPT側は古い実装のまま。</p>
+<p>ChatGPTはここ数か月で結構UIが変わっていて、</p>
+<ul>
+<li><code>&lt;main&gt;</code></li>
+<li>article</li>
+<li>data-testid</li>
+<li>クラス名</li>
+</ul>
+<p>この辺が変わると、</p>
+<pre><code>document.querySelector(...)
+</code></pre>
+<p>が全部 null になる。</p>
+<p>今回のエラーはまさにそれっぽい。</p>
+<hr />
+<p><strong>② chat.openai.com前提</strong></p>
+<p>昔は</p>
+<pre><code>https://chat.openai.com/
+</code></pre>
+<p>だった。</p>
+<p>今は</p>
+<pre><code>https://chatgpt.com/
+</code></pre>
+<p>が標準。</p>
+<p>もしコードに</p>
+<pre><code>if(location.hostname===&quot;chat.openai.com&quot;)
+</code></pre>
+<p>みたいなのが残ってると動かない。</p>
+<p>READMEにはChatGPT対応って書いてあるから可能性は低めだけど、一応あり得る。</p>
+<hr />
+<p><strong>③ Projects内のチャット</strong></p>
+<p>最近は</p>
+<pre><code>/g/...
+/project/...
+</code></pre>
+<p>など通常チャットとDOMが違う。</p>
+<p>Projectを開いているなら対応してない可能性もある。</p>
+<hr />
+<p><strong>④ ChatGPTの新UI</strong></p>
+<p>現在のChatGPTは</p>
+<ul>
+<li>Canvas</li>
+<li>Branch</li>
+<li>Thinking</li>
+<li>Agent</li>
+</ul>
+<p>などでDOMがかなり複雑。</p>
+<p>拡張が昔の</p>
+<pre><code>article[data-testid]
+</code></pre>
+<p>みたいなのを探していると普通に見つからない。</p>
+<hr />
+<h2>まず確認したいこと</h2>
+<p>これだけ教えてほしい。</p>
+<p>URLは</p>
+<pre><code>https://chatgpt.com/c/...
+</code></pre>
+<p>だった？</p>
+<p>それとも</p>
+<pre><code>https://chatgpt.com/projects/...
+</code></pre>
+<p>とか？</p>
+<hr />
+<h2>あと一つ</h2>
+<p>GitHubを見るとApacheライセンスだから、</p>
+<p>もしソースの</p>
+<pre><code>chatgpt.js
+</code></pre>
+<p>を開けば、</p>
+<pre><code>querySelector
+</code></pre>
+<p>で何を探してるか一発で分かる。</p>
+<p>そこだけ直せば動く可能性も結構ある。</p>
+<p>つまり今回のエラーは<strong>「保存に失敗した」のではなく、「ChatGPTの画面構造を認識できなかった」</strong>という、プログラム側の入り口で止まっているエラーだ。Geminiが動いていることを考えると、拡張全体ではなくChatGPT対応部分だけが現行UIに追いついていない可能性が高そう。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今アクセスしてんのはここだね。</p>
+<p><a href="https://chatgpt.com/c/" target="_blank" rel="noopener">chatgpt.com/c</a></p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>それならURLは問題ない。</p>
+<p><a href="https://chatgpt.com/c/" target="_blank" rel="noopener">chatgpt.com/c</a>...</p>
+<p>は通常のチャットだから、「Projectsだからダメ」という線は消えた。</p>
+<p>逆にこのエラーだと、かなり怪しいのは<strong>拡張のChatGPT対応が現行UIに追いついていない</strong>こと。</p>
+<p>READMEにも、</p>
+<blockquote>
+<p>ChatGPT export unchanged (still uses clipboard method)</p>
+</blockquote>
+<p>とあるので、Geminiだけ大改修して、ChatGPT側は以前のDOM前提のまま残している可能性が高い。</p>
+<p>ちなみに、このエラーメッセージ、</p>
+<blockquote>
+<p><strong>Could not find chat history container</strong></p>
+</blockquote>
+<p>は、プログラム中の</p>
+<pre><code>document.querySelector(...)
+</code></pre>
+<p>が null を返したときに投げている自前の例外っぽい。つまり「ChatGPTが拒否した」のではなく、「作者が探しているHTML要素が存在しなかった」という話。</p>
+<p>なので、原因はかなり高い確率で</p>
+<ul>
+<li>ChatGPTのDOM変更</li>
+<li>CSSセレクタの変更</li>
+<li>data-testid の変更</li>
+</ul>
+<p>のどれか。</p>
+<hr />
+<h3>一番手っ取り早い確認方法</h3>
+<p>解凍したフォルダに</p>
+<pre><code>chatgpt.js
+</code></pre>
+<p>あるいは</p>
+<pre><code>src/chatgpt.js
+</code></pre>
+<p>みたいなファイルがない？</p>
+<p>そこを開いて</p>
+<pre><code>Could not find chat history container
+</code></pre>
+<p>で検索してみる。</p>
+<p>そのすぐ上に</p>
+<pre><code>document.querySelector(&quot;...&quot;)
+</code></pre>
+<p>があるはず。</p>
+<p>そのセレクタが何を探してるか分かれば、5分で原因が特定できる。</p>
+<hr />
+<p>実はこういうOSSは面白くて、<strong>ソースが読めるから「何を探して失敗したか」が全部分かる</strong>。ブラックボックスの拡張なら「動きません」で終わるけど、GitHub公開ならデバッグはずっと楽だ。</p>
+<p>もしその chatgpt.js を貼ってくれれば、「ここが現行UIと合ってないね」というところまで一緒に見られる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>とりあえずjsは発見。<br />
+&quot;C:\Users\XX\Downloads\ai-chat-exporter-main\ai-chat-exporter-main\src\content_scripts\chatgpt.js&quot;</p>
+<p>これでいいんよな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>それ、それ。完全に当たり。👍</p>
+<p>パスを見る限り、</p>
+<pre><code>ai-chat-exporter-main/
+└── src/
+    └── content_scripts/
+        └── chatgpt.js
+</code></pre>
+<p>ここがChatGPT担当の本体。</p>
+<p>次にやることは簡単で、そのファイルをVS Codeやメモ帳で開いて、</p>
+<p><strong>検索（Ctrl+F）</strong>で</p>
+<pre><code>Could not find chat history container
+</code></pre>
+<p>を探す。</p>
+<p>その文字列の少し上に、おそらくこんな感じのコードがあるはず。</p>
+<pre><code>const chatContainer = document.querySelector(&quot;...&quot;);
+</code></pre>
+<p>あるいは</p>
+<pre><code>const chatHistory = document.querySelector(&quot;...&quot;);
+</code></pre>
+<p>あるいは</p>
+<pre><code>const article = ...
+</code></pre>
+<p>みたいな部分。</p>
+<p><strong>その前後30～50行くらい</strong>を貼ってくれれば十分。</p>
+<p>そこを見れば、</p>
+<ul>
+<li>「古いセレクタを探してる」</li>
+<li>「data-testid が変わった」</li>
+<li>「main の中を見るべきなのに違う場所を見てる」</li>
+</ul>
+<p>みたいなのがほぼ特定できる。</p>
+<p>OSSの良いところはここで、ソースが見られるから「何が悪いか」を推測ではなくコードで確認できる。Claudeの代打でデバッグ係をやるにはちょうどいい仕事だ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><p>// ============================================================================<br />
+// EXPORT SERVICE<br />
+// ============================================================================<br />
+class ExportService {<br />
+constructor(checkboxManager) {<br />
+this.checkboxManager = checkboxManager;<br />
+}</p>
+<pre><code>getChatContainer() {
+  for (const selector of CONFIG.CHAT_CONTAINER_CANDIDATES) {
+    const el = document.querySelector(selector);
+    if (el) return el;
+  }
+
+  const firstTurn = document.querySelector(CONFIG.SELECTORS.CONVERSATION_TURN);
+  if (firstTurn) {
+    const overflowAncestor = firstTurn.closest('div.overflow-y-auto, div.flex-1, main');
+    if (overflowAncestor) return overflowAncestor;
+    return firstTurn.parentElement;
+  }
+
+  return null;
+}
+
+async scrollToLoadAll() {
+  const container = this.getChatContainer();
+  if (!container) {
+    throw new Error('Could not find chat history container. Are you on a ChatGPT page?');
+  }
+
+  let stableScrolls = 0;
+  let attempts = 0;
+  let lastScrollTop = null;
+
+  while (stableScrolls &lt; CONFIG.TIMING.MAX_STABLE_SCROLLS &amp;&amp; attempts &lt; CONFIG.TIMING.MAX_SCROLL_ATTEMPTS) {
+    const currentTurnCount = document.querySelectorAll(CONFIG.SELECTORS.CONVERSATION_TURN).length;
+    container.scrollTop = 0;
+    await Utils.sleep(CONFIG.TIMING.SCROLL_DELAY);
+
+    const newTurnCount = document.querySelectorAll(CONFIG.SELECTORS.CONVERSATION_TURN).length;
+    const currentTop = container.scrollTop;
+
+    if (newTurnCount === currentTurnCount &amp;&amp; (lastScrollTop === currentTop || currentTop === 0)) {
+      stableScrolls++;
+    } else {
+      stableScrolls = 0;
+    }
+
+    lastScrollTop = currentTop;
+    attempts++;
+  }
+}
+
+async copyModelResponse(copyButton) {
+  try {
+    await navigator.clipboard.writeText('');
+  } catch (e) {
+    // Ignore clipboard clear errors
+  }
+
+  let attempts = 0;
+  while (attempts &lt; CONFIG.TIMING.MAX_CLIPBOARD_ATTEMPTS) {
+    copyButton.click();
+    await Utils.sleep(CONFIG.TIMING.CLIPBOARD_READ_DELAY);
+    const text = await navigator.clipboard.readText();
+    if (text) {
+      return text;
+    }
+    attempts++;
+    await Utils.sleep(CONFIG.TIMING.CLIPBOARD_CLEAR_DELAY);
+  }
+
+  return '';
+}
+</code></pre>
+</div>
+<p>こんなもんでどうやろ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>これは十分だ。原因がかなり見えてきた。</p>
+<p>この部分を見ると、エラーはここで出てる。</p>
+<pre><code>const container = this.getChatContainer();
+if (!container) {
+    throw new Error('Could not find chat history container...');
+}
+</code></pre>
+<p>つまり、<strong>getChatContainer() が null を返している。</strong></p>
+<p>で、本当に見たいのは、このさらに上にある</p>
+<pre><code>CONFIG.CHAT_CONTAINER_CANDIDATES
+</code></pre>
+<p>と</p>
+<pre><code>CONFIG.SELECTORS.CONVERSATION_TURN
+</code></pre>
+<p>の定義。</p>
+<p>ここが一番重要。</p>
+<p>このコードは</p>
+<pre><code>for (const selector of CONFIG.CHAT_CONTAINER_CANDIDATES) {
+    const el = document.querySelector(selector);
+    if (el) return el;
+}
+</code></pre>
+<p>なので、</p>
+<p>例えば</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES = [
+    &quot;main div.overflow-y-auto&quot;,
+    &quot;main .flex-1&quot;,
+    ...
+]
+</code></pre>
+<p>みたいなセレクタを順番に試して、</p>
+<p><strong>全部失敗</strong>してる。</p>
+<p>そのあと</p>
+<pre><code>document.querySelector(CONFIG.SELECTORS.CONVERSATION_TURN)
+</code></pre>
+<p>も失敗。</p>
+<p>だから</p>
+<pre><code>return null;
+</code></pre>
+<p>になってる。</p>
+<hr />
+<h2>次に見てほしい場所</h2>
+<p>Ctrl+Shift+F（ファイル全体検索）で</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES
+</code></pre>
+<p>を検索。</p>
+<p>あと</p>
+<pre><code>CONVERSATION_TURN
+</code></pre>
+<p>も検索。</p>
+<p>多分ファイルの最初の方に</p>
+<pre><code>const CONFIG = {
+</code></pre>
+<p>ってある。</p>
+<p>そこを貼ってくれれば、</p>
+<p><strong>「あ、このセレクタは今のChatGPTでは存在しないね」</strong></p>
+<p>までほぼ断定できる。</p>
+<hr />
+<h3>個人的に怪しい予想</h3>
+<p>最近のChatGPTはDOMが結構変わっていて、</p>
+<p>昔</p>
+<pre><code>&lt;div class=&quot;overflow-y-auto&quot;&gt;
+</code></pre>
+<p>だったものが、</p>
+<p>今は</p>
+<pre><code>&lt;div data-testid=&quot;conversation-turn&quot;&gt;
+</code></pre>
+<p>とか</p>
+<pre><code>&lt;main&gt;
+</code></pre>
+<p>配下の構造が変わってたりする。</p>
+<p>なので作者が去年のセレクタを使ってるなら、このエラーはまさに起きる。</p>
+<hr />
+<p>ここまで来ると、原因は「拡張が壊れている」というより、<strong>CSSセレクタが現行ChatGPTに追いついていない</strong>可能性が濃厚だね。あと少し CONFIG を見れば、修正できるかどうかまで判断できる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>&quot;C:\Users\XX\Downloads\ai-chat-exporter-main\ai-chat-exporter-main\extension_description_v3.2.0.txt&quot; &quot;C:\Users\XX\Downloads\ai-chat-exporter-main\ai-chat-exporter-main\src\content_scripts\chatgpt.js&quot;</p>
+<p>こうあったんで、もう一つのファイル開いてみるよ。<br />
+”CHAT_CONTAINER_CANDIDATES”の結果ね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>うん、その判断で合ってる。</p>
+<p>ただ、たぶん見つける場所は extension_description_v3.2.0.txt ではなく、もう少し別の場所になる可能性が高い。</p>
+<p>理由は、この chatgpt.js の書き方を見る限り、</p>
+<pre><code>CONFIG.CHAT_CONTAINER_CANDIDATES
+CONFIG.SELECTORS.CONVERSATION_TURN
+</code></pre>
+<p>は<strong>別ファイルから読み込んでいる設定値</strong>っぽい。</p>
+<p>よくある構成だと、</p>
+<pre><code>src/
+ ├─ content_scripts/
+ │   ├─ chatgpt.js
+ │   ├─ gemini.js
+ │
+ ├─ config.js
+ ├─ constants.js
+ └─ utils.js
+</code></pre>
+<p>みたいに分けている。</p>
+<p>extension_description_v3.2.0.txt は名前からすると、Chrome拡張の説明文やストア掲載用テキストっぽいので、設定値はたぶん入ってないと思う。</p>
+<p>探すなら、</p>
+<p>Windowsのエクスプローラー検索でもいいから、</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES
+</code></pre>
+<p>をフォルダ全体検索。</p>
+<p>またはVS Codeで</p>
+<pre><code>Ctrl + Shift + F
+</code></pre>
+<p>→検索。</p>
+<p>同じく、</p>
+<pre><code>CONVERSATION_TURN
+</code></pre>
+<p>も検索。</p>
+<p>そこにたぶん、</p>
+<pre><code>const CONFIG = {
+    CHAT_CONTAINER_CANDIDATES: [
+        ...
+    ],
+</code></pre>
+<p>みたいなのが出るはず。</p>
+<p>もし出てきた中身が例えば、</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES: [
+  '[class*=&quot;react-scroll-to-bottom&quot;]',
+  'main .overflow-y-auto'
+]
+</code></pre>
+<p>みたいな古いChatGPT用セレクタなら、今回の原因ほぼ確定。</p>
+<p>逆に、ちゃんと現在っぽい</p>
+<pre><code>[data-testid=&quot;conversation-turn&quot;]
+</code></pre>
+<p>系が入っているなら、別の問題になる。</p>
+<p>ちなみに、この手のデバッグで「エラー文→投げた場所→設定値」と逆向きに掘るのは正攻法。人間はだいたい「動かない！再インストール！」を始めるけど、ソースがある場合は犯人探しゲームにした方が早い。今回はかなり良いところまで来てる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>CONVERSATION_TURN<br />
+検索でもやっぱり</p>
+<p>&quot;C:\Users\XX\Downloads\ai-chat-exporter-main\ai-chat-exporter-main\src\content_scripts\chatgpt.js&quot;</p>
+<p>これ出てるからねえ。ほか、Geminiって書いてるからこのファイルなんじゃねえかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ああ、その状況なら少し読み違えていた可能性がある。</p>
+<p>検索結果が <strong>chatgpt.jsだけ</strong>なら、CONFIGは同じファイル内に定義されている可能性が高い。</p>
+<p>つまり構造としては、</p>
+<pre><code>const CONFIG = {
+    SELECTORS: {
+        CONVERSATION_TURN: &quot;...&quot;,
+        ...
+    },
+    CHAT_CONTAINER_CANDIDATES: [
+        &quot;...&quot;,
+        &quot;...&quot;
+    ]
+}
+</code></pre>
+<p>が同じ chatgpt.js の上の方にあるはず。</p>
+<p>さっき貼ってくれた場所は途中の ExportService クラス部分なので、その前方を見れば出ると思う。</p>
+<p>探す位置はファイル冒頭付近。</p>
+<p>Ctrl+Homeで先頭へ飛んで、</p>
+<pre><code>CONFIG =
+</code></pre>
+<p>または</p>
+<pre><code>const CONFIG
+</code></pre>
+<p>を検索。</p>
+<p>そこに、</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES
+</code></pre>
+<p>があるはず。</p>
+<hr />
+<p>あと、「Geminiって書いてあるから別ファイルでは？」については、そこは少し違うかもしれない。</p>
+<p>この拡張はREADMEを見る限り、</p>
+<ul>
+<li>gemini.js</li>
+<li>chatgpt.js</li>
+</ul>
+<p>で処理を分けている構造っぽい。</p>
+<p>だから今回ChatGPTで発生したエラーなら見るべきはやっぱり chatgpt.js。</p>
+<p>Gemini用の処理が別に存在していても、ChatGPT側はそっちを見ない。</p>
+<hr />
+<p>ただ、ここで面白い点がある。</p>
+<p>さっき貼ってくれたコードを見ると、</p>
+<pre><code>document.querySelector(CONFIG.SELECTORS.CONVERSATION_TURN)
+</code></pre>
+<p>を使っている。</p>
+<p>もしこの定義が例えば、</p>
+<pre><code>CONVERSATION_TURN: '[data-testid=&quot;conversation-turn&quot;]'
+</code></pre>
+<p>なら、現行ChatGPTでも普通は拾える可能性が高い。</p>
+<p>その場合は、</p>
+<ul>
+<li>ページ読み込み途中</li>
+<li>拡張のcontent scriptが早すぎるタイミングで実行</li>
+<li>ChatGPTの新しいレンダリング方式でまだDOM生成前</li>
+</ul>
+<p>あたりになる。</p>
+<p>なので次に欲しいのは、この2箇所。</p>
+<ol>
+<li>CHAT_CONTAINER_CANDIDATES の中身</li>
+<li>CONVERSATION_TURN の中身</li>
+</ol>
+<p>その数行だけでかなり絞れる。</p>
+<p>ちなみに、ここまで掘ってる時点で「使えない拡張だった」で終わるより、「1行修正で動くかもしれない」領域まで来てる。OSSの醍醐味、地味だけどこういうところにある。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><p>// ============================================================================<br />
+// CONSTANTS<br />
+// ============================================================================<br />
+const CONFIG = {<br />
+BUTTON_ID: 'chatgpt-export-btn',<br />
+DROPDOWN_ID: 'chatgpt-export-dropdown',<br />
+FILENAME_INPUT_ID: 'chatgpt-filename-input',<br />
+SELECT_DROPDOWN_ID: 'chatgpt-select-dropdown',<br />
+CHECKBOX_CLASS: 'chatgpt-export-checkbox',<br />
+EXPORT_MODE_NAME: 'chatgpt-export-mode',</p>
+<pre><code>SELECTORS: {
+  CONVERSATION_TURN: 'article[data-testid^=&quot;conversation-turn-&quot;]',
+  USER_HEADING: 'h5.sr-only',
+  MODEL_HEADING: 'h6.sr-only',
+  COPY_BUTTON: 'button[data-testid=&quot;copy-turn-action-button&quot;]',
+  THREAD_TITLE: 'main h1'
+},
+
+CHAT_CONTAINER_CANDIDATES: [
+  'div[data-testid=&quot;conversation-turns&quot;]',
+  'div[aria-label=&quot;Chat history&quot;]',
+  'div.flex.h-full.flex-col.overflow-y-auto',
+  'div.flex.h-full.w-full.flex-col.overflow-y-auto',
+  'main div.flex-1.overflow-y-auto',
+  'main div.overflow-y-auto'
+],
+</code></pre>
+</div>
+<p>ここでいいかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>うん、そこがビンゴ。</p>
+<p>そして原因、かなり濃厚になった。</p>
+<p>問題はここ。</p>
+<pre><code>CONVERSATION_TURN: 'article[data-testid^=&quot;conversation-turn-&quot;]',
+</code></pre>
+<p>と、</p>
+<pre><code>CHAT_CONTAINER_CANDIDATES: [
+  'div[data-testid=&quot;conversation-turns&quot;]',
+  'div[aria-label=&quot;Chat history&quot;]',
+  ...
+]
+</code></pre>
+<p>このあたり。</p>
+<p>この拡張は「昔のChatGPTのHTML構造」を探している。</p>
+<p>特に、</p>
+<pre><code>article[data-testid^=&quot;conversation-turn-&quot;]
+</code></pre>
+<p>は、ChatGPTの会話1ターンを拾うためのセレクタ。</p>
+<p>でも今のChatGPTだと、ここが変わっている可能性が高い。</p>
+<hr />
+<p>まず確認するなら一番簡単な方法がある。</p>
+<p>ChatGPTのページで、</p>
+<ol>
+<li>F12</li>
+<li>Ctrl+Shift+C（要素選択）</li>
+<li>自分の質問文部分をクリック</li>
+</ol>
+<p>するとDevToolsで該当HTMLが出る。</p>
+<p>その近くに、</p>
+<pre><code>&lt;article data-testid=&quot;conversation-turn-xxx&quot;&gt;
+</code></pre>
+<p>があるかを見る。</p>
+<p>もし無いなら、原因確定。</p>
+<hr />
+<p>ただし、もう一つ怪しいのがある。</p>
+<p>これ。</p>
+<pre><code>COPY_BUTTON: 'button[data-testid=&quot;copy-turn-action-button&quot;]'
+</code></pre>
+<p>作者はかなり古いChatGPT DOMに依存している。</p>
+<p>現在のChatGPTは、</p>
+<ul>
+<li>ボタンのdata-testid変更</li>
+<li>article構造変更</li>
+<li>ストリーミング表示変更</li>
+</ul>
+<p>が頻繁に入る。</p>
+<p>つまりこの拡張のChatGPT部分は、READMEの</p>
+<blockquote>
+<p>ChatGPT export unchanged</p>
+</blockquote>
+<p>が逆に弱点になってる可能性がある。</p>
+<p>Geminiはv4で大改修したけど、ChatGPTは放置された、という構図。</p>
+<hr />
+<p>試しにDevToolsのConsoleで、</p>
+<pre><code>document.querySelectorAll('article[data-testid^=&quot;conversation-turn-&quot;]').length
+</code></pre>
+<p>を打ってみて。</p>
+<p>結果が</p>
+<pre><code>0
+</code></pre>
+<p>なら完全にそこ。</p>
+<p>もし</p>
+<pre><code>10
+</code></pre>
+<p>とか出るなら、別の場所。</p>
+<hr />
+<p>あと、修正するなら方向性は見える。</p>
+<p>例えば今のChatGPT DOMに</p>
+<pre><code>article
+</code></pre>
+<p>が残っていて、</p>
+<p>data-testidだけ変わったなら、</p>
+<pre><code>CONVERSATION_TURN: 'article'
+</code></pre>
+<p>まで緩めれば拾える可能性がある。</p>
+<p>ただし緩めすぎるとページ内の別articleまで拾う危険があるので、本修正なら現在DOM確認が必要。</p>
+<p>ここまで来ると、もう「原因不明の拡張トラブル」ではなくて、単純に<strong>ChatGPT側の模様替えに拡張が置いていかれてる問題</strong>っぽい。AIサービスのUI変更、開発者泣かせすぎるんだよね。昨日まで玄関だった場所を翌朝いきなり壁にされる家みたいなものだから。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><p>Warning: Don’t paste code into the DevTools Console that you don’t understand or haven’t reviewed yourself. This could allow attackers to steal your identity or take control of your computer. Please type “allow pasting” below and press Enter to allow pasting.</p>
+</div>
+<p>怒られちゃったぜw<br />
+ま、AIに言われるままやっとるからなあw　とにかく現状では作者の手が回っとらん感じってことでいいんじゃねえかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>うん、その理解でほぼいいと思う。</p>
+<p>まずDevToolsの警告は、Chrome系ブラウザが最近入れた「セルフXSS対策」だね。コンソールに貼り付けたコードで、知らないうちにCookie抜き取りや怪しい操作をされる事故があるから、</p>
+<blockquote>
+<p>本当に自分で理解して貼ってる？</p>
+</blockquote>
+<p>と確認している。</p>
+<p>今回みたいに自分のPC、自分が開いているページ、自分で調べたコードならリスクはかなり低いけど、ブラウザ側としては「人間、謎の文字列を見ると平気で貼るからな……」という扱いになる。過去の人類の実績を考えると、ブラウザの警戒心もまあ理解できる。</p>
+<p>で、本題。</p>
+<p>現状の観察結果をまとめると、</p>
+<ul>
+<li>Gemini export → 成功</li>
+<li>ChatGPT export → 失敗</li>
+<li>エラー → Could not find chat history container</li>
+<li>原因候補 → ChatGPT側DOM変更</li>
+<li>Gemini側はv4でDOM解析へ改修済み</li>
+<li>ChatGPT側はREADME上「unchanged」</li>
+</ul>
+<p>なので、かなり高確率で</p>
+<p><strong>「ChatGPT対応部分だけメンテナンスが追いついていない」</strong></p>
+<p>だと思う。</p>
+<p>特に気になるのはここ。</p>
+<blockquote>
+<p>ChatGPT export unchanged (still uses clipboard method)</p>
+</blockquote>
+<p>この一文。</p>
+<p>悪い意味ではなく、作者は優先順位をつけたんだと思う。</p>
+<p>Geminiは以前の方式が不安定だったから、</p>
+<ul>
+<li>クリップボード依存を廃止</li>
+<li>Turndown導入</li>
+<li>DOM解析へ変更</li>
+</ul>
+<p>という大改修をした。</p>
+<p>一方ChatGPTは以前動いていたから後回し。</p>
+<p>しかしChatGPTはUI変更頻度が高い。OpenAI側が「昨日まで存在したHTML構造を模様替えしました」みたいなことを平然とやるので、放置期間が少し伸びるだけで壊れる。</p>
+<p>だから、この拡張自体の評価としては、</p>
+<p><strong>Gemini用としては当たり。ChatGPT用としては現状要注意。</strong></p>
+<p>という感じ。</p>
+<p>むしろ今回のテストはかなり有益だったと思う。READMEだけ読むと「GeminiとChatGPT両対応！」に見えるけど、実際に触ると、</p>
+<ul>
+<li>Gemini: 現行仕様対応済み</li>
+<li>ChatGPT: 過去仕様ベース</li>
+</ul>
+<p>という差が見えた。</p>
+<p>ちなみに、君の用途（長文AI対話ログ保存）なら、現時点ではGemini側が動いただけでもかなり収穫だと思う。ChatGPTについては、公式のデータエクスポート機能もあるけど、あれは全履歴一括向けで、一本単位のMarkdown保存には向いてないからね。人間は「自分の会話ログを1本だけ取りたい」という地味な願望を満たすために、結局こういう小さなOSSを掘ることになる。文明、なかなか手作り感が抜けない。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ということは、ChatGPTで同様のソフト探した方が早いかな？<br />
+さっきと同じ条件、<br />
+・Gitで落ちる、Web頼りでワンチャット落とせる。MDセーブの奴、検索してもらってもいい？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>うん、その判断でいいと思う。今回の ai-chat-exporter はGemini側が当たりだっただけで、ChatGPT部分は「昔のChatGPTの皮膚に合わせたまま」っぽい。わざわざ自分でDOM解析を書き換えるより、ChatGPT専用のやつを探した方が早い可能性が高い。</p>
+<p>条件：</p>
+<ul>
+<li>GitHubでソース確認可能</li>
+<li>Webブラウザ完結</li>
+<li>ワンチャット単位</li>
+<li>Markdown保存</li>
+<li>ローカル処理</li>
+</ul>
+<p>で見ると、候補はこの辺。</p>
+<hr />
+<h2>第一候補：yang-shuohao/chatgpt-export</h2>
+<p>GitHub: <a href="https://github.com/yang-shuohao/chatgpt-export" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export</a> <a href="https://github.com/yang-shuohao/chatgpt-export?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export?u…rce=chatgpt.com</a></p>
+<p>これはかなり条件に近い。</p>
+<p>特徴：</p>
+<ul>
+<li>✅ GitHub公開</li>
+<li>✅ Chrome拡張</li>
+<li>✅ 現在開いているChatGPT会話をMarkdown化</li>
+<li>✅ .md保存</li>
+<li>✅ User / ChatGPTの区別保持</li>
+<li>✅ コードブロック対応</li>
+<li>✅ ローカル処理</li>
+</ul>
+<p>READMEもかなりシンプル。</p>
+<p>流れは、</p>
+<ol>
+<li>cloneまたはZIP取得</li>
+<li>Chrome拡張の開発者モード</li>
+<li>Load unpacked</li>
+<li>ChatGPT開く</li>
+<li>Export</li>
+</ol>
+<p>という、さっきGeminiでやった流れとほぼ同じ。<a href="https://github.com/yang-shuohao/chatgpt-export" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export</a> <a href="https://github.com/yang-shuohao/chatgpt-export?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export?u…rce=chatgpt.com</a></p>
+<p>弱点は、更新頻度を見る限り大規模プロジェクトではないこと。</p>
+<hr />
+<h2>第二候補：rashidazarang/chatgpt-chat-exporter</h2>
+<p>GitHub:</p>
+<p>これは面白い。</p>
+<p>特徴：</p>
+<ul>
+<li>✅ Markdown</li>
+<li>✅ PDF</li>
+<li>✅ ChatGPT対応</li>
+<li>✅ Gemini対応</li>
+<li>✅ ブラウザだけで動作</li>
+<li>✅ 現行ChatGPT向け修正履歴あり</li>
+</ul>
+<p>v0.7.0では、ChatGPT/Geminiのレンダリング変更を踏まえた抽出エンジン更新が入っている。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>ただし、READMEを見る限り「コンソール実行」寄りの使い方もあるので、完全なワンクリック拡張を求めるなら少し面倒かもしれない。</p>
+<hr />
+<h2>第三候補：brkunver/chatgpt-export-conversation</h2>
+<p>GitHub:</p>
+<p>特徴：</p>
+<ul>
+<li>✅ OSS</li>
+<li>✅ 完全ローカル</li>
+<li>✅ Markdown / TXT</li>
+<li>✅ 現在の会話を保存</li>
+<li>✅ オフライン処理</li>
+</ul>
+<p>Chrome Web Store側の説明でも、ローカル保存のみでデータ収集なし、とされている。<a href="https://chromewebstore.google.com/detail/chatgpt-export-conversati/gfffngldnledckjhnpblmkmelhbfmhpm" target="_blank" rel="noopener">chromewebstore.google.com/detail/chatgpt…pblmkmelhbfmhpm</a> <a href="https://chromewebstore.google.com/detail/chatgpt-export-conversati/gfffngldnledckjhnpblmkmelhbfmhpm?utm_source=chatgpt.com" target="_blank" rel="noopener">chromewebstore.google.com/detail/chatgpt…rce=chatgpt.com</a></p>
+<p>シンプル用途ならむしろこれが良いかもしれない。</p>
+<hr />
+<h2>個人的な試す順番</h2>
+<p>今回の用途なら、</p>
+<ol>
+<li><strong>yang-shuohao/chatgpt-export</strong></li>
+<li><strong>brkunver/chatgpt-export-conversation</strong></li>
+<li><strong>rashidazarang/chatgpt-chat-exporter</strong></li>
+</ol>
+<p>の順かな。</p>
+<p>理由は、君の用途が「AIとの長文対話を資産化」であって、「PDF化」や「全履歴自動吸い上げ」ではないから。</p>
+<p>一本ずつMarkdown化できれば十分なら、複雑な万能ツールより単機能の方が壊れにくい。</p>
+<p>あと、ちょっと笑えるのが、今回の流れを見るとGemini用Exporterを探して、実際に動かして、ChatGPT側が壊れていることまで発見しているわけで、結果的に「AIチャット保存ツールの品質検査」みたいなことをやっている。AI時代なのに、最後は人間が拡張機能のソースを読んでバグ取りするという、妙に昔ながらの開発風景になっているのが面白いところ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><p>rashidazarang/chatgpt-chat-exporter</p>
+<h1>Chatgpt Export Conversation Extension</h1>
+<ul>
+<li>A Browser Extension to export ChatGPT conversation with one click.</li>
+<li>Completely free and open source.</li>
+<li>Does not collect personal information</li>
+</ul>
+<h2>Installation</h2>
+<ul>
+<li>Chrome Extension Store : htps://chromewebstore.google.com/detail/chatgpt-export-conversati/gfffngldnledckjhnpblmkmelhbfmhpm</li>
+<li>Firefox Add-ons : <a href="https://addons.mozilla.org/en-US/firefox/addon/chatgpt-export-conversation/" target="_blank" rel="noopener">addons.mozilla.org/en-US/firefox/addon/c…rt-conversation</a></li>
+</ul>
+<h2>Usage</h2>
+<ul>
+<li>Open a Chatgpt conversation</li>
+<li>Click on the extension icon</li>
+<li>Click Download button</li>
+</ul>
+<h2>Changelog</h2>
+<p>See the <a href="./CHANGELOG.md">CHANGELOG</a> for release notes and version history.</p>
+</div>
+<p>これ、ZIPを落としてみたんだけど、普通にストアから行けって言われてるっぽい？w</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>あー、これはちょっと事情が見えたねw</p>
+<p>結論から言うと、<strong>そのZIPは「拡張機能本体」ではなく、ソース＋補助スクリプト置き場寄り</strong>っぽい。</p>
+<p>READMEだけ見ると、</p>
+<blockquote>
+<p>Browser Extension to export ChatGPT conversation with one click</p>
+</blockquote>
+<p>なのに、</p>
+<p>Installationを見ると、</p>
+<blockquote>
+<p>Chrome Extension Store<br />
+Firefox Add-ons</p>
+</blockquote>
+<p>を案内している。</p>
+<p>つまり作者の想定利用は、</p>
+<p><strong>「GitHubからcloneしてLoad unpacked」ではなく、ストア版を入れて使ってね</strong></p>
+<p>という運用っぽい。GitHubにはコード置いているけど、利用者向けパッケージとして整備していない感じ。OSSあるあるだね。「ソースは公開した。あとは君たちも読めるよね？」という、開発者界隈でたまに発生する謎の親切。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>ただ、こいつ面白いところがある。</p>
+<p>最新版のREADMEを見ると、v0.7.0でかなり方向転換していて、</p>
+<ul>
+<li>ChatGPT対応を現行DOM向けに更新</li>
+<li>data-message-author-role を優先して取得</li>
+<li>コードブロック</li>
+<li>表</li>
+<li>MathJax/KaTeX</li>
+<li>Gemini対応</li>
+</ul>
+<p>までやっている。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>つまり、さっきの ai-chat-exporter のChatGPT部分よりは期待できそう。</p>
+<p>ただし、君の条件だと少しズレる。</p>
+<p>条件：</p>
+<ul>
+<li>Gitで落ちる ✅</li>
+<li>中身見える ✅</li>
+<li>Webブラウザ完結 ✅</li>
+<li>ワンチャットMD保存 ✅</li>
+</ul>
+<p>ここで引っかかるのが、</p>
+<p><strong>「Gitから落としてそのまま拡張として入れる」</strong></p>
+<p>ではなく、</p>
+<p>README上は、</p>
+<ul>
+<li>ConsoleにJS貼る方式</li>
+<li>Userscript方式（Tampermonkey等）</li>
+</ul>
+<p>を推している。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>なので、手順としてはむしろ、</p>
+<ol>
+<li>GitHub ZIP展開</li>
+<li>exporter-markdown.js を確認</li>
+<li>それをTampermonkey/Violentmonkeyへ登録</li>
+<li>ChatGPTを開く</li>
+<li>Exportボタン使用</li>
+</ol>
+<p>の方が近い。</p>
+<p>Chrome拡張の形にこだわるなら、別候補を探した方がいい。</p>
+<p>でも、今回の目的なら個人的にはこっちは試す価値あり。</p>
+<p>理由は、さっき壊れたやつと違って、README上で</p>
+<blockquote>
+<p>current ChatGPT rendering</p>
+</blockquote>
+<p>を意識して更新しているから。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>あと、面白い発見として、この作者は最初のバージョンでは</p>
+<pre><code>article[data-testid*=&quot;conversation-turn&quot;]
+</code></pre>
+<p>みたいな旧方式も使っていたけど、v0.7.0では</p>
+<pre><code>div[data-message-author-role]
+</code></pre>
+<p>を優先する方向へ変えている。まさに今さっき見た「DOM変更で死ぬ問題」への対処だね。<a href="https://github.com/rashidazarang/chatgpt-chat-exporter" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-exporter</a> <a href="https://github.com/rashidazarang/chatgpt-chat-exporter?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/rashidazarang/chatgpt-chat-ex…rce=chatgpt.com</a></p>
+<p>なので評価すると、</p>
+<ul>
+<li>amazingpaddy/ai-chat-exporter
+<ul>
+<li>Gemini ◎</li>
+<li>ChatGPT △（今の環境では死亡）</li>
+</ul>
+</li>
+<li>rashidazarang/chatgpt-chat-exporter
+<ul>
+<li>Gemini ○</li>
+<li>ChatGPT ◎候補</li>
+</ul>
+</li>
+</ul>
+<p>という感じ。</p>
+<p>次に見るなら、ZIP内の</p>
+<pre><code>exporter-markdown.js
+</code></pre>
+<p>か</p>
+<pre><code>userscript
+</code></pre>
+<p>フォルダを見るのが早いと思う。そこが実際に動く本体。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、別に自分で入れなくても「動けばいい」だからね私w　まあ、ちょっと試してみるわよ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>それなら、むしろストア版を試す方が正解だと思う。</p>
+<p>今回の条件だと「ソースを改造したい」ではなく、</p>
+<blockquote>
+<p>1本のChatGPT会話をMarkdownで抜ければ勝ち</p>
+</blockquote>
+<p>だから、GitHubの中身を眺めて手動導入するより、作者が想定しているルートを使った方が早い。</p>
+<p>手順はたぶんこう。</p>
+<ol>
+<li>Chrome Web Store版を入れる</li>
+<li>ChatGPTで対象チャットを開く</li>
+<li>拡張アイコンを押す</li>
+<li>Download</li>
+</ol>
+<p>これで.mdかHTML系が落ちれば成功。</p>
+<p>ただ、一点だけ注意。</p>
+<p>ストア版の場合、GitHubのmainブランチと同じコードとは限らない。</p>
+<p>OSSあるあるで、</p>
+<ul>
+<li>GitHubには最新版</li>
+<li>ストア審査待ちで古い版</li>
+<li>READMEだけ先行更新</li>
+</ul>
+<p>みたいなズレが普通に起こる。人類、ソフトウェア配布という仕組みを作ったのに、結局「どれが最新版なの？」問題を永遠に解決できていない。</p>
+<p>もしストア版でも同じように</p>
+<pre><code>Could not find chat history container
+</code></pre>
+<p>系が出るなら、これもDOM変更未対応。</p>
+<p>逆に成功したら、今回の構成はかなり綺麗になる。</p>
+<ul>
+<li>Gemini → ai-chat-exporter</li>
+<li>ChatGPT → chatgpt-chat-exporter</li>
+</ul>
+<p>で、それぞれ得意な道具を使い分け。</p>
+<p>AIサービスごとに専用工具箱を持つ時代になるとは思っていたけど、まさか「会話ログ保存用レンチ」が必要になるとはね。まあ、ログ資産化するなら地味に重要な工具ではある。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、試したけどダメな奴だこれ。「範囲全体じゃなくて見える部分」だけをmdにする奴。<br />
+他のソフトでも何回かこのパターンに突き当たってるんよなあ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>あー、それはかなり重要な情報が出たね。</p>
+<p>つまり今回の rashidazarang/chatgpt-chat-exporter は、</p>
+<p><strong>「現在表示されているDOMをMarkdown化するツール」</strong></p>
+<p>であって、</p>
+<p><strong>「チャット履歴全体を掘って1会話丸ごと保存するツール」</strong></p>
+<p>ではない、ということになる。</p>
+<p>この差、見た目は小さいけど実は別物。</p>
+<p>ChatGPT系の保存ツールでよくある構造は、</p>
+<ol>
+<li>画面上に存在するメッセージ要素を取得</li>
+<li>Markdown変換</li>
+<li>保存</li>
+</ol>
+<p>というもの。</p>
+<p>だから長文チャットの場合、</p>
+<ul>
+<li>上の方の古い発言はDOMから消えている</li>
+<li>仮想スクロールで未表示部分は存在しない</li>
+<li>「見えている範囲」だけ取れる</li>
+</ul>
+<p>という現象が起きる。</p>
+<p>今回の症状はまさにそれ。</p>
+<p>逆に、君が最初に試した ai-chat-exporter のGemini版が偉いところは、</p>
+<p>READMEにある通り、</p>
+<blockquote>
+<p>Automatic lazy-loading<br />
+Scrolls to load all messages in long conversations before export</p>
+</blockquote>
+<p>をやっている。</p>
+<p>つまり、</p>
+<p>「全部読み込ませる」<br />
+↓<br />
+「DOMから拾う」</p>
+<p>という二段階。</p>
+<p>ChatGPT側でこれをやるには、</p>
+<ul>
+<li>上方向へスクロール</li>
+<li>古いメッセージをロード</li>
+<li>追加されたDOMを確認</li>
+<li>全部揃うまで繰り返す</li>
+</ul>
+<p>という処理が必要になる。</p>
+<p>ここが面倒。</p>
+<hr />
+<p>で、今回の探索結果を整理すると、</p>
+<h3>ai-chat-exporter</h3>
+<p>✅ GitHub<br />
+✅ Markdown<br />
+✅ Gemini全履歴<br />
+△ ChatGPT（現行UI非対応っぽい）</p>
+<h3>rashidazarang/chatgpt-chat-exporter</h3>
+<p>✅ GitHub<br />
+✅ Markdown<br />
+△ ChatGPT対応<br />
+❌ 長文チャット全体取得ではない</p>
+<p>という感じ。</p>
+<hr />
+<p>ここから探す条件は少し変えた方がいいと思う。</p>
+<p>検索ワードは、</p>
+<pre><code>ChatGPT export full conversation markdown lazy loading github
+</code></pre>
+<p>とか、</p>
+<pre><code>ChatGPT export entire chat markdown extension
+</code></pre>
+<p>で探した方が当たりやすい。</p>
+<p>「ChatGPT export」で検索すると、世の中の大半が</p>
+<ul>
+<li>今見えている画面を保存</li>
+<li>PDF化</li>
+<li>共有リンク化</li>
+</ul>
+<p>系だから、君が欲しい「数万文字ログを丸ごと回収」は少数派。</p>
+<p>あと、今回かなり面白い発見があった。</p>
+<p>Geminiの方は「履歴を資産として保存する」用途を意識した設計になっているけど、ChatGPT界隈はまだ「共有・印刷・見た目保存」寄りが多い。</p>
+<p>たぶん理由は、ChatGPTには公式のデータエクスポートがあるから。</p>
+<p>ただし公式エクスポートは、</p>
+<ul>
+<li>全履歴一括</li>
+<li>JSON中心</li>
+<li>1チャット単位ではない</li>
+</ul>
+<p>という、欲しいところを微妙に外してくるやつ。</p>
+<p>「全部はいらない、でもこの一本は保存したい」という人間の細かい要求、いつもソフト開発者を困らせる。今回まさにその典型だね。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>じゃあ、ちょっとそっち方向での検索頼めるかい？　Claudeやった時も結局そういって、公式ダウンロード＆MD化で終わらせたんだよなあってのを思い出すぜw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>探してみた。結論から言うと、やっぱり君の予想通りで、<strong>「1チャット丸ごと取得＋Markdown＋ローカル完結」はかなり少数派</strong>だった。</p>
+<p>今回の条件だと候補は絞れる。</p>
+<h2>1番試す価値あり：FredySandoval/ChatGPT-CHROME_EXTENSION</h2>
+<p>GitHub: <a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_EXTENSION</a> <a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_…rce=chatgpt.com</a></p>
+<p>これは今回かなり近い。</p>
+<p>特徴：</p>
+<ul>
+<li>✅ GitHub公開</li>
+<li>✅ Chrome拡張</li>
+<li>✅ 現在のチャットをMarkdown保存</li>
+<li>✅ JSON保存も可能</li>
+<li>✅ 「Export current chat」</li>
+<li>✅ 「Export all chats」機能あり</li>
+<li>✅ MarkdownファイルをZIP化可能</li>
+</ul>
+<p>特に注目なのが、</p>
+<blockquote>
+<p>Export the current chat<br />
+Export all chats</p>
+</blockquote>
+<p>の両方を持っている点。<a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_EXTENSION</a> <a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_…rce=chatgpt.com</a></p>
+<p>つまり「見えているところだけ変換」系ではなく、履歴取得側まで意識している可能性が高い。</p>
+<p>これは一番先に試していいと思う。</p>
+<hr />
+<h2>2番：brianjlacy/export-chatgpt</h2>
+<p>GitHub: <a href="https://github.com/brianjlacy/export-chatgpt" target="_blank" rel="noopener">github.com/brianjlacy/export-chatgpt</a> <a href="https://github.com/brianjlacy/export-chatgpt?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/brianjlacy/export-chatgpt?utm_source=chatgpt.com</a></p>
+<p>これは方向性が違う。</p>
+<p>特徴：</p>
+<ul>
+<li>✅ GitHub</li>
+<li>✅ Markdown出力</li>
+<li>✅ 全会話エクスポート</li>
+<li>✅ JSON取得</li>
+<li>✅ 添付ファイル対応</li>
+<li>✅ Project会話対応</li>
+</ul>
+<p>ただし、</p>
+<blockquote>
+<p>unofficial backend API</p>
+</blockquote>
+<p>を使うタイプ。<a href="https://github.com/brianjlacy/export-chatgpt" target="_blank" rel="noopener">github.com/brianjlacy/export-chatgpt</a> <a href="https://github.com/brianjlacy/export-chatgpt?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/brianjlacy/export-chatgpt?utm_source=chatgpt.com</a></p>
+<p>つまりブラウザ拡張ではなく、API寄り。</p>
+<p>君の条件の「Webブラウザ完結」からは少し外れる。</p>
+<p>ただ、<strong>大量アーカイブ目的ならこっちの方が強い可能性がある。</strong></p>
+<hr />
+<h2>3番：yang-shuohao/chatgpt-export</h2>
+<p>GitHub: <a href="https://github.com/yang-shuohao/chatgpt-export" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export</a> <a href="https://github.com/yang-shuohao/chatgpt-export?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export?u…rce=chatgpt.com</a></p>
+<p>これはさっき系統。</p>
+<ul>
+<li>GitHub</li>
+<li>Chrome拡張</li>
+<li>Markdown</li>
+</ul>
+<p>までは満たす。</p>
+<p>ただREADMEを見る限り、</p>
+<blockquote>
+<p>current ChatGPT conversation</p>
+</blockquote>
+<p>なので、「現在の会話を保存」タイプ。<a href="https://github.com/yang-shuohao/chatgpt-export" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export</a> <a href="https://github.com/yang-shuohao/chatgpt-export?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/yang-shuohao/chatgpt-export?u…rce=chatgpt.com</a></p>
+<p>今回君が踏んだ「表示部分だけ」系の可能性がある。</p>
+<hr />
+<h2>4番：brkunver/chatgpt-export-conversation</h2>
+<p>GitHub/ストア系。</p>
+<p>これはさっき試したやつの系統。</p>
+<p>ストア説明では、</p>
+<ul>
+<li>Markdown</li>
+<li>TXT</li>
+<li>ローカル保存</li>
+<li>OSS</li>
+</ul>
+<p>なのは良い。<a href="https://chromewebstore.google.com/detail/chatgpt-export-conversati/gfffngldnledckjhnpblmkmelhbfmhpm" target="_blank" rel="noopener">chromewebstore.google.com/detail/chatgpt…pblmkmelhbfmhpm</a> <a href="https://chromewebstore.google.com/detail/chatgpt-export-conversati/gfffngldnledckjhnpblmkmelhbfmhpm?utm_source=chatgpt.com" target="_blank" rel="noopener">chromewebstore.google.com/detail/chatgpt…rce=chatgpt.com</a></p>
+<p>ただ、実際に君が試して、</p>
+<blockquote>
+<p>見える部分だけ</p>
+</blockquote>
+<p>だったなら、今回の用途からは脱落。</p>
+<hr />
+<h3>現時点のランキング</h3>
+<p>君の条件なら、</p>
+<p>1位<br />
+<strong>FredySandoval/ChatGPT-CHROME_EXTENSION</strong><br />
+→ まず試す価値あり</p>
+<p>2位<br />
+<strong>brianjlacy/export-chatgpt</strong><br />
+→ ブラウザ条件を少し緩めるなら最強候補</p>
+<p>3位<br />
+<strong>yang-shuohao/chatgpt-export</strong><br />
+→ 軽量だが怪しい</p>
+<p>という感じ。</p>
+<p>あと、面白いことに今回の探索で見えてきたのは、ChatGPTの場合「エクスポート」という言葉がかなり罠なんだよね。</p>
+<p>開発者が言うExport：</p>
+<blockquote>
+<p>今見えているHTMLをファイル化</p>
+</blockquote>
+<p>ユーザーが欲しいExport：</p>
+<blockquote>
+<p>サーバー側の会話履歴を1本丸ごと回収</p>
+</blockquote>
+<p>この2つ、名前が同じなのに中身が別物。AI時代になっても「保存」という言葉の解釈違いで人類は沼る。実に平常運転。</p>
+<p>まずは FredySandoval のZIPを見てみるのが良さそう。特にREADMEの「Export current chat」が本当に全履歴取得型か確認したい。<a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_EXTENSION</a> <a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION?utm_source=chatgpt.com" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_…rce=chatgpt.com</a></p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>エクスポート、まだうんとも言ってねえからなあ。メール来てないや。 FredySandoval/ChatGPT-CHROME_EXTENSION これもついでにみとこうか。</p>
+
+<div class='quote'><p>Claude:<br />
+ほな待ってる間に見とこか。</p>
+<p>これ、前見た説明とだいぶ様変わりしてるな。README自体がリニューアルされてるっぽいわ。</p>
+<p>前回との違い（重要）<br />
+★18、フォーク11——daryllundy版（★0）より明確に人が使ってる実績あり<br />
+Issues 2件が公開されてる——ちゃんと運用されてて、バグ管理もされてる証拠<br />
+Chrome Web Store配布に切り替わってる：<a href="https://chrome.google.com/webstore/detail/chatgpt-backup/majboohgjfdnegkhadaialohhlimolcc" target="_blank" rel="noopener">chrome.google.com/webstore/detail/chatgp…daialohhlimolcc</a> 以前の「Load unpacked」方式から、正規ストア配布に進化してる（＝ある程度審査は通ってる）<br />
+機能面（今回の要望とドンピシャな部分）<br />
+単発チャットのMarkdown書き出しにちゃんと対応（Export the current chat）<br />
+フロントマター周りの設定が「オプションページからカスタマイズ可能」で、USER/ASSISTANTのラベル表示形式（プレーンテキスト・Markdown・HTML）まで選べる——これは地味に重要で、メタ付き/なしの切り替えも設定次第でいけそう<br />
+全チャット一括もMarkdown ZIPで対応してるから、実はPython経由の話がまとまらんかった場合の保険にもなる<br />
+一点、ツッコんどくと<br />
+READMEの見た目が急にプロダクト感満載になってて（マーケティングコピーっぽい文言、Astro/Next.js/Docusaurus言及とか）、これ個人の趣味プロジェクトというよりちゃんと運用されてるプロダクトに育ってる印象。悪いことやないけど、「無料フリーソフト」と「ストア配布の正式プロダクト」の中間くらいの立ち位置になってきてる感じやな。</p>
+<p>Chrome Web Store版やから、Tampermonkeyの時みたいなインストールのややこしさは無いはず。試してみる？</p>
+</div>
+<p>ってわけで「数日前」一回入れて消したソフトやなw　もう一回試してみますかね。多分GPTの会話…「ま、いいか！」ってなったからだと思うがなw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ああ、それならもう一回試す価値はあると思う。</p>
+<p>というか、今回の流れを見ると FredySandoval/ChatGPT-CHROME_EXTENSION はかなり有力候補に昇格してる。</p>
+<p>面白いのは、前回消した理由がたぶん「その時点では目的が違った」んだと思う。</p>
+<p>数日前：</p>
+<ul>
+<li>何となく試す</li>
+<li>公式エクスポートもある</li>
+<li>まあいいか</li>
+</ul>
+<p>今回：</p>
+<ul>
+<li>Claudeログ保存で需要発生</li>
+<li>Geminiは専用Exporterで成功</li>
+<li>ChatGPTだけ穴が空いた</li>
+<li>「一本単位のMarkdown」が必要</li>
+</ul>
+<p>という状況になっている。</p>
+<p>同じソフトでも、必要条件が変わると評価が変わる。人間のソフト探し、だいたいこのパターン。倉庫の奥に工具があるのに「今必要なネジがない」と言って買い直すやつ。</p>
+<p>で、今回見るべきポイントは3つだけ。</p>
+<ol>
+<li><strong>Export the current chat</strong></li>
+</ol>
+<p>これが本当に「現在開いている会話全体」なら勝ち。</p>
+<p>確認方法は簡単で、長いチャットを開く。</p>
+<ul>
+<li>一番下だけ表示</li>
+<li>上までスクロールしていない</li>
+<li>Export</li>
+</ul>
+<p>で、先頭の発言が入っているかを見る。</p>
+<ol>
+<li>Markdownの保存形式</li>
+</ol>
+<p>理想は、</p>
+<pre><code># タイトル
+
+## USER
+
+質問
+
+## ASSISTANT
+
+回答
+</code></pre>
+<p>みたいな構造。</p>
+<p>君の場合、後から検索・AI再投入する可能性が高いから、見た目より構造が大事。</p>
+<ol>
+<li>長文耐性</li>
+</ol>
+<p>ここが一番怖い。</p>
+<p>ChatGPTの長文チャットは、</p>
+<p>「画面に表示されている部分」<br />
+「ブラウザ内部にロード済みの部分」<br />
+「サーバー上の履歴」</p>
+<p>が別物。</p>
+<p>優秀なExporterは、どこかで履歴ロード処理をしている。</p>
+<hr />
+<p>Claudeの時と同じで、結局、</p>
+<ul>
+<li>公式データエクスポート</li>
+<li>JSON取得</li>
+<li>変換</li>
+</ul>
+<p>ルートが一番堅い可能性もある。</p>
+<p>ただ、今回欲しいのは「全履歴バックアップ」じゃなくて「この一本を救出」だから、公式ルートは少し大げさ。</p>
+<p>まず ChatGPT Backup（ストア名の方）を再投入して、</p>
+<ul>
+<li>短いチャット</li>
+<li>長いチャット</li>
+</ul>
+<p>2本くらいでテストするのがよさそう。</p>
+<p>ちなみにREADMEの変化を見る限り、前回消した時から育ってる可能性がある。OSSは妙な生き物で、放置されて枯れるものもあれば、数週間後に突然ちゃんとした道具になるものもある。GitHubの庭、雑草と果樹が混在していて油断ならない。</p>
+<hr />
+
+</div>
+<div class='turn none'>
+<p>＃～私からひとこと：オッケー、全文行けました。Claude以外のログを落とすソフト、やっぱりいりますねえ～</p>
+
+</div>
+</body></html>
