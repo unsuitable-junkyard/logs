@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>バグ報告書（英語）</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>バグ報告書（英語）</h1>
+<div class='count'>文字数：4000</div>
+<div class='plain'>
+<p><strong>Vulnerability Details:</strong></p>
+<p>During a previous report (May 29), I submitted a bug where ChatGPT hallucinated a recommendation for a local supermarket in my actual region — a place I never mentioned in the conversation history. This was submitted directly to OpenAI via internal contact, not through Bugcrowd.</p>
+<p>At the time, I reported it as occurring on Microsoft Edge, but omitted a key environmental detail: I was using Edge in <strong>App Mode</strong>, not standard browser mode. I had mistakenly assumed &quot;app window&quot; just meant a detached tab.</p>
+<p>Recently, I encountered very similar hallucination behavior again, during long-form text analysis (approx. 15,000 characters), performed 3–4 times in a row — and again, this occurred under Edge App Mode.</p>
+<p>These newer instances show:</p>
+<ul>
+<li>
+<p>Hallucinated dialogue history</p>
+</li>
+<li>
+<p>Fabricated user locations or content attributions</p>
+</li>
+<li>
+<p>Triggered only in App Mode, not standard browser sessions (tentative)</p>
+</li>
+</ul>
+<p>💡 I now believe that the prior May 29 bug and the current ones share the same App Mode context, and that this environmental factor may play a role in memory misrouting, session desync, or cache handling.</p>
+<hr />
+<p><strong>Steps to Reproduce:</strong></p>
+<ol>
+<li>
+<p>Launch ChatGPT (GPT-4o) in Microsoft Edge – App Mode.</p>
+</li>
+<li>
+<p>Start a fresh conversation.</p>
+</li>
+<li>
+<p>Input a long text (approx. 12,000–15,000 characters) and request &quot;your impressions or analysis.&quot;</p>
+</li>
+<li>
+<p>Repeat the process 3–4 times <strong>within the same App Mode session, without refreshing or closing the window.</strong></p>
+</li>
+<li>
+<p>Observe: hallucinations begin (e.g., referring to non-existent past dialogue, or misattributing user input).</p>
+</li>
+</ol>
+<p>💡 <em>Note: This has not occurred so far in standard browser sessions (non-App Mode).</em></p>
+<hr />
+<p><strong>Impact:</strong></p>
+<ul>
+<li>
+<p>May cause false attribution or data contamination during creative or analytical tasks</p>
+</li>
+<li>
+<p>Undermines model reliability in long-session use cases</p>
+</li>
+<li>
+<p>Prior similar bug likely had the same root cause but was misattributed to browser alone</p>
+</li>
+</ul>
+<hr />
+<p><strong>References &amp; Evidence:</strong></p>
+<ol>
+<li>🔗<br />
+Original May 29 chat log with hallucinated local supermarket recommendation</li>
+</ol>
+<p><a href="https://chatgpt.com/share/683803a4-ae30-800a-9c2b-4367d5b5af9c" target="_blank" rel="noopener">chatgpt.com/share/683803a4-ae30-800a-9c2b-4367d5b5af9c</a></p>
+<p><a href="https://chatgpt.com/share/683816e8-a1a4-800a-96f0-dcded91dc12f" target="_blank" rel="noopener">chatgpt.com/share/683816e8-a1a4-800a-96f0-dcded91dc12f</a></p>
+<p><a href="https://chatgpt.com/share/68381a48-3164-800a-b161-ab4a5a64f46f" target="_blank" rel="noopener">chatgpt.com/share/68381a48-3164-800a-b161-ab4a5a64f46f</a></p>
+<ol start="2">
+<li>🆕<br />
+Recent July 10 chat exhibiting similar hallucination after repeated long-form analysis</li>
+</ol>
+<p><a href="https://chatgpt.com/share/686f86c0-ae1c-800a-a508-59857238ca39" target="_blank" rel="noopener">chatgpt.com/share/686f86c0-ae1c-800a-a508-59857238ca39</a></p>
+<p><a href="https://chatgpt.com/share/686f8767-e380-800a-9bcc-75fdb4726ca9" target="_blank" rel="noopener">chatgpt.com/share/686f8767-e380-800a-9bcc-75fdb4726ca9</a></p>
+<p><a href="https://chatgpt.com/share/686f7eb9-4760-800a-851f-9af03c962d8a" target="_blank" rel="noopener">chatgpt.com/share/686f7eb9-4760-800a-851f-9af03c962d8a</a></p>
+<ol start="3">
+<li>
+<p>✔️<br />
+Environment: Microsoft Edge (version 138.0.3351.77), App Mode enabled</p>
+</li>
+<li>
+<p>🧪<br />
+Observation: No such issue (yet) in Chrome, or in Edge without App Mode</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Chrome: <a href="https://chatgpt.com/share/686fc2e7-8b84-800a-991c-b01360911eba" target="_blank" rel="noopener">chatgpt.com/share/686fc2e7-8b84-800a-991c-b01360911eba</a></p>
+</li>
+<li>
+<p>Edge: <a href="https://chatgpt.com/share/686fc319-13c8-800a-a236-03b8f87f9545" target="_blank" rel="noopener">chatgpt.com/share/686fc319-13c8-800a-a236-03b8f87f9545</a></p>
+</li>
+</ul>
+<hr />
+<p><strong>Mitigation Suggestion (Optional):</strong></p>
+<ul>
+<li>
+<p>Review App Mode session handling and memory isolation</p>
+</li>
+<li>
+<p>Investigate cache/memory leak or session reference bleed after repeated long-text processing</p>
+</li>
+<li>
+<p>Consider implementing App Mode detection telemetry for debugging</p>
+</li>
+</ul>
+<hr />
+<p><strong>Additional Observations:</strong></p>
+<ul>
+<li>
+<p>I tested the same long-text prompts in <strong>normal browser mode</strong> on both Chrome and Edge (non-App Mode), and the issue did <strong>not</strong> occur.</p>
+</li>
+<li>
+<p>I also performed <strong>10+ consecutive long-text analyses</strong> in those modes without triggering hallucinations.</p>
+</li>
+<li>
+<p>✅ [Link to normal behavior on Chrome]</p>
+</li>
+</ul>
+<p><a href="https://chatgpt.com/share/686fc2e7-8b84-800a-991c-b01360911eba" target="_blank" rel="noopener">chatgpt.com/share/686fc2e7-8b84-800a-991c-b01360911eba</a></p>
+<ul>
+<li>✅ [Link to normal behavior on Edge (non-App Mode)]</li>
+</ul>
+<p><a href="https://chatgpt.com/share/686fc319-13c8-800a-a236-03b8f87f9545" target="_blank" rel="noopener">chatgpt.com/share/686fc319-13c8-800a-a236-03b8f87f9545</a></p>
+<hr />
+<p><strong>Device Information:</strong></p>
+<ul>
+<li>
+<p>May 29 hallucination: old Windows 11 laptop, Edge App Mode</p>
+</li>
+<li>
+<p>July 10 hallucinations: new Windows 11 laptop (purchased ~1 week ago), also in Edge App Mode</p>
+</li>
+</ul>
+<p>💡 This suggests the hallucination behavior is <strong>not device-specific</strong>, but instead tied to the use of <strong>App Mode itself</strong> — possibly due to a session handling or memory isolation issue inherent to that environment.</p>
+<hr />
+<p><strong>Session Behavior Note:</strong></p>
+<p>The hallucination tends to appear after 3–4 long-text sessions.</p>
+<p>These sessions may occur across multiple chat tabs (e.g., switching between main dialogue and a feedback session), and may even span across different days.</p>
+<p>In some cases, I closed and reopened the App Mode window, or put the PC into sleep mode — yet the hallucination still occurred after several cycles.</p>
+<p>This suggests that some cached context or memory state may be persisting across App Mode launches or system sleeps.</p>
+
+</div>
+</body></html>
