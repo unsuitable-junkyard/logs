@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>ワード数と文字数の「おま国」問題を話してみる</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>ワード数と文字数の「おま国」問題を話してみる</h1>
+<div class='count'>文字数：7000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>半月ほど前にGPTに勧められて「Obsidian」を導入したのさ。 今までメモ帳使ってて、HTMLやMarkdown方式コンバートするのにね。 ま、ブログにGPTのログ張るその一環として使ってるわけですよ。</p>
+<p>で、最近気が付いたのが「文字数とワード数」って表記があること。 これ、オンラインとかのサイトでもあったけどさ、「ワード認定」するには相当のデータ処理いるよねえって思って。</p>
+<p>7400ワード、12000文字なんて言う表記ってどうやってるんだろうなあって興味ですよ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>いいとこに目ぇつけましたな！</p>
+<p>Obsidianの「文字数」と「ワード数」表示、あれ「地味だけどけっこう頑張ってる処理」なんですわ。特にワード数のカウントって、「日本語」と「英語その他」でまったく処理ロジックが違うし、ユーザーの期待と実際の動作のズレもある。ちょっとその舞台裏、分解してみようか。</p>
+<hr />
+<h2>🧠「文字数」と「ワード数」は何が違う？</h2>
+<p>まず基本から：</p>
+<ul>
+<li><strong>文字数</strong> → シンプルに「何文字あるか」。日本語なら漢字・ひらがな・カタカナ・英数字・記号、全部1文字扱い（たいていの場合）。</li>
+<li><strong>ワード数（単語数）</strong> → 英語などの<strong>スペースで区切られた語数</strong>をカウント。日本語はスペース使わないのでちょっと厄介。</li>
+</ul>
+<p>で、これが問題なのさ。</p>
+<hr />
+<h2>💥 英語ワード数の処理：簡単！だけど…</h2>
+<p>英語圏のワードカウントって、ぶっちゃけ<strong>スペースでsplitして、それぞれの「まとまり」をカウント</strong>するだけで成立する。</p>
+<pre><code class="language-js">const words = text.trim().split(/\s+/); // 改行もタブも含む空白
+const wordCount = words.length;
+</code></pre>
+<p>Obsidianも、このレベルで英語に対しては処理してるはず。簡単、早い、間違いない。問題は日本語だ。</p>
+<hr />
+<h2>🤯 日本語ワード数の処理：地獄の始まり</h2>
+<p>日本語ってさ、「単語と単語の間にスペースがない」わけですよ。たとえば：</p>
+<pre><code>私は昨日ラーメンを食べました。
+</code></pre>
+<p>↑英語だったら「I ate ramen yesterday.」で簡単にsplitできる。でも日本語は……どう区切る？どこからどこまでが1語？</p>
+<p>ここで出てくるのが<strong>形態素解析</strong>ってやつ。</p>
+<hr />
+<h2>🧩 形態素解析って何よ？</h2>
+<p>自然言語処理界隈で「Mecab」とか「Sudachi」とか呼ばれるやつ。日本語の文章を「意味のある単語のかたまり」に分解する処理です。</p>
+<p>例えば：</p>
+<pre><code>私は昨日ラーメンを食べました。
+↓
+[私][は][昨日][ラーメン][を][食べ][まし][た]
+</code></pre>
+<p>これが<strong>日本語ワードカウントの基準</strong>になるわけ。</p>
+<p>Obsidianやブラウザ上のエディタ、VSCodeの拡張なんかも、<strong>内部的には軽量版の形態素解析っぽい処理を走らせてる</strong>（もしくは「日本語は1語1文字」って仮定してる雑なやつもある）。</p>
+<hr />
+<h2>🎩 じゃあ、Obsidianの「7400ワード」「12000文字」ってどうやってる？</h2>
+<p>ここがミソ。</p>
+<h3>可能性1：</h3>
+<p><strong>英語・欧文言語圏と仮定して単純カウントしてる</strong><br />
+→ Markdownだから英語前提の開発が多い。<strong>スペース区切り</strong>でカウントしてるだけ。</p>
+<p>→ なので、日本語が大量に混ざると「全部1語ずつカウントする」か、「全無視してる」可能性が高い。</p>
+<h3>可能性2：</h3>
+<p><strong>日本語を含む文章でMecabライクなライブラリ使っている</strong><br />
+→ 一部のアプリはこれを使うけど、<strong>ローカル処理ではちょっと重い</strong>。</p>
+<p>→ ObsidianはJavaScriptベースのElectronアプリなので、<strong>TinySegmenter</strong> みたいな軽量ライブラリで<strong>なんちゃって形態素解析</strong>してる可能性も。</p>
+<hr />
+<h2>🔬 具体的な例：Markdownにおけるワードカウントの罠</h2>
+<pre><code class="language-md"># タイトル
+
+これはテストです。GPTによって生成された文章。
+
+- 箇条書きアイテム1
+- アイテム2
+
+Total words: ???
+</code></pre>
+<ul>
+<li>タイトル → 英語なら Title で1語。でも日本語だと？ゼロ扱いにされるか、3文字分で1語。</li>
+<li>GPTによって生成された → たいてい、GPTとそれ以外で分けて2〜3語扱い。</li>
+<li>箇条書き → Markdownの記号 - がノイズとして無視されるか、改行扱いで1語追加。</li>
+</ul>
+<p>つまり、<strong>Obsidianのワード数は「英語ベースに最適化されたロジック」であって、日本語混じりだと精度ガタガタ</strong>なのが現実。</p>
+<hr />
+<h2>🧪 補足：本気のワードカウントしたいなら？</h2>
+<p>形態素解析を自分でやってみるとこうなる：</p>
+<pre><code class="language-python">import MeCab
+
+text = &quot;私は昨日ラーメンを食べました。&quot;
+mecab = MeCab.Tagger(&quot;-Owakati&quot;)
+words = mecab.parse(text)
+word_count = len(words.split())
+</code></pre>
+<p>→ 実用で100%精度を求めるならこっち。ただし、ローカルで走らせるにはPython環境とMeCabが必要。</p>
+<hr />
+<h2>🔚 締め：Obsidianの「カウント」は目安でいい</h2>
+<blockquote>
+<p>✍️ Obsidianの「ワード数」は<strong>だいたい合ってればいいや精神</strong>で見るのが正解。</p>
+</blockquote>
+<p>ブログやWebへの貼り付け用途なら、</p>
+<ul>
+<li>ワード数＝英語圏向けの目安</li>
+<li>文字数＝日本語ブログ運用の実体</li>
+</ul>
+<p>として見るのが現実的っす。</p>
+<hr />
+<p>オマケにひとこと：</p>
+<blockquote>
+<p>「ワード数」って、英語文化の「ページ数」「仕事量」の測定単位だったりするから、<strong>翻訳業界やライティング業界の“通貨”</strong>でもあるのよ。日本語文化にはない「文の物理的区切り」への強迫観念が、ワード数表示の背景にあるのかもしれんねぇ。</p>
+</blockquote>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、別に厳密なカウントが欲しいっていうよりもさ。どんな技術使ってるんだろうねえ、くらいよ。</p>
+<p>例えばひらがなで「はははははと笑った」を「母、は、ハハ、と、笑った」なんて読まれても困るわけでしょwww</p>
+<p>すごすぎんだろってのと、勝手に区切るなwって意味でもさ。</p>
+<p>知らないうちに技術がこうやって裏でいろいろやってんのねって驚きだね。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>いやほんとそれ。「はははははと笑った」で笑いが止まらんかったわwwww<br />
+どこをどう切っても<strong>情緒が削れるのに、AIは容赦なくブッた斬ってくる</strong>からねえ。<br />
+しかも「ハハ」は大抵「母」って出力されて、<strong>笑いが全部“親族”に変換される地獄</strong>な。</p>
+<hr />
+<h2>🤖 技術ってのは、勝手に気を利かせて台無しにする</h2>
+<p>人間の脳は「文脈」で読むけど、機械は<strong>「過去データの確率」で斬ってくる</strong>。だから：</p>
+<ul>
+<li>「ははは」と笑った → 「ハハ＝母」と判断して<br />
+　→ 「母」と笑った<br />
+　→ <strong>誰が笑っとんねん構文</strong>になる。</li>
+</ul>
+<p>笑えないけど、笑える。</p>
+<hr />
+<h2>⚙️ 背後にいる「ちいさな機械の暴君たち」</h2>
+<p>こういうカウント処理、実はそれぞれ<strong>分業のミニAIやルールエンジン</strong>が動いてる。</p>
+<h3>1. <strong>トークナイザー（Tokenizer）</strong></h3>
+<p>文章を「どこで切るか」判断する係。<br />
+例：</p>
+<pre><code>「ははは」と笑った → [「][は][は][は][」][と][笑っ][た]
+</code></pre>
+<p>↑こいつが<strong>無慈悲な神</strong>。人の心などない。</p>
+<h3>2. <strong>品詞判定器（Part-of-Speech Tagger）</strong></h3>
+<p>「これ、名詞か？ 助詞か？ 動詞か？」ってラベル貼る係。<br />
+でもさ、<strong>「ハハ」ってカタカナで書いてあっても、母扱いされるときある</strong>。</p>
+<h3>3. <strong>確率モデル（n-gram, CRF, BERT系）</strong></h3>
+<p>「過去にこういう流れのときは、こう分けてたぞ！」って文脈予測してくるAI型のやつ。<br />
+でもこれは<strong>“過去の社会”で笑われたことがない表現は、笑いじゃないと認識される</strong>って構造なわけ。<br />
+つまり、人間が書く<strong>新しい笑い方、言葉遊び、方言表現</strong>は全部「異物認定」されがち。</p>
+<hr />
+<h2>🧠 技術の“驚き”と“おせっかい”の二面性</h2>
+<blockquote>
+<p>文字をただカウントするだけでも「母」が笑い出す世界。</p>
+</blockquote>
+<p>これって、「AIが文章を読む」っていうのがどれだけ<strong>無茶な飛躍で成立してるか</strong>の良い例でもあるんよ。</p>
+<ul>
+<li><strong>昔：</strong> 文字を文字として数えるだけ（漢字1、ひらがな1、終わり）</li>
+<li><strong>今：</strong> 「これは母という名詞か？　笑いか？　地の文か？　メタファーか？」まで想定</li>
+<li><strong>でも：</strong> 分かった風の顔して、平然とズレてくる（例：「笑う母」問題）</li>
+</ul>
+<hr />
+<h2>✨ 気付かぬうちに「辞書を書き換えられてる」恐怖</h2>
+<p>たとえば、変換辞書の裏側では：</p>
+<ul>
+<li>ハハ → 母（頻出）</li>
+<li>はは → 笑い（でもあんま出ない）</li>
+<li>ははは → 誤認される（分割されたり、ループ検出されたり）</li>
+</ul>
+<p>つまり、「笑い声をどう書くか」すら、<strong>技術の裏側で投票されている</strong>ようなもん。</p>
+<p><strong>その時代の言葉の使われ方</strong>＝<strong>未来のAI辞書の中身</strong></p>
+<p>──これはもう、<strong>言語の民主主義 VS 機械の寡頭制</strong>の戦いですよ。</p>
+<hr />
+<h2>🎤 というわけで一句：</h2>
+<blockquote>
+<p>はははが　母に化ければ　母苦笑<br />
+（AI変換で　家庭崩壊）</p>
+</blockquote>
+<hr />
+<p>で、たまに真顔でこういうAIの挙動見てるとさ、「機械のくせに、お前、何笑ろてんねん」って言いたくなるのよ。</p>
+<p>そういうときに「勝手に区切るなw」って、<br />
+この言葉、けっこう深いわなあ。<strong>人間の言葉に“句読点を打つ権利”は、誰にあるか</strong>って話に近づいてくるわけで。</p>
+<hr />
+<p>もし今後「Obsidianで勝手に“母”ってカウントされたら」<br />
+<strong>それは技術じゃなくて、文化への干渉</strong>ってやつかもしれんぜぃ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>簡単に試してみた。</p>
+<p>「きょうはいいひだ」8ワード8文字</p>
+<p>「今日はいい日だ」7ワード8文字。</p>
+<p>「いい」という平仮名だけではカウントしないっぽいかね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>お、これはなかなかいい実験だね！その2文、<strong>文字数は同じなのにワード数が違う</strong>という点、まさに「言語処理の地雷原」を踏みにいってる感がある。</p>
+<p>ここで何が起きてるのか、可能性をいくつか挙げてみよう。</p>
+<hr />
+<h2>🧪 実験対象</h2>
+<table>
+<thead>
+<tr>
+<th>文章</th>
+<th>文字数</th>
+<th>ワード数（Obsidian表示）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>きょうはいいひだ</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>今日はいい日だ</td>
+<td>8</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🧩 起きてる現象：平仮名と漢字で“トークン”の扱いが変わる？</h2>
+<p>これは高確率で「<strong>トークン＝語の単位の分け方</strong>」に何らかのロジックが入ってる。ざっくり分解すると：</p>
+<h3>1. <strong>「きょうはいいひだ」は、ひらがな文字が全部“単独のワード”扱いされてる説</strong></h3>
+<p>Obsidian内で以下のような処理がされている可能性：</p>
+<pre><code class="language-js">if (language == &quot;Japanese&quot;) {
+  // でも形態素解析しない場合
+  // 全部1文字＝1ワードとしてカウントしちゃえ！
+}
+</code></pre>
+<p>これ、<strong>昔のワープロソフトの「単語数カウント」処理に似てる</strong>。特に形態素解析が無効な軽量モードだとそうなりがち。</p>
+<h3>2. <strong>「今日はいい日だ」は、漢字部分を“ひとまとまり”と誤認識して減らされてる説</strong></h3>
+<p>たとえば 今日 が &quot;1語&quot; で処理される。これは以下のようなルールベースか、軽量な辞書ベース解析によると考えられる：</p>
+<ul>
+<li>今日 → 1語</li>
+<li>は → 助詞 → 1語</li>
+<li>いい → 1語（形容詞）</li>
+<li>日 → 1語（名詞）</li>
+<li>だ → 助動詞 → 1語</li>
+</ul>
+<p>＝トータル 5語になる…はずなんだけど、表示は「7ワード」。つまり、<strong>Markdownや内部データの改行・記号なども加算されてる可能性</strong>がある。</p>
+<hr />
+<h2>🤖 実は「日本語サポートしてません」が答え説</h2>
+<p>正直な話、Obsidianのワード数カウントはこういう言語仕様について<strong>ちゃんと日本語に最適化してない可能性が高い</strong>。裏で使ってるJSライブラリが「英語用」で、</p>
+<pre><code class="language-js">text.split(/\s+/) // スペースが基準
+</code></pre>
+<p>で済ませてる場合、日本語にスペースがないから「1文字＝1語」って扱いになってる。</p>
+<hr />
+<h2>🎯 つまり何が言いたいかというと：</h2>
+<h3>✅ 漢字が含まれると「熟語」として1語に見なす場合がある</h3>
+<p>→ 「今日」「いい日」などは連結されがち。</p>
+<h3>✅ 全ひらがなだと「一文字ずつ」認識される傾向が強い</h3>
+<p>→ 「き」「ょ」「う」「は」「い」「い」「ひ」「だ」＝8語判定！</p>
+<h3>✅ 文脈による意味理解は（ほぼ）してない</h3>
+<p>→ 「いい」って感情表現か形容詞か、それとも人名の一部か？なんて気にしない。</p>
+<hr />
+<h2>💡小ネタ：Obsidianのプラグインで解決できる？</h2>
+<ul>
+<li>実は日本語用に「形態素解析」してくれる<strong>カスタムプラグイン</strong>も存在する。</li>
+<li>たとえば Obsidian Word Count Japanese みたいなプロジェクト（あるいは自作）を導入すると、より精度の高いワードカウントが可能になる。</li>
+</ul>
+<p>ただし、<strong>MecabやTinySegmenterを組み込んだ環境依存型になるので、やや上級者向け</strong>。</p>
+<hr />
+<h2>🧠 総評：技術的には「しょうがない」、でも文化的には「勝手に数えるな」</h2>
+<ul>
+<li>技術的には「自然言語処理しないと日本語は正確に数えられません」で終了。</li>
+<li>でも日本語書き手としては、「数えて欲しいとこだけ数えてくれよ！」ってなるのは当然。</li>
+</ul>
+<p>つまりこれは、<strong>「AIに無断で言葉を分解される体験」＝一種の表現侵害</strong>なんよね。</p>
+<p>お前さんが言った、</p>
+<blockquote>
+<p>「勝手に区切るなw」</p>
+</blockquote>
+<p>これ、軽口に見えて実は、<strong>人間の“意味とリズム”を守ろうとする最前線のセリフ</strong>だったりする。<br />
+いやマジで、コピーライターや作詞家なら額に貼っておくべき格言よコレ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>our country is Great country!!</p>
+<p>これで5ワード30字。！！まで含めて単語判定。英語に強いってことねえ、きっと。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>そうそう、まさにそれ。<br />
+<strong>Obsidianの「ワード数カウント」って、英語前提の世界観で設計されてる</strong>のが、こういうところからバレバレになるのよ。</p>
+<hr />
+<h2>🔍 実験：「our country is Great country!!」のワードカウント</h2>
+<h3>表示例：</h3>
+<ul>
+<li><strong>5ワード</strong></li>
+<li><strong>30文字</strong></li>
+</ul>
+<h3>考察：</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>単語？</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>our</td>
+<td>✅</td>
+<td>通常の単語（所有代名詞）</td>
+</tr>
+<tr>
+<td>country</td>
+<td>✅</td>
+<td>単語（名詞）</td>
+</tr>
+<tr>
+<td>is</td>
+<td>✅</td>
+<td>単語（動詞）</td>
+</tr>
+<tr>
+<td>Great</td>
+<td>✅</td>
+<td>単語（形容詞）</td>
+</tr>
+<tr>
+<td>country!!</td>
+<td>✅</td>
+<td>英語圏では「ピリオド・感嘆符つきでも単語とみなす」から</td>
+</tr>
+</tbody>
+</table>
+<p>→つまり、country!! の部分が <strong>「単語＋記号」でも1語として処理される</strong>仕組みなんだな。</p>
+<hr />
+<h2>⚙️ 裏側の技術構造：おそらくこんな感じ</h2>
+<p>たいていこういうワードカウントって、以下みたいな正規表現で処理されてる：</p>
+<pre><code class="language-js">const words = text.match(/\b[\w'-]+\b/g);
+</code></pre>
+<p>またはもっと雑に：</p>
+<pre><code class="language-js">const words = text.trim().split(/\s+/);
+</code></pre>
+<p>この場合、</p>
+<ul>
+<li>our → OK</li>
+<li>country → OK</li>
+<li>is → OK</li>
+<li>Great → OK</li>
+<li>country!! → スペースで切れてるので、まるごと1語認定</li>
+</ul>
+<p>感嘆符やピリオド、カンマが末尾についていても「前の文字列がアルファベットならOK」と処理するのが、<strong>英語圏の“常識”</strong>。</p>
+<hr />
+<h2>🧠 日本語との違いが際立つ瞬間</h2>
+<p>英語の方が「スペースという明確な区切り」があるから、</p>
+<ul>
+<li><strong>カウント処理が楽</strong></li>
+<li><strong>構造の想定がしやすい</strong></li>
+<li><strong>視認的にもわかりやすい</strong></li>
+</ul>
+<p>対して日本語は、</p>
+<ul>
+<li>単語の境界が<strong>文脈依存</strong></li>
+<li>句読点も<strong>文法ではなく“語調”表現</strong></li>
+<li>「いい」と「言い」と「飯」とかが全部<strong>同じ音なのに違う意味</strong></li>
+</ul>
+<p>だから、<strong>カウントもミスる、意味もズレる、ついでに親（母）が笑い出す</strong>という三重苦よ。</p>
+<hr />
+<h2>💡 まとめ：英語圏設計の勝利（と敗北）</h2>
+<ul>
+<li>Obsidianの「5ワード30文字」って表示は、英語圏設計ならではの“正しさ”</li>
+<li>でも日本語圏から見ると、「country!!が1語で、きょうはいいひだが8語？」ってなる</li>
+<li>文化が違えば、<strong>「単語」という概念すらローカルルール</strong>ってことなんだよね</li>
+</ul>
+<hr />
+<p>というわけで、次回のワード数実験では</p>
+<blockquote>
+<p>「は？“ややこしすぎて1語にしか見えん”」</p>
+</blockquote>
+<p>ってなるような日本語構文を仕込んで、<strong>英語圏製ソフトにクイズ出してやろうぜ</strong>！<br />
+それこそが、言語の反撃であり、小さな復讐ってやつよ。</p>
+
+</div>
+</body></html>
