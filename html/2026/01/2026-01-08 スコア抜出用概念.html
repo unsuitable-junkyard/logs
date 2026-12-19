@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>スコア抜出用概念</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>スコア抜出用概念</h1>
+<div class='count'>文字数：1000</div>
+<div class='plain'>
+<h2>D-score 概念｜要旨抽出（持ち運び用）</h2>
+<h3>1. 基本思想</h3>
+<ul>
+<li>
+<p><strong>D-score（Deviation score）</strong>とは<br />
+👉 <em>「企業の各指標が、想定される基礎値（中央値）からどれだけ乖離しているか」を、<strong>倍率・指数（log₂）で表す指標</strong></em></p>
+</li>
+<li>
+<p>正確な未来予測ではなく、<br />
+👉 <strong>「どこにマネーが集まりやすい構造か」を見抜くための距離感メーター</strong></p>
+</li>
+</ul>
+<hr />
+<h3>2. 基礎値（中央値）の考え方</h3>
+<ul>
+<li>
+<p>基礎値は厳密である必要はない</p>
+<ul>
+<li>例：
+<ul>
+<li>売上成長率：<strong>3.5% or 4.5%</strong></li>
+<li>経常利益率：<strong>4.5%</strong></li>
+<li>総資産増加率：<strong>106%（+6%）</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>目的は「正解」ではなく<br />
+👉 <strong>平均との差分を測る“物差し”を置くこと</strong></p>
+</li>
+</ul>
+<hr />
+<h3>3. D-scoreの算出ロジック（中核）</h3>
+<ul>
+<li>
+<p><strong>倍率を2を底にした指数で評価</strong></p>
+<ul>
+<li>例（売上成長率）
+<ul>
+<li>基準 3%</li>
+<li>実績 24%</li>
+<li>24 / 3 = 8倍 → <strong>D = log₂(8) = 3</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>同様に以下を個別にD化する：</p>
+<ul>
+<li>売上成長率 D</li>
+<li>利益率 D</li>
+<li>総資産増加 D</li>
+</ul>
+</li>
+<li>
+<p><strong>線形ではなく指数（段階）で見るのがポイント</strong></p>
+</li>
+</ul>
+<hr />
+<h3>4. 三項Dモデル（実務の骨格）</h3>
+<ul>
+<li>
+<p>企業は以下3つのDで構成される：</p>
+<ol>
+<li><strong>成長D</strong>（売上）</li>
+<li><strong>効率D</strong>（利益率）</li>
+<li><strong>燃料D</strong>（資産増加・資本流入）</li>
+</ol>
+</li>
+<li>
+<p>合算 or 重み付き平均で<br />
+👉 <strong>総合D-score（企業の“異常度”）を把握</strong></p>
+</li>
+</ul>
+<hr />
+<h3>5. 資産増加Dの重要性</h3>
+<ul>
+<li>
+<p>利益や売上が赤字・停滞でも<br />
+👉 <strong>資産が減っていない／増えている＝資本が流入している</strong></p>
+</li>
+<li>
+<p>特に以下は重要シグナル：</p>
+<ul>
+<li>赤字なのに総資産が微増</li>
+<li>ときどき大きな入金がある</li>
+</ul>
+</li>
+<li>
+<p>これは<br />
+👉 <strong>「信者（株主・銀行・政府）がまだ金をくべている」状態</strong></p>
+</li>
+<li>
+<p>よって資産Dは<br />
+👉 <em>企業が「まだ死んでいないか」を測る生命線</em></p>
+</li>
+</ul>
+<hr />
+<h3>6. D-scoreとバリュエーションの関係</h3>
+<ul>
+<li>
+<p>PER・PBRは<strong>結果</strong>であって原因ではない</p>
+</li>
+<li>
+<p>高PER・高PBRはしばしば<br />
+👉 <strong>高D-score（構造的乖離）を市場が織り込んだ結果</strong></p>
+</li>
+<li>
+<p>逆に言えば：</p>
+<ul>
+<li><strong>Dが高い企業はPER70倍でも成立しうる</strong></li>
+<li><strong>Dが低い企業はPBR1倍でも魅力がない</strong></li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>7. 時間軸の考え方（Dの慣性）</h3>
+<ul>
+<li>
+<p>D-scoreは急には消えない</p>
+</li>
+<li>
+<p>現在 D=2.5 の企業は：</p>
+<ul>
+<li>5年後：D≈2.0</li>
+<li>10年後：D≈1.7と<strong>緩やかに平均へ回帰</strong></li>
+</ul>
+</li>
+<li>
+<p>ただし：</p>
+<ul>
+<li>大きな構造変化（技術・資本流入・国家支援）があれば<br />
+👉 Dは再上昇する</li>
+</ul>
+</li>
+<li>
+<p>よって<br />
+👉 <strong>Dは静的ではなく、更新され続ける動的指標</strong></p>
+</li>
+</ul>
+<hr />
+<h3>8. 投資判断フィルター（思想）</h3>
+<ul>
+<li>
+<p>個人的フィルター例：</p>
+<ul>
+<li><strong>D &lt; 1.5：見る必要なし</strong></li>
+<li><strong>D &lt; 2.0：微妙</strong></li>
+<li><strong>D ≥ 3.0：マネーが流れている戦場</strong></li>
+</ul>
+</li>
+<li>
+<p>これは好みであり戦略<br />
+👉 <em>「平均企業を避け、異常値だけを追う」ための思想装置</em></p>
+</li>
+</ul>
+<hr />
+<h3>9. D-scoreの役割まとめ</h3>
+<ul>
+<li>
+<p>D-scoreは：</p>
+<ul>
+<li>未来を当てるための予言ではない</li>
+<li><strong>市場の熱・信仰・構造変化を数値化するための道具</strong></li>
+</ul>
+</li>
+<li>
+<p>正しさよりも：<br />
+👉 <strong>「ズレの大きさ」と「その持続性」を見る</strong></p>
+</li>
+</ul>
+<hr />
+<h3>10. 一文で言うと</h3>
+<blockquote>
+<p><strong>D-scoreとは、<br />
+「企業が平均世界からどれだけ別の時空に生きているか」を測る指標である。</strong></p>
+</blockquote>
+
+</div>
+</body></html>
