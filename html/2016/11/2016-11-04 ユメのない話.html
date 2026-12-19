@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>ユメのない話</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>ユメのない話</h1>
+<div class='count'>文字数：2000</div>
+<div class='plain'>
+<p>庶民の夢、と言えば宝くじがわかりやすい。</p>
+<p><strong>１等前後賞合わせて〇億円！</strong></p>
+<p>景気の良い数字を聞くだけで当たった気になれる。控除が５５％あるから回収率は期待できないが、一撃がデカイのだからまあいいでしょう。</p>
+<p>当選番号は弓矢で選ぶから機械制御されてるんだぜ、とか。当選者がなぜかみずほ銀行以外からも執拗な勧誘受けるとか都市伝説には事欠かない。</p>
+<p>ジャンボ１等当選確率が1,000万に3つ（うち二つは前後賞）だから、ものすごく大ざっぱに言えば<strong>東京都民1300万人から4人選ばれるくらいの確率。</strong>で、完全に運なんだからこれは難しい。</p>
+<p>いやいや、でもロト６は違う。自分で番号を選べるんだから、確率は上げられるはずだ。</p>
+<p>思いついたアイディア</p>
+<p><strong>・選ばれない嫌われた番号があるはずだ。</strong><br />
+<strong>・好かれる番号は配当が下がるから避けよう。</strong><br />
+<strong>・一回に200円。組み合わせを増やすほど損をするはず。</strong></p>
+<p>ロト６、csvで検索すると、過去データが手に入った。それによると2000年10月から週に2回。現在まで1100回強実施されたと。お。十分データあるじゃないですか。</p>
+<p>出目傾向は一番少ないもので136回。多いもので181回と、ややばらつきあるものの10回に1回以上出ている模様。</p>
+<p>３等はキャリーオーバーがないので、この数字を使って各出目に配当実績と回数割をして平均の配当実績を見てみると。。。</p>
+<p>79～115とばらついてるじゃないですか。ということは、配当がデカイほうが嫌われている数字の可能性がある。</p>
+<p>よっしゃよっしゃ。<br />
+１、４０～４３辺りが選ばれにくい傾向のようだ。端よりも真ん中に目が行きやすいか。</p>
+<p><strong>参考にして外れた！と言われたら困るのでぼかしておくけど、適当に選ばれにくいらしい数字6つを選ぶ。</strong></p>
+<p><strong>さあ、この6つの数字で配当はどうなるのか！</strong></p>
+<p>ちょっぴりワクワクしながらエクセルのセルをコピーしていく。<br />
+10。20。当たんないもんだね。<br />
+お、1000円きた。</p>
+<p>100。200。</p>
+<p>500。1000。<br />
+行けども行けども、当たらないもんです。</p>
+<p>人気のない数字の組み合わせ。結果は次のようになりました。</p>
+<p>実施回数　1119回　(2000年10月～2016年11月）<br />
+購入金額　223,800円<br />
+当選金額　46,400円<br />
+回収率　　21%</p>
+<p>内訳<br />
+０HIT　453回　40.5％　当選せず<br />
+１HIT　463回　41.4％　当選せず<br />
+２HIT　169回　15.1％　当選せず<br />
+３HIT　 33回　2.95％　５等1,000円　33,000円<br />
+４HIT　１回　0.09％　４等13400円　13,400円</p>
+<p>以上。<br />
+宝くじの本家サイト<a href="http://www.takarakuji-official.jp/know/loto/loto6/feature.html">ロト6：くじの特徴 | 宝くじ公式サイト</a>によれば<br />
+<strong>5等</strong>　２．５５%　 　　（約１／３９）<br />
+<strong>4等</strong>　０．１６２％　　 （約１／６１０）<br />
+<strong>3等</strong>　０．００３５４％　(約１／２８２２４）</p>
+<p>ということは1119回の期待値では4等が1～2回でれば十分。</p>
+<p>大ざっぱな計算では、<strong>50年毎週買い続ければ、3000回ほどこなせる。</strong>金額は60万円。</p>
+<p>4等1万円が6回。5等千円が75回で合計13.5万ほどが期待回収金額か。</p>
+<p><strong>3等50万円は10回に1回ほどの可能性で当たるかも。</strong>　<br />
+<strong>当たればトントンだ。</strong></p>
+<p>２等は1,016,075に1つ。100万÷3000で<strong>338回に1回。</strong>これで1500万円。</p>
+<p>1等は6,096,454に１つ。600万÷3000だから<strong>2000回に1回。</strong>一億円。</p>
+<p>つまり、50年かかさず同じ番号を買い続ければ2000人に１人くらいの確率までもって行ける。６００万に一つよりはまだマシだ。</p>
+<p><strong>うん。当たるか当たらないかの確率に比べたら、人気の有る無しの配当差なんてゴミみたいな誤差だな。</strong></p>
+<p>アイディアはよかったと思うんだけど、確率はわかっていても実感できない。<br />
+無駄な計算で１時間を使い、楽しい休日の時間が過ごせました。</p>
+
+</div>
+</body></html>
