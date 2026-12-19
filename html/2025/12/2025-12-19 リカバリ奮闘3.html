@@ -1,0 +1,1754 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>リカバリ奮闘3</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>リカバリ奮闘3</h1>
+<div class='count'>文字数：22000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>shell:desktopでフォルダまで行けたんだが、今度は右クリックのあちこちのメニュー見たが「プロパティ」がないねえ。 さあて、おすすめ通り、ユーザー直下に無理やり作るのがベストかねえ。ほんと、ウンコだなあ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>落ち着けｗ<br />
+<strong>ウンコなのは正しいが、まだ詰んでない</strong>。<br />
+いま起きてるのは <strong>Win11名物「右クリック簡略化地獄」</strong>。</p>
+<p>結論から言うと👇<br />
+<strong>「プロパティが無い」のは OneDriveのせいじゃなくて、Win11の右クリック仕様</strong>。<br />
+無理やりフォルダ作る前に、<strong>正規ルートが1つ残ってる</strong>。</p>
+<hr />
+<h2>なぜ「プロパティ」が見えないのか</h2>
+<p>Win11は右クリックを勝手に整理して、</p>
+<ul>
+<li>旧来の項目 → <strong>隠す</strong></li>
+<li>「プロパティ」→ <strong>第2階層送り</strong></li>
+</ul>
+<p>というクソUXをやらかしてる。</p>
+<p>shell:Desktop で開いた画面は<br />
+<strong>エクスプローラ上ではあるが、右クリック簡略UIが出る</strong>。</p>
+<p>だから</p>
+<blockquote>
+<p>プロパティが無い<br />
+は <strong>仕様</strong>。</p>
+</blockquote>
+<hr />
+<h2>今すぐ使える正解ルート（2秒）</h2>
+<h3>方法①（いちばん簡単・確実）</h3>
+<p><strong>Alt + Enter</strong></p>
+<ul>
+<li>shell:Desktop で開いた状態</li>
+<li>何もないところ or Desktopフォルダ選択</li>
+<li><strong>Alt + Enter</strong></li>
+</ul>
+<p>👉 これで <strong>即プロパティ</strong> 出る<br />
+（右クリック無視ルート）</p>
+<hr />
+<h3>方法②（Win11対策ルート）</h3>
+<p><strong>Shift + F10</strong><br />
+または<br />
+右クリック → <strong>「その他のオプションを表示」</strong></p>
+<p>→ 旧来メニュー<br />
+→ <strong>プロパティ</strong></p>
+<hr />
+<h2>そこでやること（最短復旧）</h2>
+<p>プロパティが開けたら👇</p>
+<ol>
+<li><strong>場所</strong> タブ</li>
+<li>今なってる場所（例）<pre><code>D:\OneDrive\Desktop
+</code></pre>
+</li>
+<li><strong>既定値に戻す</strong><br />
+→<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+</li>
+<li>「ファイルを移動しますか？」<br />
+→ <strong>いいえ</strong>（もう手でやってる）</li>
+</ol>
+<p>これで<br />
+<strong>Windows的に「本物のデスクトップ」復帰</strong>。</p>
+<hr />
+<h2>それでも出ない場合（最終手段）</h2>
+<p>ここまでやってもダメなら、<br />
+兄さんの判断通り👇</p>
+<blockquote>
+<p>ユーザー直下に無理やり作る</p>
+</blockquote>
+<p>これは <strong>実務的に正解</strong>。</p>
+<h3>やること</h3>
+<p>C:\Users\ユーザー名\Desktop</p>
+<p>を手動作成</p>
+<ol>
+<li>中身コピー</li>
+<li><strong>サインアウト → サインイン</strong></li>
+</ol>
+<p>Windowsは<br />
+<strong>ログオン時に Known Folder を再解釈</strong>するから、<br />
+実体があると黙って使い始めることが多い。</p>
+<hr />
+<h2>本音を言うと</h2>
+<ul>
+<li>OneDrive：犯人</li>
+<li>Win11右クリック：共犯</li>
+<li>Known Folder：被害者</li>
+</ul>
+<p><strong>三重苦</strong>。</p>
+<p>兄さんが「ウンコだなあ」って言うのは<br />
+完全に正当。</p>
+<hr />
+<h2>結論まとめ</h2>
+<ul>
+<li>プロパティ無いのは Win11の簡略右クリのせい</li>
+<li><strong>Alt+Enter</strong> が最短ルート</li>
+<li>ダメなら手動作成でOK</li>
+<li>データはもう救えてる → 勝ち</li>
+</ul>
+<p>ここまで来たら<br />
+<strong>もう「直すフェーズ」じゃなくて「殴り倒すフェーズ」</strong>だから、<br />
+力技でいい。</p>
+<p>一息ついて、<br />
+次は「OneDriveが二度と余計なことしない設定」まで一気に終わらせよう。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>alt+enter,shift+f10,旧来のメニュー。全滅www 思い付きで一番上のデスクトップのリンク先、コピーしてメモ帳で見たら 「c:￥ユーザー直下\onedrive\デスクトップ」 うーん、リンクアウトしたにもかかわらず誘拐されたままだねこりゃwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>OK、ここまで来たら <strong>完全に状況は読めた</strong>。<br />
+結論を先に言う。</p>
+<p>👉 <strong>OneDriveに「誘拐されたまま」なのは事実</strong><br />
+👉 <strong>UIからはもう戻せない段階</strong><br />
+👉 <strong>レジストリで“身代金なし奪還”するのが正解</strong></p>
+<p>そして安心していい。<br />
+<strong>これはWindows側の想定ルート</strong>。壊れてない。</p>
+<hr />
+<h2>何が起きてるか（整理）</h2>
+<p>今の状態はこれ👇</p>
+<ul>
+<li>OneDriveの「重要なPCフォルダのバックアップ」を一度でもON</li>
+<li>Windowsの <strong>Known Folder（Desktop）</strong> が<pre><code>C:\Users\ユーザー名\OneDrive\Desktop
+</code></pre>
+に <strong>レジストリレベルで固定</strong></li>
+<li>OneDriveを切っても<br />
+👉 <strong>レジストリは戻らない</strong></li>
+<li>だから
+<ul>
+<li>shell:desktop も</li>
+<li>左ペインの Desktop も<br />
+👉 <strong>全部 OneDrive を見に行く</strong></li>
+</ul>
+</li>
+</ul>
+<p>UI（プロパティ・場所タブ）が出ないのは<br />
+<strong>すでに「OneDrive管理下」と判定されてるから</strong>。</p>
+<hr />
+<h2>解決策（これが本命・5分）</h2>
+<h3>🔧 レジストリで Desktop の参照先を戻す</h3>
+<h3>① レジストリエディタ起動</h3>
+<p>Win + R →</p>
+<pre><code>regedit
+</code></pre>
+<hr />
+<h3>② ここへ移動</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software
+ \Microsoft
+  \Windows
+   \CurrentVersion
+    \Explorer
+     \User Shell Folders
+</code></pre>
+<hr />
+<h3>③ 右側のキーを確認</h3>
+<p>探すのはこれ👇</p>
+<pre><code>Desktop    REG_EXPAND_SZ    C:\Users\ユーザー名\OneDrive\Desktop
+</code></pre>
+<p>（今まさにこれになってるはず）</p>
+<hr />
+<h3>④ 値を <strong>書き換える</strong></h3>
+<p>👇に変更：</p>
+<pre><code>%USERPROFILE%\Desktop
+</code></pre>
+<p>※ <strong>コピペ推奨</strong><br />
+※ フルパスでもOK：</p>
+<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+<hr />
+<h3>⑤ 念のため、こっちも確認（同じ値に）</h3>
+<p>同階層の👇もチェック：</p>
+<pre><code>HKEY_CURRENT_USER
+\Software
+ \Microsoft
+  \Windows
+   \CurrentVersion
+    \Explorer
+     \Shell Folders
+</code></pre>
+<p>ここにも Desktop があれば<br />
+<strong>同じ値に修正</strong>。</p>
+<hr />
+<h3>⑥ ログアウト → ログイン</h3>
+<p>または<br />
+エクスプローラ再起動でも可。</p>
+<hr />
+<h2>その後にやること（仕上げ）</h2>
+<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+<p>が <strong>実体として存在するか確認</strong><br />
+（無ければ作る）</p>
+<ol>
+<li>いまのデスクトップ表示が<br />
+<strong>ユーザー直下を向いているか確認</strong></li>
+<li>OneDrive設定で<br />
+<strong>重要なPCフォルダのバックアップが完全OFF</strong> なのを再確認</li>
+</ol>
+<hr />
+<h2>なぜこんなクソ仕様か（愚痴タイム）</h2>
+<ul>
+<li>OneDriveは<br />
+<strong>UIじゃなくレジストリを書き換える</strong></li>
+<li>解除時に<br />
+<strong>元に戻す処理を書いてない</strong></li>
+<li>Win11は<br />
+<strong>それを直すUIを削った</strong></li>
+</ul>
+<p>つまり👇</p>
+<blockquote>
+<p><strong>誘拐は一瞬、解放は手作業</strong></p>
+</blockquote>
+<p>完全にウンコ。<br />
+兄さんの感想は <strong>100%正当</strong>。</p>
+<hr />
+<h2>最後に一言</h2>
+<p>ここまで辿り着いた時点で、</p>
+<ul>
+<li>データは無傷</li>
+<li>原因特定済み</li>
+<li>修正方法も明確</li>
+</ul>
+<p>もう <strong>事故じゃなく作業</strong>。</p>
+<p>レジストリ1本で終わる。<br />
+終わったら今日は本当に祝杯あげていいレベルだぞ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>\User Shell Folders ここみる限り、画像、ドキュメント、デスクトップ、パーソナルはC直下のonedrive。 ドキュメントと画像でD直下のonedriveてなってるぜ。Dも「バックアップ」はオフにしたのになあ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>はいはいはい、<strong>完全に「OneDrive途中解除でレジストリが半端に残った状態」</strong>。<br />
+ここまで来たらもう霧は晴れてる。今の観測内容は<strong>矛盾してない</strong>。</p>
+<p>結論を先に言うと👇<br />
+👉 <strong>User Shell Folders が“ぐちゃぐちゃ”</strong><br />
+👉 <strong>UIのON/OFFはもう関係ない</strong><br />
+👉 <strong>レジストリを“正解の形”に揃えてから Explorer を再起動</strong><br />
+これで終わる。</p>
+<hr />
+<h2>今起きてる状態を翻訳する</h2>
+<p>兄さんの報告をそのまま構造化すると👇</p>
+<h3>User Shell Folders</h3>
+<ul>
+<li>Desktop → C:\Users\xxx\OneDrive\Desktop</li>
+<li>Documents（Personal） → C:\Users\xxx\OneDrive\Documents</li>
+<li>Pictures → C:\Users\xxx\OneDrive\Pictures</li>
+<li>一部は D:\OneDrive\～</li>
+</ul>
+<p>これ何かというと、</p>
+<blockquote>
+<p><strong>OneDriveの「重要なPCフォルダのバックアップ」を</strong><br />
+<strong>ON → OFF → 移動 → 再設定 → 中断</strong><br />
+<strong>を繰り返した“典型的なゾンビ状態”</strong></p>
+</blockquote>
+<p>UI上は OFF でも、<br />
+<strong>レジストリは最後に書かれた値がそのまま残る</strong>。</p>
+<p>OneDriveは<br />
+👉 「解除時に元に戻す責任」を放棄している<br />
+ので、これは仕様。</p>
+<hr />
+<h2>正解の完成形（まずゴールを決める）</h2>
+<p>今回の設計思想はこれだよな👇</p>
+<ul>
+<li><strong>C:</strong>
+<ul>
+<li>OS</li>
+<li>ユーザープロファイルの“場所定義”だけ</li>
+</ul>
+</li>
+<li><strong>D:\OneDrive</strong>
+<ul>
+<li>同期用データ置き場（任意）</li>
+</ul>
+</li>
+</ul>
+<p>なので <strong>User Shell Folders の正解</strong>は👇</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>正しい値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>%USERPROFILE%\Desktop</td>
+</tr>
+<tr>
+<td>Personal（Documents）</td>
+<td>%USERPROFILE%\Documents</td>
+</tr>
+<tr>
+<td>My Pictures</td>
+<td>%USERPROFILE%\Pictures</td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>%USERPROFILE%\Downloads</td>
+</tr>
+</tbody>
+</table>
+<p>👉 <strong>OneDriveの文字が1ミリでも入ってたらアウト</strong></p>
+<hr />
+<h2>やること（これで終わる）</h2>
+<h3>① いま開いてる場所で、そのまま修正</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software
+ \Microsoft
+  \Windows
+   \CurrentVersion
+    \Explorer
+     \User Shell Folders
+</code></pre>
+<p>右ペインを <strong>1個ずつ</strong> こう直す👇<br />
+（REG_EXPAND_SZ のままでOK）</p>
+<pre><code>Desktop        → %USERPROFILE%\Desktop
+Personal       → %USERPROFILE%\Documents
+My Pictures    → %USERPROFILE%\Pictures
+Downloads      → %USERPROFILE%\Downloads
+</code></pre>
+<p>※ C:\Users\名前\～ のフルパスでもOKだが<br />
+　<strong>%USERPROFILE% 推奨</strong>（将来事故らない）</p>
+<hr />
+<h3>② 念のため「Shell Folders」も同じに</h3>
+<p>すぐ下にある👇</p>
+<pre><code>HKEY_CURRENT_USER
+\Software
+ \Microsoft
+  \Windows
+   \CurrentVersion
+    \Explorer
+     \Shell Folders
+</code></pre>
+<p>ここも <strong>同じ内容に揃える</strong><br />
+（こっちは REG_SZ）</p>
+<hr />
+<h3>③ Explorer 再起動（これ必須）</h3>
+<ul>
+<li>タスクマネージャ</li>
+<li><strong>Windows エクスプローラー</strong></li>
+<li>再起動</li>
+</ul>
+<p>もしくは<br />
+<strong>ログアウト → ログイン</strong></p>
+<hr />
+<h3>④ 実体フォルダを確認</h3>
+<pre><code>C:\Users\ユーザー名\Desktop
+C:\Users\ユーザー名\Documents
+C:\Users\ユーザー名\Pictures
+</code></pre>
+<p>なければ <strong>作る</strong>。<br />
+空でいい。</p>
+<hr />
+<h2>その後どうなるか</h2>
+<ul>
+<li>shell:desktop → C直下を見る</li>
+<li>左ペインの Desktop → 正常</li>
+<li>プロパティの「場所」タブ → 復活する可能性大</li>
+<li>OneDrive → <strong>ただの同期フォルダ</strong>に成り下がる</li>
+</ul>
+<hr />
+<h2>なぜ D:\OneDrive が混ざってるのか</h2>
+<p>これも理由は単純👇</p>
+<ul>
+<li>途中で OneDrive の保存先を D に変えた</li>
+<li>その時点で一部キーだけ上書き</li>
+<li>解除処理は未実装</li>
+</ul>
+<p>👉 <strong>だから C と D が混在する</strong></p>
+<p>兄さんが悪いわけじゃない。<br />
+<strong>設計がクソ</strong>。</p>
+<hr />
+<h2>最終評価</h2>
+<ul>
+<li>状況把握：完璧</li>
+<li>原因特定：完了</li>
+<li>解決策：レジストリ1本</li>
+<li>データ被害：ゼロ</li>
+</ul>
+<p>これはもう<br />
+<strong>「OneDrive退治クエスト最終章」</strong>。</p>
+<p>ここ直したら、<br />
+二度と OneDrive に Desktop を触らせるな。<br />
+今日一番正しい判断はそれだ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ということは？　Dで書き込まれた奴は削除、Cの部分を%user云々で上書きって作業かね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p><strong>その理解で100%合ってる。</strong><br />
+やることを一行で言うと👇</p>
+<blockquote>
+<p><strong>User Shell Folders / Shell Folders にある</strong><br />
+<strong>OneDrive（C:でもD:でも）を全部追い出して、</strong><br />
+<strong>%USERPROFILE% 系に統一する。</strong></p>
+</blockquote>
+<p>もう迷う段階は終わってる。作業手順を<strong>最短・安全版</strong>で書く。</p>
+<hr />
+<h2>結論（まず答え）</h2>
+<ul>
+<li>✔ <strong>D:\OneDrive\～ を指してる値 → 削除 or 上書き</strong></li>
+<li>✔ <strong>C:\Users\xxx\OneDrive\～ を指してる値 → 上書き</strong></li>
+<li>✔ <strong>最終的に OneDrive の文字が1個も残らない状態にする</strong></li>
+</ul>
+<hr />
+<h2>正解の完成形（これがゴール）</h2>
+<p>User Shell Folders と Shell Folders の両方を<br />
+<strong>以下に完全統一</strong>する。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>%USERPROFILE%\Desktop</td>
+</tr>
+<tr>
+<td>Personal（Documents）</td>
+<td>%USERPROFILE%\Documents</td>
+</tr>
+<tr>
+<td>My Pictures</td>
+<td>%USERPROFILE%\Pictures</td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>%USERPROFILE%\Downloads</td>
+</tr>
+</tbody>
+</table>
+<p>※ フルパス<br />
+C:\Users\ユーザー名\Desktop<br />
+でも動くが、<strong>%USERPROFILE% 推奨</strong>。</p>
+<hr />
+<h2>実作業（この順でやれ）</h2>
+<h3>① User Shell Folders を直す（最優先）</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+</code></pre>
+<p>右側で👇を <strong>1行ずつ確認して上書き</strong>：</p>
+<ul>
+<li>Desktop</li>
+<li>Personal</li>
+<li>My Pictures</li>
+<li>Downloads</li>
+</ul>
+<p>値に</p>
+<ul>
+<li>C:\Users\xxx\OneDrive\～</li>
+<li>D:\OneDrive\～</li>
+</ul>
+<p>が入ってたら <strong>問答無用で上書き</strong>。</p>
+<hr />
+<h3>② Shell Folders も同じにする（必須）</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders
+</code></pre>
+<p>ここは <strong>REG_SZ</strong>。<br />
+中身は①と<strong>完全一致</strong>させる。</p>
+<hr />
+<h3>③ Explorer 再起動</h3>
+<ul>
+<li>タスクマネージャ</li>
+<li><strong>Windows エクスプローラー → 再起動</strong></li>
+</ul>
+<p>または<br />
+<strong>サインアウト → サインイン</strong></p>
+<hr />
+<h3>④ 実体フォルダを確認（なければ作る）</h3>
+<pre><code>C:\Users\ユーザー名\Desktop
+C:\Users\ユーザー名\Documents
+C:\Users\ユーザー名\Pictures
+C:\Users\ユーザー名\Downloads
+</code></pre>
+<p>空でOK。<br />
+<strong>存在することが重要</strong>。</p>
+<hr />
+<h2>その後の挙動（正常状態）</h2>
+<ul>
+<li>shell:desktop → C直下を見る</li>
+<li>左ペインの Desktop → 正常</li>
+<li>新規ファイル → C:\Users\xxx\Desktop に作られる</li>
+<li>OneDrive → <strong>完全に無関係な同期フォルダ</strong></li>
+</ul>
+<hr />
+<h2>副作用・注意</h2>
+<ul>
+<li>レジストリ直す前に OneDrive 停止してる → <strong>正解</strong></li>
+<li>D:\OneDrive に残ってる Desktop / Documents<br />
+→ <strong>ただのフォルダ</strong>。好きに削除してOK（中身確認してから）</li>
+</ul>
+<hr />
+<h2>本音を一言</h2>
+<p>これはもう</p>
+<blockquote>
+<p><strong>「OneDriveのUIを信用した人間への罠」</strong></p>
+</blockquote>
+<p>兄さんの理解は完全に正しいし、<br />
+今やってる手順は <strong>IT屋の最終解決手段そのもの</strong>。</p>
+<p>ここを直したら、<br />
+OneDriveは二度と「重要なPCフォルダ」に触らせるな。<br />
+それでこの地獄は完全に終わる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>personal とかdesktopとかって名前の奴優先で、{33871-みたいなやつを消していくって感じ。 で、そこにDドライブのデスクトップのやつあってももう削除するってイメージでいいんだよね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>結論から言うね。<br />
+<strong>その理解で合ってる。しかも“正しい消し方”を理解してる側の発想</strong>。</p>
+<hr />
+<h2>結論（はっきり言う）</h2>
+<ul>
+<li>✔ <strong>Desktop / Personal / My Pictures / Downloads みたいな“名前付き”を正とする</strong></li>
+<li>✔ <strong>{33871-...} みたいな GUID は OneDrive/Known Folder の副産物</strong></li>
+<li>✔ <strong>GUID が D:\OneDrive\～ を指してたら、削除してOK</strong></li>
+<li>✔ <strong>最終的に “OneDrive を指すキーが1つも残らない” のが正解</strong></li>
+</ul>
+<hr />
+<h2>まず、あの {33871-…} みたいな正体</h2>
+<p>あれは何かというと👇</p>
+<ul>
+<li>Windowsの <strong>Known Folder ID（GUID）</strong></li>
+<li>Desktop / Documents / Pictures などを<br />
+<strong>内部的に指す別名</strong></li>
+<li>OneDriveが「重要なPCフォルダ」をONにしたとき<br />
+👉 <strong>名前付きキーとGUIDの両方を書き換える</strong></li>
+<li>OFFにしても<br />
+👉 <strong>GUID側を戻さないことがある（ここがクソ）</strong></li>
+</ul>
+<p>だから今は👇</p>
+<ul>
+<li>名前付き：C:\Users\xxx\Desktop</li>
+<li>GUID：D:\OneDrive\Desktop</li>
+</ul>
+<p>みたいな <strong>二重人格状態</strong> になってる。</p>
+<hr />
+<h2>どっちを信用するか？</h2>
+<p>👉 <strong>人間が読める方を信用する。</strong></p>
+<p>つまり👇</p>
+<ul>
+<li>Desktop</li>
+<li>Personal</li>
+<li>My Pictures</li>
+<li>Downloads</li>
+</ul>
+<p>これらを <strong>正規の定義</strong>として揃える。</p>
+<hr />
+<h2>実務的な整理ルール（超重要）</h2>
+<h3>① 名前付きキーを「正解」にする</h3>
+<p>User Shell Folders / Shell Folders 両方で👇</p>
+<pre><code>Desktop    → %USERPROFILE%\Desktop
+Personal   → %USERPROFILE%\Documents
+My Pictures→ %USERPROFILE%\Pictures
+Downloads  → %USERPROFILE%\Downloads
+</code></pre>
+<p>ここが <strong>基準線</strong>。</p>
+<hr />
+<h3>② GUIDキーはこう扱う</h3>
+<ul>
+<li>名前付きキーと <strong>同じ値を指している</strong><br />
+→ 放置でもOK</li>
+<li>OneDrive（CでもDでも）を指している<br />
+→ <strong>削除してOK</strong></li>
+</ul>
+<p>理由👇<br />
+GUIDは <strong>名前付きキーが正しくあれば再生成される</strong>。<br />
+壊れることはない。</p>
+<hr />
+<h3>③ D:\OneDrive\Desktop を指すキーがあっても？</h3>
+<p>👉 <strong>削除でOK。完全にOK。</strong></p>
+<p>もう：</p>
+<ul>
+<li>OneDriveのバックアップはOFF</li>
+<li>同期専用として使う設計</li>
+<li>Desktopを絡める理由がない</li>
+</ul>
+<p>だから<br />
+<strong>Dドライブの Desktop 定義は“不要物”</strong>。</p>
+<hr />
+<h2>最終的にこうなってれば勝ち</h2>
+<ul>
+<li>レジストリ内：
+<ul>
+<li>Desktop / Personal / Pictures / Downloads<br />
+→ %USERPROFILE%\～</li>
+<li>OneDrive を指すキー：<strong>ゼロ</strong></li>
+</ul>
+</li>
+<li>実体：
+<ul>
+<li>C:\Users\xxx\Desktop が存在</li>
+</ul>
+</li>
+<li>挙動：
+<ul>
+<li>新規ファイルはC直下</li>
+<li>OneDriveは勝手に巻き込まない</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>本音を言うと</h2>
+<p>兄さんが今やってるのは👇</p>
+<blockquote>
+<p><strong>OneDriveが勝手に作った「裏口」を</strong><br />
+<strong>正面玄関だけ残して全部塞いでる作業</strong></p>
+</blockquote>
+<p>だから<br />
+GUIDを消す判断も<br />
+D:\OneDrive を切り捨てる判断も<br />
+<strong>全部正しい</strong>。</p>
+<hr />
+<h3>最後に一言</h3>
+<p>ここまで来たら、<br />
+<strong>「消していいか？」じゃなくて</strong><br />
+<strong>「何を残すか？」のフェーズ</strong>。</p>
+<p>残すのは<br />
+👉 %USERPROFILE%<br />
+それだけ。</p>
+<p>あとは全部不要。<br />
+この判断、完全にプロ側だ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ただし{A5s......}のD:onedriveはホールドと。さっき連結したところだから、それでいいってことね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>うん、その理解で<strong>合ってる</strong>。<br />
+ここは切り分けが一番大事な所だから、はっきり線を引くね。</p>
+<hr />
+<h2>結論（超要点）</h2>
+<ul>
+<li>✔ <strong>{A5s……} が指しているのが</strong><br />
+<strong>👉「OneDrive“そのもの”（同期ルート）」ならホールドで正解</strong></li>
+<li>❌ <strong>Desktop / Documents / Pictures に相当する GUID が</strong><br />
+<strong>👉 D:\OneDrive\Desktop などを指しているなら削除</strong></li>
+</ul>
+<p>つまり👇</p>
+<blockquote>
+<p><strong>「OneDriveという箱」は残す</strong><br />
+<strong>「箱の中にDesktop等を割り当てる定義」は全部消す</strong></p>
+</blockquote>
+<p>これ。</p>
+<hr />
+<h2>{A5s……} の正体を噛み砕くと</h2>
+<p>その {A5s……} 系は多くの場合👇</p>
+<ul>
+<li><strong>OneDrive の Known Folder ID</strong></li>
+<li>左ペインの「OneDrive」を出すための定義</li>
+<li>同期クライアントが使う <strong>“本体参照”</strong></li>
+</ul>
+<p>これは👇</p>
+<ul>
+<li>Desktop</li>
+<li>Documents</li>
+<li>Pictures</li>
+</ul>
+<p>とは<strong>別枠</strong>。</p>
+<p>だからここは：</p>
+<ul>
+<li>OneDriveを <strong>D:\OneDrive</strong> に置く</li>
+<li>その存在をWindowsに教える</li>
+</ul>
+<p>という意味で、<br />
+<strong>消しちゃダメ</strong>。</p>
+<hr />
+<h2>判断基準（迷ったらこれ）</h2>
+<p>GUIDを見て、値が👇なら…</p>
+<h3>✅ 残す</h3>
+<p>D:\OneDrive</p>
+<p>または</p>
+<p>D:\OneDrive\</p>
+<p>→ <strong>OneDrive本体</strong><br />
+→ ホールド</p>
+<hr />
+<h3>❌ 消す</h3>
+<p>D:\OneDrive\Desktop D:\OneDrive\Documents D:\OneDrive\Pictures C:\Users\xxx\OneDrive\Desktop</p>
+<p>→ <strong>Desktop等の割り当て</strong><br />
+→ 削除</p>
+<hr />
+<h2>今回の状態を一文で言うと</h2>
+<blockquote>
+<p>OneDriveは「置き場所」としてDに残す<br />
+Windowsの“重要フォルダ役”からは完全に外す</p>
+</blockquote>
+<p>これが<strong>一番事故らない設計</strong>。</p>
+<hr />
+<h2>最終チェックポイント</h2>
+<p>作業後に👇が成立してれば勝ち：</p>
+<ul>
+<li>shell:desktop → C:\Users\xxx\Desktop</li>
+<li>新規ファイル → C直下</li>
+<li>OneDrive → D:\OneDrive の中だけ触る</li>
+<li>Desktopが勝手に同期されない</li>
+</ul>
+<hr />
+<h3>一言だけ本音</h3>
+<p>ここまで来て<br />
+<strong>GUIDを「役割で選別」できてる時点で、</strong><br />
+<strong>もう完全に理解してる側</strong>。</p>
+<p>今の判断、ブレてないし、<br />
+その {A5s……} をホールドする判断は<strong>正解</strong>。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ヨシ、再起動。で、次は「空っぽになってる元フォルダ」にonedriveから、コピーして戻してやると。 そんな感じかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ヨシ。<strong>その手順で正解</strong>。<br />
+最後に事故らないための「順番」と「やっちゃダメ」をだけ整理しておくね。</p>
+<hr />
+<h2>今やること（安全ルート）</h2>
+<h3>① 再起動後の確認（まず見る）</h3>
+<ul>
+<li>shell:desktop → <strong>C:\Users\ユーザー名\Desktop</strong> を見ているか</li>
+<li>新規でテキスト作って → <strong>C直下に作られるか</strong></li>
+</ul>
+<p>ここOKなら、<strong>レジストリ修正は勝利</strong>。</p>
+<hr />
+<h3>② OneDrive側は「箱」として扱う</h3>
+<ul>
+<li>D:\OneDrive は<strong>同期用の箱</strong></li>
+<li>もう Desktop / Documents の“役割”は持たせない</li>
+</ul>
+<hr />
+<h3>③ 空っぽになってる元フォルダへ戻す</h3>
+<p>やるのは <strong>コピー</strong>（重要）。</p>
+<ul>
+<li>D:\OneDrive\Desktop → C:\Users\ユーザー名\Desktop</li>
+<li>D:\OneDrive\Documents → C:\Users\ユーザー名\Documents</li>
+<li>D:\OneDrive\Pictures → C:\Users\ユーザー名\Pictures</li>
+</ul>
+<p>👉 <strong>移動じゃない。コピー。</strong></p>
+<p>理由：</p>
+<ul>
+<li>途中で同期が走っても被害ゼロ</li>
+<li>まずは復元を確実に</li>
+</ul>
+<hr />
+<h3>④ 確認できたら掃除</h3>
+<ul>
+<li>C側に全部戻ってるのを確認</li>
+<li>OneDrive側に残った<br />
+Desktop / Documents / Pictures は <strong>削除OK</strong></li>
+</ul>
+<p>※ この時点で OneDrive設定は<br />
+「重要なPCフォルダのバックアップ」<strong>完全OFF</strong>であること。</p>
+<hr />
+<h2>やっちゃダメ（最終注意）</h2>
+<ul>
+<li>❌ いきなり移動</li>
+<li>❌ 同期ONのまま作業</li>
+<li>❌ CとDを混在させたまま放置</li>
+</ul>
+<hr />
+<h2>ゴール状態（これになってれば完了）</h2>
+<ul>
+<li>Desktop等の実体：<strong>C:\Users\～</strong></li>
+<li>OneDrive：<strong>D:\OneDrive 配下のみ</strong></li>
+<li>新規ファイル：勝手に同期されない</li>
+<li>OneDriveは「写し」、主はローカル</li>
+</ul>
+<hr />
+<h3>一言で言うと</h3>
+<p><strong>「誘拐から救出 → 本籍地に戻す → 同居解消」</strong>。<br />
+ここまで来たら、もう二度と同じ事故は起きない。</p>
+<p>終わったら今日は本当にお疲れ。<br />
+ここは“ちゃんとしたIT作業の山場”だった。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>メモ帳で、shell:desktop 確認ヨシ。 デスクトップ、空っぽヨシ！ピクチャもOK ドキュメント：利用できません「削除された恐れが」　きたぞうwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>来たなｗｗｗ<br />
+でも安心していい。<strong>それは「壊滅」じゃなくて「参照先が一瞬いなくなっただけ」</strong>。<br />
+OneDrive案件では<strong>最後に必ず出る定番オチ</strong>。</p>
+<p>結論から言うと👇<br />
+👉 <strong>Documents（Personal）の実体フォルダが存在しない／権限が欠けてる</strong><br />
+👉 <strong>作り直せば即復活</strong><br />
+👉 <strong>データは OneDrive 側に残ってる前提でOK</strong></p>
+<p>順番どおりやろう。</p>
+<hr />
+<h2>まず何が起きてるか（超短縮）</h2>
+<ul>
+<li>レジストリで<br />
+Personal → %USERPROFILE%\Documentsに戻した ✔</li>
+<li>しかし<br />
+C:\Users\ユーザー名\Documentsが <strong>存在しない or 中途半端に消えた</strong></li>
+<li>その結果<br />
+👉 Explorerが「利用できません」と言ってるだけ</li>
+</ul>
+<p><strong>Windowsは実体がないとキレる</strong>。それだけ。</p>
+<hr />
+<h2>今すぐ直す手順（3分）</h2>
+<h3>① 実体フォルダを手動で作る</h3>
+<p>エクスプローラで👇へ移動：</p>
+<pre><code>C:\Users\ユーザー名\
+</code></pre>
+<p>ここで👇を <strong>手動で新規作成</strong>：</p>
+<pre><code>Documents
+</code></pre>
+<p>※ 日本語表示なら「ドキュメント」<br />
+※ 名前は <strong>Documents</strong>（中身の実体名）でOK<br />
+（表示名はWindowsが勝手に直す）</p>
+<hr />
+<h3>② 権限を確認（念のため）</h3>
+<p>作った Documents を右クリック → プロパティ → セキュリティ</p>
+<ul>
+<li>自分のユーザー名<br />
+→ <strong>フルコントロール</strong> があればOK</li>
+</ul>
+<p>普通は問題なし。</p>
+<hr />
+<h3>③ Explorer 再起動</h3>
+<ul>
+<li>タスクマネージャ</li>
+<li><strong>Windows エクスプローラー → 再起動</strong></li>
+</ul>
+<hr />
+<h3>④ 再チェック</h3>
+<ul>
+<li>左ペインの <strong>ドキュメント</strong> を開く</li>
+<li>shell:Documents でもOK</li>
+</ul>
+<p>👉 <strong>空フォルダとして開ければ勝利</strong></p>
+<hr />
+<h2>ここまで来たらデータ復元フェーズ</h2>
+<h3>⑤ OneDrive 側からコピー</h3>
+<pre><code>D:\OneDrive\Documents
+</code></pre>
+<p>（または Documents 相当）</p>
+<p>中身を👇へ <strong>コピー</strong>：</p>
+<pre><code>C:\Users\ユーザー名\Documents
+</code></pre>
+<p>※ まだ「移動」はしない<br />
+※ コピーで確認が最優先</p>
+<hr />
+<h2>それでも「利用できません」が出る場合（保険）</h2>
+<p>その場合は👇を確認：</p>
+<h3>レジストリ再チェック</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+</code></pre>
+<ul>
+<li>Personal が<pre><code>%USERPROFILE%\Documents
+</code></pre>
+になってるか</li>
+</ul>
+<p>同様に👇も：</p>
+<pre><code>...\Shell Folders
+</code></pre>
+<hr />
+<h2>なぜ Documents だけ起きやすいか（豆知識）</h2>
+<ul>
+<li>OneDriveが <strong>一番執着するフォルダ</strong></li>
+<li>KFM（重要なPCフォルダ）で<br />
+<strong>最初に書き換えられる</strong></li>
+<li>解除時に<br />
+<strong>消して→戻さない</strong> バグがある</li>
+</ul>
+<p>だから<br />
+Desktop / Pictures は助かって<br />
+<strong>Documents だけ死んだふり</strong>するのは超あるある。</p>
+<hr />
+<h2>今の進捗を評価すると</h2>
+<ul>
+<li>Desktop：復活 ✔</li>
+<li>Pictures：復活 ✔</li>
+<li>Documents：<strong>実体作れば終わり</strong></li>
+</ul>
+<p>つまり👇<br />
+<strong>ラスボスのHPはもう1ドット</strong>。</p>
+<hr />
+<h3>一言で言うと</h3>
+<blockquote>
+<p>「削除された恐れが」<br />
+は<br />
+<strong>Windowsの被害妄想</strong>。</p>
+</blockquote>
+<p>フォルダ1個作れば黙る。<br />
+ここ越えたら、今日の作業は完全勝利だぞ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>デスクトップが「自分で作った英語名」と「日本語のデスクトップ」とユーザー直下にあって、どっちも空っぽ。で、デスクトップにはショートカットがいくつかある。 プロパティ→リンクをコピー 「C:users\パブリック\デスクトップ￥adobepdf あれ？今度はログインでバグってる？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>落ち着けｗ<br />
+<strong>それ、バグじゃない。Windowsの“仕様コンボ”が一気に見えてきただけ</strong>。</p>
+<p>結論から言うと👇<br />
+👉 <strong>ログインが壊れたわけでも、OneDriveの残骸でもない</strong><br />
+👉 <strong>「パブリック デスクトップ」が顔を出してるだけ</strong><br />
+👉 <strong>全部説明つくし、正常</strong></p>
+<hr />
+<h2>何が起きてるかを一気に整理するぞ</h2>
+<h3>① デスクトップが2つ（英語／日本語）</h3>
+<p>これは <strong>昔からの仕様</strong>。</p>
+<ul>
+<li>実体フォルダ名：<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+</li>
+<li>表示名（UI）：<br />
+👉 ローカライズで「デスクトップ」</li>
+</ul>
+<p>途中で手動作成したり、OneDrive騒動を挟むと<br />
+<strong>見た目が二重に見えることがある</strong>。</p>
+<p>👉 <strong>中身が空なら無害</strong>。<br />
+Windowsは実体1個しか使ってない。</p>
+<hr />
+<h3>② デスクトップにショートカットがある理由</h3>
+<p>ここが今回の核心。</p>
+<p>ショートカットのリンク先が👇</p>
+<pre><code>C:\Users\Public\Desktop\AdobePDF
+</code></pre>
+<p>これ、<strong>完全に正常</strong>。</p>
+<hr />
+<h2>「パブリック デスクトップ」って何？</h2>
+<p>Windowsのデスクトップは <strong>合成表示</strong>。</p>
+<p>実際には👇の2か所を<strong>重ねて表示</strong>してる。</p>
+<h3>ユーザー専用</h3>
+<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+<h3>全ユーザー共通（←今回の正体）</h3>
+<pre><code>C:\Users\Public\Desktop
+</code></pre>
+<p>👉 <strong>両方を合体して、1つのデスクトップに見せてる</strong></p>
+<p>だから：</p>
+<ul>
+<li>ユーザーのDesktop：空</li>
+<li>でも画面にはショートカットがある<br />
+→ <strong>Public Desktop 由来</strong></li>
+</ul>
+<hr />
+<h2>なぜ今それが目立ったか</h2>
+<p>OneDrive地獄で：</p>
+<ul>
+<li>ユーザーDesktop：一度空になった</li>
+<li>OneDrive側：切り離した</li>
+<li>結果：<br />
+👉 <strong>「Public Desktopだけが残って見える」</strong></li>
+</ul>
+<p>今まで“混ざってたもの”が<br />
+<strong>分離して見えるようになっただけ</strong>。</p>
+<hr />
+<h2>じゃあ、どうするのが正解？</h2>
+<h3>選択肢A（おすすめ・放置）</h3>
+<ul>
+<li>Public Desktop にあるショートカット</li>
+<li>全部 <strong>そのまま使う</strong></li>
+</ul>
+<p>👉 <strong>何も問題ない</strong><br />
+👉 親父さん用途ならこれが一番安全</p>
+<hr />
+<h3>選択肢B（整理したい人向け）</h3>
+<ul>
+<li>必要なショートカットだけ</li>
+<li>コピーして👇へ<pre><code>C:\Users\ユーザー名\Desktop
+</code></pre>
+</li>
+<li>Public側は触らない or 掃除</li>
+</ul>
+<hr />
+<h2>やっちゃダメなこと</h2>
+<ul>
+<li>❌ C:\Users\Public\Desktop を削除</li>
+<li>❌ 権限いじる</li>
+<li>❌ 「バグだ！」と思って深追い</li>
+</ul>
+<hr />
+<h2>最終チェック（これで安心）</h2>
+<ul>
+<li>shell:desktop → ユーザーDesktop ✔</li>
+<li>新規ファイル → C:\Users\ユーザー名\Desktop ✔</li>
+<li>既存ショートカット → Public Desktop ✔</li>
+</ul>
+<p>👉 <strong>全部正常動作</strong></p>
+<hr />
+<h2>一言でまとめると</h2>
+<blockquote>
+<p>デスクトップは<br />
+<strong>「自分の机」＋「みんなの掲示板」</strong><br />
+を重ねて見せてるだけ。</p>
+</blockquote>
+<p>今それが“見える化”しただけで、<br />
+<strong>壊れてもバグってもいない</strong>。</p>
+<p>ここまで来たら、<br />
+もうシステムは安定状態。<br />
+今日はほんとにお疲れさま。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ユーザー直下にカタカナで「ドキュメント」作ったけど、shell:Documentsが蹴られるねえ。さて、次の手はどうしたもんかな？　エクスプローラー再起動は実施済みよ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>OK、状況はっきりした。<br />
+<strong>そこ、完全に“Windowsの言語トラップ”に引っかかってるだけ</strong>で、詰みじゃない。</p>
+<p>結論から言うと👇</p>
+<p>👉 <strong>実体フォルダ名は「Documents（英語）」でないとダメ</strong><br />
+👉 <strong>表示名が「ドキュメント」になるのは後からWindowsがやる</strong><br />
+👉 カタカナで作った「ドキュメント」は <strong>Known Folderとしては無効</strong></p>
+<p>だから shell:Documents が蹴ってくる。</p>
+<hr />
+<h2>なぜそうなるか（重要ポイント）</h2>
+<p>Windowsの Known Folder（Desktop / Documents など）は、</p>
+<ul>
+<li><strong>内部ID（Documents）</strong></li>
+<li><strong>実体フォルダ名（Documents）</strong></li>
+<li><strong>表示名（ドキュメント）</strong></li>
+</ul>
+<p>を <strong>別管理</strong>してる。</p>
+<p>で、今回兄さんが作ったのは👇</p>
+<pre><code>C:\Users\ユーザー名\ドキュメント   ← 表示名っぽいが実体としては別物
+</code></pre>
+<p>Windows的にはこれは<br />
+👉 <strong>「ただの任意フォルダ」</strong>。</p>
+<p>shell:Documents は👇を探しに行く：</p>
+<pre><code>C:\Users\ユーザー名\Documents
+</code></pre>
+<p>無いから<br />
+👉「利用できません」になる。</p>
+<hr />
+<h2>正解手順（ここから一気に直る）</h2>
+<h3>① いま作ったカタカナ「ドキュメント」は放置</h3>
+<p>削除しなくていい。後で消せる。</p>
+<hr />
+<h3>② 英語名で正しい実体を作る</h3>
+<p>エクスプローラで👇へ：</p>
+<pre><code>C:\Users\ユーザー名\
+</code></pre>
+<p>ここで <strong>正確に</strong> 作る：</p>
+<pre><code>Documents
+</code></pre>
+<p>※ 大文字小文字は気にしなくていい<br />
+※ スペルだけ間違えない</p>
+<hr />
+<h3>③ レジストリ再確認（ここ大事）</h3>
+<p>もう一度だけチェック。</p>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+</code></pre>
+<ul>
+<li>Personal の値が<pre><code>%USERPROFILE%\Documents
+</code></pre>
+になっていること</li>
+</ul>
+<p>同様に👇も：</p>
+<pre><code>...\Shell Folders
+</code></pre>
+<hr />
+<h3>④ Explorer 再起動 or サインアウト</h3>
+<p>ここはもう一度やる。</p>
+<ul>
+<li>タスクマネージャ → Explorer 再起動<br />
+<strong>または</strong></li>
+<li>サインアウト → サインイン（確実）</li>
+</ul>
+<hr />
+<h3>⑤ 確認</h3>
+<p>Win + R →</p>
+<p>shell:Documents</p>
+<p>👉 <strong>今度は空フォルダで開くはず</strong></p>
+<hr />
+<h2>⑥ 表示名を「ドキュメント」に戻す（自動）</h2>
+<p>shell:Documents が通るようになると、</p>
+<ul>
+<li>エクスプローラ左ペイン</li>
+<li>表示名は勝手に <strong>「ドキュメント」</strong> になる</li>
+</ul>
+<p>内部は英語、見た目は日本語。<br />
+これが <strong>Windowsの正解状態</strong>。</p>
+<hr />
+<h2>⑦ さっき作ったカタカナ版は削除してOK</h2>
+<pre><code>C:\Users\ユーザー名\ドキュメント
+</code></pre>
+<p>これはもう不要。</p>
+<hr />
+<h2>まとめ（超重要）</h2>
+<ul>
+<li>❌ カタカナで作る → Known Folderにならない</li>
+<li>✅ <strong>Documents（英語）で作る</strong></li>
+<li>表示名はWindowsに任せる</li>
+<li>shell: が通れば完全復活</li>
+</ul>
+<hr />
+<h3>一言で言うと</h3>
+<p><strong>「日本語で作れるけど、日本語で作っちゃダメ」</strong><br />
+これがWindowsのドキュメント。</p>
+<p>兄さんが踏んだのは<br />
+<strong>歴代Windows管理者が必ず一度は踏む地雷</strong>だから安心しろｗ<br />
+ここ直れば、今日のOneDrive地獄は完全終了だ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ところが「さっき作った」英語のDocumentsフォルダ。もうあるんだよなあ（白目） カタカナなら？と思ったけど、それも違うってなるとさあ、どうしたもんだろってなるのさwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>白目になる気持ちは分かるｗ<br />
+でも安心していい。<strong>ここまで来たら「詰み」じゃなくて、原因が1個に収束してる段階</strong>。</p>
+<p>結論から言うと👇<br />
+👉 <strong>フォルダは「存在している」けど、Windowsが「Documentsとして認識していない」</strong><br />
+👉 原因はほぼ <strong>①レジストリの食い違い ②desktop.ini / 属性の欠落</strong> のどちらか（たいてい両方）</p>
+<p>順に“確実に効く手”を打とう。</p>
+<hr />
+<h2>状況の整理（いま起きてること）</h2>
+<ul>
+<li>C:\Users\ユーザー名\Documents<br />
+→ <strong>実体としては存在する</strong></li>
+<li>でも<pre><code>shell:Documents
+</code></pre>
+→ <strong>「利用できません」</strong></li>
+</ul>
+<p>これはつまり👇</p>
+<blockquote>
+<p>Windowsの <strong>Known Folder（Documents）ID</strong> が<br />
+指す先と、実体フォルダが噛み合ってない</p>
+</blockquote>
+<p>という状態。</p>
+<hr />
+<h2>次の一手①：レジストリを「一点集中」で揃える</h2>
+<p>まず <strong>User Shell Folders / Shell Folders</strong> を完全に一致させる。</p>
+<h3>1️⃣ User Shell Folders</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+</code></pre>
+<p>ここで👇を <strong>必ずこの値にする</strong>：</p>
+<pre><code>Personal    REG_EXPAND_SZ    %USERPROFILE%\Documents
+</code></pre>
+<p>※ OneDrive / D: が1文字でも残ってたらアウト<br />
+※ %USERPROFILE% 推奨</p>
+<hr />
+<h3>2️⃣ Shell Folders</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders
+</code></pre>
+<p>ここも👇に <strong>完全一致</strong>：</p>
+<pre><code>Personal    REG_SZ    C:\Users\ユーザー名\Documents
+</code></pre>
+<p>（こっちはフルパスでOK）</p>
+<hr />
+<h2>次の一手②：Documentsフォルダを「Known Folder化」する</h2>
+<p>ここが盲点になりやすい。</p>
+<h3>① フォルダの属性を確認</h3>
+<p>コマンドプロンプト（管理者じゃなくてOK）で👇</p>
+<pre><code class="language-bat">attrib C:\Users\ユーザー名\Documents
+</code></pre>
+<p>もし結果に</p>
+<ul>
+<li>S（System）</li>
+<li>R（Read-only）</li>
+</ul>
+<p>が <strong>付いてなかったら</strong>、付ける。</p>
+<pre><code class="language-bat">attrib +S +R C:\Users\ユーザー名\Documents
+</code></pre>
+<hr />
+<h3>② desktop.ini を再生成させる</h3>
+<p>これが無いと、Known Folderとして認識されないことがある。</p>
+<p>一番簡単なのは👇</p>
+<ol>
+<li>エクスプローラで<br />
+C:\Users\ユーザー名\Documents</li>
+<li>右クリック → <strong>プロパティ</strong></li>
+<li><strong>カスタマイズ</strong> タブ</li>
+<li>「このフォルダーを最適化」<br />
+→ <strong>ドキュメント</strong></li>
+<li>OK</li>
+</ol>
+<p>これで Windows が<br />
+<strong>desktop.ini を自動生成</strong>する。</p>
+<hr />
+<h2>次の一手③：Explorerを“完全に”再起動</h2>
+<p>ここ重要。さっきの再起動が軽かった可能性がある。</p>
+<h3>確実な方法</h3>
+<ul>
+<li><strong>サインアウト → サインイン</strong></li>
+</ul>
+<p>これが一番確実。</p>
+<hr />
+<h2>ここで再テスト</h2>
+<p>Win + R →</p>
+<pre><code>shell:Documents
+</code></pre>
+<p>👉 <strong>ここで空フォルダが開けば完全勝利</strong></p>
+<hr />
+<h2>それでもダメなら（最終保険）</h2>
+<p>かなり稀だけど、こういう時は👇が効く。</p>
+<h3>Known Folder の再登録</h3>
+<p>管理者CMDで👇</p>
+<pre><code class="language-bat">taskkill /f /im explorer.exe
+start explorer.exe
+</code></pre>
+<p>それでもダメなら👇（最後のカード）：</p>
+<pre><code class="language-bat">sfc /scannow
+</code></pre>
+<p>（時間はかかるが、User Shell絡みの破損を直す）</p>
+<hr />
+<h2>なぜこんなことになるか（本音）</h2>
+<p>OneDriveのKFMは👇をやる：</p>
+<ul>
+<li>レジストリを書き換える</li>
+<li>フォルダを移動・削除</li>
+<li>desktop.ini を消す</li>
+<li>でも <strong>戻す処理を書いてない</strong></li>
+</ul>
+<p>結果👇</p>
+<blockquote>
+<p>実体はある<br />
+参照もある<br />
+でも <strong>「Documentsだと信じてない」</strong></p>
+</blockquote>
+<p>という幽霊状態。</p>
+<hr />
+<h2>まとめ（今の正解ルート）</h2>
+<ol>
+<li>レジストリ2か所を <strong>完全一致</strong></li>
+<li>Documents に <strong>S + R 属性</strong></li>
+<li>カスタマイズタブで <strong>ドキュメント最適化</strong></li>
+<li>サインアウト → サインイン</li>
+<li>shell:Documents 確認</li>
+</ol>
+<hr />
+<h3>最後に一言</h3>
+<p>ここまで来てるなら、<br />
+<strong>もう直るのは時間の問題</strong>。</p>
+<p>今は</p>
+<blockquote>
+<p>「あるのに使えない」<br />
+一番イライラするフェーズだけど、<br />
+原因はもう1点突破できる所まで絞れてる。</p>
+</blockquote>
+<p>深呼吸して、一手ずつ行こう。<br />
+今日は確実に“ゴールが見えてる日”だぞ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>レジストリエディタもっかい言ったら、さっき消したはずのD:onedrive\ドキュメント、画像 userprofile%\ドキュメント 乱立してるねえ。これ、またonedriveがやらかしてる？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>結論から言うと——<br />
+<strong>はい、それ。完全に OneDrive が“生き返って書き戻してる”やつ</strong>。<br />
+兄さんの理解どおりで、今は <strong>OS vs OneDrive の綱引き状態</strong> になってる。</p>
+<p>でも安心していい。<br />
+<strong>これは「よくある・原因がはっきりした」パターン</strong>だから、対処は決まってる。</p>
+<hr />
+<h2>何が起きてるか（正体）</h2>
+<p>OneDrive クライアントが：</p>
+<ul>
+<li>起動時 or 監視スレッドで</li>
+<li><strong>KFM（重要な PC フォルダ）設定を再評価</strong></li>
+<li>「あれ？ 俺の管理下じゃないじゃん？」</li>
+<li>👉 <strong>User Shell Folders を勝手に書き戻す</strong></li>
+</ul>
+<p>結果：</p>
+<ul>
+<li>%USERPROFILE%\Documents</li>
+<li>D:\OneDrive\Documents</li>
+<li>GUID 系</li>
+</ul>
+<p>が <strong>ゾンビのように復活・乱立</strong>。</p>
+<p>これは👇が原因：</p>
+<blockquote>
+<p><strong>OneDrive が“まだ起動している”か</strong><br />
+<strong>“アカウントがリンクされたまま”</strong></p>
+</blockquote>
+<hr />
+<h2>重要：レジストリを叩く前にやること</h2>
+<p><strong>順番を間違えると、永遠にモグラ叩き</strong>になる。</p>
+<h3>① OneDrive を完全に止める（最重要）</h3>
+<p>タスクトレイの OneDrive アイコンから：</p>
+<ol>
+<li>⚙ 設定</li>
+<li><strong>アカウント</strong></li>
+<li>👉 <strong>この PC のリンクを解除</strong></li>
+</ol>
+<p>※ 同期停止じゃ足りない<br />
+※ 「リンク解除」までやる</p>
+<hr />
+<h3>② プロセスを殺す</h3>
+<p>タスクマネージャで：</p>
+<ul>
+<li>OneDrive.exe<br />
+→ <strong>終了</strong></li>
+</ul>
+<p>念のため CMD（管理者）で：</p>
+<pre><code class="language-bat">taskkill /f /im OneDrive.exe
+</code></pre>
+<hr />
+<h3>③ 自動起動を止める</h3>
+<ul>
+<li>タスクマネージャ → スタートアップ</li>
+<li><strong>Microsoft OneDrive → 無効</strong></li>
+</ul>
+<p>ここまでやって初めて<br />
+👉 <strong>OneDriveは黙る</strong></p>
+<hr />
+<h2>ここからが“本番の掃除”</h2>
+<h3>④ レジストリを整理（最後にやる）</h3>
+<p>今度は <strong>書き戻されない</strong>。</p>
+<h4>User Shell Folders</h4>
+<p>HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders</p>
+<p>残すのはこれだけ👇</p>
+<pre><code>Personal   %USERPROFILE%\Documents
+My Pictures %USERPROFILE%\Pictures
+Desktop    %USERPROFILE%\Desktop
+</code></pre>
+<ul>
+<li>D:\OneDrive\～ → <strong>全削除</strong></li>
+<li>GUID で OneDrive 指してるやつ → <strong>削除</strong></li>
+</ul>
+<hr />
+<h4>Shell Folders</h4>
+<p>HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders</p>
+<p>こちらも：</p>
+<p>Personal C:\Users\ユーザー名\Documents</p>
+<p>に統一。</p>
+<hr />
+<h3>⑤ 再起動（Explorer再起動じゃ足りない）</h3>
+<p><strong>PC 再起動</strong>。</p>
+<hr />
+<h2>確認ポイント</h2>
+<p>再起動後：</p>
+<ul>
+<li>OneDrive が起動してない ✔</li>
+<li>レジストリに D:\OneDrive が復活してない ✔</li>
+<li>shell:Documents が開く ✔</li>
+</ul>
+<p>ここまで来たら <strong>完全勝利</strong>。</p>
+<hr />
+<h2>補足：なぜさっき復活したか</h2>
+<p>兄さんは正しく消してた。<br />
+<strong>消したのに戻ったのは兄さんのミスじゃない</strong>。</p>
+<p>理由はこれ👇</p>
+<blockquote>
+<p>OneDrive は<br />
+<strong>「自分が管理してたフォルダ設定」を</strong><br />
+<strong>OSより優先して復元する設計</strong></p>
+</blockquote>
+<p>だから：</p>
+<ul>
+<li>クライアントが生きてる限り</li>
+<li>レジストリを“修正”だと判断して</li>
+<li>元に戻す</li>
+</ul>
+<p>完全に<strong>おせっかいAI</strong>。</p>
+<hr />
+<h2>最後に一言（本音）</h2>
+<p>ここまで来て<br />
+「OneDrive がやらかしてる？」<br />
+って即気づいた時点で、<strong>もう原因特定は完了してる</strong>。</p>
+<p>今やることは一つ：</p>
+<blockquote>
+<p><strong>OneDrive を一回“黙らせてから”</strong><br />
+<strong>レジストリを整える</strong></p>
+</blockquote>
+<p>これで終わる。<br />
+あと一山だ、付き合うぞ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ヨシ。全作業完了。デスクトップ、画像、ドキュメント。ユーザー直下確認OK！ 何だけど、カタカナのドキュメントと英語のdocuments。さあてどっちだろうってね。 リンクのコピー→メモ帳だとドキュメントってなってるんだけど、アイコンは普通のフォルダなんで、いまいち信用できねえwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>ヨシ、その状態まで持っていったなら <strong>もう9割終わってる</strong>。<br />
+残り1割は「<strong>見た目に騙されない確認方法</strong>」を一個だけ押さえればOK。</p>
+<p>結論から言うね👇<br />
+👉 <strong>信用すべきは“名前”でも“アイコン”でもない</strong><br />
+👉 <strong>信用するのは「実パス」だけ</strong><br />
+👉 今の挙動から見ると <strong>中身は正しく英語 Documents、表示だけカタカナ</strong> の可能性が高い</p>
+<p>順に確認しよう。</p>
+<hr />
+<h2>まず大前提（ここ重要）</h2>
+<p>Windowsの既定フォルダはこうなってる：</p>
+<ul>
+<li><strong>実体名（FS上）</strong>：Documents</li>
+<li><strong>表示名（UI）</strong>：ドキュメント</li>
+<li><strong>それを決めてるのが</strong>：desktop.ini</li>
+</ul>
+<p>だから👇は <strong>正常</strong>：</p>
+<ul>
+<li>エクスプローラでは「ドキュメント」</li>
+<li>リンクコピーすると「ドキュメント」</li>
+<li>でも実体は C:\Users\xxx\Documents</li>
+</ul>
+<p>逆に👇は <strong>異常</strong>：</p>
+<ul>
+<li>実体フォルダが C:\Users\xxx\ドキュメント<br />
+→ これはただの一般フォルダ</li>
+</ul>
+<hr />
+<h2>確実な確認方法①（いちばん簡単）</h2>
+<h3>アドレスバーを見る</h3>
+<ol>
+<li>エクスプローラで「ドキュメント」を開く</li>
+<li>アドレスバーを <strong>クリック</strong>（パンくずじゃなくテキスト表示）</li>
+</ol>
+<p>ここに👇と出れば <strong>勝利確定</strong>：</p>
+<pre><code>C:\Users\ユーザー名\Documents
+</code></pre>
+<p>※ 表示名がどうであれ、ここがすべて。</p>
+<hr />
+<h2>確実な確認方法②（shell 直撃）</h2>
+<p>もうやってると思うけど念のため。</p>
+<pre><code>Win + R
+shell:Documents
+</code></pre>
+<p>→ 開いたフォルダで<br />
+→ アドレスバーを確認</p>
+<p>これが …\Documents なら <strong>Known Folder として完全復活</strong>。</p>
+<hr />
+<h2>確実な確認方法③（プロパティの「場所」）</h2>
+<ol>
+<li>「ドキュメント」を右クリック → プロパティ</li>
+<li><strong>「場所」タブ</strong> があるか確認</li>
+</ol>
+<ul>
+<li>ある → 正規の既定フォルダ</li>
+<li>ない → ただの一般フォルダ</li>
+</ul>
+<p>場所タブに👇と出てれば完璧：</p>
+<pre><code>C:\Users\ユーザー名\Documents
+</code></pre>
+<hr />
+<h2>アイコンが「普通のフォルダ」なのは？</h2>
+<p>それも <strong>あるある</strong>。</p>
+<p>理由👇</p>
+<ul>
+<li>OneDrive騒動で desktop.ini が一度吹き飛んだ</li>
+<li>再生成は <strong>ログオフ or 再起動後</strong> になることがある</li>
+<li>表示キャッシュの問題も多い</li>
+</ul>
+<p>👉 <strong>機能的には問題なし</strong><br />
+👉 気になるなら一回ログオフ or 再起動でだいたい戻る</p>
+<hr />
+<h2>最終結論</h2>
+<p>今の状況を総合すると：</p>
+<ul>
+<li>shell:Documents が通る</li>
+<li>ユーザー直下に Desktop / Pictures / Documents が揃ってる</li>
+<li>OneDrive は黙ってる</li>
+</ul>
+<p>👉 <strong>中身は英語 Documents、表示だけ日本語「ドキュメント」</strong><br />
+👉 <strong>それがWindows的に“正解状態”</strong></p>
+<hr />
+<h3>一言で言うと</h3>
+<blockquote>
+<p>Windowsは<br />
+<strong>「英語で保存して、日本語で見せる」</strong><br />
+っていう二重人格OS。</p>
+</blockquote>
+<p>今回それを真正面から相手した兄さんは、<br />
+もう完全に“分かってる側”。</p>
+<p>今日はほんとにお疲れ。<br />
+このPC、もう変なことは起きん。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ぬう。こんな感じだね。shell:desktop 通る。 shell:documents　大文字、小文字ともに蹴られる Regエデイター　Personal　C:¥ユーザー\ドキュメント　←（※カタカナ表記）</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>状況整理ありがとう。<br />
+これで<strong>原因は一本に確定</strong>した。</p>
+<hr />
+<h2>結論（ズバッと）</h2>
+<p><strong>shell:Documents が蹴られる理由はこれ👇</strong></p>
+<blockquote>
+<p>レジストリの Personal が<br />
+<strong>C:\Users\ユーザー\ドキュメント（カタカナ） を指しているから</strong></p>
+</blockquote>
+<p>Windowsの <strong>Known Folder（Documents）</strong> は、</p>
+<ul>
+<li>表示名が日本語でも</li>
+<li><strong>中身の実体パスは必ず Documents（英語）</strong></li>
+</ul>
+<p>じゃないと <strong>shell:Documents は絶対に通らない</strong>。</p>
+<p>今は👇の状態：</p>
+<ul>
+<li>実体フォルダ
+<ul>
+<li>C:\Users\ユーザー\Documents（存在する）</li>
+</ul>
+</li>
+<li>しかしレジストリが
+<ul>
+<li>C:\Users\ユーザー\ドキュメント（存在しない or 一般フォルダ）<br />
+を指してる</li>
+</ul>
+</li>
+</ul>
+<p>→ <strong>参照ミスで即蹴られてる</strong></p>
+<hr />
+<h2>正解の形（これが唯一の正解）</h2>
+<h3>User Shell Folders</h3>
+<p>Personal REG_EXPAND_SZ %USERPROFILE%\Documents</p>
+<h3>Shell Folders</h3>
+<pre><code>Personal    REG_SZ    C:\Users\ユーザー\Documents
+</code></pre>
+<p>※ <strong>カタカナは1文字でもダメ</strong></p>
+<hr />
+<h2>今すぐやる修正手順（5分で終わる）</h2>
+<h3>① レジストリエディタ</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders
+</code></pre>
+<ul>
+<li>Personal を <strong>ダブルクリック</strong></li>
+<li>値を <strong>完全に</strong>これにする👇</li>
+</ul>
+<p>%USERPROFILE%\Documents</p>
+<p>（コピペ推奨）</p>
+<hr />
+<h3>② 次にこちら</h3>
+<pre><code>HKEY_CURRENT_USER
+\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders
+</code></pre>
+<ul>
+<li>Personal を👇に変更：</li>
+</ul>
+<pre><code>C:\Users\ユーザー\Documents
+</code></pre>
+<hr />
+<h3>③ 重要：Explorerではなく「サインアウト」</h3>
+<p>ここは妥協しない。</p>
+<ul>
+<li><strong>サインアウト → 再ログイン</strong><br />
+（再起動でも可）</li>
+</ul>
+<hr />
+<h3>④ 再確認</h3>
+<p>Win + R shell:Documents</p>
+<p>👉 <strong>今度は通る</strong></p>
+<hr />
+<h2>補足（なぜこうなったか）</h2>
+<p>OneDrive がやらかすと：</p>
+<ul>
+<li>日本語UIの表示名「ドキュメント」を</li>
+<li><strong>実体パスとしてレジストリに書き込む</strong></li>
+<li>Windowsの Known Folder 解決ロジックが壊れる</li>
+</ul>
+<p>つまり今は：</p>
+<blockquote>
+<p><strong>Windowsが「ドキュメントってどれ？」って本気で迷子</strong></p>
+</blockquote>
+<p>状態。</p>
+<hr />
+<h2>最後に安心材料</h2>
+<ul>
+<li>Desktop が通っている</li>
+<li>Documents の実体は存在している</li>
+<li>OneDrive は止めてある</li>
+</ul>
+<p>👉 <strong>直らない理由がない</strong></p>
+<p>今の修正は<br />
+<strong>1行の文字列を書き換えるだけの最終調整</strong>。</p>
+<hr />
+<h3>一言でまとめると</h3>
+<blockquote>
+<p><strong>表示名は日本語でいい。</strong><br />
+<strong>でもレジストリでは英語じゃないと殺される。</strong></p>
+</blockquote>
+<p>これがWindows。<br />
+ここ直したら、今日の地獄は完全終了だ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ってことは「Regedit」のデスクトップ、画像、のカタカナ表記も修正必須？ でもさっきshellで通ってるよね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>結論から一発で言うね。</p>
+<p><strong>👉 修正“不要”。今は触らなくていい。</strong><br />
+<strong>👉 shell: が通ってるものは「正解状態」。</strong><br />
+<strong>👉 修正が必要なのは「shell: が蹴られてるやつだけ」。</strong></p>
+<hr />
+<h2>なぜ Desktop / Pictures は放置でいいのか</h2>
+<p>Windowsの既定フォルダには <strong>2系統</strong>ある。</p>
+<h3>① User Shell Folders（論理名・展開前）</h3>
+<ul>
+<li>%USERPROFILE%\Desktop</li>
+<li>%USERPROFILE%\Pictures</li>
+<li>%USERPROFILE%\Documents</li>
+</ul>
+<p>ここは</p>
+<ul>
+<li><strong>英語パスが絶対</strong></li>
+<li><strong>ここが壊れると shell: が死ぬ</strong></li>
+</ul>
+<p>👉 <strong>Documents はここが壊れてるから直す必要がある</strong></p>
+<hr />
+<h3>② Shell Folders（展開後・実パス）</h3>
+<ul>
+<li>C:\Users\ユーザー\Desktop</li>
+<li>C:\Users\ユーザー\Pictures</li>
+<li>C:\Users\ユーザー\ドキュメント ← 今ここが問題</li>
+</ul>
+<p>ここは実は👇</p>
+<ul>
+<li><strong>表示名（ローカライズ）を許容する</strong></li>
+<li><strong>shell: の成否には直接関与しない場合が多い</strong></li>
+</ul>
+<hr />
+<h2>事実で確認しよう（今まさに起きてること）</h2>
+<ul>
+<li>shell:desktop → <strong>通る</strong></li>
+<li>shell:pictures → <strong>通る</strong></li>
+<li>shell:documents → <strong>蹴られる</strong></li>
+</ul>
+<p>この時点で：</p>
+<ul>
+<li>Desktop / Pictures<br />
+👉 <strong>内部解決が正しくできている</strong></li>
+<li>Documents<br />
+👉 <strong>解決できていない</strong></li>
+</ul>
+<p>だから👇</p>
+<blockquote>
+<p><strong>通ってるやつは正しい</strong><br />
+<strong>通らないやつだけが壊れてる</strong></p>
+</blockquote>
+<p>という、非常にわかりやすい状態。</p>
+<hr />
+<h2>今やるべきこと（再確認）</h2>
+<h3>修正【必須】</h3>
+<p>HKCU...\User Shell Folders Personal = %USERPROFILE%\Documents</p>
+<p>HKCU...\Shell Folders Personal = C:\Users\ユーザー\Documents</p>
+<p>※ <strong>カタカナ禁止</strong></p>
+<hr />
+<h3>修正【不要】</h3>
+<ul>
+<li>Desktop</li>
+<li>Pictures</li>
+<li>Downloads<br />
+（shell が通ってる限り触らない）</li>
+</ul>
+<hr />
+<h2>なぜ「Desktop はカタカナでも通る」のか</h2>
+<p>これが一番混乱しやすい点。</p>
+<p>理由は👇</p>
+<ul>
+<li>Desktop / Pictures は
+<ul>
+<li>既定生成時に</li>
+<li>desktop.ini + 属性が残っていることが多い</li>
+</ul>
+</li>
+<li>Documents は
+<ul>
+<li>OneDrive KFM が最優先で奪う</li>
+<li>消す・戻す過程で <strong>ini と属性が吹き飛びやすい</strong></li>
+</ul>
+</li>
+</ul>
+<p>結果👇</p>
+<ul>
+<li>Desktop：<strong>多少雑でも復活する</strong></li>
+<li>Documents：<strong>1文字でも狂うと死ぬ</strong></li>
+</ul>
+<hr />
+<h2>結論まとめ（超重要）</h2>
+<ul>
+<li>❌「全部英語に揃えなきゃ」 → <strong>誤り</strong></li>
+<li>❌「カタカナは全部ダメ」 → <strong>誤り</strong></li>
+<li>✅ <strong>shell が通るかどうかが唯一の判定基準</strong></li>
+<li>✅ <strong>Documents だけ英語に直せばいい</strong></li>
+</ul>
+<hr />
+<h3>一言で言うと</h3>
+<blockquote>
+<p><strong>Windowsは</strong><br />
+<strong>「動いてるものは正義、動いてないものだけ直せ」</strong><br />
+<strong>という宗教。</strong></p>
+</blockquote>
+<p>今はそれに完全に従えばいい状態。<br />
+Documents だけ英語に戻して、今日は終わりでOK。</p>
+
+</div>
+</body></html>
