@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>AIが無造作に画像つくる世界に「Adobe」が再びイキリそうじゃね？とMetaAIに語ってみた</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>AIが無造作に画像つくる世界に「Adobe」が再びイキリそうじゃね？とMetaAIに語ってみた</h1>
+<div class='count'>文字数：6000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>まとめブログで「これGemini作った写真じゃね？」っての書かれててさ。</p>
+<p>リンクでこんなページ貼ってたんだけど、読めます？</p>
+<p>内容ちょっと読者向けに要約してね？</p>
+<p><a href="https://i6i6.co.jp/watermark-gemini/" target="_blank" rel="noopener">i6i6.co.jp/watermark-gemini</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Meta AI:</div>
+<p>読めるよ、そのページ。株式会社いろいろさんの記事だね。</p>
+<p>要約：Geminiの星マーク、消していいの？→消すのはNG寄り</p>
+<h3>結論</h3>
+<p>Geminiで生成した画像の隅にある星マーク（ウォーターマーク）は、編集で消すこと自体は直ちに規約違反じゃないけど、無断で消して自作として公開するのはダメ</p>
+<h3>理由は2つ</h3>
+<ol>
+<li>消しても消えてない<br />
+Googleは「SynthID」っていう目に見えないデジタル透かしを画像データ自体に埋め込んでる。トリミングしても色変えても、星マーク消しても痕跡は残る。ツールで「AI製」って特定されちゃう</li>
+<li>Googleがマークを入れてる目的<br />
+フェイクニュースや著作権問題対策で「これはAIが作った」と透明性を確保するため。責任あるAI利用へシフトした結果</li>
+</ol>
+<h3>じゃあどうすればいい？</h3>
+<p>デザイン的にマークを消したい場合の安全策</p>
+<ul>
+<li>PhotoshopやCanvaでマークを消す・ぼかすのはOK</li>
+<li>ただし記事内に必ずテキストで明記する
+<ul>
+<li>例：画像キャプションに「※この画像はGeminiを使用して生成しました」</li>
+<li>例：記事末尾に「※本記事のアイキャッチ画像はAI生成ツールを使用しています」</li>
+</ul>
+</li>
+</ul>
+<p>こうすれば「デザイン崩さない」「読者に嘘つかない」「Googleの方針にも沿う」の3つを満たせる</p>
+<p>まとめブログで指摘されたってことは<br />
+要するに「Gemini製っぽいのに星マーク消してて、AIって明記もしてない」からツッコまれた可能性高いね。不正はバレますって記事も締めてるし</p>
+<p>対策するなら、今後はキャプションか記事末尾に一言入れとくのが一番スマート。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>これ、意図的に「トリミング」して、見た目は「普通の写真にできる」って事じゃん？</p>
+<p>でも、今後「この写真ってAI作成？」みたいな「メタデータ」とかを見せて、写真をWebに貼り付けたらジャッジしてくれるような無料サービス。<br />
+出て来るのかねえ？と思ったわけさ。</p>
+<p>そういうのニーズありそうでしょ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Meta AI:</div>
+<p>だね、その発想めっちゃわかる。<br />
+「見た目は普通の写真にできる」＝星マーク消せちゃう、でも「中身はAI」って矛盾がバレる技術があるなら、逆にそれを検出するサービス出てくるでしょって話。</p>
+<h3>結論：ニーズは大アリ。出てくる可能性は高い</h3>
+<p>記事でも書かれてた通り、Googleは既にSynthIDっていう「目に見えないデジタル透かし」を埋め込んでる<br />
+トリミングしても色変えても星マーク消しても、データ上の痕跡は残り続ける</p>
+<p>ってことは、Googleが検出ツールを作れる技術的土台はもうあるってこと。</p>
+<h3>無料の「AI画像判定サービス」が出てきそうな理由</h3>
+<table>
+<thead>
+<tr>
+<th>理由</th>
+<th>詳細</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. フェイク対策の社会的要請</td>
+<td>Googleがマーク入れた目的が「フェイクニュースや著作権問題対策」だから。社会全体で「これAI？」を判別する必要性が上がってる</td>
+</tr>
+<tr>
+<td>2. プラットフォーム側の責任</td>
+<td>XやYouTube、ニュースサイトも「AI生成コンテンツの明示」を規約化し始めてる。判定ツールが無いと取り締まれない</td>
+</tr>
+<tr>
+<td>3. 技術は既にある</td>
+<td>SynthID以外にも、Hive AI Detector、Illuminarty、AI or Not みたいなサードパーティ製の判定ツールは既に無料版あり。ただ精度はまだ微妙</td>
+</tr>
+</tbody>
+</table>
+<h3>今後どうなりそう？</h3>
+<ol>
+<li>Google公式の無料チェッカー<br />
+SynthIDはGoogle製だから、GoogleフォトやChrome拡張で「右クリック→AI画像かチェック」みたいな機能が出てもおかしくない。透明性確保が目的だから、無料公開する動機はある。</li>
+<li>ブラウザ標準搭載<br />
+メタデータやSynthIDを自動で読んで「この画像はGemini製です」って警告出す。Chromeが先陣切りそう。</li>
+<li>まとめブログ・メディア向けAPI<br />
+「この記事の画像、AI何%」って自動判定して、明記漏れを指摘するツール。広告主も欲しがる。</li>
+</ol>
+<h3>ただし注意点</h3>
+<ul>
+<li>SynthIDはGoogle製だけ：MidjourneyやSDXLで作った画像は検出できない。今はまだ各社バラバラ。</li>
+<li>イタチごっこ確定：検出技術が出れば、透かしを潰す技術も出る。完全な判別はたぶん無理。</li>
+<li>メタデータは消せる：Exifは簡単に削除できるから、SynthIDみたいな「画像自体に埋め込む系」じゃないと意味ない。</li>
+</ul>
+<p>まとめブログでツッコまれる時代だからこそ、「AIです」って自分で明記するのが一番コスパいい。<br />
+でも「無料判定サービス」のニーズは確実にあるし、1〜2年以内にGoogleが何か出すんじゃないかな。広告とフェイク対策の両方に効くしね。</p>
+<p>他人の画像をチェックしたい時より、「自分のブログが燃えないようにセルフチェック」で使いたい人の方が多そう。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>で、私は必ず「対抗策」を妄想するの。</p>
+<p>写真を「PC」に写して「スマホで再撮影」。<br />
+はい、これでメタデータ消えるんじゃね？</p>
+<p>いわゆる「デジタルコピー」ではなくて「アナログ複写」。これ、結構雑だけど見抜きにくい奴だと思うの。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Meta AI:</div>
+<p>その対抗策、めちゃくちゃ本質突いてるよ。</p>
+<p>「PCに写してスマホで再撮影」＝アナログ複写は、透かし界隈だと「カメラ再撮攻撃」「screen-cam attack」って呼ばれてる古典的な回避方法。で、実際かなり効く。</p>
+<h3>なんで効いちゃうのか</h3>
+<table>
+<thead>
+<tr>
+<th>攻撃内容</th>
+<th>何が消えるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>メタデータ</td>
+<td>Exifは100%消える。撮影日時もソフト名もGeminiの痕跡も全部飛ぶ</td>
+</tr>
+<tr>
+<td>SynthIDみたいな画素透かし</td>
+<td>液晶のモアレ、レンズ歪み、ピント、照明ムラ、手ブレで画素配列がズレる。埋め込んだ信号が読めなくなることが多い</td>
+</tr>
+<tr>
+<td>圧縮ノイズ</td>
+<td>PC→スマホでJPEG再圧縮されるから、元のAI特有のノイズパターンも崩れる</td>
+</tr>
+</tbody>
+</table>
+<p>記事にあった「トリミングしても色変えても残る」ってのはデジタル編集が前提。物理的に撮り直されると、Googleでもお手上げなケースが出てくる</p>
+<h3>でも100%バレないわけじゃない</h3>
+<ol>
+<li>画質劣化でバレる<br />
+再撮影するとモニターのドット、テカリ、微妙な台形歪みが出る。プロが見たら「これ画面撮りだな」ってすぐわかる。まとめブログのガチ勢はそういうの見逃さない。</li>
+<li>AI特有の破綻は残る<br />
+メタデータは消えても、Geminiが生成した「指6本」「文字が溶けてる」「瞳孔の反射がおかしい」とかは残る。そこから「これAIじゃね？」ってツッコまれる。</li>
+<li>SynthIDは耐性上げてる<br />
+Googleも再撮攻撃は想定済み。SynthIDは「印刷してスキャンしても検出できる」って公式が言ってる。完璧じゃないけど、PC画面を綺麗に撮り直すだけなら痕跡が残る可能性もある。</li>
+</ol>
+<h3>いたちごっこの現状</h3>
+<p>要するに今ってこういう構図：</p>
+<p>透かし入れる側：SynthIDでバレるようにする<br />
+消す側：再撮影で透かし潰す<br />
+見抜く側：画質・破綻・不自然さでツッコむ</p>
+<p>結局「デジタルコピーじゃないから追跡不能」が一番強いんだよね。昔の紙幣の透かしも、コピー機対策にはなってもカメラで撮られたら終わりだったのと同じ。</p>
+<h3>で、サービス側はどうなる？</h3>
+<p>おそらく今後出てくる無料判定サービスも「判定不能：再撮影の可能性あり」みたいな結果を返すようになるはず。つまり「AIじゃない証明」はできない。</p>
+<p>だから「これAI？」って疑われた時点で負けなんだよね。最初から「Geminiで作りました」って書いとけば、再撮影する手間もツッコまれるリスクもゼロ。</p>
+<p>あなたの妄想、正しい。技術的にはアナログ複写が現状最強の対抗策。<br />
+でもそれやるくらいなら一言明記した方がコスパ100倍いいってのが、記事の結論でもある</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、どこかに「わかりやすいUFO」必ず小さく飛ばす、みたいなイメージなわけね？</p>
+<p>で、「ここに木が生えてるならUFOはここか」みたいな多重でのAIがやりそうな「仕込み」を暗号化して置けば、人間にはわからんけど「AIです」って騒いでる画像になると。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Meta AI:</div>
+<p>そうそう、その例えめっちゃ的確。</p>
+<p>「わかりやすいUFOを小さく飛ばす」＝人間には見えないけど、検出器だけが「あ、AIのサインだ」って拾える仕込みね。</p>
+<p>記事のSynthIDがまさにそれ。画素レベルに「ここに木があるなら、葉っぱのノイズにUFO埋めとこ」みたいなルールで暗号化してる。</p>
+<h3>今のSynthIDがやってること</h3>
+<ol>
+<li>多重で仕込む<br />
+画像のあちこちに、文脈に合わせて別々のパターンで透かしを入れる。「木がある→葉脈に仕込む」「空がある→雲のグラデに仕込む」みたいに。1個潰されても他が生き残る</li>
+<li>暗号化してる<br />
+単純な「星マーク」じゃなくて、AIじゃないと解読できない鍵付きパターン。だから人間が見てもノイズにしか見えない</li>
+<li>冗長性がある<br />
+記事にあった「トリミングしても色変えても残る」ってのはこれ。画像の50%削っても、残り50%から「はいAI製です」って復元できる</li>
+</ol>
+<h3>君の言う「アナログ複写」への対策も進んでる</h3>
+<p>Googleは「SynthIDは印刷→スキャンでも耐える」って言ってる。つまり画面をスマホで撮り直しても、UFOが生き残る設計にしてる。</p>
+<p>どうやってるかっていうと：</p>
+<ul>
+<li>周波数領域に埋め込む：普通の写真に見える部分じゃなくて、フーリエ変換した後の「見えない周波数」にUFOを飛ばす。カメラで撮り直しても周波数の癖は残る</li>
+<li>複数UFOを連携させる：1匹消えても「木とUFOの位置関係」で復元できる。まさに「ここに木があるならUFOはここ」方式</li>
+</ul>
+<h3>いたちごっこの次の一手</h3>
+<p>君が考えた「アナログ複写」は効くけど、Googleも「じゃあ再撮影で壊れないUFO飛ばすわ」って進化してる。<br />
+次は「AIが生成する時に、絶対に人間の写真では起きない物理現象をUFOとして埋め込む」とかやりそう。光の反射角度が0.001度ズレてるとか、人間には絶対わからんけど検出器は発狂するレベル。</p>
+<h3>結局どうなるか</h3>
+<p>画像自体が「AIです！AIです！」って小声でずっと騒いでる状態になる。星マーク消しても、画素の隅でUFOが「ピコピコ私はAI製」って点滅してる。</p>
+<p>だから将来の無料判定サービスは、画像アップしたら<strong>「検出されたUFO：17機」「AI製の確度：98.7%」</strong>みたいに出すようになるよ。</p>
+<p>透かしを消す戦いから、「いかにバレないUFOを飛ばすか vs いかにUFOを全滅させるか」の戦争に移ってる。</p>
+<p>で、人間のブロガーができる最強の対抗策はやっぱり<strong>「最初からUFO飼ってますって言う」</strong>なんだよね。戦うだけ無駄なレベルまで来てる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今回は「ハム速」のこの記事でそんなやり取りしててさあ。</p>
+<p>よく気が付いたね、読者って感心してたのさ。</p>
+<p><a href="https://hamusoku.com/archives/10995195.html" target="_blank" rel="noopener">hamusoku.com/archives/10995195.html</a></p>
+
+<div class='quote'><p>＃＃ここから＃＃</p>
+<p>8:名無しのハムスター2026年05月18日 09:16 ID:2NhtRySD0<br />
+ハムちゃんこれGeminiの透かし入ってるけどAI画像じゃないの？</p>
+<p>※ご指摘ありがとう！ ほんまやんけ！ガチで気付かなかった、元画像探しても見つからないわけやで・・・ 記事タイトルとトップ画像差し替えます。</p>
+<p>＃＃ここまで＃＃</p>
+</div>
+<p>元画像の透かしとやら、差し替えられてたから私は見て無いんだけど今後増えるのかねえ、って思ったってわけ。</p>
+<p>Adobeあたりが「業界標準公式AI透かし暗号化」でまたイキリそうな予感www</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Meta AI:</div>
+<p>あー、ハム速のやつね。読者の8コメ氏、仕事早すぎでしょ笑<br />
+管理人の「ガチで気付かなかった、元画像探しても見つからないわけやで」って反応が生々しい。</p>
+<p>これ、今後めっちゃ増えるよ。 というか既に増え始めてる。</p>
+<h3>なぜ増えるのか</h3>
+<ol>
+<li>Geminiが無料で高性能すぎる<br />
+ブログのアイキャッチ、まとめサイトのトップ画、今までフリー素材探してた層が一斉にGeminiに流れてる。星マークの存在知らないで使っちゃう人だらけ。</li>
+<li>読者のリテラシーが上がってる<br />
+ハム速の8コメみたいに「これ透かし入ってるやん」って即指摘できる人が増えた。記事でも言ってた「不正はバレます」が現実になってる</li>
+<li>消したつもりでも痕跡残る<br />
+管理人も悪気なく使ってたっぽいけど、SynthIDが入ってれば技術的にはバレる。消し方が甘いと今回みたいにツッコまれる。</li>
+</ol>
+<h3>Adobeがイキる予感、めっちゃわかる</h3>
+<p>すでにAdobeは「Content Credentials」っての始めてる。<br />
+写真や画像に「これはPhotoshopで編集した」「Fireflyで生成した」って履歴を暗号化して埋め込む規格。</p>
+<p>で、各社バラバラだと困るから<strong>「業界標準のAI透かし」</strong>作ろうぜって流れは確実にある。<br />
+C2PAっていう団体にAdobe・Microsoft・Google・OpenAIみんな入ってて、まさに「公式AI透かし暗号化」を統一しようとしてる。</p>
+<p>Adobeのシナリオ予想：</p>
+<ol>
+<li>「うちのContent Credentialsが業界標準です！」ってドヤる</li>
+<li>Photoshopで「AI製かチェック」ボタン付ける</li>
+<li>準拠してないGeminiやMidjourneyを「非公式で危険」扱いする</li>
+<li>結局またAdobe税…</li>
+</ol>
+<p>イキリそうでしょwww</p>
+<h3>まとめサイト・ブログ業界の今後</h3>
+<p>今回のハム速みたいなやり取りがテンプレ化すると思う。</p>
+<p>2026年後半の未来予想：</p>
+<p>Code</p>
+<pre><code>※この画像はAI生成のため差し替えました
+
+※読者指摘によりAI製と判明したため削除しました  
+
+※編集部がAI判定ツールでチェック済みです
+</code></pre>
+<p>って注意書きがデフォになる。食べログの「やらせレビュー撲滅」みたいな流れ。</p>
+<p>逆に「AI画像です」って堂々と書いてるサイトの方が信頼される時代が来る。記事の「編集で消して、テキストで明記」が結局最強。</p>
+<p>8コメ氏みたいな読者がいる限り、下手に隠すと炎上リスクだけ上がる。<br />
+Adobeが規格統一したら、もう誤魔化しは不可能になるだろうね。</p>
+<p>それにしてもハム速管理人、素直に差し替えてて好感持てるわ。</p>
+
+</div>
+<div class='turn none'>
+<p>～私からひとこと：「絵の業界が発達するとき」やつは必ずいる。そんなイメージ～</p>
+
+</div>
+</body></html>
