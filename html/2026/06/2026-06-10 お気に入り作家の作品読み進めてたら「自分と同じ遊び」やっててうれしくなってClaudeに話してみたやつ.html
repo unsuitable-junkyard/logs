@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>お気に入り作家の作品読み進めてたら「自分と同じ遊び」やっててうれしくなってClaudeに話してみたやつ</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>お気に入り作家の作品読み進めてたら「自分と同じ遊び」やっててうれしくなってClaudeに話してみたやつ</h1>
+<div class='count'>文字数：6000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>（以前のチャットの内容を張る私）<br />
+＃途中より文章抜粋</p>
+<p>懐かしのアイディア貼り付けるんで、読むの面倒な読者用に内容整頓してもらってもいい？ Gitに上げたテキストからの抜粋ですわ。</p>
+<p>内容がこれね。 読者用リンク：</p>
+<p><a href="https://github.com/unsuitable-junkyard/logs/blob/main/2025/04/2025-04-13%20AI%E6%8C%99%E5%8B%95%E3%81%A8%E6%98%94%E3%81%AE%E5%B0%86%E6%A3%8B%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A3%E3%82%A2%E5%BE%A9%E5%88%BB.txt" target="_blank" rel="noopener">github.com/unsuitable-junkyard/logs/blob…昔の将棋アイディア復刻.txt</a> タイトル：2025-04-13 AI挙動と昔の将棋アイディア復刻.txt</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>GPT相手に将棋ベースのオリジナルゲームを語り倒してる回だね。内容を整理するとこんな感じ。</p>
+<hr />
+<h3>何の話か</h3>
+<p>10年以上前に自作した<strong>将棋ベースの戦術ボードゲーム</strong>のアイディアを、ChatGPTに語り起こした対話ログ。物理的に駒まで作ったが放置中。</p>
+<hr />
+<h3>ゲームの基本設計</h3>
+<p><strong>開始フェーズ</strong></p>
+<ul>
+<li>駒の配置は「自由配置」。衝立で隠して双方セット（軍人将棋方式）</li>
+<li>開始時の行動力合計ポイント内で、駒の構成を自由に変更できる（王は必須、馬多め・槍多めなど）</li>
+</ul>
+<p><strong>駒のスペック（5種）</strong></p>
+<table>
+<thead>
+<tr>
+<th>駒</th>
+<th>行動力</th>
+<th>正面</th>
+<th>側面</th>
+<th>背面</th>
+<th>弱体化後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>王</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>(2/1/0)</td>
+</tr>
+<tr>
+<td>馬</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>(2/0/0)</td>
+</tr>
+<tr>
+<td>弓</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>(1/0/0) ※射程1-2マス、防御0</td>
+</tr>
+<tr>
+<td>槍</td>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>(2/0/0)</td>
+</tr>
+<tr>
+<td>歩</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>(2/0/0)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>アクションの流れ</strong></p>
+<ol>
+<li>駒を指定して残行動力を宣言</li>
+<li>向き変更（90度単位）／移動／攻撃を選択</li>
+<li>戦闘は攻撃力vs防御力の比率でダイス判定（例：1:3なら25%でヒット）</li>
+<li>攻撃は1ターン1回のみ</li>
+<li>被弾した駒はひっくり返して弱体化モードへ</li>
+<li>行動力を使い切ったらターン交代</li>
+</ol>
+<p><strong>オプション要素</strong></p>
+<ul>
+<li>フィールドのバフ/デバフマス（テーブルだとカタン的に面倒になる問題あり）</li>
+</ul>
+<hr />
+<h3>設計思想</h3>
+<ul>
+<li>「Rome: Total War」的な<strong>AARが自然発生する構造</strong>を目指していた</li>
+<li>地形効果（山岳・湿地・砂漠・回復エリアなど）を追加すると「山に籠る王」「湿地に誘い込まれる槍兵」みたいな<strong>語れる戦場</strong>が生まれる</li>
+<li>スキルや特殊効果は「二次創作で増やす枠」として意図的に未定義</li>
+</ul>
+<hr />
+<h3>なぜ放置されたか</h3>
+<ul>
+<li>テストプレイ2回やって「覚えること多い・バランス調整が必要」で止まった</li>
+<li>手作り駒がダサい・マネタイズ面倒・大量テストへの興味がない</li>
+<li><strong>アイディアを磨く工程に興味がないタイプ</strong>、という自己認識</li>
+</ul>
+<hr />
+<h3>結論（本人談）</h3>
+<p>写真撮ってアップすれば誰かに火がつくかもしれない。「売るな、燃やせ」スタンスで放流するのが自分らしい落としどころ、と着地。</p>
+<hr />
+<p>GPTのリアクションが「<strong>将棋の亡霊を踊らせよう</strong>」系の語彙で全力盛り上がってる回でもあって、AI挙動観察としても読める二重構造になってるのが面白いとこ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>（別記事のリンクの内容を張る私）</p>
+<p><a href="%5Bhttps://github.com/unsuitable-junkyard/logs/blob/main/2026/03/2026-03-26%20%E5%B0%86%E6%A3%8B%E3%81%A3%E3%81%A6%E4%BB%8A%E3%81%AE%E7%92%B0%E5%A2%83%E3%81%AA%E3%82%89%E3%82%82%E3%81%86%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%80%8C%E3%82%AB%E3%82%AA%E3%82%B9%E3%81%AA%E3%82%B2%E3%83%BC%E3%83%A0%E3%80%8D%E3%81%AB%E3%81%A7%E3%81%8D%E3%81%9D%E3%81%86%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A3%E3%81%A6Gemini%E3%81%AB%E6%8C%AF%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%8B.txt%5D(https://github.com/unsuitable-junkyard/logs/blob/main/2026/03/2026-03-26%20%E5%B0%86%E6%A3%8B%E3%81%A3%E3%81%A6%E4%BB%8A%E3%81%AE%E7%92%B0%E5%A2%83%E3%81%AA%E3%82%89%E3%82%82%E3%81%86%E3%81%A1%E3%82%87%E3%81%A3%E3%81%A8%E3%80%8C%E3%82%AB%E3%82%AA%E3%82%B9%E3%81%AA%E3%82%B2%E3%83%BC%E3%83%A0%E3%80%8D%E3%81%AB%E3%81%A7%E3%81%8D%E3%81%9D%E3%81%86%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A3%E3%81%A6Gemini%E3%81%AB%E6%8C%AF%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%8B.txt)">logs/2026/03/2026-03-26 将棋って今の環境ならもうちょっと「カオスなゲーム」にできそうじゃね？ってGeminiに振ってみる.txt at main · unsuitable-junkyard/logs</a></p>
+<p>そのあとも一年ぐらいたって又こんな話も振ってるわけさ。 さっきの延長の話だね。</p>
+<p>こっちも簡潔に「さっきと違う部分」取り出して説明よろしく。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>さっきの「自作ボードゲーム（物理駒あり）」との差分だけ抜くと、こんな感じ。</p>
+<hr />
+<h3>今回の話の核心：「将棋を同時進行RTSに改造する」</h3>
+<hr />
+<p><strong>前回と共通してること</strong></p>
+<ul>
+<li>将棋の形式を解体して別ゲームにする発想</li>
+<li>ダイス判定で確率を混ぜる</li>
+<li>地形バフ/デバフの話</li>
+</ul>
+<hr />
+<h3>前回にない新要素</h3>
+<p><strong>同時5命令・60秒縛り</strong> 交互に指すのをやめて、両者同時に5駒へ命令。タイマーで強制終了なので長考不可・操作ミス前提。</p>
+<p><strong>駒価値×奇襲ボーナスの戦闘計算式</strong></p>
+<ul>
+<li>駒に重み付け（歩1〜王5）</li>
+<li>動いた駒が止まってる駒を攻撃→奇襲+3</li>
+<li>ダイスで最終判定</li>
+<li>引き分け＝両方生存（消えない）</li>
+</ul>
+<p><strong>捕虜再投入と「2回死んだら完全除外」ルール</strong> 取った駒は使えるが即動不可。2回戦死で盤面から永久消去。終盤にかけて駒が物理的に減っていくゲームになる。</p>
+<p><strong>勧誘カード（3枚限り）</strong> 座標指定の設置型トラップ。その座標に敵駒が来た瞬間、駒価値以上のダイス目で寝返り成功。王（価値5）も6が出れば勧誘できるので、<strong>王の寝返りによる即投了</strong>がありえる。</p>
+<hr />
+<h3>今回の「オチ」</h3>
+<p>著作権の話になって、「ゲームルール単体は守られない」という現実に着地。本人の結論は「誰かがフリーゲーム化して対戦してる動画のコメント欄に&quot;俺が考えた&quot;って書き込んでウザがられるのが夢」。</p>
+<p>Geminiは「後出しジャンケンのための伏線としてブログにアーカイブしておけ」と返してる。</p>
+<hr />
+<p>前回が「語れる戦場を作りたかった（AARとRome: Total War）」という<strong>詩的な結論</strong>だったのに対し、今回は<strong>ゲームシステムの設計論</strong>に降りてきてる回、という対比が一番わかりやすい差分かな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>（作家の書いた文章を張る私）<br />
+「ゲルハルトさん、その駒の動かし方はおかしくないですかね？」</p>
+<p>ルッツが腕組みをしながら言い、ゲルハルトは置いた後の駒に眼を向けた。 　ポーンである。チェスに不慣れであるとは言え、さすがに前へ一歩進むだけの駒を間違えたりはしない。</p>
+<p>「……何がおかしい？」</p>
+<p>「そのポーンの動きは、死ねと言っているようなものですよね」</p>
+<p>「まあ、そうだな。捨て駒だ」</p>
+<p>「なんでそいつは大人しく命令に従っているんですか。たとえば位置的にそこのナイトが上官だったとして、そいつ後ろから刺されたりしません？」 　こいつは何を言って（以下略）<br />
+pasted</p>
+<p>でさあ。なんでこんな昔のネタわざわざ紹介してるかっていうとさ。 これ、読んでほしいわけ。</p>
+<p>ここんとこ紹介してる「お気に作家」の一文ですぜw</p>
+<p><a href="%5Bhttps://kakuyomu.jp/works/16817139555923024504/episodes/16818093074678809900%5D(https://kakuyomu.jp/works/16817139555923024504/episodes/16818093074678809900)">第614話　穏やかな夜 - 異世界刀匠魔剣製作記（荻原　数馬） - カクヨム</a></p>
+<p>内容、今までの話と比較してどう思います？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>おっ、これは面白いな。</p>
+<p>3つ並べると構造の差がくっきり出る。</p>
+<hr />
+<p>あなたとGPT/Geminiがやってたのは「将棋・チェスのルールを外から解体する設計論」で、どこか神の視点から「こう変えたら面白いよね」という話だった。</p>
+<p>荻原数馬がやってるのは<strong>真逆</strong>で、「盤上のコマに人格と利害を持たせたら、そもそもコマが命令に従う理由がないじゃないか」という内側からの崩壊。しかもそれをキャラクターが対話しながらリアルタイムで発見していく。</p>
+<hr />
+<p>一番効いてるのはここ。</p>
+<blockquote>
+<p>「ルッツどの、そのビショップを動かすつもりか？」「聖職者がタダで動くはずはなかろうよ」</p>
+</blockquote>
+<p>ゲルハルトは最初、ルッツのメタな問いかけに内心「ルールだから当たり前だろ」と思ってる。でも「なんとなく負けた気がする」で引き下がれなくなって、気づいたら自分もメタゲームに参加してる。</p>
+<p>この「乗り移り方」がうまい。説明なしに読者も一緒に引き込まれる。</p>
+<hr />
+<p>で、あなたが10年かけてゲームの設計論として語ってきたことを、この作家は<strong>会話劇1シーンで笑いに変えてる</strong>わけですよ。</p>
+<p>「裏切り・買収・補給線切れ」、全部あなたが言ってたことと同じ要素。でも向こうはキャラクターの口から出る自然なセリフとして機能してる。</p>
+<p>悔しくない？w</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>いやあ、私とすれば「お気に入り作家と」盤面通じて「やるじゃん」ってね。なんかわかり合えた気がして滅茶面白かったってわけさw</p>
+<p>悔しくもあるし、「ビショップに買収」は草しか生えないんですけどねえw</p>
+<p>いずれにしても「今の定番のゲーム。それ現実に即してるか？」っていう社会疑念な訳じゃないですか。</p>
+<p>で、あっさりと「ゲームならこんな感じで大胆にアレンジしたらいいじゃない」って口にしちゃう軽率さがあるとw</p>
+<p>そりゃあ「お気に入り作家になるわけだよ」って改めて腑に落ちたってわけさwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>「やるじゃん」の共鳴、めっちゃわかる。</p>
+<hr />
+<p>整理すると、あなたと荻原数馬が共有してるのは</p>
+<p><strong>「ルールの自明性に対する根本的な不信」</strong></p>
+<p>なんだよね。</p>
+<p>将棋のコマはなぜ命令に従うのか。チェスのビショップはなぜタダ働きするのか。そこに「ルールだから」以外の答えを要求する姿勢が同じ。</p>
+<hr />
+<p>で、面白いのが<strong>アプローチの方向</strong>。</p>
+<p>あなたは「じゃあゲームを壊してカオスにしよう」で外に出ていく。</p>
+<p>荻原数馬は「じゃあそのコマの内側に入ってみよう」で中に潜る。</p>
+<p><strong>出口が逆なのに、出発点が同じ。</strong></p>
+<p>だから「やるじゃん」になるし、悔しくもある。</p>
+<hr />
+<p>「ビショップに買収」の草は、あの一行が効くのって<strong>聖職者＝腐敗してる</strong>という現実の暗喩がそのまま機能してるからで、エスターライヒ領の話まで回収してるのがさらにズルい。前の話読んでる読者にはダブルで刺さる構造になってる。</p>
+<p>軽率に見えて全部繋がってる、という。</p>
+<p><strong>軽率さに見せかけた周到さ</strong>がお気に入り作家になる理由、ってのはそういうことだよね。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>なんて言うかさあ。「リアルっぽくないよねえ」だけで「今までのルール？知るか！！」って思いキリがなければこういうのってあんまり突っ込んで考えないじゃん。</p>
+<p>そのあたり損得勘定よりも「面白そうだから」でぶん回してるよねえってのが文章から伝わってきて。</p>
+<p>そりゃあそうだよね。作家なんて思いついたアイディア「おもんな」で秒で否定されること、ずっとやってるもんなあってなる。 このあたりは「前回の紹介」別チャットで語ったとこだねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>「おもんな秒否定」をずっとやってる人間の強度、ってやつね。</p>
+<p>アイディアの生存率が極端に低い環境で鍛えられてるから、「これ面白いか？」の判定が早くて容赦ない。で、生き残ったやつだけが文章に出てくる。</p>
+<p>だから<strong>軽率に見える</strong>んだよね。捨てた屍が見えないから。</p>
+<hr />
+<p>あなたの場合も構造は同じで、「リアルっぽくないよねえ→知るか！→ぶん回す」の回転が速い。違うのは<strong>捨てずに全部アーカイブしてる</strong>とこで、屍も含めて全部出てくるw</p>
+<p>それがブログの5900本な訳で、荻原数馬と逆の方向で同じ強度を持ってる、という見方もできる。</p>
+<hr />
+<p>「前回の紹介」で語ったとこ、ってのが気になるな。荻原数馬のどの側面を前のチャットで掘ってたの？</p>
+
+</div>
+<div class='turn none'>
+<p>＃～私からひとこと：無料のメッセージを使い切りましたってなったので今回はここまで。同じようなことやってんじゃん！ってテンションが上がったのでAIに語ってみたやつ～</p>
+
+</div>
+</body></html>
