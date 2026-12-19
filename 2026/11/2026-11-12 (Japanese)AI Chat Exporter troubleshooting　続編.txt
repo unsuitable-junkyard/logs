@@ -1,20 +1,25 @@
-日時：2026-11-12
-タイトル：(Japanese)AI Chat Exporter troubleshooting　続編
-文字数：4079
----
-
 ### (Japanese)AI Chat Exporter troubleshooting　続編
 
+　文字数：4000
+
+━━━━━━━━━━━━━━━━
+
+――ここから地の文――
+
 ---
 
-**You**:
+――ここまで地の文――
+
+👤 You:
 
 ん？ちょい待ってw　作ってくれたGitアップのPython。ファイル名がそのままリンク先になるからクッソ長いタイトルにするかどうか選ばなあかん。
 Issueに張る時はあれよね？　作者のところでテキストで貼り付ける時にタイトルにして消せって意味でいいんよな？
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 そう、Issueの画面で入れ替えるだけ。作者のリポジトリの Issues で「New issue」を押すと、上に**タイトル欄**、下に**本文欄**がある。
 
@@ -35,7 +40,9 @@ Issueのタイトルは、あんたのGitのファイル名とは別物やから
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 Issue見たらこんな記事がw
 
@@ -45,12 +52,15 @@ Issue見たらこんな記事がw
 opened [on Jul 3](https://github.com/amazingpaddy/ai-chat-exporter/issues/26#issue-4797414701)
 ChatGPT export fails with: Could not find chat history container. Are you on a ChatGPT page?
 
+
 んで、エラー画面で「こんな写真」なってた。
 作者返信してないみたいだね。
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 これは同じ根っこの話やと思う。しかも、ちょうどええ追い風になるかもしれん。
 
@@ -78,14 +88,18 @@ It works on my side (Edge). I don't know if it works for your ChatGPT page, but 
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 よし、Newissueでコピペしてプレビューでリンク切れないのも確認。
 これ、クリックしても問題ないやつ？リンクテストで。
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 問題なし。リンクをクリックしても、何も投稿されんし、何も実行されん。リンク先は、あんたのGitの `.txt` と、作者のリポジトリのページだけやから、ただの閲覧になる。
 
@@ -104,13 +118,17 @@ It works on my side (Edge). I don't know if it works for your ChatGPT page, but 
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 よし、問題なし。#26にも#27誘導リンク張って、開くの確認して、さっきの文面でコピペしたやつでプレビュー確認したぜ。
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 完璧やな。プレビューまで確認したなら、あとは **Submit（Comment）を押すだけ**。#27も#26も、押した時点で投稿されて、作者と#26の人にGitHubから通知が行く。
 
@@ -120,14 +138,18 @@ ChatGPTがまた画面をいじってエクスポートが壊れた時は、ま�
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 Issue眺めてたら、いろんな人がなんか指摘してるんやねえ。
 Gitっておもろいとこやねんなあw
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 おもろいよな。Issueって、要は**世界中の「困った」が公開で並ぶ掲示板**で、作者が反応するかどうかは別として、同じところでつまずいてる人が見つかる。
 

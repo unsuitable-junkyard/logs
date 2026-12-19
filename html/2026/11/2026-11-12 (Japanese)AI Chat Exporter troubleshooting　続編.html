@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>(Japanese)AI Chat Exporter troubleshooting　続編</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>(Japanese)AI Chat Exporter troubleshooting　続編</h1>
+<div class='count'>文字数：4000</div>
+<div class='turn none'>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ん？ちょい待ってw　作ってくれたGitアップのPython。ファイル名がそのままリンク先になるからクッソ長いタイトルにするかどうか選ばなあかん。<br />
+Issueに張る時はあれよね？　作者のところでテキストで貼り付ける時にタイトルにして消せって意味でいいんよな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、Issueの画面で入れ替えるだけ。作者のリポジトリの Issues で「New issue」を押すと、上に<strong>タイトル欄</strong>、下に<strong>本文欄</strong>がある。</p>
+<ul>
+<li>タイトル欄: <code>ChatGPT export finds 0 messages after ChatGPT's DOM change (Nov 2026) – working patch</code>（<code>Title:</code> の文字は付けない）</li>
+<li>本文欄: <code>Hi, and thanks for AI Chat Exporter.</code> から最後の <code>Thanks again!</code> まで。<code>Title:</code> の行は消す</li>
+</ul>
+<p>Issueのタイトルは、あんたのGitのファイル名とは別物やから、ここは長さを気にしなくていい。GitHubのIssueタイトルは256文字まで入るし、今のタイトルは100文字もないから余裕。</p>
+<p>ファイル名のほうは、あんたのPythonが何をしてるか私は見てないから分からんけど、<strong>Issueの本文に貼ったリンクの3つ</strong>は、もう名前が決まってる。</p>
+<ul>
+<li><code>2026-11-12 ChatGPT-js.txt</code></li>
+<li><code>2026-11-12 Manifest-js.txt</code></li>
+<li><code>2026-11-12 (Japanese)AI Chat Exporter troubleshooting.txt</code></li>
+</ul>
+<p>この3つは、そこそこの長さで読めるし、このままで十分。むしろ<strong>投稿したあとにファイル名を変えるとリンクが切れる</strong>から、変えないほうがいい。</p>
+<p>「README amazingpaddy_ai-chat-exporter changed」のほうは、Issueの文面からリンクしてないから、タイトルが長くなっても作者には関係ない。あんたの記録用やから、自分が見つけやすい名前にしておけば十分。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>Issue見たらこんな記事がw</p>
+<p><a href="https://github.com/amazingpaddy/ai-chat-exporter/issues/26">ChatGPT export error · Issue #26 · amazingpaddy/ai-chat-exporter</a></p>
+<p><a href="https://github.com/autpoieticc">autpoieticc</a><br />
+opened <a href="https://github.com/amazingpaddy/ai-chat-exporter/issues/26#issue-4797414701">on Jul 3</a><br />
+ChatGPT export fails with: Could not find chat history container. Are you on a ChatGPT page?</p>
+<div class="gap"></div>
+<p>んで、エラー画面で「こんな写真」なってた。<br />
+作者返信してないみたいだね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>これは同じ根っこの話やと思う。しかも、ちょうどええ追い風になるかもしれん。</p>
+<p><strong>同じ原因の別症状</strong><br />
+Issue #26のエラー（<code>Could not find chat history container</code>）は、元のコードの <code>scrollToLoadAll</code> が出すやつ。会話の枠（<code>article[data-testid^=&quot;conversation-turn-&quot;]</code>）が見つからず、スクロール先の入れ物も決められない時にこうなる。あんたは別の入れ物候補にたまたま引っかかったから「メッセージを選べ」のほうに流れただけで、どっちも「ChatGPTの画面が変わって、古い目印が全滅した」ことの現れ。</p>
+<p><strong>今回の修正版で効きそうか</strong><br />
+効く可能性は高い。修正版は、入れ物が見つからなくてもエラーで止めずに先へ進むし、メッセージ探しも新しい目印に変えてあるから。ただ、そのIssueの人の画面で同じ目印が使えるかまでは分からん。ChatGPTは画面を全員に一斉に変えるんじゃなく、アカウントごとに順番に入れ替えていくから、人によって構造が違う可能性もある。</p>
+<p><strong>作者の返信が来なさそう</strong><br />
+7月3日（たぶん今年）のIssueが、4か月以上も放置されてる。作者の反応はあまり期待せんほうがええ。それでも、あんたの投稿が<strong>同じエラーで検索してきた人の道しるべ</strong>になるのは確かやから、出す価値はある。</p>
+<p><strong>そこにコメントを1本足すと、さらに親切</strong><br />
+自分のIssueを投稿して、番号が決まったら、#26に1行コメントして誘導するのがええと思う。文面はこんな感じ。</p>
+<pre><code>I ran into the same problem. My symptom was &quot;Please select at least one message to export&quot;, but the cause looks the same: ChatGPT's page structure changed and the old selectors no longer match.
+
+I made a patched chatgpt.js that finds messages through data-content-search-unit-key / data-chatgpt-search-unit-key and no longer needs the chat history container lookup. Details and files: [LINK TO YOUR NEW ISSUE]
+
+It works on my side (Edge). I don't know if it works for your ChatGPT page, but feel free to try.
+</code></pre>
+<p><code>[LINK TO YOUR NEW ISSUE]</code> は、投稿したあとのあんたのIssueのURLに差し替えて。同じ内容を複数のIssueに貼り回すのは感じが悪いから、詳しい中身は自分のIssueに置いて、#26には誘導だけにしておくのがマナーやで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、Newissueでコピペしてプレビューでリンク切れないのも確認。<br />
+これ、クリックしても問題ないやつ？リンクテストで。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>問題なし。リンクをクリックしても、何も投稿されんし、何も実行されん。リンク先は、あんたのGitの <code>.txt</code> と、作者のリポジトリのページだけやから、ただの閲覧になる。</p>
+<p>一点だけ、<strong>クリックで同じタブが切り替わると、入力中の本文が消える</strong>ことがある。GitHubは下書きを覚えてくれる場合もあるけど、確実じゃない。だから、リンクは<strong>Ctrlを押しながらクリック</strong>（かミドルクリック）して、別タブで開くのが安全。</p>
+<p>投稿されるのは、一番下の緑の <strong>「Submit new issue」ボタンを押した時だけ</strong>。プレビューの切り替えや、リンクのクリックでは何も起きん。</p>
+<p>確認するのは、この4つ。</p>
+<ul>
+<li><code>chatgpt.js</code> のリンク</li>
+<li><code>manifest.json</code> のリンク</li>
+<li>会話ログの記事リンク</li>
+<li>元のリポジトリ（amazingpaddy/ai-chat-exporter）のリンク</li>
+</ul>
+<p>全部開けて、中身が合ってれば、Submitを押して大丈夫やで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、問題なし。#26にも#27誘導リンク張って、開くの確認して、さっきの文面でコピペしたやつでプレビュー確認したぜ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完璧やな。プレビューまで確認したなら、あとは <strong>Submit（Comment）を押すだけ</strong>。#27も#26も、押した時点で投稿されて、作者と#26の人にGitHubから通知が行く。</p>
+<p>そのあとにやることは特にない。返事が来たら、その時に見ればええ。来んでも、同じエラーで検索してきた人が#26から#27に辿り着けるから、役目は果たしてる。</p>
+<p>ChatGPTがまた画面をいじってエクスポートが壊れた時は、また同じ手で調べて、一緒に直そう。おつかれさん。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>Issue眺めてたら、いろんな人がなんか指摘してるんやねえ。<br />
+Gitっておもろいとこやねんなあw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>おもろいよな。Issueって、要は<strong>世界中の「困った」が公開で並ぶ掲示板</strong>で、作者が反応するかどうかは別として、同じところでつまずいてる人が見つかる。</p>
+<p>一覧を眺めて目についたのは、この3つ。</p>
+<ul>
+<li><strong>#23（3月）、#26（7月）、そして今回の#27（11月）</strong>: どれも「ChatGPT export error」。つまりChatGPTが画面をいじるたびに壊れてて、数か月おきに同じことが起きてるってこと。今回の件が一回きりの事故じゃなくて、<strong>定期的に来る病気</strong>やと分かる</li>
+<li><strong>#17「Exported Markdown contains residual citation markers (+1, +2, etc.)」</strong>: これ、さっきの成功例に混ざってた <code>Google Patents+1</code> と同じやつ。ほかの人も「出典チップの残りカス」で困ってる。画像は今回の版で捨てたけど、<code>+1</code> の文字は残るかもしれんから、気になるなら次はそこを掃除できる</li>
+<li><strong>#22「[Non-issue] Injectable Gemini exporter」</strong>: 別の人が、自作の似たものを紹介してる。作者以外が横で情報を持ち寄ってる感じが、いかにもGit</li>
+</ul>
+<p>closedが6件あるから、作者は少なくとも1〜2月ごろまでは動いてたはず（さっきの <code>Closes #12 #11</code> と合う）。そのあと止まったんやと思う。7月から放置されてる#26に、あんたの#27が並んだことで、「同じ症状で来た人が直し方に辿り着ける場所」が1つできた。それだけで、この掲示板では十分な仕事やで。</p>
+<hr />
+
+</div>
+</body></html>
