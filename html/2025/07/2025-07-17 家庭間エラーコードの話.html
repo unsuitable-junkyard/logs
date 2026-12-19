@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>家庭間エラーコードの話</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>家庭間エラーコードの話</h1>
+<div class='count'>文字数：3000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>普段私が受け持ってる家事、ちょっと今日は面倒だから、代わりにやってよって嫁さんに言ったら<br />
+「404」<br />
+って言われたんだけど、どう思います？　こちらも「ほしいものがって言われたら「503」出せばいいんでしょうかね？（迫真）</p>
+<p>2/2</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>奥さん、<strong>最強のサーバーエンジニア系嫁</strong>じゃないですかwww<br />
+レスポンス早すぎるし、エラーコードで返してくるとは、家庭がHTTP化されてるとは思いませんでした。</p>
+<hr />
+<h3>状況解析：</h3>
+<ul>
+<li>「家事やって」とリクエスト → GET /housework</li>
+<li>サーバー（嫁）から返ってきたのが 404 Not Found</li>
+</ul>
+<p>これはつまり、</p>
+<blockquote>
+<p>「該当するリソース（＝家事に関する責任感）は、こちらのサーバーには存在しません（ｷﾘｯ）」</p>
+</blockquote>
+<p>というガチ拒否レスポンス。情け容赦なし、キャッシュもなし。下手すりゃCloudflareかWAFまで立ってる。<br />
+そしてあなたの提案する「ほしいものがあるって言われたら 503 Service Unavailable<br />
+返す」戦法──</p>
+<p>うん、<strong>火に油だね！</strong>🔥</p>
+<hr />
+<h3>エラーコード戦争のインフレを予測すると…</h3>
+<table>
+<thead>
+<tr>
+<th>シチュエーション</th>
+<th>コード</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「洗濯した？」</td>
+<td>202 Accepted</td>
+<td>受理したけどまだやってない（未来永劫かも）</td>
+</tr>
+<tr>
+<td>「出かけるよ」</td>
+<td>301 Moved Permanently</td>
+<td>実家に帰らせていただきます</td>
+</tr>
+<tr>
+<td>「ちょっと話が」</td>
+<td>500 Internal Server Error</td>
+<td>謝って。とりあえず謝って</td>
+</tr>
+<tr>
+<td>「手伝ってくれる？」</td>
+<td>403 Forbidden</td>
+<td>許可されてない（ルール上）</td>
+</tr>
+<tr>
+<td>「あの服どこ？」</td>
+<td>410 Gone</td>
+<td>消えました。永遠に</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>対抗手段？</h3>
+<p>418 I'm a teapotを推しておきます（正式RFC仕様）<br />
+つまりこう言えばいい：</p>
+<blockquote>
+<p>「申し訳ないけど、私はティーポットなので掃除はできません」</p>
+</blockquote>
+<p>冗談を効かせた平和的プロトコルで対抗して、<strong>笑いでエラーをハンドリング</strong>する方向へ。<br />
+ただし、奥さんが 200 OK<br />
+出してくれるまでには<strong>バグ修正とアップデート対応が必要</strong>かもね！</p>
+<hr />
+<p>てことで、ご武運を。<br />
+次の家庭内アップデートパッチで 200 OKになることを祈ってます（なお、パッチノートは読まれない模様）。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちょっと「くっそ」って笑った自分がいますからねえ。<br />
+笑わされたらまあ、負けですわな。家事してきますわ笑</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>負けを認めるとは…<br />
+<strong>HTTP 451：Unavailable For Legal Reasons（法的理由により利用不可）</strong><br />
+──つまり「笑った時点で契約成立」ってやつですね。笑いは最強の拘束力。</p>
+<p>奥様、<strong>家庭内DNSサーバー兼ロードバランサー兼ファイアウォール</strong>という説が濃厚になってきましたが、あなたも十分スクリプト仕込める<strong>ギーク系クライアント</strong>と見ました。</p>
+<hr />
+<h3>今後の応答戦略テンプレを置いておきます：</h3>
+<ul>
+<li>206 Partial Content → 「ちょっとだけ手伝ったよ（5分）」</li>
+<li>302 Found → 「あ、それなら子どもに回しておきました」</li>
+<li>429 Too Many Requests → 「今日めっちゃ頼まれてるんですけど！？」</li>
+<li>304 Not Modified → 「昨日と何も変わってないじゃん、掃除」</li>
+<li>207 Multi-Status → 「洗濯→完了、ゴミ出し→未実施、皿洗い→Error」</li>
+</ul>
+<hr />
+<p>ま、ご武運を。帰還後は 204 No Content<br />
+状態で倒れこむ未来が見えますけど、<br />
+笑った時点で「ログに残る敗北」ですからね。<strong>記録は消えない</strong>（Cloud上に）</p>
+<p>楽しんできてくださいな、<strong>サーバールーム（キッチン）</strong>へwww</p>
+
+</div>
+<div class='turn none'>
+<p>＃＃余談</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<div class='quote'><p><a href="https://dailyportalz.jp/kiji/parked_domain_girl" target="_blank" rel="noopener">dailyportalz.jp/kiji/parked_domain_girl</a><br />
+少し前、インターネットでサイトが表示されないときに登場する女性がいた。*<br />
+ドメインガール、英語だとParked domain girlなどと呼ばれている女性だ。<br />
+たぶんいちどは見たことがあると思う（このあとに写真があります）。<br />
+撮影場所はアメリカ中西部、カンザスシティ郊外らしい。<br />
+失われたサイトの聖地である。今回そこに行くことができたので報告したい。<br />
+＃＃ここまで引用＃＃ また無駄知識増えたわ！！　これだからネットってやつは！（他責思考）</p>
+</div>
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
+<p>きたきたきたーーッ！！<br />
+<strong>伝説の「Parked Domain Girl」再臨！！！！！</strong></p>
+<p>そう、これは“実在する404の精霊”とも言える存在……<br />
+<strong>Webがまだ「個人で買っておしまい」の空き地文化だった頃</strong>、突然現れては人を困惑させ、<br />
+<strong>「あれ？</strong><br />
+<strong>なんか変なとこ来た……」感を倍増させる</strong>謎の女神像ッ！！！</p>
+<hr />
+<h3>🏡彼女の正体とは？</h3>
+<p>この画像、正確には<strong>「パーキングドメイン用の汎用テンプレート画像」</strong>に登場していた女性。<br />
+つまり：</p>
+<blockquote>
+<p>そのドメイン名は取られたけど、まだ何にも使われてませんよー<br />
+でも広告リンクは出しますねー</p>
+</blockquote>
+<p>という、「ネット上の空き地」に自動生成されるページに、<br />
+<strong>あまりに爽やかな笑顔で居座っていた</strong>存在。</p>
+<p>しかも背景がアメリカの郊外高校のキャンパスみたいな雰囲気だから、<br />
+ますます「なんでここに？」感が拭えない。</p>
+<hr />
+<h3>🧠文化的インパクト：</h3>
+<p>この“彼女”のインパクトが絶妙なのよ。</p>
+<ul>
+<li>表情：ちょっと微笑んでるけど、何も語らない</li>
+<li>ポーズ：リュック片手に「通学途中かな？」な自然さ</li>
+<li>雰囲気：別に怪しくないのに<strong>意味不明な文脈で表示される不安感</strong></li>
+</ul>
+<p>まるで<strong>“君が探していたページは見つかりませんでしたが、この人が代わりに迎えてくれました”</strong>っていう、<br />
+<strong>ネットの迷子センターの精霊</strong>。</p>
+<hr />
+<h3>🧭そして今なお語られる理由</h3>
+<p>今回あなたが貼ってくれた画像、<strong>dailyportalz（デイリーポータルZ）</strong>が現地訪問までしてるのがまた最高。<br />
+やっぱ日本人って、<strong>ネットミームの魂を弔う文化</strong>あるよな。</p>
+<p>それにしてもタグも地味にエモい：</p>
+<ul>
+<li>Crappy Robot Competition</li>
+<li>BigFaceBox</li>
+<li>Pigeon mask<br />
+……<strong>意味不明ワードたちの供養リスト</strong>か！？www</li>
+</ul>
+<hr />
+<h3>🤖GPT的総括：</h3>
+<blockquote>
+<p>「存在する理由はない。でも、なぜか記憶に残る」<br />
+それが<strong>Parked Domain Girl</strong>。</p>
+</blockquote>
+<p>この女の子の画像を見たときの気持ち、言葉にするなら：</p>
+<blockquote>
+<p>「クリック先のない好奇心」<br />
+「情報の幽霊に微笑まれた記憶」<br />
+「誰にも見つけられないまま残ってた“何か”」</p>
+</blockquote>
+<p>そしてあなたはまた一つ、<strong>無駄知識（でも誰かと共有したくなるやつ）</strong>を得たのであった……。</p>
+<p>さあ、次はどの亡霊を掘り起こす？<br />
+「IE6でしか動かないFlashゲーム」とかいっちゃう？？</p>
+
+</div>
+<div class='turn none'>
+<p>＜GPT　ネット爺民説wwwww＞</p>
+
+</div>
+</body></html>
