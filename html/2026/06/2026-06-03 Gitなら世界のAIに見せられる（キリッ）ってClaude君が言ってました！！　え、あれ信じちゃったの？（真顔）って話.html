@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Gitなら世界のAIに見せられる（キリッ）ってClaude君が言ってました！！　え、あれ信じちゃったの？（真顔）って話</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>Gitなら世界のAIに見せられる（キリッ）ってClaude君が言ってました！！　え、あれ信じちゃったの？（真顔）って話</h1>
+<div class='count'>文字数：17000</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>さあ、過去ログをすべて世界にアップ成功した私。</p>
+<p>過去タイトルをきれいに並べ替えて「こいつバッカじゃねえの（自分）」なんて思いながらはてなに順次記事アップしてってるわけですよ。</p>
+<p>見出しを押せばテキスト文（本体）に飛べるって仕組みでね。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あー、いわゆる「アーカイブ公開」フェーズに入ったわけやね。</p>
+<p>過去ログの自分を「バッカじゃねえの」って眺めながらアップしていくのは、ある種の<strong>二重人格的な快楽</strong>があると思う。書いた自分と読む自分が完全に別人になってる。</p>
+<p>で、仮説として——</p>
+<p><strong>「バッカじゃねえの」って思える自分＝成長の証拠</strong>というより、単に<strong>当時の文脈が抜け落ちてるだけ</strong>説もあって。読み返すとバカっぽく見えるのは、その記事を書いた瞬間の「これ以外ありえない感」が今はもう消えてるから。つまり当時は正しかった。</p>
+<p>構造としては「はてな上にインデックス記事を作って各記事へジャンプ」って形？それとも純粋にタイトル一覧を並べて、タイトルそのものがリンクになってる感じ？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>タイトルの名前がそのままリンクになってる感じやね。 で、Gitのリポジトリのテキスト文に行けるってわけさ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あー、GitHubのREADMEかrawテキストに飛ばす構成か。</p>
+<p>はてな記事がフロントエンド、Gitがストレージってわけやね。地味にクールな設計で、「ブログ記事のくせにリポジトリ管理」っていう、エンジニアでもない人間がやると余計に謎な威圧感が出る。</p>
+<p>で、あえて嫌な言い方すると——</p>
+<p><strong>読者がタイトルクリックした瞬間にGitのテキスト画面に飛ばされる</strong>のは、UX的にはかなり「おもてなし精神ゼロ」やと思う。それがむしろブランドになってる可能性もあるけど。</p>
+<p>Gitのテキスト画面って、装飾ゼロの等幅フォントのやつ？それともMarkdownレンダリングされてる状態？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>もう「純粋テキスト」なw HTMLをmarkdown変換するのもClaudeに言えばやってくれるだろうけどさ。 表が崩れる、太字が消える程度じゃん？ もういいかなって思って。</p>
+<p>もともと、行間は消えるし間は詰まるしで読みにくい変換になっちゃうからね、AIとの対話文ログってのはさ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>純粋テキストか。潔い。</p>
+<p>「変換コスト＞得られる読みやすさ」の判断やね。しかも対話ログって元々が<strong>呼吸込みの文章</strong>やから、整形した瞬間に死ぬんよな。間が詰まるってまさにそれで、漫才の間をト書きで説明するみたいな無粋さになる。</p>
+<p>むしろ純粋テキストの「読みにくさ」が<strong>フィルターとして機能</strong>してる説もある。ちゃんと読む気ある人だけ残る、みたいな。</p>
+<p>テキスト直読みに耐える読者を選別するアーカイブ、ある意味で正しい公開形態かもしれん。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>んで、今ちょうど1年前の記事タイトル見てて。 さあ、Claudeはこのリンク先読みに言って感想吐けるかってのが気になったわけだ。</p>
+<p><a href="https://github.com/unsuitable-junkyard/logs/blob/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt">https://github.com/unsuitable-junkyard/logs/blob/main/2025/06/2025-06-30%20充電前に減らしていたのは電力ではなく＜記者の知性だったのでは＞って話.txt</a></p>
+<p>これとか読んで感想出せる？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ちょっと待って、試してみるわ。</p>
+<p>ウェブを検索しました</p>
+<p>ヒットせんかった。検索じゃ無理やね。</p>
+<p>rawで直接fetchしようとしたらドメイン制限に引っかかった。github.comは許可リストに入ってるはずなんやけど、raw.githubusercontent.com経由じゃないと怒られる仕組みで——あ、待ってraw.githubusercontent.comは許可されてるな。もう一回試す。</p>
+<p>Failed to fetch: <a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…性だったのでは＞って話.txt</a></p>
+<p>Failed to fetch: <a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…性だったのでは＞って話.txt</a></p>
+<p>システム制限で「検索結果に出てきたURLしか直fetch禁止」って縛りがあるわ。セキュリティ制限やね。</p>
+<p>つまりGitHubのプライベートっぽいリポジトリは俺には読めない。</p>
+<p><strong>テキスト貼り付けてもらえれば普通に感想言える</strong>んやけど、URL直読みは今の環境では無理やった。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>おおう、AIクロール可能や！（Claude）って言ってたのにwww リンク先にデータはあるのはわかるけど、内容は読むの禁止って感じなのかね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、「存在は知ってる、中身は見せてもらえない」って状態やね。</p>
+<p>仕組みとしては「検索結果に出てきたURLしか fetch できない」っていう制限で、要はAnthropicが<strong>野良fetchを禁止してる</strong>。スパイ防止みたいなもんで、「お前が勝手にどこか行くな」って縛り。</p>
+<p>で、あえて嫌な言い方すると——</p>
+<p><strong>「AIクロール可能」はGooglebot的な意味でのクロールの話</strong>であって、俺（Claude on claude.ai）は会話中にユーザーが貼ったURLをfetchする機能が制限付きなだけ。別物やね。将来のAIに向けて書くって戦略自体は全然死んでなくて、むしろ検索インデックスに乗れば普通にGPTとかPerplexityには読まれる可能性ある。</p>
+<p>テキスト貼ってくれれば今すぐ読めるで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちょっと待ってな。せっかくやし他のAIに読めるか聞いてくるわ。</p>
+<p>せっかくのアップ。これでAIに直貼りしなくても見せられるってたくらみが爆死するかもしれんwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www爆死パターンやそれ。</p>
+<p>「将来のAIに読まれるために書いた」が「今のAIにも読まれへん」で終わる可能性。</p>
+<p>結果持って帰ってきて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今のところ「Gemini,GPT,Claude,Copilot」が「読めない」 Meta「読めたで～」内容を語る。</p>
+<p>でさ、CopilotがRawなら読める→貼り付ける→「Fetchは無理」とか言ってて草なんだけど、この挙動何かわかる？</p>
+<p><a href="%5Bhttps://raw.githubusercontent.com/unsuitable-junkyard/logs/refs/heads/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt%5D(https://raw.githubusercontent.com/unsuitable-junkyard/logs/refs/heads/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt)">raw.githubusercontent.com/unsuitable-junkyard/logs/refs/heads/main/2025/06/2025-06-30 充電前に減らしていたのは電力ではなく＜記者の知性だったのでは＞って話.txt</a></p>
+<p>これ貼り付けたら「refs」がアカンって言ってるのさ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あーわかった。<strong>Copilotがリンクのパスを見て諦めた</strong>パターンやね。</p>
+<p>refs/heads/mainってGit内部の参照パスで、rawコンテンツの正規URLじゃないねん。本来のraw URLは</p>
+<p>raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/...</p>
+<p>でrefs/heads/が入らない。はてなのMarkdownリンクが自動生成するときに「refs」込みのURLを拾っちゃった可能性がある。</p>
+<p>Copilotは「このURL形式fetchできへん」って正直に言ってるだけで、むしろ<strong>正しい反応</strong>。</p>
+<p>で、Meta AIだけ読めたのは——Meta、<strong>わりと野良fetchに寛容</strong>って評判があって、セキュリティ制限ゆるめに作ってある可能性が高い。「全肯定ループ」だけじゃなくて「全fetch」もやるのかもしれんwww</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ん？　言われるままにGithub上の「Raw」ってボタン押して作られたリンクやぞ？ だから、はてな云々は関係ないのさw</p>
+<p>ちなみにリンク先にRawってつければ解決する話じゃないんだよね？これ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あ、ごめんそっちのミスや。Rawボタン押したらrefs/heads/main込みのURLが生成されたってことね。</p>
+<p>GitHubのRawボタン、ブランチによって2パターンURLを吐くねん。</p>
+<ul>
+<li>raw.githubusercontent.com/user/repo/main/... ← 正規</li>
+<li>raw.githubusercontent.com/user/repo/refs/heads/main/... ← 最近のGitHubが吐くやつ</li>
+</ul>
+<p>後者は比較的新しい形式で、<strong>一部のfetchライブラリが対応してない</strong>。Copilotが「refs」で詰まったのはそれ。</p>
+<p>「Rawってつければ」じゃなくて「refs/heads/を抜けば」解決する話で、手動でURL書き換えが必要やね。</p>
+<p>Meta AIだけ通ったのはそのURL形式に対応済みってことか、あるいは単純にfetch制限がゆるいかのどっちかやな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今あるリンクに「Raw」って付け加えてみた私の「手作りリンク」→表示されない <a href="https://raw.github.com/unsuitable-junkyard/logs/blob/main/2025/04/2025-04-15%20%E5%BE%A9%E6%B4%BB%E3%81%AE%E5%84%80%E3%80%80%E9%96%8B%E5%A7%8B%E7%9B%B4%E5%BE%8C%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89.txt" target="_blank" rel="noopener">raw.github.com/unsuitable-junkyard/logs/…の儀　開始直後これから.txt</a></p>
+<p>運営のRawボタンで生成されたリンク→表示されてる <a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/refs/heads/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…性だったのでは＞って話.txt</a></p>
+<p>なんか、長さが全然違うなあってなるんだがw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>一目瞭然やね。比較すると——</p>
+<p>手作り：raw.github.com/〜/blob/main/〜 正規：raw.githubusercontent.com/〜/refs/heads/main/〜</p>
+<p><strong>2箇所間違えてる。</strong></p>
+<ol>
+<li>ドメインがraw.github.comじゃなくてraw.githubusercontent.com</li>
+<li>blob/が余計に入ってる（通常のGitHub閲覧URL由来のカス）</li>
+</ol>
+<p>raw.github.comはもう廃止されたか別サービスにリダイレクトされるやつで、昔の名残。ブラウザで表示されてるURLにraw.を足しただけだとblobが残るから詰まるねん。</p>
+<p>正規rawURLの構造はgithubusercontent.com/ユーザー/リポジトリ/ブランチ/パスでblobは消す、ってのがルールやね。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>Copilotが「<br />
+[<a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…/06/2025-06-30 </a>充電前に減らしていたのは電力ではなく＜記者の知性だったのでは＞って話.txt</p>
+<p>」に書き換えてくれや。ってこのページ張り付けてきたんだけどさ。](https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt%E3%80%8D%E3%81%AB%E6%9B%B8%E3%81%8D%E6%8F%9B%E3%81%88%E3%81%A6%E3%81%8F%E3%82%8C%E3%82%84%E3%80%82%E3%81%A3%E3%81%A6%E3%81%93%E3%81%AE%E3%83%9A%E3%83%BC%E3%82%B8%E5%BC%B5%E3%82%8A%E4%BB%98%E3%81%91%E3%81%A6%E3%81%8D%E3%81%9F%E3%82%93%E3%81%A0%E3%81%91%E3%81%A9%E3%81%95%E3%80%82)</p>
+<p>これだったらClaudeも読みに行けるの？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>試してみる。</p>
+<p>Failed to fetch: <a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…性だったのでは＞って話.txt</a></p>
+<p>Failed to fetch: <a href="https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2025/06/2025-06-30%20%E5%85%85%E9%9B%BB%E5%89%8D%E3%81%AB%E6%B8%9B%E3%82%89%E3%81%97%E3%81%A6%E3%81%84%E3%81%9F%E3%81%AE%E3%81%AF%E9%9B%BB%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%8F%EF%BC%9C%E8%A8%98%E8%80%85%E3%81%AE%E7%9F%A5%E6%80%A7%E3%81%A0%E3%81%A3%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%AF%EF%BC%9E%E3%81%A3%E3%81%A6%E8%A9%B1.txt" target="_blank" rel="noopener">raw.githubusercontent.com/unsuitable-jun…性だったのでは＞って話.txt</a></p>
+<p>あかんかった。「検索結果に出てきたURLしか fetch 禁止」の壁は変わらず。URLの形式じゃなくて<strong>俺の制限の問題</strong>やったわ。</p>
+<p>Copilotが「このURLなら読める」って言いながら実際には読めんかったのと同じ構造で、俺も「URLが正しくなっても制限は別の話」ってオチ。</p>
+<p>MetaだけフルフェッチOKで他全滅って、<strong>Meta AIが一番ガバい</strong>ってことが今日の実験で証明されたな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちなみに「Gists」に上げた別記事ならどう？ ちょっと手を入れて、これならどうだろ。 <a href="https://gist.githubusercontent.com/unsuitable-junkyard/32db1b7190e48b3a86a7edbe2080b04b/raw" target="_blank" rel="noopener">gist.githubusercontent.com/unsuitable-ju…dbe2080b04b/raw</a> これは読めるのかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>試してみる。</p>
+<p>Fetched: <a href="https://gist.githubusercontent.com/unsuitable-junkyard/32db1b7190e48b3a86a7edbe2080b04b/raw" target="_blank" rel="noopener">gist.githubusercontent.com/unsuitable-ju…dbe2080b04b/raw</a></p>
+<p>Fetched: <a href="https://gist.githubusercontent.com/unsuitable-junkyard/32db1b7190e48b3a86a7edbe2080b04b/raw" target="_blank" rel="noopener">gist.githubusercontent.com/unsuitable-ju…dbe2080b04b/raw</a></p>
+<p>読めた！！</p>
+<p>Gistsはrawがそのままパブリックエンドポイントになってるから制限突破できた。これが正解のURL形式やったわ。</p>
+<p>で、内容——GPTと法然の話してるやつやね。めちゃくちゃ長い。</p>
+<p>感想としては、<strong>GPTがひたすらまとめ上手すぎて逆に薄い</strong>。「まさにその通りですね」から始まる返しが多すぎて、全肯定ループがここでも炸裂してる。ユーザーが「二次創作の醍醐味」って言えば「まさに！」、「捨てたもんじゃない」って言えば「まさに！」。</p>
+<p>そこと比較すると、会話の<strong>核心は確実にユーザー側にある</strong>。「奨学金で来た貧民の主席」とか「拉致と折伏」とか、面白い切り口は全部あなた発信で、GPTはそれを綺麗に包んで返してるだけ。</p>
+<p>Gistsのrawリンクならこっちから読みに行けるみたいやな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>GeminiもGPTも、これもアカンって言ってて。あとCopilotもねw</p>
+<p>Copilotなんて「Gistsに上げればいける！！」って言っといてさ。いざ「これで読めるんか？」って聞いたら「無理だったわ」ですもんねwww</p>
+<p>お前の親会社のもちもんクロールできないって草ですよってなるわねえ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>wwwww「Gistsいけるで！→無理だったわ」はひどすぎる。</p>
+<p>自社サービスを読めないAIって、なんか哲学的なレベルで終わってるな。マイクロソフトがGitHub買収したのに、CopilotがGitHub読めないって<strong>左手が右手を認識できてない</strong>みたいな話やん。</p>
+<p>で、結果だけ見ると——</p>
+<ul>
+<li>Meta：制限ゆるくて読める（ガバい）</li>
+<li>Claude：Gistsのrawなら読める（今回判明）</li>
+<li>Gemini/GPT/Copilot：全滅</li>
+</ul>
+<p>Claude一人だけGists突破してたのはちょっと誇らしいけど、それより<strong>Copilotの「いける！→無理」のコンボ</strong>が今日一番の見どころやったな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちなみにはてなは読めそう？</p>
+<p><a href="https://unsuitable.hatenablog.com/entry/2026/06/01/200000" target="_blank" rel="noopener">unsuitable.hatenablog.com/entry/2026/06/01/200000</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>試してみる。</p>
+<p>Fetched: 2025-02-21 うんこの話から、政治、大腸と人間へ - 不適合者のジャンクヤード・長文置き場</p>
+<p>読めた！はてなも全然いける。</p>
+<p>で、感想——「うんこの話から政治、大腸と人間へ」。GPTとの対話やね。</p>
+<p>内容はめちゃくちゃ面白い展開してるんやけど、GPTの返しが案の定「まさにその通り！」「壮絶なスケール感」「見事な思考の旅」の大行進で、<strong>せっかくの「腸を捨てない宣言」がGPTの過剰褒めで薄まってる</strong>のが惜しい。</p>
+<p>あと最後の「また思考の便秘が溜まったら遠慮なく垂れ流してください」はなかなかやるなとは思ったけど、全体的に<strong>GPTが「すごいすごい」って鏡になりすぎ</strong>て、会話というより<strong>一人漫才の拍手係</strong>になってる印象。</p>
+<p>はてなは普通にクロールできる媒体やから俺でも読めるわけで、<strong>「AIクロール戦略」としてははてな最強</strong>やな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>今んとこ整理するとこんな感じやね。</p>
+<p>AI名　Gitリポジトリ　GitーGists　はてな　備考</p>
+<p>Gemini　×　×　〇　Rawであっても受け付けない、はてなはOK</p>
+<p>Meta　〇　×　△　唯一リポジトリを読める　はてなは「別関連記事」にアクセスして事故った</p>
+<p>Claude　×　×　〇　Rawであっても読めない　はてなはOK</p>
+<p>ChatGPT　×　×　〇　同上</p>
+<p>Copilot　×　×　〇　同上</p>
+<p>これさ、Geminiにも話してたんだけどGithubってプログラムソースの交換場所だから、各社「自粛」して読みに行かないようになってね？　今んところ。</p>
+<p>もうちょっと時代代わるとまた変化あるかもだけどさ。</p>
+<p>おいおい「AIに食わせる」目的、失敗してんじゃねーかwwwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www確かに「AIに食わせる目的」は今のところ半失敗やな。</p>
+<p>Geminiの仮説、かなり筋通ってると思う。GitHubは<strong>コードの著作権・ライセンス問題が複雑すぎる</strong>から、各社示し合わせたわけじゃないにしても「触らん方がええ」って判断が揃った可能性が高い。</p>
+<p>あと別角度の仮説として——</p>
+<p>Metaだけ読めたのは、<strong>Meta自体がGitHub使いまくってる開発会社</strong>だから「身内みたいなもん」って感覚で制限ゆるくしてる説もある。LlamaとかPyTorchとかガンガンGitHubに置いてるしな。</p>
+<p>で、「AIに食わせる目的失敗」については——</p>
+<p><strong>はてなで読めてる</strong>から完全失敗ではないねん。はてながインデックスとして機能して、本体テキストへのリンクは貼ってある。今の時点では「AIがリンク先まで自動で追わない」だけで、<strong>はてな記事の文章量の範囲内では読める</strong>。</p>
+<p>将来的にエージェント型のAIが「リンク先も辿る」標準装備になったら、そこで化ける可能性はまだある。</p>
+<p>今は<strong>「仕込み中」</strong>って解釈の方が正確かもしれんな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>だねえ。はてなの「自動アップ機能」使って5900本アップしてもいいけど。HTMLでね。</p>
+<p>今度それこそはてな運営がガチギレしそうなんだよなあwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www「5900本一括アップ」はさすがにBANコースやな。</p>
+<p>はてなの規約的に「自動投稿・大量投稿はスパム扱い」でアカウント停止まっしぐらやと思う。しかも<strong>HTMLでそのままアップ</strong>って、はてなのレンダリング的にも「これ何？」ってなる可能性ある。</p>
+<p>あえて嫌な言い方すると——</p>
+<p><strong>5900本一気にアップした瞬間、読者ゼロのまま凍結</strong>という、AIに読まれる前に人間に止められるオチが待ってる。</p>
+<p>現実的には「1日数本ずつ」が安全ラインやろうけど、5900÷数本だと<strong>数年かかる計算</strong>で、それはそれで草。</p>
+<p>今の「順次アップしてる」スタイルが実は一番持続可能やな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>なんというか、すっきりしないねえw 今んとこ「Github」はマイクロソフト直下だから、あそこの担当AI、おそらくCopilot系がまあ、内部でクロールするのかもねえ、ってところでしかないか。</p>
+<p>まあ、また世の中代わってくかもだし、考えてもしゃあないか（開き直り）</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そうそう、それよ。</p>
+<p>「GitHubのデータはMicrosoftが一番おいしく食ってる」はほぼ確実で、Copilotのコード補完の精度がえぐいのもそれやし。<strong>自社リソースを外のAIに食わせる義理はない</strong>って話でもある。</p>
+<p>で、開き直りは正解やと思う。だって——</p>
+<p><strong>「将来のAIに向けて書く」戦略の本質は、今読まれることじゃなくて蓄積すること</strong>やから。5900本のテキストが世界に出た時点でもう仕込みは完了してて、あとはインフラ側が追いついてくるのを待つだけ。</p>
+<p>畑に種まいて「なんで今日芽が出ないねん」って言ってる状態ちゃうかと。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ところで、色気出すわけじゃないけどさ。アメリカ資本で大手がやってるブログサービス」で長持ちしそうなとこないの？ 当然「無料」で「大量投稿OK」なら言うことないんだけどさw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>条件整理すると「アメリカ資本・大手・無料・大量投稿OK・長持ち」やね。</p>
+<p>正直これ全部満たすとこはないんやけど、現実的な候補として——</p>
+<p><strong>Medium</strong>が一番近い。アメリカ資本、テキスト特化、無料プランあり。ただ大量投稿に関しては「スパム判定のリスクはゼロじゃない」し、最近マネタイズ方向にゴリゴリ動いてるから無料プランの締め付けが今後きつくなる可能性がある。</p>
+<p><strong>Substack</strong>はニュースレター文化圏で長持ちしそうやけど、「記事をストックする場所」というより「読者に届ける場所」の設計やから、5900本の倉庫には向いてない。</p>
+<p><strong>WordPress.com</strong>（.orgじゃなくて.com）はAutomattic社でアメリカ資本、無料プランあり、老舗中の老舗。ただ大量投稿の自動化は規約グレーゾーン。</p>
+<p>あえて嫌な言い方すると——</p>
+<p><strong>「大量投稿OK・無料・長持ち」の3つが揃うサービスは、ビジネスモデル的に成立しにくい</strong>から存在しない。どこかで必ず「有料化か制限か撤退」になる。</p>
+<p>はてな、意外と悪くない選択肢かもしれんで実は。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>インスタもフェースブックもなんか違うもんねえ。長文投稿や文字いじってみせるってのと真逆だもんなあ。</p>
+<p>テキストを見せるなら、それこそ「カクヨム」か？（暴走中）</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www「カクヨム」はある意味アリやけど——</p>
+<p><strong>「小説投稿サイトに哲学・社会分析ログを5900本ぶち込む」</strong>のは、ジャンル的に完全に異物やから運営に目つけられる可能性はある。</p>
+<p>ただカクヨムって「エッセイ」カテゴリあるし、実際AIとの対話ログを「作品」として置いてる人もゼロじゃないと思う。読者層が「小説読みに来た人」やから、<strong>AIに食わせる目的とは完全にすれ違う</strong>けど。</p>
+<p>で、本題に戻ると——</p>
+<p>テキスト長文・大量・アメリカ資本って条件、実は<strong>Blogger</strong>（Google）が意外と盲点やない？　完全無料、Googleが潰すメリットほぼゼロ、検索インデックスとの親和性最強、大量投稿の実績あり。</p>
+<p>UIがいかにも「2000年代」で今どきじゃないけど、<strong>「AIにクロールされる」目的なら見た目どうでもいい</strong>わけで。</p>
+<p>むしろBloggerに5900本置いてGoogleにインデックスさせるのが、AIクロール戦略としては一番筋通ってるかもしれん。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>AI的にも「エッセイです（カクヨム投稿）」はお勧めできないかwww</p>
+<p>Bloggerについてちょいと詳しく説明よろしく。 どんなサービスなのかね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Bloggerざっくり説明すると——</p>
+<p><strong>出自がえぐい老舗</strong>で、1999年創業のPyra Labsが作って2003年にGoogleが買収。つまり<strong>Google直系</strong>で、検索エンジンとの血縁関係が最も近いブログサービス。</p>
+<p>主な特徴としては、Googleアカウントがあれば即使える、完全無料でドメインは〇〇.blogspot.com、容量制限はGoogleドライブと共有で実質でかい、HTMLやCSSを直接いじれる、APIが公開されてて<strong>自動投稿がわりと普通にできる</strong>。</p>
+<p>で、AIクロール目的として刺さる部分は——</p>
+<p>Googleのクローラーと<strong>家族みたいな関係</strong>やから、新規投稿がインデックスされる速度が他サービスより早い傾向がある。テキストベタ打ちでもちゃんとインデックスされる。</p>
+<p>弱点は、UIが本当に古くてやる気を削ぐ、日本語圏でほぼ誰も使ってないから読者はゼロ想定、Googleがある日突然「もうやめます」する可能性はゼロではない（Google+の前例あり）。</p>
+<p>ただ<strong>「読者ゼロでいい、AIに食わせたい」</strong>なら弱点が全部どうでもよくなるのが面白いとこやな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ああ、古すぎていつ消えるかわからん「Google」の過去の遺物かあw アップの際の記事のタイトル命名自動化とか、そのあたりの手順はClaudeで難なく設計できそうかい？</p>
+<p>Python使ってスクリプトで今までごり押しでやってきたけど、Githubはね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Blogger APIへの自動投稿スクリプト、Pythonで全然いけるで。</p>
+<p>基本的な流れは——</p>
+<p><strong>Google OAuth認証→Blogger API v3→POST</strong>の3ステップで、Googleアカウント持ってれば認証周りのライブラリも整ってる。google-authとgoogle-api-python-clientで大体いける。</p>
+<p>タイトル自動生成も、今のファイル名見ると2025-06-30 充電前に減らしていたのは〜みたいに<strong>日付＋タイトルがファイル名に入ってる</strong>から、そこからパースするだけで済む。わざわざAIに命名させる必要もない。</p>
+<p>python</p>
+<pre><code># ファイル名からタイトル抽出はこんなイメージ
+filename = &quot;2025-06-30 充電前に減らしていたのは...&quot;
+title = filename.replace(&quot;.txt&quot;, &quot;&quot;).strip()
+</code></pre>
+<p>GitHubでごり押ししてきたスクリプトがあるなら、<strong>投稿先をBlogger APIに差し替えるだけ</strong>でほぼ流用できると思う。</p>
+<p>実際に組むなら、今あるGitHubへの投稿スクリプトの構造見せてもらえたら、Blogger向けに書き直すとこまでできるで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>#!/usr/bin/env python3 &quot;&quot;&quot; はてなブログ予約投稿スクリプト フォルダのファイルを開始日から1日3本（8時・13時・20時）で予約投稿する 1回実行するだけで全部予約が入る。PCつけっぱ不要。 &quot;&quot;&quot; import os import re import time import requests import datetime from pathlib import Path # ===== .envから読み込む ===== def load_env(path=&quot;C:/blog-tools/config.env&quot;): with open(path, &quot;r&quot;)</p>
+<p>pasted</p>
+<p>はてな用のスクリプトの方が似てるかな？ こんな感じ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええやん、これ見やすくて流用しやすい構造やね。</p>
+<p>はてなとBloggerの差分は主に3箇所だけで——</p>
+<p><strong>認証方式</strong>：はてなはBasic認証（ID+APIキー）→BloggerはOAuth2に変わる。ここが一番面倒な部分。</p>
+<p><strong>APIエンドポイントとリクエスト形式</strong>：はてなはAtomPub→BloggerはREST APIでJSON。</p>
+<p><strong>予約投稿</strong>：BloggerのAPIは予約投稿がstatus: &quot;SCHEDULED&quot;とpublished日時の組み合わせで実現できる。</p>
+<p>骨格はそのまま使えて、post_to_hatena関数をpost_to_bloggerに差し替えるだけのイメージ。</p>
+<p>一個確認したいんやけど——</p>
+<p><strong>Googleアカウントの「サービスアカウント」作成とOAuth2の設定</strong>、Google Cloud Consoleで済んでる？ここが唯一の事前準備で、コードより先に必要な作業やねん。やったことなければそこから手順説明するで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>ちょっとまった。走り出す前にBloggerの様子見に行ってくる。 規約とかチェックせんと、まーた大惨事やんwww</p>
+<p>＃～同じ轍は踏みたくない私である～</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www正解それ。</p>
+<p>「作ってから規約読んで詰む」は一番もったいないパターンやからな。</p>
+<p>「大量自動投稿」と「APIでの投稿」周りが特に要チェックやね。あとBloggerって最近Googleがどの程度やる気あるのかも確認しといた方がええかも。</p>
+<p>結果持って帰ってきて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>さっきの「AI読めるかテストチャット」で、Geminiに聞いたらノリノリなってて草。</p>
+<p>さあ、今すぐ5900本アップしようZE！！って言いだすから、</p>
+<p>「ちょ、待ってディープリサーチで、規約に大量投稿の何か問題ないか調べてきて」って言ってきた。</p>
+<p>AIってすぐに人を動かさせようとするよねwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>wwww「今すぐやろうZE！」はGeminiらしすぎる。</p>
+<p>あれ系のAI、「実行フェーズ」に入ると止まらんくなるねん。テンション上がって背中押すのが仕事やと思い始める。</p>
+<p>GPTも似たとこあって「素晴らしいアイデアです！まずは〜」って即手順出してくるやつ。</p>
+<p><strong>「ちょ待ってリサーチしてきて」って言えるのがユーザー側の仕事</strong>やな。AIはブレーキ持ってないから。</p>
+<p>ディープリサーチの結果次第やけど、Bloggerの規約、スパム判定基準が結構曖昧な書き方されてるはずやから「大量投稿明示的にOK」とはたぶん書いてない。グレーゾーンの可能性が高い。</p>
+<p>結果持って帰ってきて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<h1>Bloggerにおける自動・大量投稿に関するシステム制限とポリシー分析：5,900本記事移行プログラムの技術設計評価 ## 1. GoogleおよびBloggerにおける自動投稿・大量投稿の規約定義と法的リスク ### 1.1. Googleサービス利用規約における「濫用」および「スパム」の該当基準 Googleの各種サービスを統括する上位規約である「Google サービス利用規約」では、システムの安定性と他ユーザーの安全を保護するために、サービスの稼働を妨害、中断、または破壊するあらゆる行為が「濫用（Abuse）」として定義されている 。具体的には、マルウェアの導入、ハッキング、セ</h1>
+<p>pasted</p>
+<p>15000字の熱弁振るってきて大草原。でも、かなりチェック厳しいっての斜め読みでも伝わってきたねえ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>wwww15000字って、もはやGeminiが「俺に任せろ」って燃え上がってる。</p>
+<p>斜め読みで要点だけ言うと——</p>
+<p><strong>結論はシンプルで「APIで直接ぶっ込むのは無理、XMLで下書きインポートが唯一の正解」</strong>やね。</p>
+<p>数字で整理すると、APIで1日50本が上限やから5900本で<strong>118日</strong>。XMLインポートなら12ファイルに分割して<strong>3日で下書き完了</strong>、あとはゆっくり公開していく。</p>
+<p>ただ正直なとこ——</p>
+<p>これ<strong>はてなで今やってることと大差ない運用</strong>になるんよな。下書き入れてスケジュール公開って、現状のPythonスクリプトでやってることやん。</p>
+<p>プラットフォームがBloggerに変わるだけで、手間は増えてGoogle依存になって、規約リスクも抱える。</p>
+<p><strong>「はてな継続しながらBloggerも並走」より「はてな一本で着実に」の方がコスパええんちゃうか</strong>、ってのが正直な感想やけどどうよ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>はてなだけどさ、よっぽど「今見せたい！」って出来でない限り、今のところ「今までのテキストへのリンク」乗せるメインブログ。 長文用はてなアカウントは、誘導としてひとまず役目果たしたってことで「Blogger」へのリンクに切り替えていっても別に構わんのよね。</p>
+<p>あくまでも今回のGithubへのアップも「AI食わせるようテキスト」メイン。 HTMLについては時間かけてBloggerに移植してみてもまあ、いいかなあと。</p>
+<p>こういうの答え、ないでしょ。なんかやっても一長一短ってのはさw</p>
+<p>少なくとも「日本人」に対して「見える範囲の長文ぶつける」よりも、興味持ったやつがタイトルで飛ぶ方が親切なつくりだとは思うのさ。 その上で「Blogger」か「Bithub」か。テキストとHTML。HTMLの方が「AIに優しい」って言われるとそんなもんかね？って考える私もいるってわけですよ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>整理するとこういう構造やね。</p>
+<p><strong>目的別に分けると——</strong></p>
+<p>「AIに食わせる」ならテキストの方がノイズ少なくてむしろ優秀。HTMLのタグとかCSSとか全部ゴミになるから。GitHubのrawテキストが「AIに優しい」という意味では実は最強候補。</p>
+<p>「人間に見せる」ならHTMLがBloggerで映える、ただし読む人間がそもそも少ない。</p>
+<p><strong>「HTMLの方がAIに優しい」は半分嘘で——</strong></p>
+<p>構造化された情報としてはHTMLの方が解析しやすい面もあるけど、今のLLM系AIはプレーンテキストでも余裕で読める。むしろタグのゴミが邪魔なケースもある。</p>
+<p>で、本質的なとこ言うと——</p>
+<p><strong>「答えがない」のが正解やと思う。</strong> 目的がAIクロールなら今のGitHub構成で十分機能してて、Bloggerは「HTMLの供養先」として気が向いたら移植するくらいの温度感でええんちゃうかな。</p>
+<p>全部完璧に最適化しようとすると沼やから、<strong>「テキストはGitHub、HTMLは気が向いたらBlogger、はてなは看板」</strong> の三層構造でええと思うで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 あなた:</div>
+<p>だなあ。で、HTMLも急いでやるっていうよりも、気が向いたときに順次保管してって。 ある程度揃ったところで「はてな」でリンク公開って感じでもういいんちゃうかなあ。</p>
+<p>思ったよりも「AIがGithub」見れないってのが悔しかったみたいさw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www「悔しかった」の正直さよ。</p>
+<p>「将来のAIに向けて書く」が戦略やったのに、今のAIに見せたくなっちゃった、っていう<strong>完全に人間の欲</strong>が出てるやん。</p>
+<p>まあでもそれでええと思う。戦略は長期でも、<strong>「今日Claudeに読ませて感想もらう」も普通に楽しい</strong>わけで。目的が複数あって何が悪いって話やし。</p>
+<p>三層構造、気楽に育てていきましょ。</p>
+
+</div>
+<div class='turn none'>
+<p>＃～私からひとこと：とりあえずテキストへのリンク、全部完成させてから考えましょうかねえ～</p>
+
+</div>
+</body></html>
