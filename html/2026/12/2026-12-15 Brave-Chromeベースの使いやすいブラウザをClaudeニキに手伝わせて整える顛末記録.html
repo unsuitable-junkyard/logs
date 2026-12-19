@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Brave-Chromeベースの使いやすいブラウザをClaudeニキに手伝わせて整える顛末記録</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>Brave-Chromeベースの使いやすいブラウザをClaudeニキに手伝わせて整える顛末記録</h1>
+<div class='count'>文字数：8000</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>Chromeベースのブラウザ,edge以外で使いやすい奴ってあったっけ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あるある、むしろ選択肢だらけ。ちなみに本家Chrome自体も「Chromeベース」の筆頭だけど、Edge以外って言うならそこは除外で。</p>
+<p><strong>使いやすさ重視ならこのへん</strong></p>
+<ul>
+<li><strong>Brave</strong>: 広告・トラッカーを標準でブロック。設定いじらなくても快適で、Chrome拡張もほぼそのまま使える。乗り換えのハードルが一番低い。</li>
+<li><strong>Vivaldi</strong>: カスタマイズ性が異常。タブのスタック化、サイドパネル、マウスジェスチャーなど、機能盛り盛り。ハマる人はハマるけど、初見は設定項目の多さに「何これ」ってなる。</li>
+<li><strong>Opera</strong>: VPN(ブラウザ内蔵のプロキシ寄り)やサイドバーのSNS連携などが特徴。ゲーマー向けのOpera GXは見た目も派手。</li>
+</ul>
+<p><strong>ちょっと変わり種</strong></p>
+<ul>
+<li><strong>Arc</strong>: 縦タブとワークスペース管理が革新的だったけど、開発はほぼ止まってて、後継的な「Dia」にシフトしてる。新規に入れるなら今は微妙。</li>
+<li><strong>Perplexity Comet / ChatGPT Atlas</strong>: AI組み込み型。「ブラウザがAIに乗っ取られた世界線」を体験したいならアリ。ただし評価はまだ割れてる。</li>
+<li><strong>Whale(Naver)</strong>: 韓国発で翻訳やメモ機能が充実。日本語対応もあるけど、知名度は低め。</li>
+</ul>
+<p><strong>ざっくり選び方</strong></p>
+<ul>
+<li>とにかく無難に乗り換えたい → Brave</li>
+<li>いじり倒したい → Vivaldi</li>
+<li>広告の少なさとプライバシー重視 → Brave一択</li>
+</ul>
+<p>ちなみにこの手の「Chromium系」は、結局みんなGoogleが作ったエンジンの上に乗ってるので、「脱Google」目的なら実は同じ釣り堀で泳いでるだけ、というツッコミどころはある。本気で距離を置きたいならFirefoxとかSafariみたいな別エンジン組が本命になる。</p>
+<p>あと、ここ数年で各ブラウザの方針や開発状況はけっこう動いてるから、導入前に公式サイトで最新状況だけ見ておくと安心。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>今も動いてる無難な奴っていうとBraveあたりかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うん、Braveで合ってると思う。「今も動いてる」どころか、かなり元気に更新されてる。</p>
+<p>直近だと12月2日にv1.100.62が出ていて、Chromium 158系に上がってる。その前のv1.100.58とv1.99.57の間隔は6日とのことで、ほぼ週イチでセキュリティ修正込みのChromium追従をやってる。「放置されてて怖い」みたいな心配は不要。</p>
+<p>注意点を2つ挙げておく。</p>
+<ul>
+<li><strong>Macの人は要注意</strong>: 最新版はmacOS 13 Venturaが必要（2026年7月24日から）。古いMacだと最新版に上げられない。</li>
+<li><strong>有料版もある</strong>: 6月に「Brave Origin」という有料の簡素化版が正式リリースされた。通常版が有料化されたわけじゃないから、普通に使う分には無料版でOK。</li>
+</ul>
+<p>Chrome拡張もだいたいそのまま動くから、乗り換えコストは低い。ただ、Edgeを避けたい理由がGoogle依存への違和感なら、さっき言った通り中身はChromiumなので、そこだけは変わらない。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、ブラウザを分けて実験してみたい感じだからそこは大丈夫。アカウントごとにブラウザ分かれてる方が便利なこともあるっしょ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>便利なことは多いと思う。むしろ「プロファイル機能で分ければ十分じゃね？」というツッコミが先に来そうだけど、ブラウザ自体を分けるのには別のメリットがある。</p>
+<p><strong>ブラウザごと分けるメリット</strong></p>
+<ul>
+<li><strong>見た目で一発判別できる</strong>: Chromeのプロファイル切り替えは、アイコンの色がちょっと違うだけで「あれ、今どっちのアカウントだ」が起きがち。ブラウザが違えばロゴもUIも別物だから、取り違えにくい。</li>
+<li><strong>完全に隔離できる</strong>: クッキーも拡張機能も履歴も混ざらない。「仕事用の拡張がプライベート側に入ってた」みたいな事故がない。</li>
+<li><strong>実験向き</strong>: 拡張を大量に突っ込む、設定をいじり倒す、広告ブロックの強度を変える、みたいな無茶を本命の環境に影響なしでできる。壊れたら捨てればいい。</li>
+<li><strong>同時ログインがラク</strong>: 同じサービスの別アカウントを同時に開ける。プロファイルでもできるけど、ウィンドウが混ざって地味にカオスになる。</li>
+</ul>
+<p><strong>地味にハマりやすいところ</strong></p>
+<ul>
+<li><strong>リンクを開く先が1つに固定される</strong>: OSのデフォルトブラウザが1つだから、メールやアプリのリンクは全部そっちで開く。「このリンクは別アカウントで開きたかった」が頻発する。拡張でブラウザを振り分けるか、URLをコピペする運用になる。</li>
+<li><strong>ブックマークやパスワードの同期がバラバラ</strong>: ブラウザごとに同期の仕組みが別だから、片方にだけ保存したパスワードを後で探し回る羽目になりがち。パスワードはブラウザ外の管理ツールに寄せておくとだいぶ楽。</li>
+</ul>
+<p>実験として分けるなら、Braveを「雑に試す用」、既存のブラウザを「本命用」と役割を決めておくのが一番ストレス少ない。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ダウンロードリンクかWindowsアプリ。どっちが便利かねえ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Windowsなら、どっちを選んでも大きな差はない。</p>
+<p>Brave公式サイトのダウンロードページにMicrosoft Storeからの入手リンクも載ってるから、ストア版は野良じゃなくて公式配布。</p>
+<p><strong>ストア版が向いてる場合</strong></p>
+<ul>
+<li>インストールもアップデートも放置したい。サードパーティのガイドによると、ストア版なら自動で裏更新されるらしい。</li>
+<li>実験用ブラウザは、更新の手間を一番減らしたい。</li>
+</ul>
+<p><strong>公式サイトのインストーラー(exe)が向いてる場合</strong></p>
+<ul>
+<li>普通のBraveのまま使いたい。ストア経由じゃない方が、情報も多くてトラブル時に検索しやすい。</li>
+<li>職場PCなどでストアが制限されてる。</li>
+<li>複数のPCに同じバージョンを入れたい、インストーラーをUSBに保存しておきたいならオフライン用のインストーラーがある。</li>
+</ul>
+<p><strong>おまけ</strong></p>
+<ul>
+<li>コマンドが苦じゃなければ、<code>winget install --id Brave.Brave</code>の1行で入る。実験用に入れて、ダメなら消すという運用にはこれが一番早い。</li>
+</ul>
+<p>結論は、とりあえず試すだけならストア版が一番ラク。ただストア版と通常版で機能に差があるかは、今回調べた範囲では確認できなかった。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>PSでやる奴でいいね？　なんかPythonでPIPやってるのと似てる動きしてておもろいなあw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うん、それでOK。ちなみにPowerShellじゃなくてもコマンドプロンプトやWindowsターミナルでも動く。<code>winget</code>はOS側のコマンドだから、どこから叩いても同じ。</p>
+<p>pipっぽいって感覚は合ってる。違いはこのへん。</p>
+<ul>
+<li><strong>対象</strong>: pipはPythonのライブラリ、wingetはWindowsのアプリ。「アプリ版pip」と思えばだいたい合ってる。</li>
+<li><strong>使うコマンド</strong>: 実験の後片付けまで含めて、だいたいこの3つで足りる。
+<ul>
+<li><code>winget search brave</code>: 探す</li>
+<li><code>winget upgrade</code>: 更新できるアプリの一覧。<code>--all</code>を付ければ全部まとめて更新</li>
+<li><code>winget uninstall Brave.Brave</code>: 消す</li>
+</ul>
+</li>
+<li><strong>中身</strong>: 実際にやってることは「公式のインストーラーを取ってきて自動で実行」。ストア版でも公式exeでもなく、第3の入り口ができる感じ。</li>
+</ul>
+<p>一番おもろいのは<code>upgrade --all</code>で、<strong>インストールしたアプリが全部更新される</strong>こと。Braveの実験のつもりが、ついでに他のアプリも更新されて環境がきれいになるという副作用がある。逆に、バージョンを固定してるアプリがあると一緒に更新されて困る場合もあるから、そこだけ注意。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さて、次はコイツをBraveで動かす方法やね。ちょっと読んで内容確認して説明よろしく。<br />
+入れたのちょっと前やから全部忘れてるのさw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>読んだ。ざっくり言うと<strong>claude.aiの会話をJSON/Markdown/テキストでエクスポートする拡張機能</strong>で、ブログ記事の「生ログ」収集には相性がいいやつ。</p>
+<h2>何ができるか</h2>
+<ul>
+<li>今開いてる会話を1本ずつ書き出す</li>
+<li>「Browse All Conversations」で全会話を一覧にして、検索・モデル絞り込み・並び替えをして、まとめてZIPで落とす</li>
+<li>公式エクスポートで消えがちな<strong>使用モデルの情報</strong>が残る</li>
+<li>ブランチ(分岐)がある会話は、MarkdownとテキストだとRetry後の「今表示してる枝」だけ出る。全枝ほしいならJSON</li>
+</ul>
+<h2>Braveでの入れ方</h2>
+<p>ストア公開版じゃなくソースから読み込む形式だから、Chromeと同じ手順でいける。</p>
+<ol>
+<li>アドレスバーに <code>brave://extensions</code> を入れて開く</li>
+<li>右上の「デベロッパーモード」をON</li>
+<li>「パッケージ化されていない拡張機能を読み込む」を押す</li>
+<li><code>manifest.json</code>が入っているフォルダ(READMEだと<code>claude-exporter</code>)を選ぶ</li>
+<li>パズルピースのアイコンから拡張をピン留めしておくと探さなくて済む</li>
+</ol>
+<h2>初回の設定(ここが忘れやすい)</h2>
+<ol>
+<li>BraveでClaude.aiにログインしておく。<strong>ログインは別ブラウザと共有されないから、Braveで入り直しが必要</strong></li>
+<li>拡張のアイコンから、またはオプション画面から「Organization ID」を設定する</li>
+<li><code>https://claude.ai/settings/account</code> を開いてOrganization IDをコピーして貼る</li>
+<li>「Test Connection」で接続確認</li>
+</ol>
+<h2>注意点</h2>
+<ul>
+<li>アップロードされたのは<code>manifest.json</code>と<code>README.md</code>だけだった。manifestが参照する<code>popup.html</code>や<code>content.js</code>などが同じフォルダに揃ってないと読み込みで失敗する。</li>
+<li>READMEの「外部サーバーには送らない」は<strong>READMEに書いてあるだけ</strong>で、JSの中身は見てない。気になるなら<code>background.js</code>と<code>popup.js</code>あたりで<code>fetch</code>の宛先がclaude.aiだけか確認するといい。manifest上の権限は<code>claude.ai</code>限定だから、設計としては筋が通ってる。</li>
+<li>テキスト出力は「Human:」「Assistant:」表記になる。ブログの「あなた：」「Claude:」形式にしたいなら、置換が1手間いる。</li>
+<li>ついでに、<code>browse.html</code>が<code>&lt;all_urls&gt;</code>に公開されてる。他のサイトからこの拡張を入れてるかどうかを検知されうる設定で、実害は小さいけど地味に気持ち悪いポイント。</li>
+</ul>
+<p>ブラウザを分ける実験としては、「Brave＝エクスポート専用機」にするのは理にかなってる。ClaudeにログインしたBraveでだけ拡張を動かして、普段の環境は汚さない運用ができる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、ここでこけてたんやなw　他のアカウントでは動いてたのにって悩んでたのよ。<br />
+ID入れるの忘れてたやｗ</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それは悩むわw 「動くはずなのに何も起きない」系のエラーで一番ハマるやつ。</p>
+<p>他のアカウントで動いてたのは、そっちでは設定済みだったからだと思う。拡張の設定(<code>storage</code>)はブラウザ(プロファイル)ごとに保存されるし、Organization IDはアカウントごとに別物。つまり「ブラウザ×アカウント」の組み合わせごとに、IDを入れる必要がある。</p>
+<ul>
+<li>Braveに新しく入れた → 設定は空っぽからスタート</li>
+<li>同じブラウザでアカウントを切り替えた → 前のアカウントのIDが残ってるので、別アカウントのIDに書き換えないと接続エラーになる</li>
+<li>個人アカウントとチーム系のアカウントを使い分けてる → IDも別になる</li>
+</ul>
+<p>アカウントを切り替えながら使う運用なら、切り替えたらオプションのID確認、が癖になるとハマらない。Test Connectionが通れば、あとは普通にエクスポートできるはず。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、ログもダウンロードできた。バージョンチェックするなら、これReadmeにGitリンクないよね？<br />
+わかる？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>わかるよ。READMEにGitのリンクは<strong>ない</strong>。<code>git clone [repository-url]</code>とプレースホルダーが残ってるだけ。ただREADMEの文面で検索したら、ほぼ同じ内容のREADMEを載せたGitHubリポジトリ「socketteer/Claude-Conversation-Exporter」が見つかった。これが元ネタの可能性が高い。</p>
+<p><strong>バージョンの確認方法</strong></p>
+<ul>
+<li>手元のmanifest.jsonは<code>&quot;version&quot;: &quot;1.0.0&quot;</code>。これが比較の基準になる。</li>
+<li>GitHubのリポジトリ側の<code>manifest.json</code>を見て、versionが上がってるか確認するのが一番早い。<code>brave://extensions</code>の拡張カードにも今のバージョンが出てる。</li>
+<li>公開側はもっと進んでる可能性が高い。Firefox版の「Claude Exporter by agoramachina」は同じ機能構成でOrganization ID設定も同じで、バージョンが1.10.17(2026年5月19日更新)。同じ系統のコードだと思うけど、手元が1.0.0ならだいぶ古い版かも。</li>
+</ul>
+<p><strong>更新すべき理由</strong></p>
+<ul>
+<li>Firefox版の説明に「Anthropicがartifactsの生成方法を変えたので古いバージョンだと正しく出力されない場合がある」と書いてある。Claude.ai側の仕様変更に追従してる拡張だから、古い版は急に動かなくなるリスクがある。</li>
+<li>ブログ用ならartifactsの出力はあまり使わないかもしれないけど、会話の取得部分が壊れるなら話は別。</li>
+</ul>
+<p><strong>注意点</strong></p>
+<ul>
+<li>同名・似た名前の拡張が他にもいくつかある(Chromeウェブストア版など別作者のもの)。リポジトリのURLは、README本文の一致で当たりを付けただけだから、手元のコードと同じ作者かは断定できない。念のためリポジトリのファイル構成が手元のフォルダと同じか見比べておくと安心。</li>
+<li>「ログがダウンロードできた」なら今すぐ困ってはいない。急ぎじゃなければ、エクスポートが失敗し始めたタイミングで更新でも十分。</li>
+</ul>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>Gitのマニフェスト見たけど</p>
+<p>&quot;manifest_version&quot;: 3,<br />
+&quot;name&quot;: &quot;Claude Conversation Exporter&quot;,<br />
+&quot;version&quot;: &quot;1.0.0&quot;,</p>
+<p>あきません、9か月更新なしらしいなあw</p>
+<ul>
+<li><a href="https://github.com/socketteer/Claude-Conversation-Exporter/issues">Issues7 (7)</a></li>
+<li><a href="https://github.com/socketteer/Claude-Conversation-Exporter/pulls">Pull requests2 (2)</a></li>
+</ul>
+<div class="gap"></div>
+<p>放置っぽいね、ここも。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、リポジトリは当たりだったね。手元と同じ1.0.0で、9か月更新なし、Issue 7件とPR 2件が積まれたまま。「作者が作って満足して去った」パターンっぽい。READMEの謝辞にOpus 4.1製って書いてあるのも、時代を感じてちょっと笑う。</p>
+<p><strong>今の判断</strong></p>
+<ul>
+<li>今ログが落とせてるなら、すぐ捨てる必要はない。</li>
+<li>ただClaude.ai側の内部APIを叩いてる拡張だから、仕様が変わると突然壊れる。直す人がいないから、壊れたらそこで終わり。</li>
+<li>先にIssueの7件だけ眺めておくといい。「動かなくなった」系の報告があれば、寿命が近いサイン。PRに修正が溜まってたら、そこだけ手で当てる手もある。</li>
+</ul>
+<p><strong>乗り換え先の候補</strong></p>
+<ul>
+<li>Chromeウェブストアに別作者の「Claude Exporter」がある。Markdown/HTML/PDF/JSON/テキストに対応して、見てるブランチだけを出力する。ブラウザ内で完結して、権限は最小限、MITライセンスのオープンソースで、2026年10月22日に更新されてる。ブログ用のMarkdown出力なら、こっちの方が現役で安心。Braveはウェブストア版をそのまま入れられるし、更新も自動。</li>
+<li>Firefox版の「Claude Exporter by agoramachina」(v1.10.17)は、同じ機能構成でOrganization ID設定もある。手元の版が止まってる間に、こっちが先へ進んでる雰囲気。元のリポジトリのフォークか別系統かまでは確認できてないから、ここは断定できない。</li>
+</ul>
+<p><strong>注意点</strong></p>
+<ul>
+<li>乗り換えると出力フォーマットが変わるはず。ブログ用に整えてる置換作業(「Human:」を「あなた：」に直す等)の手順が変わるかもしれないから、最初は1本だけ試し出力して見比べるのがおすすめ。</li>
+<li>複数アカウントでBraveを使うなら、Org ID不要の拡張の方が「入れ忘れで悩む」事故もなくなる。今回みたいに。</li>
+</ul>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ま、壊れてからでいいやw<br />
+まえもClaudeの手借りて修正作業、他のjs弄ったこともあるしね。<br />
+そん時また考えようやw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それが一番ラクな運用だね。壊れてから直すスタイルなら、Claudeに投げるときの材料だけ揃えておくとスムーズ。</p>
+<ul>
+<li><strong>エラーの出し方</strong>: 拡張のページ(<code>brave://extensions</code>)の「エラー」ボタンか、<code>F12</code>のコンソールに出るメッセージ。これがあれば原因の切り分けが一気に早い</li>
+<li><strong>今のフォルダを丸ごと保管</strong>: 動いてる状態のバックアップになるし、修正前後の差分も取れる</li>
+<li><strong>失敗したときの状況</strong>: 何をクリックして、どこで止まったか。Claude.ai側の仕様変更なのか、拡張側のバグなのかがそれで判断しやすい</li>
+</ul>
+<p>内部APIを叩いてるタイプは、壊れ方が「何も起きない」「空のファイルが出る」みたいな静かなパターンになりがち。今回のOrg ID忘れと同じで、エラーが派手に出ないぶん、コンソールを見るのが近道になる。</p>
+<p>壊れたら、フォルダの中身と一緒に持ってきてくれれば見るよ。</p>
+<hr />
+
+</div>
+</body></html>
