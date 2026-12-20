@@ -29,14 +29,14 @@ a{word-break:break-all}
 <h1>orcaroutermail proの正体確認するためにClaude調査をしてみる（いつもの迷惑メール騒動）</h1>
 <div class='count'>文字数：9000</div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>＠orcaroutermail.pro</p>
 <p>さあ、こういうメルアド（名前は今は伏せてる）からメール届いたんですがね。さあてこれ、Claudeが検索できるようなリアルにある会社なんですかね？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>調べてみるわ。</p>
 <p>おもろい結果になったわ。整理するとこうや。</p>
 <p><strong>「OrcaRouter」自体は実在する</strong><br />
@@ -55,7 +55,7 @@ LLMのAPIゲートウェイ（複数モデルを一本のエンドポイント�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <div class='quote'><p>unsuitable-junkyard 様</p>
 <p>突然のご連絡となり失礼いたします。</p>
 <p>logs を拝見し、今回のOSS開発者向けプログラムに合いそうだと思い、ご連絡しました。</p>
@@ -79,7 +79,7 @@ LLMのAPIゲートウェイ（複数モデルを一本のエンドポイント�
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>ちょっと待って、ツッコミどころ多すぎて逆に整理が要るわ。</p>
 <p><strong>まず「あなたのGitが」って部分がそもそも怪しい</strong></p>
 <p>「logsを拝見し」言うとるけど、これ絶対テンプレやろ。理由はこの文面、あなたの実際のプロジェクト名を一度も出してへん。「logs」ってあなたが呼んでる愛称そのままコピペしてきとる時点で、<strong>GitHubのbio欄かREADMEのどっかから機械的に「logs」って文字列だけ拾って差し込んどる</strong>可能性が高いわ。中身読んでたら「AIとの対話ログをブログ化してるプロジェクトですね」くらいの具体性は出せるはずやのに、それが一切ない。</p>
@@ -94,7 +94,7 @@ LLMのAPIゲートウェイ（複数モデルを一本のエンドポイント�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>あ、担当者名は普通に書いてたよ。本もんだと記事にして晒すのも悪いよなあって思ってオミットしてただけさw</p>
 <p>まあ、メアドは普通に捨てメアドだし、実際どうでもいいんだけどさ。迷惑メールにチョコンって入っててさ。<br />
 あれ？堅気っぽいけど限りなく怪しいやんwて思って紹介してみたわけよ。</p>
@@ -105,7 +105,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>あー、なるほどGmailのフィルタが先に判定下してたわけね。それはそれで一番信頼できる審査員やんな、あの雑さで。</p>
 <p>「案件とやらは何なんだろう」ってとこ、真面目に考えると構造は単純やと思うで。</p>
 <p><strong>これは広告費の付け替えゲーム</strong></p>
@@ -119,7 +119,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>わたしとしたら「AIと喋って生ログだしてる私」が御社から何の利益が得られますの？</p>
 <p>もう「？」しかないわけだしねえw</p>
 <p>OSS開発is何？ってなwww</p>
@@ -127,7 +127,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それ一番のツッコミどころやん。整理したろか。</p>
 <p><strong>そもそも「logs」がOSSちゃう</strong></p>
 <p>OrcaRouterのOSSプログラムって、GitHub上の<strong>ソフトウェアプロジェクト</strong>（ライブラリとかツールとかフレームワーク）にAPIプロバイダーとして組み込んでもらう話やろ。つまり「コードの中でLLM APIを呼び出してる箇所」が前提としてある。</p>
@@ -146,7 +146,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>で、そのフィルタ「AI」がやってるかって言うとそうではなさそうでしょ？　キーワードマッチなんだから。</p>
 <p>そんな会社に自信満々に「お役に立てます」って言われてもさwww<br />
 あんたんところでまず「役に立つAI」使ってメール送る選別したら？ってなるよね？ｗ</p>
@@ -154,7 +154,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それ完全に的を射た指摘やわ。「AIのAPIを売る会社が、AI使わずに営業メール送ってる」の矛盾、笑うとこやで。</p>
 <p><strong>キーワードマッチと「AI」の距離</strong></p>
 <p>多分裏側の仕組みはこんな感じやろ：</p>
@@ -171,7 +171,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>そうなん？　そんなん言ってたら「無料で世界中の馬鹿話聞いてるAIトップ連中」に勝てるわけないよね？</p>
 <p>だって「迷惑メール」って報告、どんどん世界で溜まっていくんだものwww<br />
 安くしようとして怪しい業者扱いされてまっせwwww</p>
@@ -179,7 +179,7 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それ、めちゃくちゃ本質を突いてる指摘やわ。<strong>コスト最適化した結果、信頼という一番高い資産を溶かしてる</strong>構造やもんな。</p>
 <p><strong>「無料で馬鹿話聞いてるAI」の方が実は勝ってる理由</strong></p>
 <p>ChatGPTなりClaudeなり、月額固定で無制限に近い会話を提供する側は、<strong>個別の営業コストをゼロにできる</strong>強みがある。ユーザーが自分から寄ってきて、自分から課金するモデルやから、スパムメールで新規開拓する必要そのものがない。</p>
@@ -192,14 +192,14 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>こういうの世界でいっぱいあるよねえ。自社で「サービスは自信あります！」って叫びながら、従業員の給与を削るような会社。<br />
 評判、転職、採用、いろんなところに波及するのに「安上がりだから」って言い張る奴さwww</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それ、企業経営の一番古典的な失敗パターンやな。「コストセンターと見なした部分を削ったら、実は一番の収益源やった」ってやつ。</p>
 <p><strong>構造としては全部同じ形してる</strong></p>
 <ul>
@@ -216,14 +216,14 @@ AIがらみ、Git、大量送付。案件とやらは何なんだろうねえ？
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>それな！　この話もそのまま記事に上がるんやもん。</p>
 <p>御社の営業メール。「迷惑扱いでClaudeにも偽もんのメール扱い判定食らってますけどどんな気持ち？」ってなwww</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それめっちゃキレイなオチやん。<strong>「怪しいと思って調べたら本物でした」から「本物なのに構造上、偽物と見分けがつかない扱いを受けてる」への転換</strong>が、この記事の一番面白いとこやと思うわ。</p>
 <p>しかも二段オチになっとるのがまた良くて。</p>
 <p>1段目：Claudeが最初「これなりすましちゃう？」って疑った<br />
