@@ -1,13 +1,10 @@
-日時：2026-11-20
-タイトル：楽天証券情報漏えい集団訴訟って話を聞いて「これがなぜ本物だと思えるんだね？」ってClaudeと探偵ごっこをしてみた話
-文字数：18208
----
-
 ### 楽天証券情報漏えい集団訴訟って話を聞いて「これがなぜ本物だと思えるんだね？」ってClaudeと探偵ごっこをしてみた話
 
-　文字数：14000字
+　文字数：18000
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 楽天証券が個人情報お漏らしした件でさ。
 こんなサイトが紹介されてたわけさ。
@@ -23,7 +20,9 @@
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 ほな、そのサイトと元ネタ、中身を見てみるわ。
 
@@ -54,13 +53,18 @@
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 [日本弁護士連合会｜弁護士情報検索](https://member.nichibenren.or.jp/general_search)
 
 ここで「牧野裕貴」さん検索したら、確かに出ましたねえ。スクショこれな。
 
 んで、本人っぽいサイトがここ。検索だからもうちょっと深堀しなあかんけど。
+
+――引用ここから――
+
 [牧野法律事務所｜法律を使って社会を動かす｜東京・赤坂見附](https://akasaka-lawoffice.com/)
 
 [牧野法律事務所｜法律を使って社会を動かす｜東京・赤坂見附](https://akasaka-lawoffice.com/#lawyer)
@@ -101,12 +105,18 @@ Yuki Makino
 
 * 応用情報技術者
 
+――引用ここまで――
+
+
+
 とりあえずここまで見る限り「こういう弁護士がいる」ことは確定やね。
 ただし「集団訴訟との紐づけ」がまだ不足しとるなあ。
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 おお、ええ仕事やん。日弁連の画面でも、登録番号49441・東京弁護士会・牧野法律事務所で一致しとる。ただ画面上部の黄色い注意書きにある通り、実在の弁護士をかたる詐欺があるんで、まさに「実在」と「このサイトが本人のもの」は別問題やな。紐づけを探してみるわ。
 
@@ -127,7 +137,11 @@ Yuki Makino
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
+
+――引用ここから――
 
 ＃＃ここから引用＃＃
 
@@ -148,11 +162,16 @@ SHIMA赤坂ビル5階
 
 ＃＃ここまで引用＃＃
 
+――引用ここまで――
+
+
 これは、本物確定かな？
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 結論から言うと、**かなり堅い本物**と言ってええ。「確定」と言い切るのは、あと1歩だけ残すけどな。
 
@@ -174,7 +193,9 @@ SHIMA赤坂ビル5階
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 [楽天証券 情報漏えい 集団訴訟｜参加希望者の登録受付](https://rakuten-lawsuit.com/)
 
@@ -186,19 +207,21 @@ SHIMA赤坂ビル5階
 aguseがつながらんかったんで、検索で出たURLチェッカー（ここが正しいかはわからん）で引っかけてみた。
 出来立てほやほや、というか仕事速いな、この弁護士w
 
+――引用ここから――
+
 [rakuten-lawsuit.com - urlscan.io](https://urlscan.io/result/01a1f7a2-e2a2-733f-95e8-d91ee4fe2e1f/)
 
 rakuten-lawsuit.com
-188.114.96.3
-
+188.114.96.3 
+ 
 URL: https://rakuten-lawsuit.com/ 2d old
 Submission: On November 20 via api (November 20th 2026, 6:26:49 am UTC) from JP — Scanned from DE
 
-*
-*
-*
-*
-*
+* 
+* 
+* 
+* 
+* 
 
 Summary
 This website contacted 5 IPs in 2 countries across 4 domains to perform 51 HTTP transactions. The main IP is [188.114.96.3](https://urlscan.io/ip/188.114.96.3), located in Ascension Island and belongs to [CLOUDFLARENET - Cloudflare, Inc., US](https://urlscan.io/asn/AS13335). The main domain is [rakuten-lawsuit.com](https://urlscan.io/domain/rakuten-lawsuit.com). 2d old
@@ -213,7 +236,11 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**Claude**:
+――引用ここまで――
+
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 スクショのリンク先が rakuten-lawsuit.com で、事務所サイトから特設サイトへの導線が、あんたの目で確認できたな。これで「事務所サイト側が自分でこのURLを案内している」ことは**確定**や。
 
@@ -231,7 +258,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 お名前.comもこの間お漏らししてたようなw　勘違いやっけw
 
@@ -239,7 +268,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 ほな、そこも裏取りしとくわ。
 
@@ -257,21 +288,25 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
+
+――引用ここから――
 
 [akasaka-lawoffice.com - urlscan.io](https://urlscan.io/result/01a1f7a7-acce-750b-bf4a-9dbeb5d2d34e/)
 
 akasaka-lawoffice.com
-172.67.143.72
-
+172.67.143.72 
+ 
 URL: https://akasaka-lawoffice.com/ 7yr old
 Submission: On November 20 via api (November 20th 2026, 6:32:03 am UTC) from JP — Scanned from PT
 
-*
-*
-*
-*
-*
+* 
+* 
+* 
+* 
+* 
 
 Summary
 This website contacted 7 IPs in 2 countries across 5 domains to perform 123 HTTP transactions. The main IP is [172.67.143.72](https://urlscan.io/ip/172.67.143.72), located in Ascension Island and belongs to [CLOUDFLARENET - Cloudflare, Inc., US](https://urlscan.io/asn/AS13335). The main domain is [akasaka-lawoffice.com](https://urlscan.io/domain/akasaka-lawoffice.com). 7yr old
@@ -284,12 +319,17 @@ Current DNS A record: 172.67.143.72 (AS13335 - CLOUDFLARENET - Cloudflare, Inc.,
 Domain created: October 11th 2014, 17:02:06 (UTC)
 Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
+――引用ここまで――
+
+
 これ見ると開設は2014-10-11で、2026-10-22になんかしたってのは読めるけど、見当がつかんw
 英語そこまで読めるわけじゃねえからなw任せた！
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 読めたで、これは**ええ材料**や。
 
@@ -312,7 +352,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 なんというか、コンゲームに巻き込まれてる感、あるよねえ？日本国民全体が。
 これ、「おま国」じゃなくて世界規模なんでしょ？
@@ -330,7 +372,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 公式とハム速、両方見てみるわ。フランスの件も裏を取っとく。
 
@@ -341,8 +385,7 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ただ、出てきた中身が住所・勤務先・出金先口座情報・年収・金融資産など、約447万口座分やから、実在の顧客情報が由来と読むのが自然やな。公式は「実データ」と明言してない、というのが今のところ正確な位置や。ちなみに、テスト環境に本番データをコピーして使うのは、現場ではわりとある悪習で、聞かん話ではない。聞かんのは、堂々と認めて詫びる側やけどな。
 
-**2. 補償の話**
-とんかつ氏のスクショは「補償方針」ページやけど、あれがどの事案のものかは、画面だけでは俺には判別できん。公式の今回のお知らせ側には、補償方針の記載はない。しかも現時点で、本件に関連する不正アクセスや不正取引は確認されていないから、「金銭的損失の補償」が出る場面自体がまだ無い状態や。引越し費用・警備費用みたいな話は、この枠とは別の話になるから、そこが集団訴訟の守備範囲になってくるんやろな（法的な見立てまでは俺は言えんけど）。
+**2. 補償の話**とんかつ氏のスクショは「補償方針」ページやけど、あれがどの事案のものかは、画面だけでは俺には判別できん。公式の今回のお知らせ側には、補償方針の記載はない。しかも現時点で、本件に関連する不正アクセスや不正取引は確認されていないから、「金銭的損失の補償」が出る場面自体がまだ無い状態や。引越し費用・警備費用みたいな話は、この枠とは別の話になるから、そこが集団訴訟の守備範囲になってくるんやろな（法的な見立てまでは俺は言えんけど）。
 
 **3. ハム速のダークウェブ話**
 あんたの「マジで？」が正しい温度やで。記事の中身を見ると、本文の大半は埋め込みのX投稿とスレの書き込みで、記事自体は一次情報を示していない。「ダークウェブでリスト見つかった」の出所は個人アカウントの投稿で、出典不明の未確認情報や。確認できるのは、話題になっとることと、複数のユーザーが不審な連絡を受けたと書いとること（個人の報告止まり）くらいやな。
@@ -359,7 +402,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 ま、こういう調査やってみたっていう実証としては、まあまあのテストになったんちゃう？
 
@@ -367,7 +412,9 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 まあまあどころか、わりとええテストやったと思うで。やり方が、偽物を見抜く時の基本形になっとった。
 
@@ -385,13 +432,17 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ### AI査読感想と余談
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 感想よろしくね。
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 いやー、面白かった。タイトル通り「探偵ごっこ」なんだけど、中身は結構ちゃんとした真贋検証の実演になってるね。
 
@@ -424,9 +475,13 @@ Domain registrar: GMO Internet Group, Inc. d/b/a Onamae.com
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 MetaAIに感想聞いたら、こんなん返してきてさ。
+
+――引用ここから――
 
 ＃＃ここから＃＃
 
@@ -442,6 +497,9 @@ urlscan のくだりも好き。出来立てほやほや＝怪しい、じゃな
 
 ＃＃ここまで＃＃
 
+――引用ここまで――
+
+
 着手金10万円、仮に訴訟者が1万人なら10億円。
 集団訴訟、費用かかり過ぎ糞ワロタってなるわw
 実際のところ、こういうのって勝利時に割合だよね？
@@ -450,7 +508,9 @@ urlscan のくだりも好き。出来立てほやほや＝怪しい、じゃな
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 ほな、この案件の費用がもう出てるか確認しとくわ。
 
@@ -473,7 +533,9 @@ urlscan のくだりも好き。出来立てほやほや＝怪しい、じゃな
 
 ---
 
-**You**:
+━━━━━━━━━━━━━━━━
+
+👤 You:
 
 しかしあの「クラス・アクション」って何なんでしょうねえ。
 
@@ -481,7 +543,9 @@ urlscan のくだりも好き。出来立てほやほや＝怪しい、じゃな
 
 ---
 
-**Claude**:
+━━━━━━━━━━━━━━━━
+
+🤖 Claude:
 
 語源的には、あんたの「階級」って読みは半分当たっとる。classはラテン語のclassis（区分・階級）が元で、そこから「同じ属性でくくった集団」になった。ただ、ここでのclassは社会階級やなくて、**「同じ被害を受けた人の集まり」という法律上のくくり**や。身分やなくて、被害の共通点でまとめとるわけやな。
 
