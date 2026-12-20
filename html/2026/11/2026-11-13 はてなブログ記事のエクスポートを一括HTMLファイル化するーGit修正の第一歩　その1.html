@@ -29,7 +29,7 @@ a{word-break:break-all}
 <h1>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その１</h1>
 <div class='count'>文字数：22000</div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>はてなからダウンロードした、巨大テキストのTXTファイル。行数は68万行以上。<br />
 コイツを記事ごとにばらして、次のような記事ごとファイル（HTML）として切り出したい。</p>
 
@@ -77,7 +77,7 @@ h3 { margin-top:1.2em; }
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>二段方式で正解。しかも「無難」どころか、この規模ならほぼ必須の設計やと思う。</p>
 <h2>なぜ二段が強いか</h2>
 <p>最大の理由は、<strong>変換ルールは絶対に一発で決まらない</strong>こと。68万行のゴミパターンは、走らせてから「なんやこのタグ」と発見するもんや。分割済みの <code>raw/</code> を残しておけば、変換だけ何度でもやり直せる。一段で全部やると、毎回68万行を舐め直す羽目になる。</p>
@@ -126,7 +126,7 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>そうやね。まずは切り分けの一段目のソース、よろしくね。<br />
 &quot;C:\Blog-tools2&quot;</p>
 <p>このC直下フォルダに入れるイメージで組んでみて。下に必要フォルダあったら適当に名前、分かりやすいシンプルな奴で。</p>
@@ -134,7 +134,7 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>一段目のソース、できたで。<code>split.py</code> を <code>C:\Blog-tools2</code> 直下に置いて使う。</p>
 <h2>フォルダ構成</h2>
 <pre><code>C:\Blog-tools2\
@@ -171,7 +171,7 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>実行してみた。ファイルは吐き出されてる。</p>
 <pre><code>入力ファイル : C:\Blog-tools2\input\unsuitable.hatenablog.com.export.txt
 総行数       : 638,823
@@ -189,7 +189,7 @@ STATUS内訳   : {'Draft': 2, 'Publish': 979}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>先に結論やけど、<strong>データの欠落ではない</strong>。行数チェックがOK（980＝980）やから、取りこぼしも誤分割もなし。TITLEが取れんかっただけの話や。</p>
 <h2>原因の候補（可能性が高い順）</h2>
 <ol>
@@ -217,7 +217,7 @@ STATUS内訳   : {'Draft': 2, 'Publish': 979}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>実行してみたよ。</p>
 <pre><code>PS C:\Users\xxxxx&gt; Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12
 AUTHOR: unsuitable
@@ -237,7 +237,7 @@ BODY:
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p><strong>原因は1番で確定</strong>や。<code>TITLE:</code> の後ろが空で、<code>STATUS: Draft</code>。つまり<strong>タイトル未入力の下書き</strong>で、スクリプトは正しく動いとる。データの欠落ではないから安心してええ。</p>
 <h2>ただし、文字化けに見えるやつは要確認</h2>
 <p>本文の <code>莉ｮ繧ｿ繧､繝医Ν…</code> や <code>ﾂ</code> は、たぶん<strong>PowerShellの表示がバグってるだけ</strong>や。Windows PowerShell 5.x の <code>Get-Content</code> は、BOMなしファイルをUTF-8ではなくShift-JIS（cp932）として読む。<code>split.py</code> はBOMなしUTF-8で書いとるから、日本語部分だけこう化ける。</p>
@@ -258,7 +258,7 @@ BODY:
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <pre><code>PS C:\Users\xxxxx&gt; Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12 -Encoding UTF8
 AUTHOR: unsuitable
 TITLE:
@@ -279,7 +279,7 @@ BODY:
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>化けは表示だけやったな。一安心。</p>
 <p>仮タイトルの事情も了解。AIに見せる時の印象づけなら、二段目で<strong>無題記事のファイル名</strong>を作る時に使えるで。<code>TITLE:</code> が空なら、本文先頭の見出しから「仮タイトル：」を剥がして代用する。公開時にほぼ同じにしてるなら、BASENAMEよりずっと読みやすい名前になる。</p>
 <p>次の調査スクリプト <code>survey.py</code> を作った。<code>split.py</code> と同じ <code>C:\Blog-tools2</code> 直下に置いて、<code>python survey.py</code> で動く。ファイルは一切書き換えず、<code>logs\survey.txt</code> に頻度表を出すだけ。</p>
@@ -304,7 +304,7 @@ BODY:
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>完了。テキスト、40000字超えてるなあ。</p>
 <pre><code>C:\Blog-tools2\survey.py:2: SyntaxWarning: &quot;\ &quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\ &quot;? A raw string is also an option.
   調査スクリプト：raw\ の全記事から「HTMLのゴミ」「枠」「話者ラベル候補」の頻度を集計する。
@@ -314,7 +314,7 @@ BODY:
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>SyntaxWarning は無害で、動作には影響せん。docstring 内の <code>\</code> が原因やから、<code>survey.py</code> と <code>split.py</code> の先頭の <code>&quot;&quot;&quot;</code> を <code>r&quot;&quot;&quot;</code> に変えたら消える。</p>
 <p>40,000字は伊達やなかった。おかげで二段目のルールがほぼ見えた。</p>
 <h2>1. 話者ラベル（ここが山場）</h2>
@@ -440,7 +440,7 @@ BODY:
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>##1つ目</p>
 <pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '^&lt;p&gt;4o&lt;/p&gt;' -Context 3,3 -Encoding UTF8 | Select-Object -First 3
 
@@ -515,7 +515,7 @@ div class=&quot;embed-group-title&quot;&gt;人生を語る&lt;/div&gt;&lt;/div&g
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>動作テストが一通り通ったので、最後に3本のファイルを渡す準備をしてる。</p>
 <p>二段目の <code>convert.py</code> ができた。<code>C:\Blog-tools2</code> 直下に置いて <code>python convert.py</code> で動く。</p>
 <p><code>split.py</code> と <code>survey.py</code> も、先頭の <code>&quot;&quot;&quot;</code> を <code>r&quot;&quot;&quot;</code> に直して一緒に付けといた。SyntaxWarning はこれで消える。</p>
@@ -564,13 +564,13 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>えーと、新しいSplit,survey。もう一度実行しておいた方がいい感じかな？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>どっちも再実行は要らんで。</p>
 <p><code>split.py</code> と <code>survey.py</code> で変えたのは、先頭の説明文（docstring）を <code>r&quot;&quot;&quot;</code> に直しただけで、処理のロジックは1行も触ってない。実行しても <code>raw\</code> や <code>logs\</code> に出るものは、前回と完全に同じや。SyntaxWarning を消したいなら、新しいファイルに差し替えとくだけでええ（差し替えんでも動作は変わらん）。</p>
 <p>今から走らせるのは <strong><code>convert.py</code> だけ</strong>。<code>raw\</code> の中身は前回の <code>split.py</code> の出力がそのまま使える。</p>
@@ -580,7 +580,7 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>実行したよ。リポートファイルも添付する。</p>
 <pre><code>C:\Blog-tools2&gt;python C:\Blog-tools2\convert.py
 変換完了: 981 記事 → C:\Blog-tools2\html
@@ -592,7 +592,7 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>レポートありがとう。結論から言うと、変換自体は健全や。文字数が±10%動いた記事は0件で、<code>&amp;quot;</code> も 322,587 → 59 まで減っとる。ただし数字を読んでて、<strong>直さなあかんバグが2つ</strong>見つかった。今パッチを当てて、テストしてる。</p>
 <p>レポートを読んだら、バグが2つ見つかった。直した <code>convert.py</code> を差し替えて、<strong>もう一度 <code>convert.py</code> だけ</strong>走らせてくれ（<code>split.py</code> は不要）。</p>
 <h2>バグ1：AIの回答を枠で包んでたかもしれん</h2>
@@ -630,13 +630,13 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>よし、実行。</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>結果を見た。<strong>文字数チェックは0件のまま</strong>で、本文が欠けてないのは変わらず確認できた。ただ、前回の私の説明に1つ訂正がある。</p>
 <h2>訂正：「閉じ忘れ<code>&lt;p&gt;</code>が原因」は外れやった</h2>
 <p>ラベル未変換の疑いが、<strong>36件とも前回と全く同じ</strong>やった。閉じ忘れの修正は効いてない。修正自体は無害やから残すけど、あの疑いの原因はそこやなかった。</p>

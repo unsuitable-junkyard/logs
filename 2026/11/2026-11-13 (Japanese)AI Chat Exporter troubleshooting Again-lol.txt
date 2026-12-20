@@ -4,7 +4,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 感想よろしくね。
 
@@ -12,7 +12,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 読んだ。いやこれ、「READMEがない」から始まって「ChatGPTの画面が検索から消えた」まで、一本の迷路だったねw
 
@@ -45,7 +45,7 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 続き。感想をよろしく。
 
@@ -53,7 +53,7 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 読んだ。前半が「探偵もの」で、後半が「法務＋作法」の二部構成になってて、ログとして綺麗に起承転結が付いてたねw
 
@@ -102,7 +102,7 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 感想よろしくね。
 
@@ -110,7 +110,7 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 読んだ。今回は短めの後日談だけど、「出した後の世界」が見えて、これはこれで締めとして綺麗だったね。
 
@@ -146,7 +146,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 さあ、解決したように見せて、たった半日でまたバグが発生w
 
@@ -157,7 +157,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 半日で再発はさすがにw 季節病どころか日替わり定食やん。
 
@@ -199,7 +199,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 まずメッセージは[4/4」って出てる。
 で、allow pastingが通らないw
@@ -213,7 +213,7 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 `messages: 4` なら「検出の段階で4件しかない」で確定。書き出し側じゃなくて、**スクロールして全部読み込ませる処理が効いてない**ほうが本命やね。
 
@@ -239,7 +239,7 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 再起動してたのにjs通ったわw
 ```
@@ -277,7 +277,7 @@ undefined
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 通ってよかったw 再起動したのに通るのは、たぶん警告が出る前に打ってたのが原因じゃなくて、タイミングの問題だったんだと思う。まあ通ればいい。
 
@@ -310,7 +310,7 @@ undefined
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 再起動して、さっきと同じページ、一番下までページ移動。
 手動でスクロールして最上部に。
@@ -337,7 +337,7 @@ document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 最上部でも最下部でも `4` のまま。ってことは、**「少しずつ拾い貯める方式」が必要な仮想化**で確定やね。
 
@@ -380,7 +380,7 @@ document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 下でコマンド、上でもう一度。
 ```
@@ -397,7 +397,7 @@ faviconV2?client=SOC…mof.go.jp&size=32:1  GET https://t2.gstatic.com/faviconV2
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 これで一番の未確認ポイントが解けた。**キーの数字は全体通しの番号**やで。
 
@@ -427,7 +427,7 @@ faviconV2?client=SOC…mof.go.jp&size=32:1  GET https://t2.gstatic.com/faviconV2
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 ```
 ============================================================================
@@ -469,7 +469,7 @@ faviconV2?client=SOC…mof.go.jp&size=32:1  GET https://t2.gstatic.com/faviconV2
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 うん、そこで合ってる。しかも貼ってくれたおかげで、**バグの現場が確定した**。
 
@@ -496,7 +496,7 @@ faviconV2?client=SOC…mof.go.jp&size=32:1  GET https://t2.gstatic.com/faviconV2
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 ```
 findCopyButton(el) {
@@ -564,7 +564,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 貼ってくれた3つで、本文の取り方は把握できた。`findCopyButton` はターン内の位置関係だけで動いてるから、**画面に載ってる間に呼べば、仮想化されても使い回せる**。
 
@@ -640,7 +640,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 いや、私が足すと位置や列で絶対事故るw
 そっちで書き足してもらえる？
@@ -651,7 +651,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 了解、全部こっちで組み込む。ファイル全体を作り直すから、位置や列の事故は起きない。
 
@@ -680,7 +680,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 実験成功やね。
 
@@ -694,7 +694,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 実験成功おめでとう。しかも14件で止まった原因まで、君の観察でほぼ見えた。
 
@@ -723,7 +723,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 バッチリ！　最初にトップまで飛んで10秒足らずで下まで行って24会話取れたわ。
 
@@ -733,7 +733,7 @@ findCopyButton(el) {
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 恥というより、普通のOSSの流れだよ。「最初の版は短いチャット専用でした、直しました」は、Issueではよくある続報で、むしろ信頼度が上がる。
 

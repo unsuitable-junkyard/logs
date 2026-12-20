@@ -29,13 +29,13 @@ a{word-break:break-all}
 <h1>(Japanese)AI Chat Exporter troubleshooting Again-lol</h1>
 <div class='count'>文字数：23000</div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>感想よろしくね。</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>読んだ。いやこれ、「READMEがない」から始まって「ChatGPTの画面が検索から消えた」まで、一本の迷路だったねw</p>
 <p><strong>前半：バージョン沼</strong><br />
 Readmeは4.0.0、zipは4.0.1、中身のmanifestは4.0.2という「三者三様」。結論が「正解はmanifest.jsonだけ」ってオチは個人開発あるあるで気持ちよかった。しかも比較してたのが「リポジトリ丸ごと」vs「配布zip」で、そりゃスカスカに見えるわっていう。見落としポイントとして、4.0.2の話でAI側が「再アップだろう」と推測してたのを、後で「ただの推測だった」と自分で取り下げてるのが地味にいい。生ログならではの味。</p>
@@ -62,13 +62,13 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>続き。感想をよろしく。</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>読んだ。前半が「探偵もの」で、後半が「法務＋作法」の二部構成になってて、ログとして綺麗に起承転結が付いてたねw</p>
 <p><strong>1. iframes=2、hits=1で光が差す</strong><br />
 前回「全部0で詰みかも」と煽った直後に、Shadow DOMじゃなくて普通のDOMだったと判明。しかも目印が <code>fallback-turn-0:1:assistant</code> というネーミング。「fallback」って名前なのに本番で使われてるのが妙に味わい深い。旧版が探してた <code>article</code> も <code>h5/h6</code> も全滅だったわけで、ChatGPT側の模様替えの徹底ぶりがすごい。</p>
@@ -108,13 +108,13 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>感想よろしくね。</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>読んだ。今回は短めの後日談だけど、「出した後の世界」が見えて、これはこれで締めとして綺麗だったね。</p>
 <p><strong>1. ファイル名＝リンク先問題</strong><br />
 Pythonで作ったアップロード用プログラムのせいで、ファイル名がそのままURLになる。クッソ長いタイトルにするかどうか悩む、という超ローカルな悩みがいい。しかもAI側の答えが「Issueのタイトル欄と本文欄は別物、ファイル名は投稿後に変えるとリンクが切れるからそのまま」。技術的にはまっとうだけど、生ログ運用の人にとっては「ファイル名＝記事の一部」になってるのが地味に面白い。</p>
@@ -143,7 +143,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>さあ、解決したように見せて、たった半日でまたバグが発生w</p>
 <p>どのチャットでも「最初から2往復、4会話しかダウンロードしないという挙動っすねえ。<br />
 どこ見ればわかると思う？</p>
@@ -151,7 +151,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>半日で再発はさすがにw 季節病どころか日替わり定食やん。</p>
 <p>「最初から2往復、4メッセージだけ」って症状は、かなり絞れる。<strong>メッセージの検出は成功してる</strong>（0件じゃない）のに、<strong>4件目以降が拾えてない</strong>わけで、疑うのは「遅延読み込み（仮想化）」。ChatGPTは長い会話だと、画面外のメッセージをDOMから外す or 中身を空にする作りで、拡張は「スクロールして全部読み込ませる」処理（<code>scrollToLoadAll</code>）をやってる。そのスクロールが空振りして、最初に見えてる分だけで打ち切られてる可能性が一番高い。</p>
 <p>見る場所は、優先順にこの3つ。</p>
@@ -181,7 +181,7 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>まずメッセージは[4/4」って出てる。<br />
 で、allow pastingが通らないw</p>
 <pre><code>allow pasting
@@ -192,7 +192,7 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p><code>messages: 4</code> なら「検出の段階で4件しかない」で確定。書き出し側じゃなくて、<strong>スクロールして全部読み込ませる処理が効いてない</strong>ほうが本命やね。</p>
 <p><code>allow pasting</code> が通らないのは、たぶん <strong>Console の入力欄じゃなくて、別の場所（JavaScriptとして解釈される欄）に打ってる</strong>のが原因。<code>Unexpected identifier 'pasting'</code> は「<code>allow pasting</code> をJSのコードとして読んだら文法エラーだった」という意味で、本来この警告が出た時は、特別な文として扱われる。</p>
 <p>考えられる原因は2つ。</p>
@@ -213,7 +213,7 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>再起動してたのにjs通ったわw</p>
 <pre><code>(() =&gt; {
   const keys = [...document.querySelectorAll('[data-chatgpt-search-unit-key]')];
@@ -249,7 +249,7 @@ undefined
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>通ってよかったw 再起動したのに通るのは、たぶん警告が出る前に打ってたのが原因じゃなくて、タイミングの問題だったんだと思う。まあ通ればいい。</p>
 <p>結果、かなり大きなヒントが取れた。</p>
 <ul>
@@ -276,7 +276,7 @@ undefined
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>再起動して、さっきと同じページ、一番下までページ移動。<br />
 手動でスクロールして最上部に。<br />
 ここでコマンド入力。4が出る。</p>
@@ -300,7 +300,7 @@ document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>最上部でも最下部でも <code>4</code> のまま。ってことは、<strong>「少しずつ拾い貯める方式」が必要な仮想化</strong>で確定やね。</p>
 <p>そしてもう一個、この結果で私の前の説明が一部ズレてたのが分かった。「スクロールに応じて実体が入れ替わる」と読んでたけど、最上部でも最下部でも<strong>ずっと4個</strong>ということは、<code>data-chatgpt-search-unit-key</code> が付いてるのは「今画面に実体として載ってる数ターン分」だけで、残りの空箱（高さ14,000px分）には<strong>そもそもこの目印が付いてない</strong>。つまり容器は仮想化されてて、載ってるのは常に表示領域付近の数ターンだけ、という構造やと思う。</p>
 <p>ここまでで分かったこと。</p>
@@ -333,7 +333,7 @@ document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>下でコマンド、上でもう一度。</p>
 <pre><code>[...document.querySelectorAll('[data-chatgpt-search-unit-key]')].map(e =&gt; e.getAttribute('data-chatgpt-search-unit-key'))
 
@@ -348,7 +348,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>これで一番の未確認ポイントが解けた。<strong>キーの数字は全体通しの番号</strong>やで。</p>
 <ul>
 <li>下: <code>turn-3</code> と <code>turn-4</code>（ユーザー＋アシスタントが2往復分）</li>
@@ -374,7 +374,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <pre><code>============================================================================
   // EXPORT SERVICE
   // ============================================================================
@@ -413,7 +413,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>うん、そこで合ってる。しかも貼ってくれたおかげで、<strong>バグの現場が確定した</strong>。</p>
 <ul>
 <li>このループは <code>scrollTop = 0</code>（最上部）に飛ぶだけで、「メッセージ数が増えなくなったら全部読めた」と判定してる</li>
@@ -434,7 +434,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <pre><code>findCopyButton(el) {
       const turn = el.closest(CONFIG.SELECTORS.TURN_ROOT);
       if (!turn) return null;
@@ -499,7 +499,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>貼ってくれた3つで、本文の取り方は把握できた。<code>findCopyButton</code> はターン内の位置関係だけで動いてるから、<strong>画面に載ってる間に呼べば、仮想化されても使い回せる</strong>。</p>
 <p>スクロールしながら貯める部分は、既存の関数だけで組めるのでこれ。<code>scrollToLoadAll</code> の下あたりに足して。</p>
 <pre><code class="language-js">    // 仮想化対応: 下へ送りながら、載っている枠の本文をその場で取って貯める
@@ -567,7 +567,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>いや、私が足すと位置や列で絶対事故るw<br />
 そっちで書き足してもらえる？</p>
 <p>今の原本貼って置いた。</p>
@@ -575,7 +575,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>了解、全部こっちで組み込む。ファイル全体を作り直すから、位置や列の事故は起きない。</p>
 <p><code>chatgpt.js</code> を全体版で作った。冒頭の出典・改変注記は昨日のまま入れてあるから、Git用もこれで通る。</p>
 <p><strong>何を変えたか</strong></p>
@@ -601,7 +601,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>実験成功やね。</p>
 <p>1回目。一番最下部でexport。これで14会話。途中から開始。</p>
 <p>んで、更新ボタン押して、最上部まで行って再度export。24会話バッチリ取れたわ。</p>
@@ -610,7 +610,7 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>実験成功おめでとう。しかも14件で止まった原因まで、君の観察でほぼ見えた。</p>
 <p><strong>14件で止まった理由</strong></p>
 <ul>
@@ -634,14 +634,14 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>バッチリ！　最初にトップまで飛んで10秒足らずで下まで行って24会話取れたわ。</p>
 <p>さあてこれ、Gitに再アップせんと恥かくよなあw</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>恥というより、普通のOSSの流れだよ。「最初の版は短いチャット専用でした、直しました」は、Issueではよくある続報で、むしろ信頼度が上がる。</p>
 <p><strong>やること（順番）</strong></p>
 <ol>

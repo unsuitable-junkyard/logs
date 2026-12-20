@@ -4,7 +4,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 はてなからダウンロードした、巨大テキストのTXTファイル。行数は68万行以上。
 コイツを記事ごとにばらして、次のような記事ごとファイル（HTML）として切り出したい。
@@ -68,7 +68,7 @@ h3 { margin-top:1.2em; }
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 二段方式で正解。しかも「無難」どころか、この規模ならほぼ必須の設計やと思う。
 
@@ -135,7 +135,7 @@ posts = re.split(r"\n--------\n(?=AUTHOR:)", text)
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 そうやね。まずは切り分けの一段目のソース、よろしくね。
 "C:\Blog-tools2"
@@ -146,7 +146,7 @@ posts = re.split(r"\n--------\n(?=AUTHOR:)", text)
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 一段目のソース、できたで。`split.py` を `C:\Blog-tools2` 直下に置いて使う。
 
@@ -189,7 +189,7 @@ C:\Blog-tools2\
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 実行してみた。ファイルは吐き出されてる。
 ```
@@ -210,7 +210,7 @@ STATUS内訳   : {'Draft': 2, 'Publish': 979}
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 先に結論やけど、**データの欠落ではない**。行数チェックがOK（980＝980）やから、取りこぼしも誤分割もなし。TITLEが取れんかっただけの話や。
 
@@ -248,7 +248,7 @@ Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 実行してみたよ。
 ```
@@ -270,7 +270,7 @@ BODY:
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 **原因は1番で確定**や。`TITLE:` の後ろが空で、`STATUS: Draft`。つまり**タイトル未入力の下書き**で、スクリプトは正しく動いとる。データの欠落ではないから安心してええ。
 
@@ -302,7 +302,7 @@ Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12 -Encoding UTF8
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 ```
 PS C:\Users\xxxxx> Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12 -Encoding UTF8
@@ -326,7 +326,7 @@ BODY:
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 化けは表示だけやったな。一安心。
 
@@ -360,7 +360,7 @@ BODY:
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 完了。テキスト、40000字超えてるなあ。
 ```
@@ -372,7 +372,7 @@ C:\Blog-tools2\survey.py:2: SyntaxWarning: "\ " is an invalid escape sequence. S
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 SyntaxWarning は無害で、動作には影響せん。docstring 内の `\` が原因やから、`survey.py` と `split.py` の先頭の `"""` を `r"""` に変えたら消える。
 
@@ -448,7 +448,7 @@ Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '^<p>4o</p>' -Context 3,3 
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 ##1つ目
 ```
@@ -534,7 +534,7 @@ div class="embed-group-title">人生を語る</div></div></a></div></p>
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 動作テストが一通り通ったので、最後に3本のファイルを渡す準備をしてる。
 
@@ -595,7 +595,7 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 えーと、新しいSplit,survey。もう一度実行しておいた方がいい感じかな？
 
@@ -603,7 +603,7 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 どっちも再実行は要らんで。
 
@@ -619,7 +619,7 @@ logs\convert_index.csv    記事ごとの結果一覧
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 実行したよ。リポートファイルも添付する。
 ```
@@ -633,7 +633,7 @@ C:\Blog-tools2>python C:\Blog-tools2\convert.py
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 レポートありがとう。結論から言うと、変換自体は健全や。文字数が±10%動いた記事は0件で、`&quot;` も 322,587 → 59 まで減っとる。ただし数字を読んでて、**直さなあかんバグが2つ**見つかった。今パッチを当てて、テストしてる。
 
@@ -681,7 +681,7 @@ C:\Blog-tools2>python C:\Blog-tools2\convert.py
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤You:
+👤 You:
 
 よし、実行。
 
@@ -689,7 +689,7 @@ C:\Blog-tools2>python C:\Blog-tools2\convert.py
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖Claude:
+🤖 Claude:
 
 結果を見た。**文字数チェックは0件のまま**で、本文が欠けてないのは変わらず確認できた。ただ、前回の私の説明に1つ訂正がある。
 
