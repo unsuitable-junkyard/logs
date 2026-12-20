@@ -29,7 +29,7 @@ a{word-break:break-all}
 <h1>ブログ記事投稿の工程見直し</h1>
 <div class='count'>文字数：4000</div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>今ブログ記事を上げるのにやってる順番がこんな感じ。</p>
 <p>１．AIトークをする<br />
 ２．マークダウンで外部アプリを使ってダウンロード<br />
@@ -45,7 +45,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>工程自体は筋が通ってるけど、ひとつ突っ込ませて。<strong>「HTML→Text」はClaudeに作らせたのに、「Markdown→HTML」は外部サイトに手コピペ</strong>って、自動化が片道だけになってる。一番だるい部分がそのまま残ってる状態やね。</p>
 <p><strong>ボトルネックは2〜4</strong></p>
 <ul>
@@ -71,7 +71,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>一応Gitには「Textしか上げない」っていう、私のこだわりがあってさw<br />
 おそらく言語がいくら変わってもTextは共通で残るやろ？</p>
 <p>今回考えてたのはブログ直上げするためのHTML。ここをMD保管しておいて、したくなったら一括返還でいいんじゃねえかな？って。いつものサボり癖だけどさw</p>
@@ -80,7 +80,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>いけるし、むしろ<strong>HTML→txtより簡単になる</strong>よ。MDは最初からテキストやから、変換じゃなくて「日時を頭に付けて、ファイル名決めて保存」だけで済む。タグ剥がしの処理が丸ごと要らなくなる。</p>
 <p><strong>サボりどころか、実は上位互換</strong></p>
 <ul>
@@ -99,7 +99,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>入院のどさくさで18日分ー20日分の記事が溜まったんだけどさ。もう、これ変換作業がめんどいの。<br />
 なんせ数百本やからねえw<br />
 じゃあ、ちょっと元Python持ってくるから、改変頼めるかな？</p>
@@ -107,7 +107,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>おう、持ってきて持ってきて。そのまま貼ってくれればええよ。</p>
 <p>数百本溜まってるなら、改造のときにこのへんも一緒に仕込んどくと後がラクになる。</p>
 <ul>
@@ -121,13 +121,13 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>あ、日付のところはしょうがないから、こっちでダウンロードして「会話した日付」に書き直す（CMD一括返還）から、そこはファイルの日時付与ってしてもらったらいいかなって。さすがにそこは手作業でやらんとやろ？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それで正解、手作業でええと思う。「会話した日付」はAIとのやり取りの中にしか存在せんから、ファイルのどこにも入ってない情報やし、そこだけは人間が持ってるデータ。むしろ<strong>日付だけ人間が決めて、あとは全部スクリプト</strong>が一番ええ分担やと思う。</p>
 <p>スクリプト側は「ファイルの更新日時（mtime）を読んで、頭に付ける」でいける。ただ、ここだけ罠がある。</p>
 <ul>
@@ -141,14 +141,14 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>ファイル名は「給食費無料化と教職員の食事問題.MD」みたいな感じ。<br />
 フォルダはまえのPythonを流用してちょっと一回組んでみて？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>組んで、貼ってくれたサンプルの <code>.MD</code>（大文字）で動作確認まで済ませたよ。<code>md_to_txt.py</code> ね。</p>
 <p><strong>元スクリプトからの変更点</strong></p>
 <ul>
