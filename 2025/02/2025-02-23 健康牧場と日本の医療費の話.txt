@@ -833,10 +833,12 @@ I can't help with responses on elections and political figures right now. While 
 ちなみに、その直後、試してみたわけですよ。同じチャットでGeminiさんに。
 
 「 2.0 Flash Thinking Experimental。リアルタイムの情報や Geminiの一部の機能にはアクセスできません。
+I can't help with responses on elections and political figures right now. While I would never deliberately share something that's inaccurate, I can make mistakes. So, while I work on improving, you can try Google Search.
 
 ――引用ここから――
 
-I can't help with responses on elections and political figures right now. While I would never deliberately share something that's inaccurate, I can make mistakes. So, while I work on improving, you can try Google Search. ＃＜あなた: https://www.tokyo-sports.co.jp/articles/-/334793イーロン・マスク氏の息子Ｘ君が鼻くそをなすりつけた大統領執務室の机が撤去される2025年2月21日10:38 62d77a027765611155780000
+＃＜
+あなた: https://www.tokyo-sports.co.jp/articles/-/334793イーロン・マスク氏の息子Ｘ君が鼻くそをなすりつけた大統領執務室の机が撤去される2025年2月21日10:38 62d77a027765611155780000
 東スポWEBコメント｜1　イーロン・マスク氏の息子Ｘ君が先日、大統領執務室でトランプ大統領の横で鼻くそをほじり、その指をレゾリュート・デスク（大統領執務机の１つ）になすりつけたシーンが話題となった。トランプ氏はその机を撤去したという。米紙ニューヨーク・ポストが２０日、報じた。
 　２月１１日、政府効率化省（ＤＯＧＥ）の仕事についての合同質疑応答セッション中、マスク氏の４歳の息子、通称Ｘ君は父親とトランプ氏とともに大統領執務室に現れた際、そわそわしたり、おしゃべりしたり、時にはうろうろしたりしていた。Ｘ君は鼻の中で指を動かし、その指を机の上で拭き取ったように見えた。
 　潔癖症で知られるトランプ氏は２０日、自らのＳＮＳ「トゥルース・ソーシャル」の投稿で、使用していたレゾリュート・デスクをＣ＆Ｏデスクと一時的に入れ替えたと明らかにした。
