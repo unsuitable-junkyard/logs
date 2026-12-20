@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その１</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その１</h1>
+<div class='count'>文字数：22000</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>はてなからダウンロードした、巨大テキストのTXTファイル。行数は68万行以上。<br />
+コイツを記事ごとにばらして、次のような記事ごとファイル（HTML）として切り出したい。</p>
+
+<div class='quote'><pre><code>--------
+AUTHOR: unsuitable
+TITLE: AIに、手探りで神や神話について聞いてみる　※約３万字
+BASENAME: 2024/10/14/101500
+STATUS: Publish
+ALLOW COMMENTS: 1
+CONVERT BREAKS: 0
+DATE: 10/14/2024 10:15:00
+CATEGORY: AIと対話する
+-----
+BODY:
+&lt;h4 id=&quot;前回神について聞いてみたのでもう少し情報を集めてみた少し慣れてきた模様&quot;&gt;前回、神について聞いてみたのでもう少し情報を集めてみた。（少し慣れてきた模様）&lt;/h4&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;p&gt;自分&lt;br /&gt;今回は神について考えたいと思います。&lt;/p&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Copilot&lt;br /&gt;それは興味深いテーマですね！「神」について考えると、宗教や文化によってさまざまな解釈があります。例えば、日本の&lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%BF%C0%C6%BB&quot;&gt;神道&lt;/a&gt;では、自然や祖先を神として崇拝することが多いです。&lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%BF%C0%C6%BB&quot;&gt;神道&lt;/a&gt;の神々は、山や川、木々など自然の中に宿るとされ、日常生活の中で身近に感じられる存在です 。&lt;/p&gt;
+&lt;p&gt;一方、&lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%A5%AD%A5%EA%A5%B9%A5%C8%B6%B5&quot;&gt;キリスト教&lt;/a&gt;や&lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%A5%A4%A5%B9%A5%E9%A5%E0&quot;&gt;イスラム&lt;/a&gt;教などの&lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%B0%EC%BF%C0%B6%B5&quot;&gt;一神教&lt;/a&gt;では、神は宇宙と人類を創造し、全知全能の存在とされています 。これらの宗教では、神は唯一であり、絶対的な存在として信仰されています。&lt;br /&gt;あなたはどのような神について考えていますか？また、特定の宗教や哲学に興味がありますか？&lt;br /&gt;ソース: Copilot との会話、 2024/10/13&lt;br /&gt;神 - &lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/Wikipedia&quot;&gt;Wikipedia&lt;/a&gt;&lt;br /&gt;古代日本人にとって『神』とは何だったのか？ー考古学資料と ...&lt;br /&gt;神(カミ)とは？ 意味や使い方 - &lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%A5%B3%A5%C8%A5%D0%A5%F3%A5%AF&quot;&gt;コトバンク&lt;/a&gt;&lt;br /&gt;日本人なら知っておきたいニッポンの神様名鑑。神様の基本を ...&lt;/p&gt;
+&lt;/blockquote&gt;
+</code></pre>
+<p>＃＃ここまでサンプル＃＃</p>
+</div>
+<p>こんな感じでまずはファイルタイトルを「日時（時間はいらない）＋タイトル名」で決定</p>
+<p>その後のやり取りを以下のように。</p>
+
+<div class='quote'><p>・”あなた：”　”あなた:”　&quot;you:&quot;　”あなた”　”🤖Copilot:”などの文章が始まる前に<code>&lt;hr&gt;</code>を必ず入れる<br />
+・”あなた：”などの表記ゆれはすべて”👤You:”に統一する<br />
+・Copilot,Gemini,ChatGPT,Chat GPT なども同様に”🤖Copilot:”のように変更<br />
+・<code>＜h1&gt;</code>などの<code>＜h3＞</code>以上があれば<code>&lt;h3&gt;</code>に統一<br />
+・必要ないHTML（飾り文字やファイル形式に基づく意味不明なゴミ）はできるだけ除去<br />
+・ユーザーとAI会話が切り替わる際は下に<code>&lt;br&gt;</code>を設けて一行開ける<br />
+・ユーザーは「枠で包む」けれど、CSSで最初に定義して、以降毎回書き込まずに文字数を省略する</p>
+<pre><code>.you { background:#f5fffa; padding:10px; border:2px solid #000; border-radius:10px; }
+body { line-height:1.7; }
+h3 { margin-top:1.2em; }
+</code></pre>
+<p>こんな感じに。</p>
+<p>＃＃ここまで＃＃</p>
+</div>
+<p>これ、pythonでやるとしたら、切り分けた後にファイルごとにチェックする二段方式が無難かと思うんやけど感想をよろしく。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>二段方式で正解。しかも「無難」どころか、この規模ならほぼ必須の設計やと思う。</p>
+<h2>なぜ二段が強いか</h2>
+<p>最大の理由は、<strong>変換ルールは絶対に一発で決まらない</strong>こと。68万行のゴミパターンは、走らせてから「なんやこのタグ」と発見するもんや。分割済みの <code>raw/</code> を残しておけば、変換だけ何度でもやり直せる。一段で全部やると、毎回68万行を舐め直す羽目になる。</p>
+<h2>一段目（分割）の注意点</h2>
+<ul>
+<li>記事区切りは <code>--------</code>（ハイフン8個）<strong>単独行</strong>、フィールド間の <code>-----</code>（5個）とは別物。行全体の完全一致で判定すること。</li>
+<li>AIログ本文に罫線で <code>-----</code> が混ざる可能性があるので、念のため「区切りの次の行が <code>AUTHOR:</code>」まで確認すると安全。</li>
+<li>ヘッダ（TITLE / BASENAME / DATE）は分割時に辞書として抜いておくと、二段目が楽になる。</li>
+</ul>
+<pre><code class="language-python">import re
+from pathlib import Path
+
+text = Path(&quot;export.txt&quot;).read_text(encoding=&quot;utf-8&quot;)
+posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
+</code></pre>
+<p>6,400本ならメモリに全載せで余裕。ここは気負わなくていい。</p>
+<h2>二段目（変換）の落とし穴</h2>
+<p><strong>1. 話者ラベルの誤爆が一番怖い</strong><br />
+サンプルにも「あなたはどのような神について〜」という本文があるやろ。「あなた」で始まる行を雑に拾うと、普通の文が👤You:に化ける。判定は「<code>&lt;p&gt;</code> 直後がラベルのみ＋<code>&lt;br /&gt;</code>」「コロン付き」のように<strong>形を限定</strong>するのが安全。</p>
+<p><strong>2. 表記ゆれは先に集計する</strong><br />
+いきなり置換せず、まず <code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> までの文字列を全記事から抜いて頻度表にする。ここで「自分」「Copilot」「Gemini」「Chat GPT」「ChatGPT」あたりの全パターンが見える。サンプルが「自分」始まりな時点で、指定リストにない表記が他にもゴロゴロいるはず。ここは二段方式の旨みが出る部分。</p>
+<p><strong>3. はてなキーワードリンクは除去対象の筆頭</strong><br />
+<code>&lt;a class=&quot;keyword&quot; href=&quot;...&quot;&gt;神道&lt;/a&gt;</code> は、中身のテキストだけ残して <code>&lt;a&gt;</code> を剥がす。これはサンプルだけで山ほどあるし、本文は変えずに装飾だけ消せるので安全。</p>
+<p><strong>4. <code>&lt;blockquote&gt;</code> の扱いを先に決める</strong><br />
+サンプルでは、AI発言が <code>&lt;blockquote&gt;</code> に入っとる。「👤You:」を枠で囲む新方式に統一するなら、blockquoteは外すのか残すのか。ここを決めずに走ると、枠とインデントが二重になる。</p>
+<p><strong>5. 空段落 <code>&lt;p&gt; &lt;/p&gt;</code></strong><br />
+サンプルは全段落の間に挟まってる。除去して、会話の切り替わりだけ <code>&lt;br&gt;</code> で空ける形でいい。</p>
+<h2>チェックは「目視」じゃなく自動で</h2>
+<p>6,400本を目視は無理。愛を込めて言うけど、それは「やる」と言った人間が大体途中で諦める。自動検証をこう組むといい。</p>
+<ul>
+<li>変換前後で<strong>タグを全部剥がしたテキストの文字数</strong>を比較（話者ラベルや <code>&lt;hr&gt;</code> 分の差は許容）。本文の欠落や誤削除を機械的に検知できる</li>
+<li><code>&lt;hr&gt;</code> の数と話者ラベルの数が一致しているか</li>
+<li>想定外のラベル候補（<code>&lt;p&gt;</code> 直後の短い文字列＋<code>&lt;br /&gt;</code>）が残っていないか → ログに吐く</li>
+<li>異常値の記事だけ抜き出して、数本だけ目視</li>
+</ul>
+<h2>ファイル名の罠</h2>
+<ul>
+<li><code>/ ? : * &quot; &lt; &gt; |</code> などはタイトルから除去か置換。「※約３万字」の全角記号はOKやけど、長いタイトルはパス長制限に注意</li>
+<li>1日6〜14本ペースやと、<strong>日付＋タイトルが衝突する日</strong>が必ず出る。衝突時だけ連番を付ける保険を入れておくこと（時刻は不要という指定は守りつつ）</li>
+</ul>
+<h2>一個だけ見落としそうな点</h2>
+<p>ブログ方針が「生ログで基本修正しない」やろ。ところがサンプルの末尾には「ソース: Copilot との会話」「神 - Wikipedia」みたいな<strong>Copilot出力由来の出典行</strong>が入っとる。これが「ゴミ」なのか「ログの一部」なのか、境界を決めずに走ると、後で「消すつもりなかった行が消えた」が起きる。HTMLの飾りは消す、<strong>テキスト内容は消さない</strong>を原則にしといたら、チェックの文字数比較とも噛み合って筋が通る。</p>
+<p>見出しは「h1〜h4を全部h3に統一」の解釈で組むのが自然やと思うけど、これは階層が潰れるので、長い記事で小見出しが多い回は読みにくくなるかもしれん。まあ、そこは後で気になったらルールを1行直せばええ（二段方式やし）。</p>
+<p>一段目の分割コードから書くなら、そのまま出せるで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>そうやね。まずは切り分けの一段目のソース、よろしくね。<br />
+&quot;C:\Blog-tools2&quot;</p>
+<p>このC直下フォルダに入れるイメージで組んでみて。下に必要フォルダあったら適当に名前、分かりやすいシンプルな奴で。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>一段目のソース、できたで。<code>split.py</code> を <code>C:\Blog-tools2</code> 直下に置いて使う。</p>
+<h2>フォルダ構成</h2>
+<pre><code>C:\Blog-tools2\
+├─ split.py        ← 一段目（これ）
+├─ input\          ← はてなのエクスポートTXTを入れる
+├─ raw\            ← 記事ごとの生テキスト（出力）
+└─ logs\           ← index.csv と report.txt（出力）
+</code></pre>
+<p><code>input</code> <code>raw</code> <code>logs</code> は初回実行時に自動で作られる。二段目用に <code>html\</code> を足すのはその時でええ。</p>
+<h2>使い方</h2>
+<ol>
+<li><code>input</code> にエクスポートTXTを放り込む</li>
+<li><code>python split.py</code>（パス直指定でもOK：<code>python split.py D:\xxx\export.txt</code>）</li>
+</ol>
+<h2>設計のポイント</h2>
+<ul>
+<li><strong>記事境界の判定</strong>：<code>--------</code> が単独行 <strong>かつ</strong> 次の行が <code>AUTHOR:</code> のときだけ切る。本文中の罫線で誤爆せん。</li>
+<li><strong>無加工で保存</strong>：改行コード（CRLF）もそのまま保持。ここでは一切変換しない。「HTMLの飾りは二段目で消す」という方針と噛み合う。</li>
+<li><strong>ファイル名</strong>：<code>00001_2024_10_14_101500.txt</code> 形式（通し番号＋BASENAME）。1日に何本出しても衝突せん。「日付＋タイトル」への命名は二段目でやる前提やから、ここは衝突回避と順序保持を優先した。</li>
+<li><strong>自動チェック</strong>：<code>logs\report.txt</code> に以下が出る。
+<ul>
+<li>総行数と、書き出し行数＋区切り行の突き合わせ（行の取りこぼし検知）</li>
+<li>BASENAME / TITLE / BODY 欠落、BASENAME重複の一覧</li>
+<li>STATUS内訳（Publish と Draft が混ざってるか分かる）</li>
+</ul>
+</li>
+<li><strong>index.csv</strong>：no / file / basename / date / title / status / category / 行数 / 文字数。Excelでそのまま開ける（BOM付きUTF-8）。二段目はこの一覧を読んで回せる。</li>
+<li>再実行すると <code>raw\</code> の <code>.txt</code> は掃除してから書き直すので、古い出力が混ざらん。</li>
+</ul>
+<h2>走らせたあと見てほしいところ</h2>
+<p>まず <code>report.txt</code> の頭の「行数チェック：OK」と記事数。6,400本前後と合ってたら成功や。ここで <strong>Draft（下書き）が混ざってないか</strong>をSTATUS内訳で見ておくと、二段目で「公開記事だけ変換する」かどうか決められる。</p>
+<p>次は、二段目に向けて <code>raw\</code> から <strong>話者ラベルの表記ゆれを集計するスクリプト</strong>（<code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> の文字列の頻度表）を先に作るのが手堅い。変換ルールはそれ見てから決めたほうが、誤爆せんで済むと思う。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>実行してみた。ファイルは吐き出されてる。</p>
+<pre><code>入力ファイル : C:\Blog-tools2\input\unsuitable.hatenablog.com.export.txt
+総行数       : 638,823
+記事数       : 981
+区切り行の差分: 980（期待値 980）→ OK
+STATUS内訳   : {'Draft': 2, 'Publish': 979}
+異常件数     : 1
+
+#1 TITLEなし: 00001_2025_12_08_204458.txt
+</code></pre>
+<p>一件だけエラー出てるけど、コイツの原因探してみる。<br />
+元のTXT見る限り、最上部の書き出しの記事。<br />
+ここだけなんか足りなかったのかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>先に結論やけど、<strong>データの欠落ではない</strong>。行数チェックがOK（980＝980）やから、取りこぼしも誤分割もなし。TITLEが取れんかっただけの話や。</p>
+<h2>原因の候補（可能性が高い順）</h2>
+<ol>
+<li><strong>本当にタイトルが空の記事</strong>はてなは無題で投稿できるし、下書きは無題が多い。STATUS内訳に Draft が2本あるし、最上部にあるのが下書きの無題記事ならこのパターン。<code>TITLE:</code> の行はあるけど値が空で、スクリプトが「なし」と判定しとる。</li>
+<li><strong>ヘッダに <code>TITLE:</code> 行自体がない</strong><br />
+エクスポート形式によっては、先頭の記事だけヘッダの並びが違う場合がある。</li>
+<li><strong>先頭に余計な行がくっついとる</strong><br />
+ファイル冒頭の何かが1件目のヘッダに混ざってるケース。ただ今回、BASENAMEは取れてる（ファイル名が <code>2025_12_08_204458</code>）から、可能性は低め。</li>
+</ol>
+<h2>確認方法（10秒）</h2>
+<p>PowerShellでこれ：</p>
+<pre><code class="language-powershell">Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12
+</code></pre>
+<p>見るところはこう。</p>
+<ul>
+<li><code>TITLE:</code> の後ろが空 → 1番。無題記事で、そのままで問題なし</li>
+<li><code>TITLE:</code> の行が無い → 2番。どんな行が並んでるか教えてくれたら、パースを調整する</li>
+<li><code>STATUS: Draft</code> になってる → 下書きの無題やから、二段目で「Draftは除外」にしてもいい</li>
+</ul>
+<p><code>logs\index.csv</code> を開いて no=1 の行の status 列を見るだけでも、1番かどうかは分かる。</p>
+<h2>二段目で効いてくる話</h2>
+<p>「日付＋タイトル」でファイル名を作る予定やから、<strong>タイトルが空の記事は日付だけの名前になって、1日複数本あると衝突する</strong>。二段目では「タイトル空なら BASENAME（時刻付き）で代用」という保険を入れとくのが安全。無題記事が他にも潜んでる可能性があるし、今回1件で済んだのはむしろ運がええ。</p>
+<p>もう1個、気になったのが記事数や。プロフィール上は6,400本超あるはずなのに、このファイルは981本。はてなのエクスポートは期間や容量で分割されることがあるから、<strong>他にもエクスポートファイルがあるはず</strong>。<code>input</code> に複数入れても今は先頭の1個しか読まんから、全部まとめて処理したくなったら言うてくれたら直す。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>実行してみたよ。</p>
+<pre><code>PS C:\Users\xxxxx&gt; Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12
+AUTHOR: unsuitable
+TITLE:
+BASENAME: 2025/12/08/204458
+STATUS: Draft
+ALLOW COMMENTS: 1
+CONVERT BREAKS: 0
+DATE: 12/08/2025 20:41:35
+-----
+BODY:
+&lt;h5 id=&quot;莉ｮ繧ｿ繧､繝医Ν蜊雁・縺ｧ蜑ｲ繧九▲縺ｦ縺ゅｓ縺ｾ繧願ｨ繧上・縺医ｈ縺ｪ縺ゅ▲縺ｦ隧ｱ&quot;&gt;&lt;strong&gt;莉ｮ繧ｿ繧､繝医Ν・壹悟濠蛻・〒蜑ｲ繧九阪▲縺ｦ縺ゅｓ縺ｾ繧願ｨ繧上・縺医ｈ縺ｪ縺ゑｼ溘▲縺ｦ隧ｱ&lt;/strong&gt;&lt;/h5&gt;
+&lt;p&gt;ﾂ&lt;/p&gt;
+&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px solid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p><strong>原因は1番で確定</strong>や。<code>TITLE:</code> の後ろが空で、<code>STATUS: Draft</code>。つまり<strong>タイトル未入力の下書き</strong>で、スクリプトは正しく動いとる。データの欠落ではないから安心してええ。</p>
+<h2>ただし、文字化けに見えるやつは要確認</h2>
+<p>本文の <code>莉ｮ繧ｿ繧､繝医Ν…</code> や <code>ﾂ</code> は、たぶん<strong>PowerShellの表示がバグってるだけ</strong>や。Windows PowerShell 5.x の <code>Get-Content</code> は、BOMなしファイルをUTF-8ではなくShift-JIS（cp932）として読む。<code>split.py</code> はBOMなしUTF-8で書いとるから、日本語部分だけこう化ける。</p>
+<p>実際、これは UTF-8 の「仮タイトル」をcp932で読んだ時の化け方と一致する（<code>莉ｮ繧ｿ繧､繝医Ν</code> ＝ 仮タイトル）。<code>ﾂ</code> も、nbsp（<code>&amp;nbsp;</code> 相当の文字）の化けと同じパターン。ファイル自体は壊れてないはず。</p>
+<p>確認はこれ：</p>
+<pre><code class="language-powershell">Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12 -Encoding UTF8
+</code></pre>
+<p>これで「仮タイトル：…」と読めたら表示だけの問題で確定。もしこれでも化けてたら、元のエクスポートに最初から入ってた化けで、その場合は教えてくれ。ここは別問題になる。</p>
+<h2>二段目に効く発見が3つ</h2>
+<ol>
+<li><strong>無題記事の保険</strong>：タイトルが空の記事は、本文先頭の見出し（今回なら「仮タイトル：…」の <code>&lt;h5&gt;</code>）か、BASENAME（時刻付き）をファイル名に使う。今回の1本が証拠になって、さっき言うた「無題は他にもいる」がほぼ確定したようなもん。</li>
+<li><strong>下書きの扱い</strong>：Draftは2本だけやから、除外でも残すでもどっちでもええ。ただ、この記事は <code>仮タイトル</code> と書いてある通り、公開前の途中稿や。「生ログで無修正」方針的には除外が自然かもしれん。</li>
+<li><strong>既存の枠がインラインstyleで入ってる</strong>：本文に <code>&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px solid #000000; border-radius: 10px; ...&quot;&gt;</code> が見えとる。これ、今回やりたい <code>.you</code> クラスの枠と<strong>色・枠線・角丸が全く同じ</strong>や。つまり二段目で、この長いインラインstyleの <code>&lt;div&gt;</code> を <code>&lt;div class=&quot;you&quot;&gt;</code> に置換するだけで、文字数削減の目的がほぼ達成できる。話者ラベルの置換と別の仕事として、この置換ルールを先に入れるのがええ。</li>
+</ol>
+<p>ついでに、<code>&lt;h5&gt;</code> が出てきたから見出しは <code>h1〜h5</code> 全部 <code>h3</code> に統一する前提で組むことになる（さっきの指定は「h3以上」やったけど、実データに h4・h5 が普通に混ざっとる）。</p>
+<p>次は、話者ラベルの表記ゆれを集計するスクリプトに進もか。981本分の <code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> の文字列と、先頭がdivで始まるパターンの頻度表を出すやつ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<pre><code>PS C:\Users\xxxxx&gt; Get-Content C:\Blog-tools2\raw\00001_*.txt -TotalCount 12 -Encoding UTF8
+AUTHOR: unsuitable
+TITLE:
+BASENAME: 2025/12/08/204458
+STATUS: Draft
+ALLOW COMMENTS: 1
+CONVERT BREAKS: 0
+DATE: 12/08/2025 20:41:35
+-----
+BODY:
+&lt;h5 id=&quot;仮タイトル半分で割るってあんまり言わねえよなあって話&quot;&gt;&lt;strong&gt;仮タイトル：「半分で割る」ってあんまり言わねえよなあ？って話&lt;/strong&gt;&lt;/h5&gt;
+&lt;p&gt; &lt;/p&gt;
+&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px solid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
+</code></pre>
+<p>大丈夫っぽいよ。あ、後「仮タイトル」はあれ、AIにサクッと見せる時タイトル決まってないと印象沸かんやろってことでつけてる奴。<br />
+記事に上げる時だいたい同じにしとるから問題なしやで。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>化けは表示だけやったな。一安心。</p>
+<p>仮タイトルの事情も了解。AIに見せる時の印象づけなら、二段目で<strong>無題記事のファイル名</strong>を作る時に使えるで。<code>TITLE:</code> が空なら、本文先頭の見出しから「仮タイトル：」を剥がして代用する。公開時にほぼ同じにしてるなら、BASENAMEよりずっと読みやすい名前になる。</p>
+<p>次の調査スクリプト <code>survey.py</code> を作った。<code>split.py</code> と同じ <code>C:\Blog-tools2</code> 直下に置いて、<code>python survey.py</code> で動く。ファイルは一切書き換えず、<code>logs\survey.txt</code> に頻度表を出すだけ。</p>
+<h2>何が出るか</h2>
+<ol>
+<li><strong>タグ種別の頻度</strong>：どんなタグがどれだけ混ざってるか。ゴミ探しの入口</li>
+<li><strong>見出しレベル</strong>：h1〜h6の使われ方。h3統一でどれだけ潰れるかが分かる</li>
+<li><strong><code>&lt;div ...&gt;</code> 開始タグの全文</strong>：枠のstyleが何種類あるか。さっき見た <code>#f5fffa</code> の枠が何本中何本か、別パターンが混ざってないか</li>
+<li><strong>属性付きタグの形</strong>：<code>&lt;a class=&quot;keyword&quot;&gt;</code> や <code>&lt;span style=...&gt;</code> など、剥がす候補</li>
+<li><strong>HTMLエンティティ</strong>：<code>&amp;nbsp;</code> <code>&amp;lt;</code> など</li>
+<li><strong>話者ラベル候補A</strong>：<code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> までの短い文字列（今回のサンプルの形）</li>
+<li><strong>候補B</strong>：<code>&lt;p&gt;ラベルのみ&lt;/p&gt;</code> の単独行</li>
+<li><strong>候補C</strong>：枠（div style / blockquote）直後の最初のテキスト。さっきの記事は枠の中に話者ラベルが入ってそうやったから、ここで拾う</li>
+<li><strong>本文1行目のパターン</strong></li>
+</ol>
+<p>各行は「出現回数 / 出現した記事数」の両方が出る。記事数が多いのは、全体に効くルール。1記事だけに大量に出るやつは、その記事固有の事情や。</p>
+<h2>見るときのコツ</h2>
+<p>まず<strong>6・7・8</strong>を見て、「あなた」「自分」「you」「Copilot」「Gemini」あたりの表記ゆれを洗い出す。そこに、さっきの指定リストにない名前（Claude、Meta AI、Grok など）がおるはず。リストにない名前が見つかったら、それが「🤖〇〇:」に統一する対象の追加分になる。</p>
+<p>もう1個、<strong>3の枠の種類</strong>が地味に大事。今回の記事は <code>#f5fffa</code> の枠やったけど、過去記事で色や枠線が違う版があったら、全部 <code>.you</code> に寄せていいのか判断せなあかん。</p>
+<p>走らせたら <code>survey.txt</code> の中身を貼ってくれ。長かったら、6〜8番と3番だけでもええ。それ見て、二段目の置換ルールを決めよう。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>完了。テキスト、40000字超えてるなあ。</p>
+<pre><code>C:\Blog-tools2\survey.py:2: SyntaxWarning: &quot;\ &quot; is an invalid escape sequence. Such sequences will not work in the future. Did you mean &quot;\\ &quot;? A raw string is also an option.
+  調査スクリプト：raw\ の全記事から「HTMLのゴミ」「枠」「話者ラベル候補」の頻度を集計する。
+集計完了: 981 記事 → C:\Blog-tools2\logs\survey.txt
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>SyntaxWarning は無害で、動作には影響せん。docstring 内の <code>\</code> が原因やから、<code>survey.py</code> と <code>split.py</code> の先頭の <code>&quot;&quot;&quot;</code> を <code>r&quot;&quot;&quot;</code> に変えたら消える。</p>
+<p>40,000字は伊達やなかった。おかげで二段目のルールがほぼ見えた。</p>
+<h2>1. 話者ラベル（ここが山場）</h2>
+<p>実データで確認できた表記ゆれはこれ。</p>
+<table>
+<thead>
+<tr>
+<th>統一先</th>
+<th>実際に見つかった表記</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>👤You:</td>
+<td><code>あなた:</code> / <code>あなた :</code> / <code>あなた：</code> / <code>自分</code> / <code>ユーザー</code> / <code>ユーザー：</code> / <code>user</code> / <code>👤 ユーザー：</code> / <code>👤 あなた：</code> / <code>自分 が送信しました:</code></td>
+</tr>
+<tr>
+<td>🤖ChatGPT:</td>
+<td><code>ChatGPT</code> / <code>ChatGPT:</code> / <code>ChatGPT：</code> / <code>ChatGPT :</code> / <code>Chat GPT:</code> / <code>CHATGPT：</code> / <code>🤖 ChatGPT：</code></td>
+</tr>
+<tr>
+<td>🤖Copilot:</td>
+<td><code>Copilot</code> / <code>Copilot が送信しました:</code></td>
+</tr>
+<tr>
+<td>🤖Gemini:</td>
+<td><code>Gemini:</code> / <code>Gemini</code></td>
+</tr>
+</tbody>
+</table>
+<p>ここは「形で拾う」のが絶対NGやと確定した。6番の「他25,634種類」には、<code>まとめ</code> <code>結論</code> <code>つまり、</code> <code>感想</code> <code>どうする？</code> みたいな<strong>ラベルに見える本文</strong>が山ほどある。さらに8番には「あなたは『政治家の言葉をガサツに翻訳するAI』です」という本文まで混ざっとった。最初に言うた誤爆の実例そのままや。上の表の<strong>ホワイトリストと完全一致</strong>だけで判定する。<code>イエス：</code> <code>ブッダ：</code> <code>ミサキ</code> みたいな登場人物のセリフは対象外で、そのまま残す。</p>
+<p>8番で <code>Copilotもちろん、…</code> と本文がくっついて見えるのは、<code>survey.py</code> が <code>&lt;br /&gt;</code> を消して連結したせいや。実際は <code>Copilot&lt;br /&gt;もちろん…</code> の形やから、前に言うた「<code>&lt;p&gt;</code> 直後がラベルのみ＋<code>&lt;br /&gt;</code>」の限定で通る。</p>
+<p><strong>未解決が1つある。</strong> <code>4o</code>（単独行で3,714回/501記事）と <code>o1</code> <code>o1-mini</code> <code>4o mini</code> や。ChatGPTのモデル名バッジっぽいけど、<code>ChatGPT</code> 単独行は1,269回しかなくて数が合わん。ラベルの直後にあるのか、単独で出てくるのかを現物で見たい。次のコマンドで前後3行を出してくれ。</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '^&lt;p&gt;4o&lt;/p&gt;' -Context 3,3 -Encoding UTF8 | Select-Object -First 3
+</code></pre>
+<h2>2. 枠（div）</h2>
+<table>
+<thead>
+<tr>
+<th>枠</th>
+<th>件数</th>
+<th>方針案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#f5fffa</code> 角丸（本命）</td>
+<td>5,089回/597記事</td>
+<td><code>class=&quot;you&quot;</code> に置換</td>
+</tr>
+<tr>
+<td><code>#f5fffa</code> 角丸なし</td>
+<td>2回/1記事</td>
+<td>これも <code>.you</code></td>
+</tr>
+<tr>
+<td><code>#f7ffe8</code></td>
+<td>328回/145記事</td>
+<td>別の色やから別クラス</td>
+</tr>
+<tr>
+<td><code>#eef6fb</code></td>
+<td>159回/158記事（ほぼ1記事1個）</td>
+<td>別クラス</td>
+</tr>
+<tr>
+<td><code>#fff9db</code></td>
+<td>127回/102記事</td>
+<td>別クラス</td>
+</tr>
+<tr>
+<td><code>#f5f5f5</code></td>
+<td>127回/78記事</td>
+<td>別クラス</td>
+</tr>
+<tr>
+<td><code>&lt;div &gt;</code>（属性なし）</td>
+<td>634回/16記事</td>
+<td>枠を外して中身だけ残す</td>
+</tr>
+</tbody>
+</table>
+<p><code>#f5fffa</code> 以外の4色が何の用途かは、こっちには分からん。全部 <code>.you</code> に潰すと意味が変わるかもしれんから、見た目はそのまま保って、クラス名だけ短くして文字数を削る。</p>
+<h2>3. ゴミの正体</h2>
+<ul>
+<li>
+<p><strong>はてなキーワードリンク</strong>：<code>&lt;a class=&quot;keyword&quot;&gt;</code> が93,120回/979記事。中身のテキストだけ残して外す。これが一番効く。</p>
+</li>
+<li>
+<p><strong>Copilot/Word のコピペ残骸</strong>：<code>data-contrast</code> <code>data-ccp-props</code> <code>data-leveltext</code> <code>aria-level</code> <code>lang</code> が、約65〜90記事に数万個ある。<code>data-*</code> <code>aria-*</code> <code>lang</code> 属性を全部外して、意味のなくなった <code>&lt;span&gt;</code> は中身だけ残す。</p>
+</li>
+<li>
+<p><strong><code>&amp;quot;</code> が322,587回/94記事</strong>：この残骸の属性値の中身や。属性を外したらほぼ消えるはずやから、変換前後で <code>&amp;quot;</code> が激減したかどうかが、そのまま検証になる。</p>
+</li>
+<li>
+<p><strong>ランキングバナー</strong>：<code>embed-group</code> が1,556個/841記事で、「ランキング参加中人生を語る」が841記事、「ランキング参加中雑談」が713記事に出とる。毎記事の末尾に付く広告枠で、ログの一部やない。ブロックごと削除でええと思うけど、念のため現物を1個見ておこう。</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern 'class=&quot;embed-group&quot;' -Context 0,12 -Encoding UTF8 | Select-Object -First 1
+</code></pre>
+</li>
+<li>
+<p><strong>ChatGPT画面の丸ごとコピペ</strong>：<code>m-auto text-base py-[18px]…</code> のようなTailwindのclassが3記事ある。classを外して中身だけ残して、この3記事だけ目視する。</p>
+</li>
+<li>
+<p><strong>テーブル</strong>：<code>&lt;td width=&quot;104&quot;&gt;</code> が数百種類ある。width類を全部外して、代わりにCSSで <code>border-collapse</code> と罫線を足す。じゃないと枠なしの表になる。</p>
+</li>
+<li>
+<p><strong>レアタグ</strong>：<code>script</code>（9記事）、<code>svg/path</code>（2記事）、<code>button</code>、<code>article</code>、謎の <code>&lt;h</code> が少数ある。変換時に該当記事をログへ出して、手で見る。</p>
+</li>
+</ul>
+<p><code>&lt;span style=&quot;font-size:150%&quot;&gt;</code> や赤い文字、赤い点線の枠（507記事）は、ゴミやなくてあんたが自分でつけた強調やと思う。ここは消さずに残す。</p>
+<h2>4. 見出しの訂正</h2>
+<p>前に「h1〜h5 全部 h3」と読んだけど、指示は「h3<strong>以上</strong>があれば h3 に統一」やった。文字通りなら、<code>h1</code> <code>h2</code> → <code>h3</code> で、<code>h4〜h6</code> はそのまま残る。読み違いやった。</p>
+<p>ただ、h5が12,591回/759記事で主力になっとる。h5はブラウザ標準で本文より小さいから、そのままやと見出しが目立たん。やり方は、<code>h1/h2</code> → <code>h3</code>、<code>h4〜h6</code> は残して、CSSで <code>h4,h5,h6</code> の大きさだけ整える。後で全部h3にしたくなったら、ルール1行の変更で済む。</p>
+<h2>5. 二段目の方針（これで進めて良ければ言うてくれ）</h2>
+<ol>
+<li>話者ラベルはホワイトリスト完全一致のみ。前に <code>&lt;hr&gt;</code> を入れて、直前がすでに <code>&lt;hr&gt;</code> なら重ねん（<code>&lt;hr /&gt;</code> が22,260個もあるから、二重になりやすい）</li>
+<li>枠は <code>.you</code> ほかクラス化、強調spanは残す、ゴミ属性は除去</li>
+<li>無題記事は、本文先頭の見出しから「仮タイトル：」を剥がしてファイル名にする</li>
+<li>変換のたびに <code>logs\</code> へ、削った要素の件数・レアタグ該当記事・<code>&amp;quot;</code> の減り方を出す</li>
+</ol>
+<p>4o の前後と embed-group の現物を貼ってくれたら、<code>convert.py</code> に進む。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>##1つ目</p>
+<pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '^&lt;p&gt;4o&lt;/p&gt;' -Context 3,3 -Encoding UTF8 | Select-Object -First 3
+
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:76:&lt;h3 id=&quot;結論&quot;&gt;【結論】&lt;/h3&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:77:&lt;p&gt;90％「報道向けの舞台装置」 10％「魚のベタ方式」&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:78:&lt;p&gt;とはいえ、政治家同士の「掴み合いリスク」を下げるために、距離をと
+る意図が多少は含まれている可能性もありますね。でも、あの配置で本当に重要な決定がされているとは思えないので、**「報道用
+の顔を映すためのショー」**と考えるのが妥当でしょう。&lt;/p&gt;
+&gt; C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:79:&lt;p&gt;4o&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:80:&lt;p&gt; &lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:81:&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px s
+olid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:82:&lt;h5 id=&quot;あなた-1&quot;&gt;あなた:&lt;/h5&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:105:&lt;p&gt;ニュースでは「会議の結果」を伝えるのではなく、「会議の雰囲気」
+だけを伝えて、「はい、ちゃんとやってますよ～」と見せるのが目的。中身なんてほぼどうでもいい。&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:106:&lt;p&gt;しかも、&lt;strong&gt;翌日には別のニュースで上書きされる&lt;/strong&gt;ので
+、視聴者の記憶に残るのはせいぜい「なんか難しそうな顔して話してた」ぐらい。&lt;br /&gt;まさに、**「二秒後に忘れる大衆向けのシ
+ョー」**として完璧なシステムになってる🤣&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:107:&lt;p&gt;実際、「この会議で本当に決まりました！」なんてニュースで報道さ
+れるけど、裏ではとっくに「どこで落としどころを作るか」なんて話は終わってるんでしょうね。&lt;br /&gt;いやー、&lt;strong&gt;政治もエ
+ンタメ化が進んでるなぁ&lt;/strong&gt;。&lt;/p&gt;
+&gt; C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:108:&lt;p&gt;4o&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:109:&lt;p&gt; &lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:110:&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px
+solid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:111:&lt;h5 id=&quot;あなた-2&quot;&gt;あなた:&lt;/h5&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:164:&lt;/ol&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:165:&lt;p&gt;つまり、外交って言葉だけじゃなくて &lt;strong&gt;「配置・距離・カメラ
+ワーク」&lt;/strong&gt; も含めたパフォーマンスなんですよね。&lt;br /&gt;いや～、こんな手法まで使ってくるとは、まさに &lt;strong&gt;「外交
+の演出家」&lt;/strong&gt; ですよ（笑）。&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:166:&lt;p&gt;でも、一番シュールなのは、&lt;br /&gt;&lt;strong&gt;「そんなに距離とって話
+すなら、リモート会議でよくね？」&lt;/strong&gt; っていうツッコミを誰も入れないこと🤣&lt;/p&gt;
+&gt; C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:167:&lt;p&gt;4o&lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:168:&lt;p&gt; &lt;/p&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:169:&lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px
+solid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
+  C:\Blog-tools2\raw\00011_2025_11_30_080000.txt:170:&lt;h5 id=&quot;あなた-3&quot;&gt;あなた:&lt;/h5&gt;
+</code></pre>
+<p>##２つめ</p>
+<pre><code>PS C:\Users\xxxxx&gt;   Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern 'class=&quot;embed-group&quot;' -Context 0,12 -Encoding UTF8 | Select-Object -First 1
+
+&gt; C:\Blog-tools2\raw\00001_2025_12_08_204458.txt:1001:&lt;p&gt;&lt;div class=&quot;embed-group&quot;&gt;&lt;a href=&quot;https://blog.hatena.ne.jp/-/
+group/11696248318754728531/redirect&quot; class=&quot;embed-group-link js-embed-group-link&quot;&gt;&lt;div class=&quot;embed-group-icon&quot;&gt;&lt;img sr
+c=&quot;https://cdn.image.st-hatena.com/image/square/ea67bede7535ee74b0f428ab0687c9c46731a82a/backend=imagemagick;height=80;
+version=1;width=80/https%3A%2F%2Fcdn.user.blog.st-hatena.com%2Fcircle_image%2F90944169%2F1514352962983902&quot; alt=&quot;&quot; width
+=&quot;40&quot; height=&quot;40&quot;&gt;&lt;/div&gt;&lt;div class=&quot;embed-group-content&quot;&gt;&lt;span class=&quot;embed-group-title-label&quot;&gt;ランキング参加中&lt;/span&gt;&lt;
+div class=&quot;embed-group-title&quot;&gt;人生を語る&lt;/div&gt;&lt;/div&gt;&lt;/a&gt;&lt;/div&gt;&lt;/p&gt;
+</code></pre>
+<p>＃＃ここまで＃＃</p>
+<p>んで、ここからは方針の回答やね。</p>
+<p>・はてなキーワードリンク　消す方向で<br />
+・Copilot/Word のコピペ残骸　できれば空の<code>&lt;span&gt;</code>も消したいけど、崩れるならそのまま<br />
+・<code>&amp;quot;</code> が322,587回/94記事　消えると助かる<br />
+・ランキングバナー　削除で<br />
+・ChatGPT画面の丸ごとコピペ　目視了解<br />
+・テーブル：差し替え了解<br />
+・レアタグ：　多分ゴミだと思う　目視了解</p>
+<p>・4. 見出しの訂正　タイトルはh3 You:は太字でh5 それ以外は<code>&lt;p&gt;</code>で、ここぞという変更は<code>&lt;h1&gt;</code>とかが混じるんよねえ。<br />
+ここを<code>&lt;h3&gt;</code>まで下げてもいいかも。</p>
+<p>##二段目方針</p>
+<p>話者ラベルはホワイトリスト完全一致のみ。前に <code>&lt;hr&gt;</code> を入れて、直前がすでに <code>&lt;hr&gt;</code> なら重ねん（<code>&lt;hr /&gt;</code> が22,260個もあるから、二重になりやすい）</p>
+<p>これでOK</p>
+<ol>
+<li>枠は <code>.you</code> ほかクラス化、強調spanは残す、ゴミ属性は除去</li>
+<li>無題記事は、本文先頭の見出しから「仮タイトル：」を剥がしてファイル名にする</li>
+<li>変換のたびに <code>logs\</code> へ、削った要素の件数・レアタグ該当記事・<code>&amp;quot;</code> の減り方を出す</li>
+</ol>
+<div class="gap"></div>
+<p>これも問題なし。</p>
+<p>ってことでよろしく。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>動作テストが一通り通ったので、最後に3本のファイルを渡す準備をしてる。</p>
+<p>二段目の <code>convert.py</code> ができた。<code>C:\Blog-tools2</code> 直下に置いて <code>python convert.py</code> で動く。</p>
+<p><code>split.py</code> と <code>survey.py</code> も、先頭の <code>&quot;&quot;&quot;</code> を <code>r&quot;&quot;&quot;</code> に直して一緒に付けといた。SyntaxWarning はこれで消える。</p>
+<p>実データは見てないけど、サンプルを再現した擬似記事で一通り動かして、1.7MB・7,500ターン分でも数秒で終わるのは確認した。</p>
+<h2>出力先</h2>
+<pre><code>html\       日付_タイトル.html
+html\_draft\  下書き（STATUS: Draft）
+logs\convert_report.txt   削った件数と要確認リスト
+logs\convert_index.csv    記事ごとの結果一覧
+</code></pre>
+<p><code>raw\</code> は触らんから、何度でも再実行できる。</p>
+<h2>方針の反映</h2>
+<ul>
+<li><strong>キーワードリンク</strong>：中身のテキストだけ残して削除</li>
+<li><strong>Word/Copilotの残骸</strong>：<code>data-*</code> <code>aria-*</code> <code>class</code> <code>id</code> などを全部捨てて、属性のなくなった <code>&lt;span&gt;</code> は剥がす。崩れんようにペアで対応を取って、閉じてない <code>&lt;span&gt;</code> は触らん</li>
+<li><strong><code>&amp;quot;</code></strong>：属性ごと消えるので、レポートに変換前後の数が出る</li>
+<li><strong>ランキングバナー</strong>：<code>&lt;p&gt;</code> ごと丸ごと削除</li>
+<li><strong>見出し</strong>：h1/h2 → h3。h4〜h6 はそのまま。変えたいときは先頭の設定 <code>HEADING_MAP</code> を1行直すだけ</li>
+<li><strong>ChatGPT丸ごとコピペ・レアタグ</strong>：消さずに、該当記事をレポートに出す。<code>svg</code> と <code>button</code> だけは、UI部品やからブロックごと削除</li>
+<li><strong>テーブル</strong>：<code>width</code> <code>cellspacing</code> などを捨てて、CSSで罫線を足す</li>
+<li><strong>枠</strong>：<code>#f5fffa</code> → <code>.you</code>。他の4色は見た目をそのまま保って <code>box-lime</code> <code>box-blue</code> <code>box-yellow</code> <code>box-gray</code> に。CSSは先頭に1回だけ</li>
+<li><strong>話者ラベル</strong>：ホワイトリスト完全一致のみ。前に <code>&lt;hr&gt;</code>、直前の <code>&lt;hr&gt;</code> は吸収して重ねん</li>
+<li><strong>無題記事</strong>：本文先頭の見出しから「仮タイトル：」を剥がしてファイル名にする</li>
+<li><strong>衝突</strong>：同じ日付＋タイトルは <code>_2</code> <code>_3</code> を付ける</li>
+</ul>
+<p>出力は <code>&lt;style&gt;</code> 入りの単体HTMLで、BASENAME・DATE・STATUS・CATEGORY は <code>&lt;body&gt;</code> 先頭のコメントに退避してある。タイトルは <code>&lt;title&gt;</code> に入れた。本文には追加してない（先頭の見出しと二重になるから）。</p>
+<h2>実データを見て決めたこと</h2>
+<ul>
+<li><strong><code>&lt;p&gt;4o&lt;/p&gt;</code> は残す</strong>。さっきの現物で、新しい記事は AI側にラベルがなく、「4o」が回答の終わりの目印になってたから。消したければ <code>DROP_BADGES = True</code> にする。</li>
+<li><strong>AIラベルのない回答には、ラベルを足してない</strong>。足すのは変換じゃなく創作になるし、どのAIか分からんから。ユーザー枠の下に <code>&lt;br&gt;</code> を入れて1行あけてるだけ。</li>
+<li><strong>枠なしのユーザー発言</strong>（古い記事の <code>自分&lt;br /&gt;…</code>）は、次のラベルまで <code>.you</code> で包む。ただし AI側がラベルなしの記事やと、AIの回答まで枠に巻き込む恐れがある。レポートに該当記事が出るから、数本見てほしい。</li>
+<li><code>あなた：本文</code> のようにコロンで直結してるものもラベル扱いにした。切りたければ <code>INLINE_LABELS = False</code>。</li>
+<li><code>&lt;br /&gt;</code> → <code>&lt;br&gt;</code>、<code>&lt;hr /&gt;</code> → <code>&lt;hr&gt;</code> に短縮した。</li>
+</ul>
+<h2>走らせたあとの見方</h2>
+<p>まず <code>convert_report.txt</code> の上から読む。</p>
+<ol>
+<li><strong>ラベル変換の内訳</strong>：元の表記と変換後が並ぶ。ここに想定外の表記が出てないか</li>
+<li><strong>ラベル未変換の疑い</strong>：<code>ChatGPT ar</code> みたいなホワイトリスト外の表記がここに出る</li>
+<li><strong>文字数が±10%超変動した記事</strong>：消しすぎ・増えすぎの検知</li>
+<li><strong>レアタグ</strong>：該当記事を数本開く</li>
+<li>枠で包んだ記事と無題記事のリスト</li>
+</ol>
+<p>ブラウザで開くのは、ラベルの多い記事、<code>#f5fffa</code> 以外の枠が混ざった記事、表のある記事の3種類を1本ずつで十分やと思う。結果を貼ってくれたら、レポートの数字から次の調整を決める。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>えーと、新しいSplit,survey。もう一度実行しておいた方がいい感じかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>どっちも再実行は要らんで。</p>
+<p><code>split.py</code> と <code>survey.py</code> で変えたのは、先頭の説明文（docstring）を <code>r&quot;&quot;&quot;</code> に直しただけで、処理のロジックは1行も触ってない。実行しても <code>raw\</code> や <code>logs\</code> に出るものは、前回と完全に同じや。SyntaxWarning を消したいなら、新しいファイルに差し替えとくだけでええ（差し替えんでも動作は変わらん）。</p>
+<p>今から走らせるのは <strong><code>convert.py</code> だけ</strong>。<code>raw\</code> の中身は前回の <code>split.py</code> の出力がそのまま使える。</p>
+<p>ちなみに <code>split.py</code> を再実行すると <code>raw\</code> の <code>.txt</code> を一度全部消してから書き直す仕様やから、もし <code>raw\</code> を手で編集したり目視用にコピーを置いたりしてたら、再実行は消えるリスクがある。そこだけ注意。</p>
+<p><code>survey.py</code> は <code>raw\</code> を読む調査用やから、変換後の <code>html\</code> をチェックしたくなった時に使いたいなら言うてくれ。その時は <code>html\</code> を対象にできるよう1行直す。今は <code>convert_report.txt</code> の数字で足りるはず。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>実行したよ。リポートファイルも添付する。</p>
+<pre><code>C:\Blog-tools2&gt;python C:\Blog-tools2\convert.py
+変換完了: 981 記事 → C:\Blog-tools2\html
+&amp;quot; : 322,587 → 59
+文字数変動の要確認: 0件 / ラベル未変換の疑い: 36件
+詳細: C:\Blog-tools2\logs\convert_report.txt
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>レポートありがとう。結論から言うと、変換自体は健全や。文字数が±10%動いた記事は0件で、<code>&amp;quot;</code> も 322,587 → 59 まで減っとる。ただし数字を読んでて、<strong>直さなあかんバグが2つ</strong>見つかった。今パッチを当てて、テストしてる。</p>
+<p>レポートを読んだら、バグが2つ見つかった。直した <code>convert.py</code> を差し替えて、<strong>もう一度 <code>convert.py</code> だけ</strong>走らせてくれ（<code>split.py</code> は不要）。</p>
+<h2>バグ1：AIの回答を枠で包んでたかもしれん</h2>
+<p>「枠なしユーザー発言を <code>.you</code> で包んだ」が <strong>5,138回</strong>。これは、枠ありの <code>.you</code>（5,081回）とほぼ同数で、明らかに多すぎた。</p>
+<p>新しい記事は <strong>AI側にラベルがない</strong>から、ラベルだけのユーザー発言を「次のラベルまで」包むと、次のラベルがユーザーの枠やった場合に、<strong>間のAIの回答を丸ごと枠に入れてしまう</strong>。</p>
+<p>直し方は、「次のラベルがAIラベルのときだけ」包むようにした。次がユーザーラベルなら、AIが無ラベルで境界が分からんから、包まずにそのまま残す。擬似データで、AIの回答が枠の外に出ることを確認した。</p>
+<p>走らせ直したら、この件数が大きく減るはず。レポートに「次がユーザーラベル(AI無ラベル)のため包まず」という行が増えるから、その数と、包んだ記事のリストを見てくれ。</p>
+<h2>バグ2：閉じ忘れの <code>&lt;p&gt;</code> がラベルを巻き込んでた</h2>
+<p>「ラベル未変換の疑い」に <code>ChatGPT</code> や <code>あなた：</code> が単独で残ってる記事（2024-11-30、2025-03-09/15、2025-01-01）が数本あった。原因は、<code>&lt;/p&gt;</code> を閉じ忘れた段落が後ろの段落を飲み込んで、その中のラベルを見落とす、という検出ロジックの穴や。しかも疑いリストも同じ検出を使ってたから、見落としが疑いにも出てこんかった。</p>
+<p>これは「いちばん内側の段落だけを拾う」ように直した。再実行したら、疑いリストの件数が変わるはず。</p>
+<h2>疑い36件の残りは、ほぼ正常やった</h2>
+<ul>
+<li><code>User Prompt＝課題の問題文</code> <code>Gemini との会話</code> <code>ユーザー vs AI の終わらない戦い</code> などは<strong>本文</strong>。ホワイトリスト外やから触られてなくて正しい</li>
+<li><code>ChatGPT (点数/コメント)</code> <code>Claude → バランス派…</code> <code>Grok：「これめっちゃ面白いですね！」</code> も、AIの比較や採点の本文</li>
+<li>漫才バージョンの <code>ChatGPT：「…」</code> は、台本のセリフ。これを変換すると1行ごとに <code>&lt;hr&gt;</code> が入って台本が壊れるから、<strong>触らんほうがええ</strong></li>
+</ul>
+<h2>走らせたあとに確認してほしいもの</h2>
+<ul>
+<li>
+<p><code>&lt;script&gt;</code> の9記事：何のスクリプトか。tweet埋め込みなら残して問題なし</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\html\*.html -Pattern '&lt;script' | Select-Object -First 9
+</code></pre>
+</li>
+<li>
+<p><code>Gemini ar</code>（2024-11-30、74000字の記事）：ラベルに見えるけど、末尾が途切れた変な表記や。現物を見たい</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&gt;Gemini ar' -Context 1,1 -Encoding UTF8 | Select-Object -First 2
+</code></pre>
+</li>
+<li>
+<p>ブラウザで開くのは、<code>#f5fffa</code> 以外の枠がある記事を1本と、ChatGPTだけの新しい記事を1本。「新しい記事」は AI側にラベルがないから、<code>&lt;hr&gt;</code> の間隔が少し違って見えるはずや</p>
+</li>
+</ul>
+<p>文字数チェックが0件やったのは、本文が欠けてないという意味で一番大事な結果や。見た目の確認は少なめでええと思う。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>よし、実行。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>結果を見た。<strong>文字数チェックは0件のまま</strong>で、本文が欠けてないのは変わらず確認できた。ただ、前回の私の説明に1つ訂正がある。</p>
+<h2>訂正：「閉じ忘れ<code>&lt;p&gt;</code>が原因」は外れやった</h2>
+<p>ラベル未変換の疑いが、<strong>36件とも前回と全く同じ</strong>やった。閉じ忘れの修正は効いてない。修正自体は無害やから残すけど、あの疑いの原因はそこやなかった。</p>
+<p>実際の原因は、確認してないから推測や。漫才バージョンの記事は、<code>&lt;span style=&quot;color:…&quot;&gt;ChatGPT：&lt;/span&gt;</code> のように、<strong>話者名が色付きspanで包まれてる</strong>んやと思う。survey で、<code>#286f2c</code>（緑）が158記事、赤が356記事に出てたのと合う。この形は、<code>&lt;strong&gt;</code> だけを許してる私のラベル検出に引っかからん。</p>
+<p>結論としては、<strong>触らんほうが正解</strong>や。理由は次の2つ。</p>
+<ul>
+<li>漫才の台本は、<code>ChatGPT：</code> <code>ユーザー：</code> が1行ずつ交互に並ぶ形式や。変換すると1行ごとに <code>&lt;hr&gt;</code> が入って、台本が壊れる</li>
+<li>残りの疑いも、<code>Gemini との会話</code> <code>User Prompt＝課題の問題文</code> <code>ChatGPT (点数/コメント)</code> など、全部本文や</li>
+</ul>
+<p><code>2024-11-30</code> の <code>ChatGPT</code> 単独や <code>あなた：</code> 単独が気になるなら、現物を1行見たい。気にならんなら、このまま捨てていい。</p>
+<pre><code class="language-powershell">Select-String -Path &quot;C:\Blog-tools2\html\2025-03-15_*.html&quot; -Pattern 'ChatGPT：' -Encoding UTF8 | Select-Object -First 3
+</code></pre>
+<h2>枠で包んだ数：5,138 → 4,974</h2>
+<p>減ったのは164件だけやった。つまり、枠なしのユーザー発言は、ほぼ「次がAIラベル」の古い形式で、巻き込み事故はそこまで起きてなかった。164件は「包まず」に回って、安全側に倒れた。</p>
+<p>ただ、342記事に枠なしの包みが出てるのは多めや。特に <code>2025-05-21</code> が53箇所、<code>2025-05-20</code> が38箇所あるのは、漫才形式の記事やと思う。見た目の確認で、そこだけ気にしてくれ。</p>
+<h2>ブラウザで開く5本</h2>
+<p>全部は無理やから、種類の違うものを選んだ。</p>
+<ol>
+<li><strong><code>2025-05-21_…火災保険で儲ける話…</code></strong>：53箇所包んでる。AIの回答が枠に巻き込まれてないか</li>
+<li><strong><code>2025-11-02_…走る石でAIを騙せるか…</code></strong>：新しい形式。ラベルなしのAIの回答と、ユーザー枠の間隔</li>
+<li><strong><code>2024-10-14_…神や神話…</code></strong>（最初のサンプルの記事）：古い形式。<code>&lt;blockquote&gt;</code> の中のCopilot</li>
+<li><strong><code>2025-07-13_…せんきょのはなし…</code></strong>：<code>&lt;script&gt;</code> が入ってる。表示が崩れてないか</li>
+<li><strong><code>2025-03-15_…大臣が間違いを認めない（漫才バージョン）</code></strong>：台本が崩れてないか</li>
+</ol>
+<p>見るポイントは3つだけ。<strong>枠の中にAIの回答が混ざってないか、<code>&lt;hr&gt;</code> の位置が自然か、表に罫線が出てるか</strong>。</p>
+<h2>先に決めてほしいこと（急がんでええ）</h2>
+<p><code>_draft</code> の2本は、そのまま置いとくか、公開するまで別管理にするか。現状は <code>html\_draft\</code> に分けてあるから、特に何もせんでも安全や。</p>
+<p>ブラウザで見て「ここが変」があったら、そのファイル名と症状を教えてくれ。ルールを1行直して再実行すれば済むはずや。</p>
+<hr />
+
+</div>
+</body></html>

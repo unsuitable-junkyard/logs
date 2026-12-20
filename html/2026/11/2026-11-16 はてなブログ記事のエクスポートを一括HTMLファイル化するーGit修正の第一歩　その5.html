@@ -1,0 +1,2064 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その５</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その５</h1>
+<div class='count'>文字数：57000</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>コイツを読んで、引き続き作業行きますよ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>読んだ。状況は「html2md.pyは完成、manual候補ゼロ達成。ここからは比較と元データ探し」の段階やね。</p>
+<p>スクリプト本体はそっちのPCにあって、こっちからは触られへんので、コマンドを回してもらって結果を貼ってもらう流れで行こか。</p>
+<h2>次に回すもの（順番どおり）</h2>
+<pre><code>cd C:\Blog-tools3
+python -I MD2txt.py --clean
+python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
+</code></pre>
+<p>1本目で <code>**</code> と <code>#</code> を残した版の <code>txt out\</code> を作り直す。2本目でGitと突き合わせる。旧版の結果は「A 0 / B 0 / C 6559」で、ほぼ全部C判定やった。原因の比較バグとMarkdown剥がしは両方直したから、今回は大きく変わるはず。</p>
+<h2>結果を貼ってほしいもの</h2>
+<ul>
+<li>compare_git.py のコンソールに出るサマリー（A / B / B2 / C+ / C- / C / D / E の件数）</li>
+<li><code>logs_compare\E_only_in_git_by_month.txt</code> の中身</li>
+</ul>
+<h2>予想と、見るポイント</h2>
+<ul>
+<li>素直に行けば、旧C 6559本のほとんどはA・B・B2に移るはず。Cのまま大量に残ったら、まだ別のズレがあるってこと。たぶん改行位置（新txtの中央値243行に対してGit側365行）が怪しいけど、そこはB2判定で吸収できる設計にしてある</li>
+<li><strong>C-が出たらそこが最優先</strong>。本文が減ってる＝事故やから、何本かファイル名を見せてもらえれば diag_compare.py で掘る</li>
+<li>E（Gitにしかない分）は前回の見立てで1,357本。年月分布を見て、2024-10〜2025-12の「失われた時代」に固まってるかを確認する。固まってたら find_source.py の出番</li>
+</ul>
+<p>あと、find_source.py の <code>--pool</code> に渡す「はてなのエクスポート」と「GPT生データ」のフォルダパスが引き継ぎには <code>&lt;...&gt;</code> のままやった。どこに置いてるかも一緒に教えてくれたら、次のコマンドを完成形で出すわ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>その前に、フォルダとか、今までの作ってもらったPythonとかさ。どういう設計になってるかっていうの張っていくからね。<br />
+どこに何があって、フォルダで使ってない奴整頓したりして、ちょっとまとめていかんとプログラムに埋め尽くされてまうｗ</p>
+<p>連携取れてないから昨日もGitcloneしとるなあ、って思ったのよ。<br />
+そういうの整理してから先に進もうぜ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええね、それ先にやろ。今のままやと、スクリプトが増えるたびに「これどこで使うやつやっけ」が積み上がるだけやし。Gitのクローンが2個ある疑いも、まさに連携が取れてない症状やわ。</p>
+<p>貼るときに手で拾うと漏れるから、下の3つを回して出力をそのまま貼ってくれたら早い（PowerShell）。</p>
+<p><strong>1. フォルダごとの中身の量（どれが死んでるか見る用）</strong></p>
+<pre><code class="language-powershell">Get-ChildItem C:\Blog-tools*, C:\ -Directory -ErrorAction SilentlyContinue |
+ Where-Object { $_.FullName -like 'C:\Blog-tools*' } |
+ ForEach-Object { Get-ChildItem $_.FullName -Directory } |
+ ForEach-Object {
+   $f = Get-ChildItem $_.FullName -File -Recurse -ErrorAction SilentlyContinue
+   $last = ($f | Sort-Object LastWriteTime -Desc | Select-Object -First 1).LastWriteTime
+   &quot;{0}`t{1}本`t最終更新 {2}&quot; -f $_.FullName, $f.Count, $last
+ }
+</code></pre>
+<p><strong>2. Pythonの一覧（どこに何本あるか・いつ触ったか）</strong></p>
+<pre><code class="language-powershell">Get-ChildItem C:\Blog-tools* -Filter *.py -Recurse -ErrorAction SilentlyContinue |
+ Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize
+</code></pre>
+<p><strong>3. Gitクローンの重複チェック</strong></p>
+<pre><code class="language-powershell">Get-ChildItem C:\ -Directory -Filter .git -Recurse -Hidden -Depth 4 -ErrorAction SilentlyContinue |
+ ForEach-Object { $_.Parent.FullName; git -C $_.Parent.FullName remote get-url origin }
+</code></pre>
+<p>同じ <code>unsuitable-junkyard/logs</code> を指してるクローンが2行以上出たら、それが昨日のダブりやね。</p>
+<p>貼ってもらったら、こっちで次の3つにまとめる。</p>
+<ul>
+<li><strong>フォルダ地図</strong>：どのスクリプトがどこを読んで、どこに書くか（入力→出力の矢印）</li>
+<li><strong>現役／引退／不明の仕分け</strong>：引退組は消さずに <code>_archive\</code> へ移す案で出す。ゴミ箱事故の前科があるから、削除は無しで</li>
+<li><strong>スクリプト台帳</strong>：1本1行で「何をする・どのパイプラインの所属・今も使うか」</li>
+</ul>
+<p>あと、スクリプト本体の中身も設計の確認に使いたい。特に入出力のパスを決めてる冒頭あたり。全部貼ると重いから、まずは一覧から見て、怪しいやつだけ中身を出してもらう順番で行こか。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>まずは１．やってみたぜ。</p>
+<p>こんな感じな。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>いきなり当たりが出たで。</p>
+<p>先にこっちのミスを1個だけ言うとく。全部2回ずつ出てるのは、コマンドが <code>C:\Blog-tools*</code> と <code>C:\</code> の両方から同じフォルダを拾ったせい。中身には影響ないから、下の表は重複を消して読んでる。</p>
+<h2>気になったところ（優先度順）</h2>
+<p><strong>① Gitクローン、やっぱり2つある</strong></p>
+<ul>
+<li><code>C:\blog-tools\repo</code> 7936本（最終更新 11/14 2:22）</li>
+<li><code>C:\Blog-tools3\gitlogs</code> 7936本（最終更新 11/14 23:45）</li>
+</ul>
+<p>本数が完全に一致してる。しかも <code>repo</code> の更新時刻が <code>reupload</code>・<code>Blog-tools3\txt</code> と同じ 2:22:41 やから、<code>repo</code> は「作り直したtxtを書き込んだ作業用」、<code>gitlogs</code> は夜に取った新しいクローン、という可能性が高い。もしそうなら、<strong><code>repo</code> には未コミットの変更が乗ってるかもしれん</strong>。消す前に必ず <code>git status</code> を見る必要あり。</p>
+<p><strong>② <code>C:\Blog-tools2\md</code> が0本</strong><br />
+引き継ぎでは「約5,700件の過去ログMD」がここにあって、find_source.py の <code>--pool</code> に渡す予定やった。<code>md_raw</code> も0本。どっかへ移したか、出力先が別か。ここが空のまま find_source を回すと、全部 notfound になって作業が無駄になる。<strong>これは整理より先に確認したい。</strong></p>
+<p><strong>③ 空フォルダ6つ</strong><br />
+<code>blog-tools\Blog text</code> <code>整形前フォルダ</code> <code>整形済みフォルダ</code> / <code>Blog-tools2\html</code> <code>md</code> <code>md_raw</code><br />
+②の答えが出るまでは <code>md</code> と <code>md_raw</code> は触らんとこ。</p>
+<h2>仮の地図</h2>
+<table>
+<thead>
+<tr>
+<th>場所</th>
+<th>本数</th>
+<th>見立て</th>
+<th>扱い案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blog-tools</strong>（初代）</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>output</td>
+<td>8082</td>
+<td>初代パイプラインの出力</td>
+<td>引退候補</td>
+</tr>
+<tr>
+<td>repo</td>
+<td>7936</td>
+<td>Gitクローン①（作業用？）</td>
+<td>status確認後に判断</td>
+</tr>
+<tr>
+<td>reupload</td>
+<td>470</td>
+<td>Git再アップ用に作ったtxt</td>
+<td>repoとの関係を確認</td>
+</tr>
+<tr>
+<td>旧スクリプト</td>
+<td>28</td>
+<td>名前どおり</td>
+<td><code>_archive</code> 行き</td>
+</tr>
+<tr>
+<td>未使用－はてなアップ / 除外記事（TXT)</td>
+<td>2 / 9</td>
+<td>5月の残り物</td>
+<td>保管（小さいし）</td>
+</tr>
+<tr>
+<td><strong>Blog-tools2</strong>（GPTエクスポート整頓）</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HTMLchange</td>
+<td>22107</td>
+<td>謎。数がでかい</td>
+<td>中身の確認が必要</td>
+</tr>
+<tr>
+<td>raw / 未アップ…HTMLしたやつ</td>
+<td>981 / 981</td>
+<td>未アップ記事のtxtとHTML版</td>
+<td>現役？</td>
+</tr>
+<tr>
+<td>md / md_raw</td>
+<td>0 / 0</td>
+<td><strong>5,700件はどこへ</strong></td>
+<td>②を確認</td>
+</tr>
+<tr>
+<td><strong>Blog-tools3</strong>（今回の本丸）</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>src → md → txt → html</td>
+<td>473→686→471→470</td>
+<td>doc2md系（odt/docx起点）</td>
+<td>現役</td>
+</tr>
+<tr>
+<td>src html → md out → txt out</td>
+<td>6662→6662→6662</td>
+<td>html2md系</td>
+<td>現役・本体</td>
+</tr>
+<tr>
+<td>gitlogs</td>
+<td>7936</td>
+<td>Gitクローン②</td>
+<td>正式なクローンをこっちに一本化？</td>
+</tr>
+<tr>
+<td>manual / Manual_html / Manual_html_plain</td>
+<td>62 / 32 / 35</td>
+<td>引き継ぎどおり</td>
+<td>現役</td>
+</tr>
+<tr>
+<td>要らないスクリプト置き</td>
+<td>6</td>
+<td>自分で避難させた分</td>
+<td><code>_archive</code> に合流</td>
+</tr>
+<tr>
+<td><strong>pycache</strong></td>
+<td>1</td>
+<td>Pythonの自動キャッシュ</td>
+<td>消してOK</td>
+</tr>
+</tbody>
+</table>
+<p>Blog-tools3の中に、doc2md系とhtml2md系の2本のラインが同居してる形やね。<code>src</code> と <code>src html</code>、<code>md</code> と <code>md out</code>、<code>txt</code> と <code>txt out</code> で名前がほぼ同じやから、昨日みたいに混線するのも無理ないわ。整理するなら、ここの命名を揃えるのが一番効くと思う。</p>
+<h2>次に回してほしいもの</h2>
+<p>2と3に加えて、①と②の確認を1本ずつ足した。</p>
+<pre><code class="language-powershell"># 2. Pythonの一覧
+Get-ChildItem C:\Blog-tools* -Filter *.py -Recurse -ErrorAction SilentlyContinue |
+ Select-Object FullName, Length, LastWriteTime | Format-Table -AutoSize
+
+# 3. Gitクローンの重複と未コミットの有無
+foreach ($d in 'C:\blog-tools\repo','C:\Blog-tools3\gitlogs') {
+  &quot;== $d&quot;; git -C $d remote get-url origin; git -C $d log -1 --format='%h %ci %s'
+  &quot;未コミット: &quot; + (git -C $d status --porcelain | Measure-Object).Count + &quot; 件&quot;
+}
+
+# 4. 5,700件のMDの行方
+Get-ChildItem C:\ -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue |
+ Where-Object { (Get-ChildItem $_.FullName -Filter *.md -File -ErrorAction SilentlyContinue | Measure-Object).Count -gt 1000 } |
+ ForEach-Object { &quot;{0}`t{1}本&quot; -f $_.FullName, (Get-ChildItem $_.FullName -Filter *.md -File).Count }
+</code></pre>
+<p>4は、Cドライブ直下から3階層下までで、MDが1000本以上入ってるフォルダを探すコマンド。ちょっと時間かかるかも。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さっきのファイルに追記した。2，3，4実行後ね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<h2>⚠️ 先にこれだけ：GitHubのトークンが丸見えになってる</h2>
+<p><code>repo</code> のリモートURLに <code>ghp_…</code> で始まる文字列が入ってる。これはGitHubのパスワード代わりになる「個人アクセストークン」で、今このチャットにも貼られてしもた。持ってる人は誰でも、<code>logs</code> リポジトリに書き込んだり消したりできる。</p>
+<p>整理より先に、これを片付けよ。</p>
+<ol>
+<li><strong>トークンを無効化する</strong>：GitHubの Settings → Developer settings → Personal access tokens で該当のトークンを Revoke（削除）</li>
+<li><strong>URLからトークンを外す</strong><pre><code class="language-powershell">git -C C:\blog-tools\repo remote set-url origin https://github.com/unsuitable-junkyard/logs.git
+</code></pre>
+次にpushしたとき、Git for Windows付属の資格情報マネージャーがログイン画面を出してくれる。そこで一回認証したら、以後はWindows側が覚えてくれる</li>
+<li><strong>スクリプトに直書きしてないか確認する</strong><pre><code class="language-powershell">Select-String -Path C:\blog-tools\*.py, C:\blog-tools\旧スクリプト\*.py, C:\Blog-tools2\*.py, C:\Blog-tools3\*.py -Pattern 'ghp_|github_pat_'
+</code></pre>
+何か出たら、その行は新しいトークンに差し替えるんやなくて、消す方向で直そ</li>
+</ol>
+<h2>Gitクローン：2つは完全に同一</h2>
+<p>両方とも最終コミットが <code>4f8a68d</code>（11/14 2:59 batch 46）で、未コミットも0件。中身はまったく同じやから、<strong>1つ消しても何も失わへん</strong>。違いは、<code>repo</code> がpushできる（トークン付き）、<code>gitlogs</code> が読むだけ、という点だけ。</p>
+<p>なので案としては、クローンは1つに絞って、置き場所をどのBlog-toolsにも属さない中立なところに移す。<br />
+<code>C:\Blog-git\logs</code> みたいな場所にして、push系も比較系も全部そこを見るようにする。こうしとけば「どっちのクローンやったっけ」がそもそも起きひん。</p>
+<h2>MD 5,700件：Cドライブの浅いところには無い</h2>
+<p>1000本以上MDが入ってるフォルダは <code>md out</code> しか引っかからんかった。ここで怪しいのが2つある。</p>
+<ul>
+<li><code>convert_md.py</code> の更新が 11/14 11:22、<code>Blog-tools2\logs</code> の更新が 11:23。最後に回したとき、出力先を別にしたか、<code>--clean</code> で消した可能性がある</li>
+<li><code>HTMLchange</code> が22,107本もあって、<code>.py</code> まで中に入ってる。データとスクリプトが同居してる時点で、ここに何か混ざってそう</li>
+</ul>
+<pre><code class="language-powershell"># HTMLchangeの中身を拡張子別・サブフォルダ別に
+Get-ChildItem C:\Blog-tools2\HTMLchange -File -Recurse | Group-Object Extension | Select-Object Name, Count
+Get-ChildItem C:\Blog-tools2\HTMLchange -Directory | ForEach-Object { &quot;{0}`t{1}本&quot; -f $_.Name, (Get-ChildItem $_.FullName -File -Recurse).Count }
+# convert_md.py の最後のログ
+Get-ChildItem C:\Blog-tools2\logs | Sort-Object LastWriteTime -Desc | Select-Object -First 3 Name, LastWriteTime
+</code></pre>
+<p>ログの中身も、最後の1本の末尾20行くらい貼ってくれたら、どこに書き出したか分かるはず。</p>
+<h2>スクリプト台帳（仮）</h2>
+<table>
+<thead>
+<tr>
+<th>場所</th>
+<th>スクリプト</th>
+<th>見立て</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blog-tools 直下</strong></td>
+<td>repo_uploader.py (11/11)</td>
+<td>日常のGit上げ？</td>
+</tr>
+<tr>
+<td></td>
+<td>repo_reuploader.py (11/14)</td>
+<td>今回の再アップ用。batch 46を打ったやつ</td>
+</tr>
+<tr>
+<td></td>
+<td>md_to_txt.py (11/13)</td>
+<td>日常のMD→TXT？ Blog-tools3の <strong>MD2txt.py と役割がかぶってる</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>make_blogger_range.py / make_summary_html.py / rename_by_date Ver2.py</td>
+<td>日常運用？</td>
+</tr>
+<tr>
+<td></td>
+<td>html_to_txt.py</td>
+<td>旧スクリプトの「html_to_txt - txt変更前.py」と<strong>サイズも日時も完全一致</strong>。同じファイルが2箇所にある</td>
+</tr>
+<tr>
+<td><strong>旧スクリプト</strong></td>
+<td>24本</td>
+<td><code>-old</code> <code>old1</code> <code>old2</code> の世代違いが多い。全部引退でええと思う</td>
+</tr>
+<tr>
+<td><strong>Blog-tools2</strong></td>
+<td>convert.py / convert_md.py / split.py / survey.py</td>
+<td>GPTエクスポートの整頓用</td>
+</tr>
+<tr>
+<td></td>
+<td>HTMLchange\complement_html.py / migrate_html.py</td>
+<td>データフォルダの中に置かれてる。外に出すべき</td>
+</tr>
+<tr>
+<td><strong>Blog-tools3</strong></td>
+<td>html2md / MD2txt / compare_git / diag_compare / find_source / doc2md / txt2html / survey_html</td>
+<td>引き継ぎどおり。現役</td>
+</tr>
+<tr>
+<td></td>
+<td>要らないスクリプト置き 4本</td>
+<td>引退</td>
+</tr>
+</tbody>
+</table>
+<p>整理の考え方としては、<strong>「毎日使う運用」と「今回だけの復元工事」を分ける</strong>のが一番すっきりする。今は blog-tools 直下に、日常用と工事用（repo_reuploader）が混ざってるのが混線の元やね。</p>
+<p>その線引きのために一個だけ教えてほしい。<strong>今、新しい記事を上げるときに毎回回してるのはどれ？</strong> たぶん <code>md_to_txt.py</code> → <code>repo_uploader.py</code> の流れやと思うけど、そこが確定したら、残りは工事用か引退かに振り分けられる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>それ、早とちりちゃうかな。<br />
+前回もそういって別ファイルに隔離したぜ？</p>
+<p>レポジトリ用トークン</p>
+<p>ここにある奴と、その「直書き込まれてるって奴」。同じか確認するから、repoのURL、ちょっと正確にどこか教えてもらえる？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>せやな、言い方が雑やった。「スクリプトに直書き」は確認せんと言うた推測。トークンを別ファイルに隔離してあるなら、それが正しい形やわ。</p>
+<p>今わかってるのは、<code>git remote get-url origin</code> の結果にトークン入りのURLが出た、というところまで。その値が実際どのファイルから来てるかは、まだ見てへん。候補は3つある。</p>
+<ol>
+<li><strong><code>C:\blog-tools\repo\.git\config</code></strong> の <code>[remote &quot;origin&quot;]</code> の <code>url =</code> の行。一番ありがちな場所</li>
+<li><strong>グローバル設定（<code>C:\Users\xxxxx\.gitconfig</code>）の <code>insteadOf</code></strong>。「github.com へのアクセスはトークン付きURLに読み替えろ」という設定。これがあると <code>get-url</code> は読み替え後の値を表示するから、<code>.git\config</code> 自体はきれいでもトークンが見える</li>
+<li><strong>スクリプトが実行中に書き込んだ</strong>。たとえば repo_reuploader.py が隔離ファイルからトークンを読んで <code>git remote set-url</code> を打つ作りなら、結果として①に残る</li>
+</ol>
+<p>どれかは、これで出所のファイル名ごと出る。</p>
+<pre><code class="language-powershell">git -C C:\blog-tools\repo config --show-origin --get-all remote.origin.url
+git config --global --show-origin --get-regexp &quot;url\..*&quot;
+</code></pre>
+<p>1行目で <code>file:.git/config</code> と出たら①、2行目で何か出たら②やね。①やったら、隔離ファイルのトークンと同じ値かどうか目で照合したらええ。</p>
+<p>ひとつだけ事実として残る話をしとく。どのファイル由来であっても、さっきの貼り付けでトークンの値自体はこのチャットに載った。隔離ファイルと同じ値なら、そのトークンは作り直しておくのが安全やと思う。そこはそっちの判断で。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p><code>git config --global --show-origin --get-regexp &quot;url\..*&quot;</code></p>
+<p>これ、打ち込んでも何も出んね？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>It means option ② is ruled out — the global config has no <code>insteadOf</code> rewrite. So the token isn't coming from the global settings.</p>
+<p>That leaves ① or ③. Run the first line too:</p>
+<pre><code class="language-powershell">git -C C:\blog-tools\repo config --show-origin --get-all remote.origin.url
+</code></pre>
+<p>This will very likely show <code>file:.git/config</code> followed by the token-bearing URL. Then the token is written directly into <code>C:\blog-tools\repo\.git\config</code>. You can open the file itself in Notepad:</p>
+<pre><code class="language-powershell">notepad C:\blog-tools\repo\.git\config
+</code></pre>
+<p>If the <code>url =</code> line under <code>[remote &quot;origin&quot;]</code> contains <code>ghp_…</code>, that's the actual location.</p>
+<p>Telling ① from ③ means checking whether a script wrote it there, which is a separate question. Searching the script for <code>set-url</code> or <code>remote</code> will settle it:</p>
+<pre><code class="language-powershell">Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
+</code></pre>
+<p>If one of them reads from the isolated file and does <code>set-url</code>, that's case ③. In that case the isolation itself is working, and the script is writing the token back into <code>.git\config</code> every time it runs.</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>回答、急に英語なってるわw　翻訳頼むwww</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ごめん、急に英語になってたわｗ　同じ内容を日本語で書き直すで。</p>
+<p>何も出えへんってことは、②は消えた。グローバル設定に <code>insteadOf</code> の読み替えは入ってないから、トークンはグローバル設定から来てるわけやない。</p>
+<p>残りは①か③やね。1行目の方も打ってみて。</p>
+<pre><code class="language-powershell">git -C C:\blog-tools\repo config --show-origin --get-all remote.origin.url
+</code></pre>
+<p>たぶん <code>file:.git/config</code> に続いてトークン入りのURLが出るはず。そうなら、トークンは <code>C:\blog-tools\repo\.git\config</code> に直接書かれてる。ファイルそのものはメモ帳で開ける。</p>
+<pre><code class="language-powershell">notepad C:\blog-tools\repo\.git\config
+</code></pre>
+<p><code>[remote &quot;origin&quot;]</code> の下の <code>url =</code> の行に <code>ghp_…</code> が入ってたら、そこが実際の置き場所。</p>
+<p>①か③かは、スクリプトがそこに書き込んだかどうかで決まる。これは別の話やから、スクリプトの中で <code>set-url</code> か <code>remote</code> を探せばはっきりする。</p>
+<pre><code class="language-powershell">Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
+</code></pre>
+<p>どっちかのスクリプトが隔離ファイルからトークンを読んで <code>set-url</code> してたら③。その場合、隔離そのものはちゃんと効いてる。ただ、スクリプトを回すたびに <code>.git\config</code> にトークンを書き戻してる、という状態やね。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>1行目こんな感じ。</p>
+<pre><code>PS C:\Users\xxxxx&gt; git -C C:\blog-tools\repo config --show-origin --get-all remote.origin.url
+file:.git/config        https://github.com/unsuitable-junkyard/logs.git
+</code></pre>
+<p>トークン？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>お、今はトークン入ってへんな。<code>.git\config</code> に書かれてるのは素の <code>https://github.com/unsuitable-junkyard/logs.git</code> だけや。</p>
+<p>でも、7:49に貼ってもらった <code>git remote get-url origin</code> の結果には、間違いなく <code>ghp_…</code> 付きで出てた。同じリポジトリやのに表示が食い違ってるから、考えられるのは次の3つ。</p>
+<ol>
+<li><strong>その間にURLが書き換わった</strong>。さっきの <code>set-url</code> をもう打ってくれてたなら、それで説明がつく</li>
+<li><strong>スクリプトが一時的にトークン付きURLへ差し替えて、終わったら戻す作り</strong>。push中だけトークンを入れて、最後に元に戻すパターンやね。これなら隔離はちゃんと機能してる</li>
+<li><strong>グローバル以外のどこかに <code>insteadOf</code> がある</strong>。さっき見たのはグローバル設定だけで、システム設定（Git本体のフォルダ側）やリポジトリ内の設定は見てへん</li>
+</ol>
+<p>③は1発で潰せる。全スコープまとめて見るコマンドと、今の <code>get-url</code> をもう一回並べるとこうなる。</p>
+<pre><code class="language-powershell">git -C C:\blog-tools\repo config --show-origin --get-regexp &quot;url\..*&quot;
+git -C C:\blog-tools\repo remote get-url origin
+</code></pre>
+<ul>
+<li>2行目が素のURLで出たら、今はきれいな状態。原因は①か②</li>
+<li>2行目にまだトークンが出て、1行目に <code>insteadOf</code> の行が出たら③。出所のファイル名もその行に一緒に出る</li>
+</ul>
+<p>②かどうかは、さっきの <code>Select-String</code>（<code>set-url|remote|token</code> を探すやつ）を回したら分かる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\xxxxx&gt; git -C C:\blog-tools\repo config --show-origin --get-regexp &quot;url\..*&quot;
+PS C:\Users\xxxxx&gt; git -C C:\blog-tools\repo remote get-url origin
+https://github.com/unsuitable-junkyard/logs.git
+</code></pre>
+<p>やっぱ出てないんちゃう？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うん、今はきれいや。どのスコープにも <code>insteadOf</code> は無いし、<code>get-url</code> も素のURLで返ってきてる。トークンの置き場所としては、今の <code>repo</code> は問題なし。</p>
+<p>残ってるのは「7:49の時点ではなんでトークン付きで出たんか」だけやね。さっき挙げた①（その間に <code>set-url</code> を打った）か②（スクリプトが一時的に差し替えて戻す作り）のどっちか。②なら、前回やってくれた隔離がちゃんと動いてる証拠になる。確かめたかったら、これ1本で分かる。</p>
+<pre><code class="language-powershell">Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
+</code></pre>
+<p>ただ、これは急ぐ話やない。トークンを作り直すかどうかは前に言うたとおりそっちの判断に任せて、本題の整理に戻ろか。</p>
+<p>戻り先はさっきの台帳の宿題で、<strong>新しい記事を上げるとき、毎回回してるのはどれ？</strong> というところ。たぶん <code>md_to_txt.py</code> → <code>repo_uploader.py</code> やと思てる。そこが決まったら、</p>
+<ul>
+<li>日常運用のフォルダ</li>
+<li>復元工事（Blog-tools3・repo_reuploader）のフォルダ</li>
+<li>引退（<code>_archive</code>）</li>
+</ul>
+<p>の3つに振り分けた整理案を出すわ。クローンを1本化する件と、消えたMD 5,700件の行方（HTMLchangeの中身の確認）も、その案に入れる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
+
+Filename           LineNumber Line
+--------           ---------- ----
+repo_reuploader.py         59 REPO_TOKEN = os.environ.get(&quot;REPO_TOKEN&quot;, &quot;&quot;)
+repo_reuploader.py         85     if REPO_TOKEN:
+repo_reuploader.py         86         text = text.replace(REPO_TOKEN, &quot;****&quot;)
+repo_reuploader.py        172     if REPO_TOKEN:
+repo_reuploader.py        173         git_cmd([&quot;remote&quot;, &quot;set-url&quot;, &quot;origin&quot;,
+repo_reuploader.py        174                  f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git&quot;], cw...
+repo_uploader.py           45 REPO_TOKEN = os.environ.get(&quot;REPO_TOKEN&quot;, &quot;&quot;)
+repo_uploader.py           73     if REPO_TOKEN:
+repo_uploader.py           74         text = text.replace(REPO_TOKEN, &quot;****&quot;)
+repo_uploader.py          133         &quot;remote&quot;, &quot;set-url&quot;, &quot;origin&quot;,
+repo_uploader.py          134         f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git&quot;
+</code></pre>
+<p>見た感じ、ちゃんと隔離できとるんちゃうかなあ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うん、隔離はちゃんとできてる。トークンは環境変数 <code>REPO_TOKEN</code> から読んでて、コードには書いてない。ログに出すときも <code>****</code> に伏せてある。ここは前回の作りで正解やね。疑ってすまんかった。</p>
+<p>ひとつだけ、穴というほどでもない「残り香」がある。どっちのスクリプトも <code>set-url</code> でトークン付きURLに差し替えてるのに、<strong>元の素のURLに戻す行が見当たらへん</strong>（<code>set-url</code> で検索して、引っかかったのは差し替える側だけやった）。つまり、スクリプトを1回回すと、次に誰かが戻すまで <code>.git\config</code> にトークンが平文で残る。7:49にトークン付きで出てたのはこれが原因やろね。今きれいなのは、その後どこかで素のURLに戻ったからやと思う。</p>
+<p>直すなら、<code>set-url</code> をやめて、push先のURLをその場で直接渡す形が一番シンプル。こうすると設定ファイルには何も書かれへん。</p>
+<pre><code class="language-python"># set-url を消して、push の行をこう変える
+git_cmd([&quot;push&quot;, f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git&quot;, &quot;HEAD&quot;], ...)
+</code></pre>
+<p><code>.git\config</code> に残らへんから、今回みたいに「あれ、トークン出てる？」と驚くこともなくなる。急ぎやないから、整理のついでに直すリストに入れとくわ。</p>
+<p>ほな本題に戻ろ。<strong>新しい記事を上げるとき、毎回回してるのはどれ？</strong> <code>repo_uploader.py</code> が日常用で、<code>repo_reuploader.py</code> が今回の再アップ工事用、っていう見立てで合ってる？ あと、<code>md_to_txt.py</code> は日常で使ってる方？ ここが決まったら振り分け案を出すで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p><code>repo_uploader.py</code> が日常用で、<code>repo_reuploader.py</code> が今回の再アップ工事用、っていう見立てで合ってる？</p>
+<p>その流sれでOK。reupは昨日突貫で作った、壊れてたテキストを上げるための措置やな。</p>
+<p>md2textはその際に作った緊急措置用で、今のところはまだ本格活動はしてないの。<br />
+今回見るべきはさ、まず「MD」をきちんと作り上げてから、「HTMLとtxt」ファイルを作って、これをrepo_uploaderと統一するようなイメージにしてたわけ。</p>
+<p>要するにだな「過去のテキストを一本化できたMD」を作るのが最優先って見てる。</p>
+<p>そのために「はてなのログ全部（HTML→MD※これから精査）」「GPTログ（MD※まだ未精査）」<br />
+後、「今までに下書きで置いてたHTML（※今回tool3のsrc_htmlに入れた）</p>
+<p>それ以外にも原本のテキストとか（別フォルダ管理）Claudeのログ（未取得）とかがあるわけでさ。</p>
+<p>別に今までの「gitに上げたもの（テキスト）」を正本にする必要はなくて。あー、こういう記事あったっけ、のインデックスくらいの感覚なのよ。それを参考に「MDをきれいに戻して保管する」ってね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>了解、全体像がはっきりした。整理するとこうやね。</p>
+<ul>
+<li><strong>ゴールはMDの正本アーカイブ</strong>。過去の記事を1本化して、きれいに保管する</li>
+<li>Gitのtxtは正本やなくて<strong>目次</strong>。「こんな記事あったっけ」の照合に使うだけ</li>
+<li>txtとHTMLは、MDから作る「出力品」。最後に repo_uploader の流れに合流させる</li>
+</ul>
+<p>こう見ると、compare_git.py の位置づけも変わるな。「新旧で本文が一致してるか」の検査より、<strong>「目次に載ってる記事が、全部MD側に揃ってるか」の点呼</strong>の方が本業になる。E判定（Gitにしかない）＝まだどの素材からもMDになってない記事、っていう読み方や。</p>
+<h2>設計案：3段構え</h2>
+<pre><code>【素材】読むだけ。絶対に書き換えない
+  ├ 下書きHTML        … Blog-tools3\src html        → html2md.py ✅済
+  ├ 原本 odt/docx/txt … Blog-tools3\src（＋別フォルダ管理の分） → doc2md.py ✅済？
+  ├ はてなログ        … （場所？）                  → hatena2md 未作成
+  ├ GPTログ           … （場所？ 5,700件の行方）    → convert_md.py で整頓中
+  └ Claudeログ        … 未取得                      → 後回し
+
+【変換】素材ごとに「候補MD」を作る（素材別のフォルダに分けて置く）
+
+【統合】同じ記事の候補が複数あったら1本に決めて → 正本MD
+        └ 点呼：Gitのtxt（目次）と照合して、漏れを出す
+
+【出力】正本MD → txt / HTML → repo_uploader → Git
+</code></pre>
+<p>ポイントは、変換と統合を分けること。今の html2md.py や doc2md.py は、それぞれ「自分の素材から作ったMD」を出すところまでで止めとく。どれを正本にするかは、統合の段で一括して決める。こうしとけば、あとから はてな や Claude の素材が増えても、変換スクリプトを1本足すだけで済む。</p>
+<h2>決めなあかんこと</h2>
+<p><strong>① 同じ記事が複数の素材にあったとき、どれを勝たせるか</strong></p>
+<p>ここが設計の心臓部やと思う。候補を並べるとこう。</p>
+<table>
+<thead>
+<tr>
+<th>素材</th>
+<th>強み</th>
+<th>弱み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>はてな</td>
+<td>読者が実際に見たもの</td>
+<td>投稿時の加工が入ってる可能性</td>
+</tr>
+<tr>
+<td>下書きHTML</td>
+<td>ラベル付きで構造が一番整ってる</td>
+<td>投稿前の版かもしれん</td>
+</tr>
+<tr>
+<td>GPTログ</td>
+<td>AIの生の発言そのもの</td>
+<td>記事として切り出す前の全量。余計な部分も入ってる</td>
+</tr>
+<tr>
+<td>原本 odt/docx</td>
+<td>本人が編集した元</td>
+<td>時期によって書式がばらばら</td>
+</tr>
+</tbody>
+</table>
+<p>「生ログで修正なし」が方針やから、どれが一番「生」に近いかで順位を決めるのが筋かな。これは本人やないと決められへんところやね。</p>
+<p><strong>② 素材の置き場所</strong></p>
+<p>はてなのエクスポートと、GPTログのMD（5,700件）。どっちもまだ場所が分かってへん。特にGPTの方は、引き継ぎに書いてた <code>Blog-tools2\md</code> が空やった件が残ってる。さっきの HTMLchange の中身を確認するコマンドを回すか、心当たりのフォルダを教えてくれたら、そこから追うで。</p>
+<p><strong>③ フォルダの作り方</strong></p>
+<p>正本MDの置き場所と、素材・候補MDのフォルダを、どこに新しく切るか。たたき台はこんな感じ。</p>
+<pre><code>C:\Blog-archive\
+  sources\      素材（読むだけ）
+  candidates\   素材別の候補MD（html\ doc\ hatena\ gpt\ claude\）
+  master\       正本MD  ← これが成果物
+  out_txt\ out_html\
+C:\Blog-git\logs\   Gitクローンは1本だけ
+</code></pre>
+<p>ツール類（Blog-tools / 2 / 3）は、とりあえず今の場所のままでええと思う。中を整理するのは後でいい。まずデータの置き場所を決めて、そこを見るように各スクリプトのパスを向け直していく順番やね。</p>
+<p>①はゆっくり考えてくれてええ。②さえ分かれば、素材の棚卸しから先に進められる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>手順としてやってる事を考えるとこうな。</p>
+<p>1．AIトークをする</p>
+<p>2．ツールを使ってMD、コピペでnotepad等に張る　（事故る原因、うまくデータ読めてない時がある）</p>
+<p>3．notepadで誤字、ちょっと直したり、名前入れ替える（🤖👤付与）、タイトルを差し替えてMD保管　付与忘れ、タイトル忘れよくある</p>
+<p>4．MD→txtの変更処理をしてuploderでgitに</p>
+<p>5．MD→HTMLはやろうかなあ、と思いながら放置中　今回の大改造の原因。</p>
+<p>一応生ログと言いながらも、AIが事故って同じ出力2回してるようなやつは手作業で3．で修正するからね。<br />
+4．まで上がったやつが一応私の中では「生ログ風味の最終出力物」になるかなって。<br />
+別に厳密に修正もしてない、誤字放置とか普通やからねw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、日常の流れを聞いて①の答えがほぼ出たわ。</p>
+<h2>正本＝「3. の手直し後のMD」</h2>
+<p>生ログ言うても、3. で重複出力を消して、🤖👤を付けて、タイトルを入れてる。つまり<strong>読者に出してええ形になるのは3. を通った後</strong>や。誤字が残ってても、それ込みで「生ログ風味の最終出力物」やね。</p>
+<p>そうなると、過去分を復元するときの素材の順位はこうなる。</p>
+<table>
+<thead>
+<tr>
+<th>順位</th>
+<th>素材</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>はてな／下書きHTML／原本</td>
+<td>3. の手直しを通った後のもの</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gitのtxt</td>
+<td>中身は3. の後やけど、つぎはぎで構造が壊れてる。目次と、本文の照合用</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GPTログ</td>
+<td>1. のトークそのもの。重複出力もラベル無しも全部入り。<strong>本文のソースとしては最後の手段</strong></td>
+</tr>
+</tbody>
+</table>
+<p>GPTログの役割は、本文の供給元というより<strong>「ラベルが欠けたところの答え合わせ」</strong>やね。どこからがAIの発言かは、生のトークを見たら確実に分かる。</p>
+<h2>事故の発生源は2. と3.</h2>
+<p>今回の大改造の原因をたどると、全部ここに行き着く。</p>
+<ul>
+<li>
+<ol start="2">
+<li>のコピペ：データがちゃんと読めてないことがある</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>の手作業：🤖👤の付け忘れ、タイトルの差し替え忘れ</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>の放置：HTMLが無いから、あとで作るときに過去のばらばらな形式とまとめて戦うことになった</li>
+</ol>
+</li>
+</ul>
+<p>なので、復元工事とは別に、<strong>日常の流れの方にも関所を1個置く</strong>のがええと思う。3. と4. の間で回すチェック用のスクリプトで、中身はこんな感じ。</p>
+<ul>
+<li>🤖👤が両方そろってるか、片方に偏ってないか（html2md.py のゲートとほぼ同じ理屈）</li>
+<li>タイトルが差し替わってるか（「無題」やGPTの自動タイトルのまま残ってないか）</li>
+<li>同じブロックが連続してないか（AIの二重出力の消し忘れ）</li>
+</ul>
+<p>で、それを通ったら4. と5. を1コマンドでまとめて回す。MD → txt ＋ HTML → uploader の順や。txt2html.py はもうあるから、5. の放置もこれで自然に消える。</p>
+<h2>作業の順番</h2>
+<ol>
+<li><strong>素材の棚卸し</strong>：はてなのエクスポートとGPTログの場所を特定する。5,700件の行方もここで追う</li>
+<li><strong>点呼</strong>：Gitのtxtを目次にして、どの記事がどの素材にあるかの一覧表を作る</li>
+<li><strong>統合</strong>：その表と上の順位で正本MDを組み立てる</li>
+<li><strong>日常の関所</strong>：チェック用スクリプトと、4.＋5. の一本化</li>
+</ol>
+<p>日常の関所は小さいから先に作ってもええ。ただ、正本MDのラベル表記（🤖👤の書き方）が決まってからの方が手戻りが無いから、3. の後に置いといた。</p>
+<p>まずは棚卸しやね。はてなのエクスポートって、どこに置いてる？</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あー、手作業で👤🤖面倒だから、MDはもう<strong>user</strong>のままでいいかな？って思い始めてる。</p>
+<p>出力の中にAIがChatGPTとか出してても<strong>ChatGPT</strong>みたいな形で出すこと稀だろうからさ。<br />
+反対にどこが「発言者の頭か」って見るなら、そのままのほうがきれいになるじゃん？</p>
+<p>事故も防げるし、結局「HTML,TEXT」に変換する際に「発言者の頭に🤖AIネーム」ってする方がよくね？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それ、賛成。むしろそっちが筋やと思う。</p>
+<h2>理由：表示と中身を分けられる</h2>
+<p>👤🤖は「読者にどう見せるか」の飾りで、MDに要るのは「ここから誰の発言か」という情報だけ。飾りを出力側で付けるようにすると、こんな得がある。</p>
+<ul>
+<li><strong>付け忘れが原理的に起きひん</strong>。3. の手作業が1個減る</li>
+<li><strong>見せ方をあとから全部まとめて変えられる</strong>。来年「🤖やめて色分けにしよ」と思っても、変換を回し直すだけで7,000本以上が揃う。MDに絵文字を焼き込んでたら、これは無理</li>
+<li>今回の大改造みたいに「時期ごとに表記がばらばら」が、今後は出力側でしか起きひんようになる</li>
+</ul>
+<h2>ひとつだけ足したいルール：ラベル行の形を固定する</h2>
+<p>「<code>**ChatGPT**</code> をAIが本文で書くことは稀」はその通り。ただ、html2md.py で散々踏んだ地雷を思い出してほしい。採点表の行見出しや、AIが寸劇で書いた「ChatGPT：「…」」を、ラベルと誤読してたやつや。あれを二度と踏まんように、ラベルの条件を厳しめに決めとくのがおすすめ。</p>
+<ul>
+<li><strong>その行に <code>**名前**</code> しか無い</strong>（後ろにコロンが付いてもOK、本文は続けない）</li>
+<li><strong>名前は決まった一覧の中のどれか</strong>：<code>User</code> <code>ChatGPT</code> <code>Claude</code> <code>Gemini</code> <code>MetaAI</code> …みたいな形</li>
+<li>一覧に無い名前が太字だけで1行に置かれてたら、ラベル扱いせずに<strong>警告だけ出す</strong></li>
+</ul>
+<p>この3つで、本文中の「<strong>ChatGPT</strong>が言うには〜」みたいな太字は、行頭の単独行やないから素通りになる。誤爆はまず起きひん。</p>
+<h2>決めとくと後で楽なこと</h2>
+<ul>
+<li><strong>ユーザー側の名前</strong>：<code>User</code> か <code>あなた</code> か、どっちか1つに。エクスポートツールが吐く方に合わせるのが一番手間が無い</li>
+<li><strong>モデル名をどこまで残すか</strong>：<code>**ChatGPT**</code> だけにするか、<code>**ChatGPT 4o**</code> <code>**ChatGPT 5.1**</code> まで書くか。過去記事のタイトルに「4o代わりに5.1」みたいなのがあるし、モデル違いで読み比べる記事もあるやろ。それなら、ラベルにモデル名を書けるようにしといて損はない。出力側で「🤖ChatGPT（4o）」にするか、ただの「🤖ChatGPT」にするかは後で決められる</li>
+</ul>
+<p>この方針でいくなら、正本MDのラベル表記は<strong><code>**名前**</code> 単独行</strong>で確定やね。html2md.py が今出してる形と比べて違いがあったら、そこだけ揃える。<code>md out\</code> の1本を頭から20行くらい貼ってくれたら、今どうなってるか見るわ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あー、MD化の部分で多分今はまだばらばらのはずやからね。<br />
+これもMDが出そろって、記事の抜けが治った時点で全部サーベイしてどんなパターンがあるかの方向見とけばいいんやない？</p>
+<p>こういうのも結局アプリでログ取得する以上、そこの出力に縛られるし、統一ルールっていうよりも「記事がたまった、アップしようかな」ってフォルダから「正本MD」に移す際に異常があったら出力止めて確認。今までのリストであれば「正本MD」に移動っていうような動きでいいんじゃない？</p>
+<p>AI跨いで「感想読ませる記事」なんて時にさ「メインの会話AIを決めろ」っていうだけで**付与する相手決められるでしょ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それでええと思う。順番としても正しいわ。素材が出そろう前にルールを決めても、あとで出てきた想定外のパターンに合わせて結局作り直すことになるからね。</p>
+<h2>「関所で止める」方式＝html2md.py のゲートを日常にも持ってくる</h2>
+<p>今やろうとしてるのは、こういう流れやね。</p>
+<pre><code>下書きフォルダ（記事がたまったらここに置く）
+   ↓ 関所スクリプト
+   ├ 既知のパターンに一致 → 正本MDへ移動 → txt / HTML → uploader
+   └ どれにも当てはまらん → 下書きに残す ＋ 理由をレポートに書く
+</code></pre>
+<p>html2md.py で「manual候補ゼロ」まで詰めたのと同じ考え方を、毎日の流れに組み込む形や。一回作ったら育てていくだけで済む。</p>
+<p>作るときに効いてくるポイントが2つある。</p>
+<p><strong>① 既知パターンの一覧は、コードやなくて設定ファイルに書く</strong><br />
+新しいパターンが出てきたときに、Pythonをいじらず1行足すだけで済むようにしとく。html2md.py では、修正のたびにコード本体を触ってたやろ。あれをやめられる。</p>
+<p><strong>② 止めるのはファイル単位にする。バッチ全体は止めない</strong><br />
+10本中1本おかしいだけで全部止まると、9本が人質になってまう。通ったものは先に流して、引っかかったものだけ下書きに残す。どのファイルがどのパターンで通ったかもログに残しとけば、あとで「パターンXの出力を変えたい」と思ったときに対象を一発で拾える。</p>
+<h2>メインAIの指定：置き場所は記事の頭がおすすめ</h2>
+<p>「メインの会話AIを決めたら、ラベルの無い発言はそのAIに割り当てる」。これで複数AI記事の話者もきれいに決まるな。あとは、その「メインはこいつ」をどこに書くか。</p>
+<p>候補はファイル名かMDの冒頭やけど、<strong>冒頭に数行のメモ欄を置く</strong>のを推したい。こういう感じ。</p>
+<pre><code>---
+title: 4象限で考える「税と資本と命令権と支配」の話　その1
+date: 2026-01-29
+main: ChatGPT
+---
+</code></pre>
+<p>これにしとくと、ついでに3. の「タイトル差し替え忘れ」も関所で拾える。<code>title:</code> が空か、GPTが勝手に付けた自動タイトルのままやったら止める。メモ欄は txt や HTML に変換するときに剥がせば、読者には見えへん。</p>
+<p>ファイル名でやる手もあるけど、ファイル名は日付とタイトルでもうパンパンやし、全角・半角の「1」で2本上がった前科もあるからな。そこにさらに情報を詰めるのはやめといた方がええと思う。</p>
+<hr />
+<p>関所の作り込みは、MDがそろってサーベイした後でええ。今は<strong>はてなのエクスポートとGPTログの場所</strong>さえ分かれば、棚卸しに進める。どこに置いてる？</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>はてなの最終切り分けは&quot;C:\Blog-tools2\HTMLchange\out&quot;</p>
+<p>んで、GPTログは「日付付与して、個別記事MD」までは進んでるけど、中の時刻剥がしとかをまだやってないから、そいつの処理が先かな。こっちは後回しで、処理終わった後NASにいったん全部納めてる。</p>
+<hr />
+<pre><code>id: 6722ee71-afdc-800a-9fdc-c5734654136b
+title: 会話制限のガイドライン
+created: &quot;2024-10-31T02:41:53.953879Z&quot;
+updated: &quot;2024-10-31T03:45:05.022536Z&quot;
+model: auto
+starred: False
+archived: False
+chat_url: &quot;https://chatgpt.com/c/6722ee71-afdc-800a-9fdc-c5734654136b&quot;
+models_used: ['gpt-4o-mini']
+total_messages: 46
+code_messages: 0
+message_types: text
+</code></pre>
+<hr />
+<h1>会話制限のガイドライン</h1>
+<pre><code>## User
+*2024-10-31T02:41:53.957342Z*
+会話が出来ないようになる、ガイドラインについて教えてもらっても？
+
+## Assistant
+*2024-10-31T02:41:57.581321Z · gpt-4o-mini*
+会話ができない状態になる原因やガイドラインはさまざまですが、一般的には以下のようなものがあります。
+</code></pre>
+<p>今、こんな感じの形式なのさ。微妙に使いづらいやろ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>使いづらいな。けど、素材としては思ってたより上等やで。何が邪魔で、何が使えるかを分けるとこうなる。</p>
+<h2>邪魔なところ</h2>
+<ul>
+<li><strong><code>## User</code> / <code>## Assistant</code> が見出し記号</strong>。AIは本文でも <code>##</code> を普通に使う。名前が <code>User</code> と <code>Assistant</code> に決まってるから区別はできるけど、txtやHTMLに変換するときに見出しと話者ラベルが同じ記号やと、毎回「どっちや」の判定が要る</li>
+<li><strong>発言ごとの時刻行</strong>。読者にはまったく要らん</li>
+<li><strong>タイトルがGPTの自動命名</strong>。「会話制限のガイドライン」は、ブログの記事名とは別物やろうしね</li>
+<li><strong><code>Assistant</code> という呼び名</strong>。正本では <code>ChatGPT</code> にしたい</li>
+</ul>
+<h2>実は使えるところ</h2>
+<ul>
+<li><strong>冒頭のメモ欄がすでにある</strong>。さっき提案した <code>title:</code> <code>main:</code> の形と同じ作りや。項目を差し替えるだけで済む</li>
+<li><strong>発言ごとにモデル名が付いてる</strong>（<code>gpt-4o-mini</code>）。ラベルにモデル名を残すかどうかの件、ここから自動で拾える</li>
+<li><strong>時刻が全部入ってる</strong>。これは剥がす前に一回使い道がある。ブログの記事日付と会話の日付を突き合わせられるから、find_source.py で候補が複数当たったときの決め手になる</li>
+</ul>
+<p>なので、時刻は「剥がす」より「行から追い出す」がええと思う。</p>
+<pre><code>## Assistant
+*2024-10-31T02:41:57Z · gpt-4o-mini*
+本文…
+</code></pre>
+<p>↓</p>
+<pre><code>**ChatGPT**
+本文…
+</code></pre>
+<p>本文の中からは消す。でも、日付と使ったモデルの一覧はメモ欄に残す（<code>created</code> <code>models_used</code> はもうあるしな）。NASにある元のファイルはそのまま触らずに置いとく。</p>
+<h2>はてなの方を先に見よか</h2>
+<p>GPTを後回しにするなら、次は <code>HTMLchange\out</code> の棚卸しやね。</p>
+<pre><code class="language-powershell">$o = 'C:\Blog-tools2\HTMLchange\out'
+Get-ChildItem $o -File -Recurse | Group-Object Extension | Select-Object Name, Count
+Get-ChildItem $o -File -Recurse | Sort-Object Name | Select-Object -First 5 -Last 5 Name
+</code></pre>
+<p>本数・拡張子・ファイル名の付け方（日付が頭に付いてるか）が分かったら、次に1本の中身を見せてもらう。src html の下書きHTMLと同じ構造なら、html2md.py がほぼそのまま使えるかもしれん。</p>
+<p>あと一個だけ。GPTの5,700件がNASにあるなら、find_source.py を回すときは、その間だけローカルにコピーした方がええ。全文検索で何千本も読むから、ネットワーク越しやと3分では終わらんと思う。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、GPT処理はまたblogtoolに戻すやろうけど、どこもpyだらけで一杯やからね。<br />
+終わったらフォルダごとどこかに移設してすっきりさせんとなあって。</p>
+<p>なので変更するときはまたC直下に戻すわ。</p>
+<p>んでコマンドの方はこんな感じ。</p>
+<pre><code>PS C:\Users\xxxxx&gt; $o = 'C:\Blog-tools2\HTMLchange\out'
+PS C:\Users\xxxxx&gt; Get-ChildItem $o -File -Recurse | Group-Object Extension | Select-Object Name, Count
+
+Name  Count
+----  -----
+.html  7976
+.css      1
+</code></pre>
+<p>数があわんなあw　多分、処理前のHTMLもこれカウントしてると思う。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><code>-Recurse</code> を付けても、数えてるのは <code>out</code> の中だけやで。<code>out</code> の外にある処理前のHTMLは入ってへん。</p>
+<p>数字を並べると、むしろええ感じに合ってる。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTMLchange 全体</td>
+<td>22,107</td>
+</tr>
+<tr>
+<td>うち <code>out</code>（.html）</td>
+<td><strong>7,976</strong></td>
+</tr>
+<tr>
+<td>Gitのtxt</td>
+<td><strong>7,936</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>out</code> とGitの差は40本だけや。はてなの記事数とGitの記事数がほぼ揃ってるってことやから、目次として使うなら筋はええ。残りの約14,000本は <code>out</code> の外、つまり処理前とか途中段階のHTMLやと思う。</p>
+<p>ただ、<code>out</code> の中にサブフォルダがあって、段階違いの同じ記事が二重に入ってる可能性はまだ残ってる。それと、2本目の先頭5本と末尾5本のファイル名が出てへんかったから、合わせてこれで見せて。</p>
+<pre><code class="language-powershell">$o = 'C:\Blog-tools2\HTMLchange\out'
+# out 直下とサブフォルダの内訳
+&quot;直下: &quot; + (Get-ChildItem $o -File -Filter *.html).Count
+Get-ChildItem $o -Directory -Recurse | ForEach-Object { &quot;{0}`t{1}本&quot; -f $_.FullName.Replace($o,''), (Get-ChildItem $_.FullName -File -Filter *.html).Count }
+# ファイル名の付け方
+$n = Get-ChildItem $o -File -Filter *.html -Recurse | Sort-Object Name
+$n | Select-Object -First 5 Name; '...'; $n | Select-Object -Last 5 Name
+</code></pre>
+<p>「直下」が7,976本で、サブフォルダが出てこんかったら、二重の心配は無し。</p>
+<p>フォルダの件も了解。作業中はC直下に戻して、終わったら丸ごとどこかへ移設、の流れやね。ほんで最後に、それぞれのBlog-toolsに散らばった現役のpyを1か所に集めたら、「pyだらけで一杯」もだいぶマシになるはずや。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、ちゃうちゃう。はてなにアップした記事、1300前後やったと思うからさ。<br />
+多分これ「過去テキストから復旧したHTML」も交じってる可能性あるわ。<br />
+ちょっと精査して見んとすぐには私も回答できんな。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>なるほど、はてなは1,300本前後か。そうなると <code>out</code> の7,976本のうち、6,600本以上は別口やね。</p>
+<p>ここで気をつけたいのは、<strong>「過去テキストから復旧したHTML」がGitのtxt由来やったら、素材としては堂々巡りになる</strong>こと。Gitのtxtから作ったHTMLを素材に数えたら、Gitのtxtを2回数えてるだけで、ラベル欠落もそのまま引き継いでる。なので、はてな由来とそれ以外を見分けるのが先やね。</p>
+<p>ひとつ気になる一致もある。compare_git で「Gitにしかない（E判定）」が <strong>1,357本</strong>、はてなが <strong>1,300本前後</strong>。下書きHTMLには無いけどGitには上がってる記事って、はてな時代の記事やったりせえへんかな。もしそうなら、E判定の大半ははてなの <code>out</code> で埋まる計算になる。今はまだ仮説やけど、精査の結果次第では作業がかなり楽になる。</p>
+<p>見分ける手がかりは、たぶん中身に出てる。はてなから来たHTMLには、はてな特有の痕跡（画像の置き場所 <code>st-hatena.com</code> や、<code>hatena</code> の付いたクラス名）が残ってることが多い。txtから作り直したHTMLにはそれが無いはず。ざっくり振り分けるならこれ。</p>
+<pre><code class="language-powershell">$o = 'C:\Blog-tools2\HTMLchange\out'
+$all = Get-ChildItem $o -File -Filter *.html -Recurse
+$h = $all | Where-Object { Select-String -Path $_.FullName -Pattern 'hatena' -SimpleMatch -Quiet }
+&quot;全体: $($all.Count) / hatena痕跡あり: $($h.Count)&quot;
+# 作成時期で塊が分かれてないか
+$all | Group-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') } | Select-Object Name, Count
+</code></pre>
+<p>「痕跡あり」が1,300前後で出たら、ほぼ当たりや。ずれてたら、その差の分を何本か開いて、別の目印を探そか。</p>
+<p>急ぐ話やないから、精査はそっちのペースでやってくれたらええよ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よーくtools2のpy読み返してみて、再実行。</p>
+<p>C:\Blog-tools2\html</p>
+<p>ここに980ファイルできたから、これがはてなのHTMLやね。<br />
+さっきは空っぽなってたから、たぶんまたどこかに内容避難させたんやと思う。<br />
+一気にいろんなことすると、自分でも何やってたか覚えてねえw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>おっ、出てきたな。「一気にいろんなことすると覚えてへん」、それがまさに今日の整理の動機やろｗ</p>
+<p>ただ、本数が引っかかる。Blog-tools2の中で、3つのフォルダの本数がほぼ揃ってるんよ。</p>
+<table>
+<thead>
+<tr>
+<th>フォルダ</th>
+<th>本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>raw</td>
+<td>981</td>
+</tr>
+<tr>
+<td>未アップブログ記事TXTのHTMLしたやつ</td>
+<td>981</td>
+</tr>
+<tr>
+<td>html（今回できた）</td>
+<td>980</td>
+</tr>
+</tbody>
+</table>
+<p><code>html</code> が <code>raw</code> から作られたなら、それで筋は通る。けど、フォルダ名どおりに読むと、もう一方は「未アップ記事のTXTをHTMLにしたもの」で、はてな由来やない。今回の <code>html</code> がどっちを元に作られたかで、意味がまるっきり変わるんよ。txt由来やったら、さっき言うた堂々巡りの素材になってまう。</p>
+<p>確かめるのは簡単で、<code>html</code> の中に、はてなの痕跡が残ってるかを見ればええ。</p>
+<pre><code class="language-powershell">$d = 'C:\Blog-tools2\html'
+$all = Get-ChildItem $d -File -Filter *.html
+$h = $all | Where-Object { Select-String -Path $_.FullName -Pattern 'hatena' -SimpleMatch -Quiet }
+&quot;全体: $($all.Count) / hatena痕跡あり: $($h.Count)&quot;
+</code></pre>
+<p>ほぼ全部に痕跡があれば、はてなで確定。ゼロに近かったら、convert.py が <code>未アップ…</code> の方を読んでた可能性が高い。</p>
+<p>それと、今回みたいな「何やってたか覚えてない」の再発防止に、ひとつ提案。<strong>スクリプトを回すたびに、1行だけ記録を残す仕組み</strong>を作っとくと楽やで。</p>
+<pre><code>日時, スクリプト名, 入力フォルダ, 出力フォルダ, 本数
+2026-11-15 09:00, convert.py, C:\Blog-tools2\raw, C:\Blog-tools2\html, 980
+</code></pre>
+<p>これを共通の <code>runlog.csv</code> に追記するだけ。各スクリプトの最後に数行足せば済む。そうしとけば、フォルダが空になってても「最後に何が書き込んで、何が持っていったか」を後から追える。今回の5,700件の行方探しも、これがあったら一発やったな。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ</p>
+<p>ここ、ざっと流し見た感じ、はてな出力のHTMLと内容一緒やw　多分これでわかるやろ（忘れる）ってwww</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>名前と中身が一致してへんパターンやったかｗ　「これで分かるやろ」って付けた名前が、3日後の自分には暗号になってるやつや。</p>
+<p>フォルダ名に「何をしたか」を書くと、こうなりがちなんよね。「中身が何か」で付けとくと忘れへん。今回なら <code>hatena_html</code> みたいな名前やな。</p>
+<p>流し見で同じに見えても、細かい差があるかもしれへん。消すか片方に寄せる前に、ファイル単位で中身が完全一致してるかだけ確かめとこ。</p>
+<pre><code class="language-powershell">$a = 'C:\Blog-tools2\html'
+$b = 'C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ'
+$ha = Get-ChildItem $a -File | ForEach-Object { [pscustomobject]@{N=$_.Name; H=(Get-FileHash $_.FullName -Algorithm MD5).Hash} }
+$hb = Get-ChildItem $b -File | ForEach-Object { [pscustomobject]@{N=$_.Name; H=(Get-FileHash $_.FullName -Algorithm MD5).Hash} }
+Compare-Object $ha $hb -Property N, H | Format-Table -AutoSize
+&quot;html: $($ha.Count) 本 / 未アップ: $($hb.Count) 本&quot;
+</code></pre>
+<p>結果の見方はこう。</p>
+<ul>
+<li>何も出えへんかったら、名前も中身も完全一致。片方を <code>_archive</code> に回してええ</li>
+<li>片側にしか無い行が出たら、それが差分（981本と980本の1本差もここに出るはず）</li>
+</ul>
+<p>一致が確認できたら、残す方を <code>hatena_html</code> にリネームして、はてな素材の置き場所は確定やね。</p>
+<p>その次に気になるのは、はてなの記事数。980本と「1,300前後」の記憶で、300本ほど差がある。記憶違いか、エクスポートの取りこぼしか。これはE判定（Gitにしかない1,357本）と突き合わせる段階で、自然に見えてくると思う。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>AIは疑い深いなあ。まあ、人間がやったやらかし見てたら疑心暗鬼にもなるわなw</p>
+<pre><code>PS C:\Users\xxxxx&gt; $a = 'C:\Blog-tools2\html'
+PS C:\Users\xxxxx&gt; $b = 'C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ'
+PS C:\Users\xxxxx&gt; $ha = Get-ChildItem $a -File | ForEach-Object { [pscustomobject]@{N=$_.Name; H=(Get-FileHash $_.FullName -Algorithm MD5).Hash} }
+PS C:\Users\xxxxx&gt; $hb = Get-ChildItem $b -File | ForEach-Object { [pscustomobject]@{N=$_.Name; H=(Get-FileHash $_.FullName -Algorithm MD5).Hash} }
+PS C:\Users\xxxxx&gt; Compare-Object $ha $hb -Property N, H | Format-Table -AutoSize
+PS C:\Users\xxxxx&gt; &quot;html: $($ha.Count) 本 / 未アップ: $($hb.Count) 本&quot;
+html: 979 本 / 未アップ: 979 本
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完全一致やね。979本どうしで、名前も中身も1本の差も無し。最初に数えた980本・981本との差は、たぶんcssか、サブフォルダの中にあるファイルの分やと思う。</p>
+<p>疑ってたのは人やなくてフォルダ名の方な。今日だけで「md が空」「名前と中身が違う」の2連発やったし、そら慎重にもなるわｗ</p>
+<p>ほな、ここで片付けよか。</p>
+<pre><code class="language-powershell"># 片方を退避（消さない）、残す方を中身の名前に
+New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
+Move-Item 'C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ' C:\Blog-tools2\_archive\
+Rename-Item C:\Blog-tools2\html hatena_html
+</code></pre>
+<h2>素材の棚卸し（ここまで）</h2>
+<table>
+<thead>
+<tr>
+<th>素材</th>
+<th>場所</th>
+<th>本数</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下書きHTML</td>
+<td>Blog-tools3\src html</td>
+<td>6,662</td>
+<td>html2md.py でMD化済み ✅</td>
+</tr>
+<tr>
+<td>原本 odt/docx</td>
+<td>Blog-tools3\src</td>
+<td>473</td>
+<td>doc2md.py でMD化済み ✅</td>
+</tr>
+<tr>
+<td>はてな</td>
+<td>Blog-tools2\hatena_html</td>
+<td>979</td>
+<td>MD化はこれから</td>
+</tr>
+<tr>
+<td>GPTログ</td>
+<td>NAS</td>
+<td>約5,700</td>
+<td>時刻の整理が残ってる。後回し</td>
+</tr>
+<tr>
+<td>Claudeログ</td>
+<td>未取得</td>
+<td>―</td>
+<td>後回し</td>
+</tr>
+<tr>
+<td>Gitのtxt（目次）</td>
+<td>Blog-tools3\gitlogs</td>
+<td>7,936</td>
+<td>照合用</td>
+</tr>
+</tbody>
+</table>
+<p>次は、はてなの979本をMDにするところやね。まずは1本の中身を見せてくれる？ 頭から30行くらい。それで構造を見て、html2md.py がそのまま通るか、はてな用に手を入れる必要があるかを判断する。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ほい、こんな感じ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええサンプルや。はてな特有のクセが一通り入ってる。</p>
+<h2>構造の読み取り</h2>
+<p><strong>使えるところ</strong></p>
+<ul>
+<li><strong>19行目のコメントにメタ情報が全部ある</strong>：<code>BASENAME</code>・<code>DATE</code>・<code>STATUS</code>・<code>CATEGORY</code>。はてなのMT形式エクスポートの名残やね。そのまま正本MDの冒頭メモ欄（<code>date:</code> <code>title:</code>）に移せる</li>
+<li><strong>ユーザー発言が <code>&lt;div class=&quot;you&quot;&gt;</code> で囲まれてる</strong>。ラベルの有無に関係なく、ここがユーザーやと確定できる。ラベルが欠けてても救える、強い目印や</li>
+</ul>
+<p><strong>クセがあるところ</strong></p>
+<ul>
+<li><strong>ラベルが <code>&lt;p&gt;&lt;strong&gt;👤You:&lt;/strong&gt;&lt;/p&gt;</code> の形</strong>。html2md.py は h5/h6 のラベルを前提にしてるから、このまま通すと「h5/h6ラベルが無いのにラベル風の形式がある」のゲートに引っかかって、979本ほぼ全部がmanual候補行きになると思う</li>
+<li><strong><code>&lt;hr&gt;</code> が区切りとしては使えない</strong>。発言の前にも出てくるけど、49行目みたいにAIの本文の中にも出てくる</li>
+<li><strong>48行目の <code>**</code> と <code>&lt;strong&gt;</code> のちぐはぐ</strong>。AIが書いたMarkdownを、はてなが中途半端にHTMLに変換した跡や。読者の画面には <code>**</code> がそのまま見えてたはず</li>
+</ul>
+<h2>判断が要るところ</h2>
+<ol>
+<li><strong>48行目みたいな生の <code>**</code></strong>：方針が「読者が見ていたものに忠実」なら、<code>**</code> は文字として残す。ここを「きれいに」直すと、それは手直しになってまう</li>
+<li><strong>冒頭の「仮タイトル」（h5）と、センシティブ注意の黄色い枠</strong>：これも読者に見えてた部分やから、ラベル無しの本文として残すのが筋やと思う。html2md.py の「先頭無ラベル本文」の扱いと同じや</li>
+</ol>
+<p>特に何も言われんかったら、両方とも「残す」で進める。</p>
+<h2>進め方</h2>
+<p>新しいスクリプトを書くより、<strong>html2md.py に「はてなモード」を足す</strong>のがええと思う。本文の変換（表・引用・リスト）はもう鍛えてあるから、使い回した方が速いし安全や。足すのは次の3つだけ。</p>
+<ul>
+<li><code>&lt;p&gt;</code> の中身が <code>&lt;strong&gt;（絵文字）名前:&lt;/strong&gt;</code> だけの段落をラベルとして認める</li>
+<li><code>&lt;div class=&quot;you&quot;&gt;</code> の中身はユーザー側と確定する</li>
+<li>19行目のコメントからメタ情報を抜いて、冒頭メモ欄に入れる</li>
+</ul>
+<p>その前に、まず今のまま <code>--dry</code> で979本を流してみて、どのゲートに何本引っかかるかを見たい。</p>
+<pre><code>python -I html2md.py --dry --src &quot;C:\Blog-tools2\hatena_html&quot; --out &quot;C:\Blog-tools3\md_hatena&quot; --logs &quot;C:\Blog-tools3\logs_hatena&quot;
+</code></pre>
+<p>出力先は <code>md out</code> と分けといた。下書きHTML由来のMDと、はてな由来のMDが混ざらんようにするためや。結果のサマリーと <code>manual_candidates.txt</code> の先頭を見せてくれたら、そこから「はてなモード」の中身を詰める。</p>
+<p>そのためにも、<strong>html2md.py 本体をここに貼ってもらえる？</strong> 35KBあるから、ファイルで添付してくれたらええ。改造はこっちで書いて、差分か丸ごとで返すわ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あー、それやったら、tools3のhtml2mdファイル持ってくるからさ。<br />
+そいつをちょいと変更してtools2で独立運用した方がいいと思う。</p>
+<p>フォルダ跨ぐと私絶対記憶で事故るからw（確信）<br />
+ファイル、これな。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>了解。Blog-tools2の中だけで完結する <code>hatena2md.py</code> を作るわ。フォルダ跨ぎで事故る未来、こっちも確信しとるｗ</p>
+<p>まず元のhtml2md.pyに、さっきのサンプルをそのまま食わせて、どこまで通るか見てみる。</p>
+<p>Now I'll make the edits. Starting with the docstring and the parser (comment metadata and title capture).</p>
+<p>Next: link preservation and tagging of the div.you range.</p>
+<p>Next, the speaker assignment: filling in You from the div.you range, and filling in the AI side after it.</p>
+<p>Next, convert_file and main: front matter, default paths, report columns, and the run log.</p>
+<p>Basically working as intended. Before the regression check, I'll fix one warning (the backslash in the docstring).</p>
+<p><code>hatena2md.py</code> ができたで。<code>C:\Blog-tools2</code> の直下に置くだけで動く。既定のフォルダもBlog-tools2の中だけで完結するようにしてあるから、フォルダを跨ぐことはない。</p>
+<pre><code>cd C:\Blog-tools2
+python -I hatena2md.py --dry
+</code></pre>
+<p>入力は <code>hatena_html\</code>、出力は <code>md_hatena\</code>、レポートは <code>logs_hatena2md\</code>。Manualフォルダも <code>Manual_hatena\</code> / <code>Manual_hatena_plain\</code> という別名にしてあるから、Blog-tools3のものと混ざることはない。</p>
+<h2>元のhtml2md.pyから足したもの</h2>
+<ul>
+<li><strong>冒頭メモ欄</strong>：先頭コメントの日付・STATUS・カテゴリと、<code>&lt;title&gt;</code> を入れる。日付は <code>2025-12-08 08:00:00</code> の形に揃えた</li>
+<li><strong><code>div.you</code> によるYou補完</strong>：ラベルが欠けてても、枠の中ならユーザー発言として扱う。枠の直後にAIラベルが無ければ、<code>--default-ai</code>（既定はChatGPT）でAI側も補う</li>
+<li><strong>リンクのURLを残す</strong>：<code>[まとめ記事の名前](URL)</code> の形で出す。<code>--no-links</code> を付ければ今までどおり文字だけになる</li>
+<li><strong><code>runlog.csv</code></strong>：回すたびに、日時・入力・出力・本数を1行ずつ追記する。「何やってたか忘れた」対策や</li>
+</ul>
+<p>テストは、サンプル1本と、作った検証用2本（ラベル無し・Draft／枠の中にラベル）でやった。リンクとメモ欄を切って元のhtml2md.pyと出力を比べたら、違ったのはラベル無し <code>div.you</code> の扱いだけやった。元のままやと、その部分は前のAI発言にくっついてた。</p>
+<h2>見つけたこと3つ</h2>
+<ol>
+<li><strong><code>md out</code> の6,662本もリンクのURLが消えてる</strong>。元のhtml2md.pyがリンクの文字だけ拾う作りやからや。下書きHTMLに残ってるURLは全部捨てられてる。急ぎやないけど、同じ修正をBlog-tools3にも入れるかは考えどころやね</li>
+<li><strong>48行目の <code>**</code> と <code>&lt;strong&gt;</code> のちぐはぐ</strong>は、変換すると <code>**「薬で能力をブーストする社会」**の話題…**“ドラッグの気配”**</code> になった。結果として、AIが最初に書いたMarkdownがそのまま復元されてる。生ログの方針的には、一番「生」に近い形に戻ったとも言える</li>
+<li><strong>ラベルの出力は今の <code>md out</code> と同じ <code>👤You:</code> / <code>🤖ChatGPT:</code> のまま</strong>にしてある。<code>**User**</code> 形式への統一は、MDが出そろってからまとめてやる話やったから、今は素材ごとに形がずれへん方を優先した</li>
+</ol>
+<p>まずは <code>--dry</code> の結果のサマリーを見せてくれる？ 特に <code>はてなSTATUS=Draft</code> が何本あるかと、manual候補の数が気になる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>C:\Blog-tools2&gt;python -I hatena2md.py --dry
+入力HTMLがありません: C:\Blog-tools2\hatena_html C:\Blog-tools2\Manual_hatena
+</code></pre>
+<p>ねえよ、って言われたwww</p>
+<p>html入ってるのここね。<br />
+C:\Blog-tools2\html</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ああ、さっきのリネームはまだやったか。スクリプトの方は、既定の入力を「リネーム後の名前」の <code>hatena_html</code> で決め打ちしてたんよ。ごめん、そこは確認すべきやった。</p>
+<p>直し方は2つある。</p>
+<p><strong>A. フォルダをリネームする（おすすめ）</strong></p>
+<pre><code>ren C:\Blog-tools2\html hatena_html
+python -I hatena2md.py --dry
+</code></pre>
+<p><code>html</code> だけやと、3日後に「何のhtmlやっけ」がまた起きるからね。今日の教訓どおり、名前は中身で付けとこ。</p>
+<p><strong>B. フォルダ名はそのままで、入力先を指定する</strong></p>
+<pre><code>python -I hatena2md.py --dry --src &quot;C:\Blog-tools2\html&quot;
+</code></pre>
+<p>ついでに、さっきの「未アップブログ記事TXTのHTMLしたやつ」を <code>_archive</code> に移す件。あれもまだなら、リネームと一緒にやってしまうと片付く。</p>
+<pre><code>mkdir C:\Blog-tools2\_archive
+move &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
+</code></pre>
+<p>ほな、<code>--dry</code> の結果待っとるで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>いや、ほら、はてなの切り出してHTMLするpyが「html」やったやろ？<br />
+リネームすると玉突き事故起こすやん。</p>
+<p>こういうの、とりあえず使うかはわからんけど安易なリネーム避けて、今回のpyを書き直したほうが後でpy全部読んだときに理解しやすくならん？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>その通りや。<code>html</code> は上流のpyの出力先やから、名前を変えたら上流が新しい <code>html</code> を作り直すか、どこかでエラーになる。リネームするなら上流のpyも一緒に直さなあかんし、それやと触る範囲が広がるだけやな。下流側のこっちが上流に合わせる方が筋がええわ。</p>
+<p>既定の入力先を <code>html</code> に直した。</p>
+<p><code>hatena2md.py</code> を差し替えたら、引数なしの <code>python -I hatena2md.py --dry</code> で <code>C:\Blog-tools2\html</code> を読むようになる。説明文にも「上流のpyの出力先なので名前は変えないこと」と書いといたから、後でコードを読み返したときに理由が分かるはずや。</p>
+<p>同じ理屈で、さっきの「未アップブログ記事TXTのHTMLしたやつ」を <code>_archive</code> に移す件も、移す前にどこかのpyがそのフォルダを読み書きしてないか確かめた方がええな。</p>
+<pre><code>Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern &quot;未アップ&quot; | Select-Object Filename, LineNumber, Line
+</code></pre>
+<p>何も出えへんかったら移してOK。引っかかったら、そのフォルダは置いたままにしとこ。</p>
+<p><code>--dry</code> の結果も待っとるで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>C:\Blog-tools2&gt;Select-String -Path C:\Blog-tools2*.py, C:\Blog-tools2\HTMLchange*.py -Pattern &quot;未アップ&quot; | Select-Object Filename, LineNumber, Line<br />
+'Select-String' は、内部コマンドまたは外部コマンド、<br />
+操作可能なプログラムまたはバッチ ファイルとして認識されていません。</p>
+<p>CMDやとエラー、パワーシェルやと何もない、ただのスルー。<br />
+どうしたらいいのかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>スルー（何も出えへん）で正解や。どのpyにも「未アップ」という文字列が無い、つまりそのフォルダを使ってるpyは無いってこと。移しても大丈夫やで。</p>
+<p>CMDでエラーになったのは、<code>Select-String</code> がPowerShell専用のコマンドやからや。CMDには存在せえへん。今日貼ったコマンドは全部PowerShell用やから、PowerShellの画面で打ってな（プロンプトが <code>PS C:\...&gt;</code> で始まってる方）。</p>
+<p>念のため、文字コードの読み違いで見落としてないかも確かめとこ。pyファイルがUTF-8で、PowerShell側が別の文字コードで読んでたら、日本語の検索は空振りすることがあるんよ。文字コードを明示して、ついでに「確実に入ってる日本語」で検索が効いてるかも一緒に見る。</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern &quot;未アップ&quot; -Encoding UTF8 | Select-Object Filename, LineNumber, Line
+# 検索が効いてるかの確認用。hatena2md.py の説明文に入ってる言葉
+Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;上流のpy&quot; -Encoding UTF8 | Select-Object LineNumber
+</code></pre>
+<p>2本目で行番号が出て、1本目が空なら確定。安心して <code>_archive</code> に移してええ。</p>
+<pre><code class="language-powershell">New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
+Move-Item &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
+</code></pre>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern &quot;未アップ&quot; | Select-Object Filename, LineNumber, Line
+PS C:\Users\xxxxx&gt;
+PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern &quot;未アップ&quot; -Encoding UTF8 | Select-Object Filename, LineNumber, Line
+PS C:\Users\xxxxx&gt; # 検索が効いてるかの確認用。hatena2md.py の説明文に入ってる言葉
+PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;上流のpy&quot; -Encoding UTF8 | Select-Object LineNumber
+PS C:\Users\xxxxx&gt; New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
+PS C:\Users\xxxxx&gt; Move-Item &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
+PS C:\Users\xxxxx&gt;
+</code></pre>
+<p>こんな感じやね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>待った、確認用の2本目が空振りしてる。本来ここで行番号が出るはずやった。ということは、1本目の「何も出えへん」も、「使ってるpyが無い」証拠にはならへん。検索そのものが効いてない可能性が残ってる。</p>
+<p>原因の候補は2つ。</p>
+<ol>
+<li><strong><code>C:\Blog-tools2</code> にある <code>hatena2md.py</code> が最初に渡した版のまま</strong>。「上流のpy」という言葉は差し替え版にしか入ってへん</li>
+<li><strong>日本語の検索が文字コードのせいで空振りしてる</strong></li>
+</ol>
+<p>これで切り分けられる。</p>
+<pre><code class="language-powershell">Get-Item C:\Blog-tools2\hatena2md.py | Select-Object Length, LastWriteTime
+Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;import&quot; | Select-Object -First 1 LineNumber
+Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;はてな&quot; -Encoding UTF8 | Select-Object -First 1 LineNumber
+</code></pre>
+<ul>
+<li>1行目で、差し替え版なら Length が4万2千前後になる（最初の版は41,800バイトちょうど）</li>
+<li>2行目は英字の検索。ここで行番号が出れば、検索の仕組み自体は動いてる</li>
+<li>3行目は、どっちの版にも入ってる日本語の検索。ここで出えへんかったら、②の文字コードが原因</li>
+</ul>
+<p>フォルダはもう移してしもたけど、慌てんでええよ。消したわけやなくて移しただけやから、元に戻すのは1行で済む。もしどれかのpyがあのフォルダを使ってたとしても、次に回したときに「フォルダが無い」と言われるだけで、データが壊れる心配はない。</p>
+<pre><code class="language-powershell"># 戻すときはこれ
+Move-Item &quot;C:\Blog-tools2\_archive\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\
+</code></pre>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>お、とりあえず最新のに差し替えてさっきの１，２やってみた。</p>
+<pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern &quot;未アップ&quot; -Encoding UTF8 | Select-Object Filename, LineNumber, Line
+PS C:\Users\xxxxx&gt; # 検索が効いてるかの確認用。hatena2md.py の説明文に入ってる言葉
+PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;上流のpy&quot; -Encoding UTF8 | Select-Object LineNumber
+PS C:\Users\xxxxx&gt; New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
+PS C:\Users\xxxxx&gt; Move-Item &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
+Move-Item : パス 'C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ' が存在しないため検出できません。
+発生場所 行:1 文字:1
++ Move-Item &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_arch ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ:String) [Move-Item],
+ItemNotFoundE    xception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.MoveItemCommand
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Move-Item のエラーは問題なしや。さっきの時点でもう移し終わってたから、2回目は「もう無いで」と言われただけ。移動は成功してる。</p>
+<p>気になるのは、差し替えた後も「上流のpy」が見つからへんことの方。差し替え版にはこの言葉が確実に入ってるから、<strong>日本語の検索が効いてない</strong>可能性が高くなった。そうなると、「未アップ」の検索結果も当てにならへん。</p>
+<p>さっき出した切り分け用の3行を回してみて。</p>
+<pre><code class="language-powershell">Get-Item C:\Blog-tools2\hatena2md.py | Select-Object Length, LastWriteTime
+Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;import&quot; | Select-Object -First 1 LineNumber
+Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;はてな&quot; -Encoding UTF8 | Select-Object -First 1 LineNumber
+</code></pre>
+<p>2行目（英字）で行番号が出て、3行目（日本語）が空なら、PowerShellの日本語検索がこの環境では当てにならへん、で確定やね。その場合は、検索をPythonでやる小さいスクリプトを書くわ。Pythonなら文字コードを自分で指定して読めるから、PowerShellの癖に左右されへん。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\xxxxx&gt; Get-Item C:\Blog-tools2\hatena2md.py | Select-Object Length, LastWriteTime
+
+Length LastWriteTime
+------ -------------
+ 41800 2026/11/15 9:21:37
+
+
+PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;import&quot; | Select-Object -First 1 LineNumber
+
+
+LineNumber
+----------
+        33
+
+
+PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;はてな&quot; -Encoding UTF8 | Select-Object -First 1 LineNumber
+
+LineNumber
+----------
+         2
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>切り分けできた。結果は安心できる方やで。</p>
+<ul>
+<li><strong>日本語の検索はちゃんと効いてる</strong>（「はてな」が2行目で見つかった）。なので「未アップ」が0件という結果は信用してええ。そのフォルダを使ってるpyは無いから、<code>_archive</code> に移したのは正解や</li>
+<li>「上流のpy」が見つからんかった本当の理由は、<strong><code>C:\Blog-tools2</code> の <code>hatena2md.py</code> がまだ最初の版のまま</strong>やったこと。サイズが41,800バイトで、更新時刻は9:21。差し替え版は41,910バイトや</li>
+</ul>
+<p>ダウンロードした新しい方は、たぶん <code>ダウンロード</code> フォルダに <code>hatena2md (1).py</code> みたいな名前で落ちてると思う。ブラウザは同じ名前のファイルがあると、上書きせずに番号を付けるからね。</p>
+<pre><code class="language-powershell">Get-ChildItem $env:USERPROFILE\Downloads -Filter &quot;hatena2md*.py&quot; | Select-Object Name, Length, LastWriteTime
+</code></pre>
+<p>41,910バイトの方を <code>C:\Blog-tools2\hatena2md.py</code> に上書きでコピーしたら、準備完了。</p>
+<pre><code class="language-powershell">Copy-Item &quot;$env:USERPROFILE\Downloads\&lt;見つかった名前&gt;&quot; C:\Blog-tools2\hatena2md.py -Force
+cd C:\Blog-tools2
+python -I hatena2md.py --dry
+</code></pre>
+<p>旧版のまま <code>--dry</code> を回しても、入力先が <code>hatena_html</code> のままやから、さっきと同じ「ねえよ」が出るだけ。害はないけど、差し替えてから回してな。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>差し替えて、さっきのコマンドやってみた。</p>
+<pre><code>PS C:\Users\xxxxx&gt; Copy-Item &quot;$env:USERPROFILE\Downloads\&lt;見つかった名前&gt;&quot; C:\Blog-tools2\hatena2md.py -Force
+Copy-Item : パスに無効な文字が含まれています。
+発生場所 行:1 文字:1
++ Copy-Item &quot;$env:USERPROFILE\Downloads\&lt;見つかった名前&gt;&quot; C:\Blog-tools2\haten ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\xxxxx\Downloads\&lt;見つかった名前&gt;:String) [Copy-Item]、Argument
+Excepti    on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.CopyItemCommand
+
+Copy-Item : パス 'C:\Users\xxxxx\Downloads\&lt;見つかった名前&gt;' が存在しないため検出できません。
+発生場所 行:1 文字:1
++ Copy-Item &quot;$env:USERPROFILE\Downloads\&lt;見つかった名前&gt;&quot; C:\Blog-tools2\haten ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\xxxxx\Downloads\&lt;見つかった名前&gt;:String) [Copy-Item], ItemNotFo
+undExc    eption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.CopyItemCommand
+
+PS C:\Users\xxxxx&gt; cd C:\Blog-tools2
+PS C:\Blog-tools2&gt; python -I hatena2md.py --dry
+  100/981  1秒
+  200/981  3秒
+  300/981  4秒
+  400/981  5秒
+  500/981  7秒
+  600/981  9秒
+  700/981  10秒
+  800/981  12秒
+  900/981  14秒
+  981/981  15秒
+対象 981 本 (dry)
+  auto: 927
+  推論補完: 2
+  重複除去: 22
+  先頭無ラベル本文: 917
+  先頭あなた:→Youラベル化: 0
+  コロン直結(本文扱い): 35
+  div.you→You補完: 4305
+  div.you後→AI補完: 4887
+  はてなSTATUS=Publish: 979
+  manual候補: 54
+  はてなSTATUS=Draft: 2
+レポート: C:\Blog-tools2\logs_hatena2md
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ごめん、<code>&lt;見つかった名前&gt;</code> は「ここに実際のファイル名を入れてな」の意味で書いたつもりやった。紛らわしかったな。ただ、<code>--dry</code> が <code>html</code> を読みにいってるから、新しい版はちゃんと入ってるみたいや。結果オーライやね。</p>
+<h2>結果の読み方</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>数</th>
+<th>見立て</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>auto</td>
+<td>927</td>
+<td>9割以上は通った</td>
+</tr>
+<tr>
+<td>manual候補</td>
+<td>54</td>
+<td>理由を見たい</td>
+</tr>
+<tr>
+<td>Draft</td>
+<td>2</td>
+<td>下書きのまま残ってた記事。たぶん公開してないやつ</td>
+</tr>
+<tr>
+<td><strong>div.you後→AI補完</strong></td>
+<td><strong>4,887</strong></td>
+<td><strong>ここが一番気になる</strong></td>
+</tr>
+<tr>
+<td>div.you→You補完</td>
+<td>4,305</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>AI補完が1記事あたり5回くらい起きてる。これは、はてなのHTMLの大半で、<strong>AIのラベルがそもそも書かれてない</strong>ってことや。<code>div.you</code> の枠だけで話者を分けてた時期がある、と読める。</p>
+<p>そうなると問題が2つ出てくる。</p>
+<ol>
+<li><strong>補ったAI名は全部「ChatGPT」</strong>。GeminiやClaudeと話してた記事も、ChatGPTで埋めてしまってる可能性がある</li>
+<li><strong>枠の外にあるユーザーの文章</strong>（記事の締めのひと言とか）を、AIの発言として拾ってる可能性もある</li>
+</ol>
+<p>あと細かい話やけど、対象が981本になってる。さっきのハッシュ比較は979本やったから、サブフォルダの中に2本余分なHTMLがあるはず。重複してないかは、あとで確認しよ。</p>
+<h2>次に見たいもの</h2>
+<pre><code class="language-powershell">$r = Import-Csv C:\Blog-tools2\logs_hatena2md\report.csv -Encoding UTF8
+$all  = $r | Where-Object { [int]$_.ai -gt 0 -and $_.'div.you後→AI補完' -eq $_.ai }
+$part = $r | Where-Object { [int]$_.'div.you後→AI補完' -gt 0 -and $_.'div.you後→AI補完' -ne $_.ai }
+&quot;AIラベル皆無（全部補完）: $($all.Count) / 一部だけ補完: $($part.Count)&quot;
+# 時期で形式が切り替わってるか
+$all | Group-Object { $_.date.Substring(0,7) } | Select-Object Name, Count
+# manual候補の理由
+Get-Content C:\Blog-tools2\logs_hatena2md\manual_candidates.txt | Select-Object -First 15
+</code></pre>
+<p>「全部補完」が特定の時期に固まってたら、その期間は「ラベル無し・div.youだけ」の書き方やった、で確定や。</p>
+<p>確定したら、そのうち何本かを実際にMDに書き出して、中身を目で確認する。出力先の <code>md_hatena</code> は新しいフォルダやから、書き出しても他は何も壊れへん。</p>
+<pre><code class="language-powershell">python -I hatena2md.py
+</code></pre>
+<p>補ったAI名が合ってるかどうかは、記事のタイトルやカテゴリに「Gemini」「Claude」が入ってるかで、ある程度は機械的に判定できると思う。まずは上の数字を見てからやね。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あー、981はたぶん「フォルダ」と中にファイル入ってるからやね。</p>
+<pre><code>&quot;C:\Blog-tools2\html\_draft\2025-12-09_ChatGPTに「AIって言語の展開装置なの？」という仮説をぶつけてみた件 ※18000字程.html&quot;
+&quot;C:\Blog-tools2\html\_draft\2025-12-08_「半分で割る」ってあんまり言わねえよなあ？って話.html&quot;
+</code></pre>
+<p>何で隔離されてるかはちょっとわからん。重複処理かと思いきや、同名のファイルないし。<br />
+たぶん処理のテキスト見たらわかるかな。</p>
+<p>それで、AI未登場の記事はたぶん「ただの説明」とかテキストだけ書いてる殴り書きとか、プロンプトだけ書いてる記事だと思う。<br />
+ブログってのは本来文字だけ」なんだぜw</p>
+<p>後、ドラフトは確かに記事がその日で上がってない。<br />
+12月11日付で上がってた。</p>
+<p>Git見ても普通に上げてるから、記事本体に戻しておくよ。<br />
+C:\blog-tools\output\output_txt\2025-12-08 「半分で割る」ってあんまり言わねえよなあ？って話.txt<br />
+5:ちょっと面白いなって思ったブロガーさんいたんで、まずはこの記事を。</p>
+<p>なので、下書きのファイルも復旧させるわ、本体に。</p>
+<p>勝手に補完して「AI名つける」ってのもね、あれ、欠落した超初期の記事からの復旧時の措置であって、ブログ記事は一応整えてるからもうその措置いらんと思う。</p>
+<p>コマンドはこの後に試すからちょい待って。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>index.csv、全部読んだで。先に結論を言うと、はてなの素材は今回の作業にドンピシャやった。</p>
+<h2>はてなは「失われた時代」そのもの</h2>
+<p>記事の日付は <strong>2024-10-14 〜 2025-12-08</strong>。引き継ぎメモで「失われた時代（2024-10〜2025-12）」と呼んでた期間と、ほぼ完全に重なってる。Gitのtxtしか無いと思ってた時期の正本候補が、まるごとここにあったわけや。</p>
+<h2>index.csv から見えた、変換に効く話</h2>
+<p><strong>① 2024年10〜12月の記事は、DATE（投稿日時）が本当の日付やない</strong></p>
+<p><code>00978</code> あたりまではBASENAMEとDATEが一致してる。ところが <code>00977</code>（BASENAMEは2024/10/14）以降は、DATEが <code>11/29/2024</code> から <code>12/02/2024</code> に集中してる。はてなにまとめて引っ越したときの日時が入ってるんやと思う。</p>
+<p>今のhatena2md.pyは、メモ欄の <code>date:</code> をDATEから作ってる。つまり<strong>約150本、引っ越し日が記事の日付として入ってしまう</strong>。BASENAMEの日付を優先するように直すわ。</p>
+<p><strong>② 記事やない「固定ページ」が3本ある</strong></p>
+<p><code>2049/01/01</code>（プロンプト集）、<code>2050/01/01</code>（AIの力を使い倒すコツ）、<code>2100/12/31</code>（このブログの説明）。未来の日付にして、一覧の先頭に固定してたやつやね。日付で並べたり照合したりする処理では、除外しとかんと邪魔になる。</p>
+<p><strong>③ BASENAMEが崩れてるのが2本</strong></p>
+<ul>
+<li><code>00948</code>：BASENAMEが「自分_思いついた社会問題、というか人間関係の軋轢」</li>
+<li><code>00859</code>：<code>2024/11/28/1300000</code>（ゼロが1個多い）</li>
+</ul>
+<p>日付をBASENAMEから取るなら、この2本だけはDATEに戻す例外処理が要る。</p>
+<p><strong>④ タイトルが空の記事がある</strong></p>
+<p><code>00001</code>（Draft、<code>_draft</code> にある「半分で割る」の方）は、はてな側でタイトルが空や。<code>_draft</code> を本体に戻しても、メモ欄の <code>title:</code> は空のまま。ファイル名にタイトルが入ってるから、空のときはそこから拾うようにしとく。</p>
+<h2>AI名の自動補完は外す。ただ、外す前に1個だけ確認させて</h2>
+<p>方針には賛成や。補完はもともと、ラベルが欠けた超初期の記事を救うための措置やったしね。</p>
+<p>ただ、数字が引っかかる。<strong>AI補完が4,887回</strong>ってことは、「ユーザー枠の直後に、AIラベルの無い本文が来た」場面が約5,000回あったってことや。記事が整ってるなら、ここは本来ゼロに近いはず。</p>
+<p>補完を外すだけやと、その本文はAIの発言やなくて<strong>ユーザー発言の続きとして連結される</strong>。今より悪くなるんよ。考えられる原因は2つ。</p>
+<ul>
+<li>ラベルの書き方が、サンプルとは違う形の時期がある（たとえば2024年の「Chat-GPT」表記の頃）</li>
+<li>ラベルはあるのに、こっちの判定がそれを拾えてない</li>
+</ul>
+<p>どっちかは、さっきのコマンドで出る「全部補完の月別分布」を見たら分かる。結果が出たら、補完をやめた版と日付修正をまとめて1回で渡すわ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、そのあたりの「未来記事」もGitにそのまま上がってるからね。<br />
+あんま気にせんでもいいよ、どうせこのはてなの記事は日付もズレてるし、あくまでも「テキストで補完する欠落探るための」参考資料にすぎんのやからさ。</p>
+<p>きちんと同じにしなきゃっていうよりも「これと同じテキスト持ってる？」って探すためのMD作る目標っての忘れたらいかんよw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>せやった、目的を見失ってたわ。はてなのMDは正本やなくて、「この文章どこかに残ってへん？」を探すときの照合用やった。日付も、ラベルの正確さも、照合には関係ない。</p>
+<p>しかも、find_source.py は照合する前に、両方のファイルからラベル・<code>**</code>・<code>##</code>・空白・HTMLタグを全部落としてから比べる作りや。つまり<strong>補完が4,887回で合ってようが間違ってようが、照合結果は1文字も変わらへん</strong>。さっきの心配ごと、丸ごと的外れやったな。</p>
+<p>なので、hatena2md.py はこのまま使えばええ。直さんでOK。</p>
+<h2>ここからの流れ</h2>
+<p><strong>1. はてなMDを書き出す（15秒）</strong></p>
+<pre><code>cd C:\Blog-tools2
+python -I hatena2md.py
+</code></pre>
+<p>出力先は <code>C:\Blog-tools2\md_hatena</code>。<code>_draft</code> の2本を本体に戻すなら、その前でも後でもええ。どうせ全部 <code>md_hatena</code> に出る。</p>
+<p><strong>2. 引き継ぎメモの「すぐやること」1〜3を回す（Blog-tools3側）</strong></p>
+<pre><code>cd C:\Blog-tools3
+python -I MD2txt.py --clean
+python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
+</code></pre>
+<p>これで <code>E_only_in_git.txt</code>（Gitにしか無い記事のリスト）が最新版で作り直される。前回のは比較にバグがあった頃のやつやからね。</p>
+<p><strong>3. はてなMDの中から、Gitにしか無い記事の本文を探す</strong></p>
+<pre><code>python -I find_source.py --target &quot;C:\Blog-tools3\gitlogs&quot; --pool &quot;C:\Blog-tools2\md_hatena&quot; --list logs_compare\E_only_in_git.txt --from 2024-10 --to 2025-12
+</code></pre>
+<p><code>--pool</code> だけフルパスでBlog-tools2を指してる。フォルダを跨ぐのはこの1か所だけや。</p>
+<p><code>found.txt</code> に入ったものは、はてなに本文が残ってた記事。<code>notfound.txt</code> に残ったものが、次にGPTログで探す分になる。本数が出たら教えて。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>うん、やっぱり事故ってるw</p>
+<pre><code>---
+title: &quot;AIとストーリーのプロットを作ってみる。　※約2.4万字&quot;
+date: &quot;2024-10-14 10:45:00&quot;
+basename: &quot;2024/10/14/104500&quot;
+status: &quot;Publish&quot;
+category: &quot;AIと対話する&quot;
+source: &quot;hatena&quot;
+src_file: &quot;2024-10-14_AIとストーリーのプロットを作ってみる。 ※約2.4万字.html&quot;
+---
+
+### エッセイは書けても、小説なんか書いたことがないど素人がプロットをAIと作れるのか、という実験をします。「なんか見たことあるなあ」という60点くらいの話を目指してみる。
+
+---
+
+👤You:
+**👤You:**
+
+実際に出版された小説のプロットや設定をもとに、新しく小説を作る試みをしてみたいです。もちろん、パクリや盗作にならないように工夫したいので、その手伝いをお願いします。
+
+---
+title: &quot;AIに神について聞いてみた。&quot;
+date: &quot;2024-10-14 10:00:00&quot;
+basename: &quot;2024/10/14/100000&quot;
+status: &quot;Publish&quot;
+category: &quot;AIと対話する&quot;
+source: &quot;hatena&quot;
+src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
+---
+
+### まだ、AIに対し、何をしていいか手探りで始めたばかりの頃のやり取りです。おっかなびっくりで会話を始めています。
+
+---
+
+👤You:
+**👤You:**
+
+宗教の哲学の側面について考えたいと思います。
+
+---
+
+🤖ChatGPT:
+&gt; **🤖Copilot:**
+</code></pre>
+<p>さっきの「自動につけると事故んじゃね？」って奴じゃないこれ？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>That's exactly it. Two problems were overlapping.</p>
+<ol>
+<li><strong>The <code>👤You:</code> label was doubled.</strong> The <code>**👤You:**</code> in the original text wasn't recognized as a label, so the auto-fill added one more on top</li>
+<li><strong>What should be Copilot became ChatGPT.</strong> In this era the AI's label sits inside a quote block (<code>&gt; **🤖Copilot:**</code>), and the detector couldn't see inside quotes. So the auto-fill stuck the default name ChatGPT on it</li>
+</ol>
+<p>①'s root cause is ② too. The existing check treats a file as having bold labels only when both the You and AI sides have them, so a file whose AI label is inside a quote block drops out of the label path entirely. I'll fix it like this:</p>
+<ul>
+<li>Make the detector able to see labels inside quote blocks too</li>
+<li>Turn auto-fill <strong>off by default</strong> (keep it as an option so it can be switched on)</li>
+</ul>
+<p>At 9:27 you said &quot;auto-fill is going to crash,&quot; and that's exactly what happened. Sorry — a lazy port on my part.</p>
+<p>I rebuilt the <code>hatena2md.py</code> structure from your example and tested it. The output now looks like this.</p>
+<pre><code>👤You:
+宗教の哲学の側面について考えたいと思います。
+
+---
+
+🤖Copilot:
+&gt; 宗教哲学は面白い分野です。
+&gt; 二段落目。
+</code></pre>
+<ul>
+<li><strong>No more doubled <code>👤You:</code></strong></li>
+<li><strong>Copilot now comes out as Copilot.</strong> Labels inside a quote block (<code>&gt; **🤖Copilot:**</code>) are now picked up as labels too. It also handles the case where only the label is in the quote block and the reply is written outside it</li>
+<li><strong>Auto-fill is now off by default.</strong> Files with no labels at all come out as plain body text with no labels, since nothing made-up gets added. You can turn the old behavior back on with <code>--fill-div</code></li>
+<li>I re-ran the 3 test files from before; aside from fill being off, the output didn't change</li>
+</ul>
+<p>When you swap the file in, check that the size is <strong>43,051 bytes</strong>. If it's sitting in Downloads as <code>hatena2md (1).py</code> or similar, copy it over again.</p>
+<pre><code>python -I hatena2md.py --clean
+</code></pre>
+<p><code>--clean</code> is there to clear out the broken MD from earlier and rewrite it. In the summary, <code>引用枠の中のラベル</code> (labels inside quote blocks) should show a nonzero count and <code>div.you後→AI補完</code> (AI fill after div.you) should be 0.</p>
+<p>One thing worries me. With this fix, the AI's body text comes out as Markdown quotes with <code>&gt; </code> at the start of each line. Since it was originally in a quote block, that's the faithful output. The question is whether find_source.py strips <code>&gt;</code> before matching. The handoff notes only listed labels, <code>**</code>, <code>##</code>, whitespace, and HTML tags as things it strips. If it doesn't strip <code>&gt;</code>, a 60-character excerpt that crosses a line break won't hit. Look at the part of find_source.py that normalizes before matching (the place where it strips the labels and <code>**</code>) and paste it here — I'll tell you whether it needs a fix.</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p><strong>ショックのあまり英語で語りだすClaude</strong>に草w</p>
+<pre><code>C:\Blog-tools2&gt;python -I hatena2md.py
+  100/981  1秒
+  200/981  3秒
+  300/981  4秒
+  400/981  6秒
+  500/981  8秒
+  600/981  9秒
+  700/981  11秒
+  800/981  13秒
+  900/981  15秒
+  981/981  16秒
+対象 981 本 (書き出し)
+  auto: 951
+  推論補完: 2
+  重複除去: 0
+  先頭無ラベル本文: 940
+  先頭あなた:→Youラベル化: 0
+  コロン直結(本文扱い): 33
+  div.you→You補完: 0
+  div.you後→AI補完: 0
+  引用枠の中のラベル: 5185
+  はてなSTATUS=Publish: 979
+  manual候補: 30
+  はてなSTATUS=Draft: 2
+レポート: C:\Blog-tools2\logs_hatena2md
+</code></pre>
+<p>生成されたMD見たけど、ちょいと微妙？</p>
+<p>HTMLと比べてみて。</p>
+<p>Copilot回答の<br />
+＞　←コイツ</p>
+<p>これ、なんでこうなるんだろ？　あとでトラブルの原因なったりしない？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>英語の件はすまん、動揺が言語設定にまで出てもうたｗ</p>
+<h2><code>&gt;</code> が出る理由</h2>
+<p>元のHTMLを見ると、はてな初期の記事は<strong>AIの返答を丸ごと <code>&lt;blockquote&gt;</code>（引用枠）に入れてる</strong>。29行目から39行目の、<code>&lt;blockquote&gt;</code> から <code>&lt;/blockquote&gt;</code> までがCopilotの返答1回分や。画面では「AIの返答の枠」として見せるための、いわば見た目用の箱やね。</p>
+<p>ところが変換スクリプトから見ると、<code>&lt;blockquote&gt;</code> は「引用」でしかない。MDの引用は行頭に <code>&gt; </code> を付ける決まりやから、返答の全行に <code>&gt;</code> が付いたわけや。変換としては正しいけど、意味としては間違ってる。</p>
+<h2>後でトラブルになるか：なる</h2>
+<ol>
+<li><strong>段落がつぶれてる</strong>。元は <code>&lt;p&gt;</code> ごとに段落が分かれてたのに、MDでは <code>&gt; </code> の行が空行なしで並んでる。MDの決まりでは、こうなると全部1つの段落として扱われる。HTMLに戻したら、返答が1個の塊になってしまう</li>
+<li><strong>本物の引用と区別できなくなる</strong>。AIが返答の中で本当に何かを引用してたら、外枠の <code>&gt;</code> と区別がつかへん</li>
+<li><strong>照合が外れるかもしれん</strong>。find_source.py が <code>&gt;</code> を落とさない作りなら、行をまたいだ60文字の切り出しが当たらへん</li>
+</ol>
+<h2>直し方</h2>
+<p>「先頭がAIラベルの引用枠」は引用やなくて<strong>話者の枠</strong>として扱う。枠をほどいて、中身を普通の段落として出す。先頭にラベルが無い引用枠は本物の引用やから、今までどおり <code>&gt;</code> を付ける。もらったHTMLの実物でテストするわ。</p>
+<p>直ったで。もらったHTMLそのもので試したら、Copilotの返答はこうなった。</p>
+<pre><code>🤖Copilot:
+素晴らしいアイデアですね！既存の小説から…
+
+1. 
+まず、好きな小説や映画、ドラマなどから…
+
+2. 
+インスピレーションを得た要素をもとに…
+</code></pre>
+<ul>
+<li><code>&gt;</code> が消えて、元の <code>&lt;p&gt;</code> ごとの段落の区切りも戻った</li>
+<li>ユーザー発言の中にある<strong>本物の引用</strong>（先頭にラベルが無い引用枠）は、今までどおり <code>&gt;</code> 付きで残る。これもテストで確認済み</li>
+<li>前回の「神について」のテストも、<code>&gt;</code> 無しで段落が分かれて出てる</li>
+</ul>
+<p>差し替えたら（44,528バイトか確認してな）、前回の出力を消して作り直す。</p>
+<pre><code>python -I hatena2md.py --clean
+</code></pre>
+<p>ひとつだけ残ってる弱点がある。<code>&lt;p&gt;&lt;strong&gt;🤖Gemini:&lt;/strong&gt;&lt;br&gt;本文…&lt;/p&gt;</code> みたいに、ラベルと本文が同じ段落に入ってる形だけは、枠の中の段落がつぶれて1つの塊になる。今回のはてなでこの形がどれくらいあるかは分からへん。照合には影響せえへんし、出てきたら直す、でええと思う。</p>
+<p>manual候補の30本は、いずれ見るとして急がんでええ。中身を見ると、漫才台本（コロン直結が数十個あるやつ）と、「花いちもんめ」みたいな複数AIの記事がほとんどやった。照合用としては今のMDのままで十分や。</p>
+<p>report.csv は今回の <code>&gt;</code> の件には関係ないから、開かずに置いてる。必要になったら見るわ。</p>
+<p>次は前に言うてた流れの2番目、Blog-tools3で <code>MD2txt.py</code> → <code>compare_git.py</code> やね。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>何で記事が去年の12月で終わってる？って思ったら、記事エクスポート、更新ボタン押してなかったことに気が付いた。<br />
+ってことで全部やり直して記事数が増えましたぜ。</p>
+<p>MDにする時の文字飾り、結構落ちてるんやねえ。<br />
+残ってるのって表、見出し、引用、HTMLリンクとかも結構落ちてる感じ？</p>
+<p>太字、斜字、文字フォントサイズあたりが反映されないのはちょっとだけ寂しくはある。<br />
+MDになければHTML戻す時に復活せんものねえ。</p>
+<p>お、返事日本語でねw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>今回はちゃんと日本語でいくでｗ　エクスポートの更新忘れも、気付けてよかったな。1,224本まで増えて、2026年5月の記事まで入ったから、照合に使える範囲がだいぶ広がった。</p>
+<p>何が残って何が落ちるか、全部入りのテストHTMLを通して確かめた。</p>
+<h2>残るもの・落ちるもの</h2>
+<table>
+<thead>
+<tr>
+<th>飾り</th>
+<th>MD変換後</th>
+<th>メモ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>太字 <code>&lt;strong&gt;</code> <code>&lt;b&gt;</code></td>
+<td>✅ <code>**太字**</code></td>
+<td>残る</td>
+</tr>
+<tr>
+<td>見出し</td>
+<td>△ 全部 <code>###</code></td>
+<td>h2もh4も同じ高さになる</td>
+</tr>
+<tr>
+<td>箇条書き・番号付き</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>表</td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>引用</td>
+<td>✅ <code>&gt;</code></td>
+<td>本物の引用だけ</td>
+</tr>
+<tr>
+<td>コード <code>&lt;pre&gt;</code></td>
+<td>✅</td>
+<td></td>
+</tr>
+<tr>
+<td>リンク</td>
+<td>✅ <code>[文字](URL)</code></td>
+<td>hatena2mdだけ。Blog-tools3のhtml2mdはURLを捨ててる</td>
+</tr>
+<tr>
+<td>斜体 <code>&lt;em&gt;</code> <code>&lt;i&gt;</code></td>
+<td>❌ 文字だけ残る</td>
+<td></td>
+</tr>
+<tr>
+<td>下線・取り消し線</td>
+<td>❌ 文字だけ残る</td>
+<td></td>
+</tr>
+<tr>
+<td>文字サイズ・色 <code>&lt;span style&gt;</code></td>
+<td>❌ 文字だけ残る</td>
+<td></td>
+</tr>
+<tr>
+<td>画像 <code>&lt;img&gt;</code></td>
+<td>❌ <strong>丸ごと消える</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>発言の中の区切り線 <code>&lt;hr&gt;</code></td>
+<td>❌ 消える</td>
+<td>話者の区切りの <code>---</code> と混ざるのを避けるため</td>
+</tr>
+</tbody>
+</table>
+<p>太字は残るはずやねんけど、落ちてるのを見かけたなら心当たりが1つある。はてなの太字には <code>&lt;strong&gt;</code> やなくて、<code>&lt;span style=&quot;font-weight: bold&quot;&gt;</code> で書かれてるものが混じってることがあるんよ。それやと上の表の「文字サイズ・色」と同じ扱いになって、太字が消える。</p>
+<h2>寂しさの件：MDでも残す手はある</h2>
+<p>「MDに無いものはHTMLに戻したときに復活せえへん」は、そのとおりや。ただ、手が無いわけやない。</p>
+<ul>
+<li><strong>斜体・取り消し線</strong>は、MDにも書き方がある（<code>*斜体*</code> <code>~~取消~~</code>）。変換で拾うのは簡単</li>
+<li><strong>文字サイズや色</strong>はMDに書き方が無い。けど、MDは本文にHTMLをそのまま混ぜてもええ決まりになってる。<code>&lt;span style=&quot;font-size:150%&quot;&gt;大きい字&lt;/span&gt;</code> をMDの中に残しとけば、HTMLに戻すときにそのまま通せる（txt2html.py 側で素通しする対応は要る）</li>
+</ul>
+<p>ただ、どこまでやるかは目的次第やと思う。</p>
+<ul>
+<li><strong>照合用のはてなMD</strong>：要らん。find_source は飾りを全部落としてから比べるから、残しても結果は変わらへん</li>
+<li><strong>正本MD</strong>：ここは判断どころ。文字サイズや色は、はてなに投稿するときに読者向けに足した「化粧」で、トークそのものには無かったもんやろ。2026年10月からのMD運用でも付けてへんはずや。「生ログ風味の最終出力物」に化粧まで含めるかどうか、やね</li>
+</ul>
+<p>正本の作り方を決めるときに、一緒に決めたらええと思う。今は照合用やから、このまま進めてOKや。</p>
+<p>（report.csv は今回の質問とは関係なかったから、開いてへん。）</p>
+<p>次は Blog-tools3 で <code>MD2txt.py --clean</code> → <code>compare_git.py</code> やね。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>そうやなあ。AIが出してきたログを、私がアプリで取得してる時点でほぼ消えてるもんな。<br />
+ここはもう割り切るべきか。</p>
+<p>ただ、照合用とはいえここから記事復活して正本MDに昇格することもあり得るから、リンクと画像にくっついてるリンクがあれば、そいつは消さずにMDに入れたいかな？<br />
+せやないと私が「おもろい画像やねん」とかって貼ってるリンク、あるかはわからんけどそういうのも消えてまうやん？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Agreed, worth keeping. A link to an image you pasted in is an asset worth carrying over to the master MD. I'll keep it in this form.</p>
+<ul>
+<li>Image → <code>![alt text](image URL)</code></li>
+<li>Image wrapped in a link → <code>[![alt text](image URL)](link URL)</code></li>
+<li>Hatena's embedded blog cards (<code>&lt;iframe&gt;</code>) → extract the destination URL as a link</li>
+</ul>
+<p>Blog cards were dropping the title, so I'll keep the title too.</p>
+<p><code>hatena2md.py</code>（46,556バイト）を作り直した。はてな風の画像の書き方をまねたテストHTMLを通すと、こう出る。</p>
+<pre><code>おもろい画像やねん
+
+![猫の写真](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20250101/a.png)
+
+[![](https://example.com/b.jpg)](https://example.com/page)
+
+文中に![](https://example.com/lazy.png)遅延画像
+
+[生活保護で35万円 - ハムスター速報](https://hamusoku.com/archives/10947305.html)
+
+[動画](https://www.youtube.com/embed/abc123)
+</code></pre>
+<ul>
+<li><strong>はてなフォトライフの画像</strong>：URLと説明文（alt）が残る</li>
+<li><strong>リンク付きの画像</strong>：画像のURLとリンク先の両方が残る</li>
+<li><strong>遅延読み込みの画像</strong>（<code>data-src</code> に入ってるやつ）も拾う</li>
+<li><strong>ブログカード</strong>：はてなの埋め込み枠の中から、本当の行き先URLとタイトルを取り出してリンクにする</li>
+<li><strong>YouTubeなどの埋め込み</strong>もリンクとして残る</li>
+<li><code>--no-images</code> を付けると、今までどおり画像は捨てる。<code>--no-links</code> と組み合わせれば、元のhtml2md.pyと同じ動きになる</li>
+</ul>
+<p>これまでのテスト3本（実サンプル・ラベル無し・Copilot引用枠）も、エラー無しで通った。</p>
+<p>差し替えたら、もう一回まるごと作り直しやね。</p>
+<pre><code>python -I hatena2md.py --clean
+</code></pre>
+<p>1点だけ。画像は元のURLを指してるだけで、画像ファイルそのものは手元に保存してへん。はてなフォトライフの画像は、はてなのアカウントが生きてる間は表示される。けど、引用元の外部サイトの画像は、そのうちリンク切れになるかもしれん。中身まで保存したいなら別の作業になるから、正本MDを作る段階で考えたらええと思う。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ほい、完了したよ。画像のリンクも確認。<br />
+こんな感じになってた。</p>
+
+<div class='quote'><p>■おまけ<br />
+<strong>ChatGPTにこの記事読ませたらこんな返しをしてきた件</strong><br />
+この写真貼るために記事にしたまである。</p>
+<p><img src="https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20260711/20260711215816.jpg" alt="" /></p>
+<p><strong>ChatGPT:「AIで言語を学ぼう！！」</strong></p>
+<p>…お前、俺の話聞いてたか？<br />
+AIってお茶目だよねえwwwwwww　<br />
+GPT、広告導入はマジで失敗やったんちゃうか、裏目ってるでwww</p>
+</div>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それ、まさに「おもろい画像やねん」案件やんｗ　しかも本人いわく「この写真貼るために記事にしたまである」記事。画像が消えてたら、オチの「…お前、俺の話聞いてたか？」が何に対するツッコミか分からん、ただのボヤキになるところやった。前の版のままやったら、記事の存在理由ごと消えてたな。</p>
+<p>それにしても、言語の話をしてる最中に「AIで言語を学ぼう！！」の広告をかぶせてくるの、文脈は読めてるのに空気が読めてへんのが芸術的やな。ある意味ちゃんと「聞いてた」からこそ、そこに広告を差し込めたわけで、余計にタチが悪いｗ</p>
+<p>これではてなMDは仕上がりやね。1,224本、画像もリンクも残ってる。（report.csv は今回の確認には要らんかったから開いてへん。）</p>
+<h2>次：Blog-tools3 で照合の下ごしらえ</h2>
+<pre><code>cd C:\Blog-tools3
+python -I MD2txt.py --clean
+python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
+</code></pre>
+<p>compare_git のサマリー（A・B・B2・C+・C-・C・D・E の本数）と、<code>logs_compare\E_only_in_git_by_month.txt</code> の中身を貼ってくれたら、そこから find_source に進む。</p>
+<p>find_source を回す前に1個だけ確かめたいことがある。ユーザー発言の中の<strong>本物の引用</strong>は、今も <code>&gt; </code> 付きで残ってる。find_source が比べる前に <code>&gt;</code> を落としてるかどうかが分からんから、find_source.py の中で、ラベルや <code>**</code> を落としてる部分（たぶん <code>normalize</code> とかそれっぽい名前の関数）をついでに貼ってくれると助かる。本物の引用はそこまで多くないはずやから、落としてなくても影響は小さいと思うけどな。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>c:\Blog-tools3&gt;python find_source.py
+usage: find_source.py [-h] --target TARGET --pool POOL [--list LIST] [--from DFROM] [--to DTO] [--logs LOGS]
+                      [--min-hit MIN_HIT]
+find_source.py: error: the following arguments are required: --target, --pool
+</code></pre>
+<p>ほい、結果ね。ソース張ると英語なるから、日本語で頼むぜw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>日本語で行くで。ソースを見ても英語にはならんように気ぃ付けるわｗ</p>
+<p>今のエラーは、必要な引数を付けずに回したから出ただけや。find_source.py は「どこを探すか（<code>--target</code>）」と「どこから探すか（<code>--pool</code>）」の2つが必須になってる。</p>
+<h2>回す順番</h2>
+<p><strong>1. 照合リストを作る</strong>（まだなら）</p>
+<pre><code>cd C:\Blog-tools3
+python -I MD2txt.py --clean
+python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
+</code></pre>
+<p>これで <code>logs_compare\E_only_in_git.txt</code>（Gitにしか無い記事のリスト）ができる。</p>
+<p><strong>2. はてなMDから元データを探す</strong></p>
+<pre><code>python -I find_source.py --target &quot;C:\Blog-tools3\gitlogs&quot; --pool &quot;C:\Blog-tools2\md_hatena&quot; --list logs_compare\E_only_in_git.txt --from 2024-10 --to 2025-12
+</code></pre>
+<ul>
+<li><code>--target</code>：探したい記事が入ってるところ（Gitのtxt）</li>
+<li><code>--pool</code>：探しに行く先（はてなMD）</li>
+<li><code>--list</code>：全部やなくて、Gitにしか無い記事だけに絞る</li>
+<li><code>--from</code> <code>--to</code>：失われた時代の期間に絞る</li>
+</ul>
+<p>はてなは2026年5月まで入ったから、<code>--to 2026-06</code> まで広げてもええ。D判定（Gitへの上げ漏れ）が2026年6月に固まってたし、その辺の本文がはてなに残ってるかもしれん。</p>
+<h2><code>&gt;</code> の件</h2>
+<p>ソースを丸ごと貼らんでも、文字を落としてる行だけ抜き出せば足りる。</p>
+<pre><code class="language-powershell">Select-String -Path C:\Blog-tools3\find_source.py -Pattern &quot;re.sub|replace\(&quot; | Select-Object LineNumber, Line
+</code></pre>
+<p>ここに <code>&gt;</code> か、<code>[^\w]</code> みたいな「記号ぜんぶ」系の書き方が無ければ、<code>&gt;</code> は落とされてないってことや。数行で済むはずやから、これを貼ってくれたらええよ。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、ちょい待った。tools3に移行する前に、いったんチャット変えるつもりなんよ。<br />
+んで、今度「プロジェクト」でやってみようかなって。<br />
+仕様、すぐ忘れるやろチャット跨ぐとさ。<br />
+だから今回頭に張った引き継ぎ書や目的、今の状況とかをどこかに保管しておけばClaudeも迷走せんで済むやろw</p>
+<p>ファイル位置とかフォルダとか、そういうのもね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええ判断や。今日だけでも「<code>md</code> が空」「<code>html</code> の名前を変えたら玉突き」「エクスポートの更新忘れ」と、知ってないと踏む地雷がだいぶ増えたしな。最初の引き継ぎ書に、今日分かったことを全部足した改訂版を作るわ。プロジェクトのナレッジにそのまま入れられるように、前回と同じMarkdownにしとく。</p>
+<p>引き継ぎ書（<code>引き継ぎ_Blog-tools_正本MD化.md</code>）ができたで。朝にもらった版をベースに、今日分かったことを全部足してある。</p>
+<h2>中身</h2>
+<ol start="0">
+<li><strong>Claudeへのお願い</strong>：日本語で返す、PowerShell前提、フォルダを安易にリネームしない、新しいpyはバイト数を伝える、検索0件のときは確実に当たる言葉で検索そのものが効いてるか確かめる、など。今日踏んだ地雷を、次のClaudeが踏まんための注意書き</li>
+<li><strong>目的と方針</strong>：正本MDがゴール、Gitは目次、素材の優先順位、文字飾りの割り切り（リンクと画像は残す）</li>
+<li><strong>日常の流れ</strong>：1〜5の手順と、事故が起きる場所。ラベルから絵文字を外す案と関所の案。ただしルールは素材のMDがそろってから決める、も明記</li>
+<li><strong>フォルダ地図</strong>：blog-tools／Blog-tools2／Blog-tools3／NAS それぞれの、どこに何があるか。<code>html</code> は名前を変えるな、<code>_archive</code> に移したもの、GitクローンAとBは同一、なども入れた</li>
+<li><strong>スクリプト台帳</strong>：日常用・工事用・引退の区別と、トークンの「残り香」の件</li>
+<li><strong>hatena2md.py の仕様</strong>：今日足した機能、弱点、実行結果、index.csv から分かったこと</li>
+<li><strong>GPTログの形式</strong>：NASにあるMDの見本と、扱いの方針</li>
+<li><strong>次にやること</strong>：MD2txt → compare_git → find_source の <code>&gt;</code> 確認 → はてなMDで照合 → GPTログで照合、の手順をコマンド付きで</li>
+<li><strong>残ってる課題</strong>：重複、Git掃除、D判定の内訳など、朝の版にあった分</li>
+</ol>
+<p>推定で書いたところ（split.py や convert.py の役割など）は「推定」と明記してある。違ってたら直してな。</p>
+<p>プロジェクトに入れるときは、このファイルをナレッジに置くのに加えて、プロジェクトの説明欄（指示）に「最初に引き継ぎ書を読んでから作業すること」と1行書いとくと確実やと思う。あと、次のチャットで新しいpyや結果が出たら、その都度この引き継ぎ書も更新しとくと、また迷子にならずに済むで。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>引き継ぎ書とは別に「現在の進行と重要な注意事項等指示書」に書き加える方がいいんじゃね？</p>
+<p>Fabelが別チャットでそういってたw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>Fableの言う通りやと思う。しかもその指摘、朝作った引き継ぎ書にそのまま当てはまるんよ。読み返したら、Fableの言う「抜けやすい場所」を3つとも踏んでたわ。</p>
+<ul>
+<li><strong>決定事項と提案が混ざってる</strong>。「素材の優先順位」の表や「Gitクローンを <code>C:\Blog-git\logs</code> に1本化」は、こっちが提案しただけで、決めてもろてへん。なのに方針の顔をして並んでる</li>
+<li><strong>怒られた記録が消えてる</strong>。「AI名を自動で補って、Copilot を ChatGPT にした」は、「<code>--fill-div</code> は既定オフ」という無味無臭の1行になってた。しかもそっちは9:27の時点で「自動につけると事故る」と先に警告してたのに、それすら書いてへん</li>
+<li><strong>入力と出力の見本が無い</strong></li>
+</ul>
+<p>なので、3つに分けて作り直すわ。</p>
+<ol>
+<li><strong>プロジェクト指示</strong>（指示欄に貼る、10行ほど）</li>
+<li><strong>進行と決定事項</strong>（①決めたこと ②未決の提案 ③やらかし ＋見本 ＋現在地）← 毎回ここを更新する</li>
+<li><strong>引き継ぎ書</strong>（さっきのやつ。フォルダやスクリプトの詳しい仕様の辞書として置いとく）</li>
+</ol>
+<p>I'll also add a note at the top of the handoff doc so you can see where it mixes in proposals.</p>
+<p>I split it into 3 files.</p>
+<ul>
+<li><strong><code>プロジェクト指示.md</code></strong>: paste this into the project's instructions box. Fable's advice about &quot;keep it to about 10 verdicts&quot; works here, so it's 11 lines with a short reason after each, like &quot;because it backfired.&quot;</li>
+<li><strong><code>進行と決定事項.md</code></strong>: put this in the project's file area. <strong>This is the file to update every time.</strong>
+<ul>
+<li>① What you decided</li>
+<li>② Proposals still undecided. Each one is labeled with its source: Claude's proposal or Fable's proposal from the other chat</li>
+<li>③ Mistakes that got corrected (11 items)</li>
+<li>Input/output example: the Copilot quote-box HTML → MD. A checklist of points to verify is attached (&quot;<code>👤You:</code> appears once&quot;, &quot;the AI name stays Copilot&quot;, &quot;no <code>&gt;</code>&quot;). It also includes the image example you confirmed (the &quot;AIで言語を学ぼう！！&quot; one)</li>
+<li>Current status and what's next</li>
+</ul>
+</li>
+<li><strong><code>引き継ぎ_Blog-tools_正本MD化.md</code></strong>: the detailed specs for folders and scripts, kept as a reference dictionary. At the top I added &quot;the file that's authoritative on what's decided is 進行と決定事項.md,&quot; and marked the sections that were proposals as &quot;提案&quot; (proposal).</li>
+</ul>
+<p>As Fable said, your one job at the back of the line is to check whether the <strong>things you argued for and won made it into ③</strong>. Image links, folder renaming, auto-fill, the token, and drifting from the original goal are all in there, but if any fight is missing, tell me. Also, two things in ① are still just leanings, not final, so I left them that way: &quot;two-track txt and HTML&quot; and &quot;no emoji in MD labels.&quot; Check those too.</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>いってる尻から英語でしゃべりだして草www</p>
+<p>君らソース見ると英語脳になっていかんわあw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ほんまや、書いた尻から英語でしゃべっとるｗ　「英語にならんように気ぃ付ける」って自分で注意書きを書いた直後に破るの、見本としては完璧すぎるやろ。③に「3回目」として足しとくわ。</p>
+<p>さっきの説明を日本語で言い直すとこうや。</p>
+<ul>
+<li><strong><code>プロジェクト指示.md</code></strong>：プロジェクトの指示欄に貼る分。11行、各行に理由付き</li>
+<li><strong><code>進行と決定事項.md</code></strong>：プロジェクトのファイル置き場に入れる。<strong>毎回更新するのはこれ</strong>。①決めたこと／②未決の提案（Claude案かFable案か、出どころ付き）／③やらかし／変換の見本／現在地</li>
+<li><strong><code>引き継ぎ_Blog-tools_正本MD化.md</code></strong>：フォルダとスクリプトの辞書</li>
+</ul>
+<p>最後尾の仕事は、「言い張って勝ち取った件が③に入ってるか」の確認だけでええ。</p>
+<p>あと気になってるのは、英語になるタイミングが毎回「ファイルを書いた直後」か「ソースを読んだ直後」やってこと。なので指示の1行目も「ファイルを書いた直後も」まで書いとく。</p>
+<p><code>プロジェクト指示.md</code> と <code>進行と決定事項.md</code> を直したから、さっき渡した2本と差し替えてな。</p>
+<ul>
+<li>指示の1行目：「ソースやログを読んだ直後も、ファイルを書いた直後も英語に切り替えない（3回やらかした）」</li>
+<li>③の8番：「3回目は『英語にならないように』と指示書に書いた直後の返事だった」</li>
+</ul>
+<p>③の8番は、次の自分が読んだら一番効く1行やと思う。決まりを書いた本人が、書いた直後に破っとるわけやからな。</p>
+<p>ほな、新しいプロジェクトの部屋で続きやろか。最初にやるのは、<code>_draft</code> の2本を戻して <code>hatena2md.py --clean</code>、それからBlog-tools3で <code>MD2txt.py</code> → <code>compare_git.py</code> や。</p>
+<hr />
+
+</div>
+</body></html>
