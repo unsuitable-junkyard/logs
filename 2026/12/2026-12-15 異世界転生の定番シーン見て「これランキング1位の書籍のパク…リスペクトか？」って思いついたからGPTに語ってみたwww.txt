@@ -4,13 +4,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-――ここから地の文――
-
----
-
-――ここまで地の文――
-
-👤 👤 You:
+👤 You:
 
 投稿小説サイトで「親の顔より見た展開」。
 
@@ -22,7 +16,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 来ましたね、異世界転生界の「親の顔より見た初期設定」www
 
@@ -49,7 +43,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤 You:
+👤 You:
 
 いや、これね？
 
@@ -68,7 +62,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 あーーーーーっ！！www
 
@@ -95,7 +89,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤 You:
+👤 You:
 
 ちょwww「パンチ」はブッダじゃいwww　猫にすなwww
 
@@ -103,7 +97,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 しまったwwww
 
@@ -123,7 +117,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤 You:
+👤 You:
 
 そう、一番売れた本にあやかって”君も”「なろう！！」って焚き付けてるわけ。
 
@@ -139,7 +133,7 @@
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 あはははwww そっちに着地するのか！
 
@@ -189,7 +183,7 @@ Minified Octane error #153; visit https://octanejs.dev/errors/153?args[]= for th
 
 ――ここまで地の文――
 
-👤 👤 You:
+👤 You:
 
 Minified Octane error #153; visit https://octanejs.dev/errors/153?args[]= for the full message or use a development build for full errors and additional helpful warnings.
 
@@ -199,7 +193,7 @@ Minified Octane error #153; visit https://octanejs.dev/errors/153?args[]= for th
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 これ、エラー番号だけでも結構手掛かりがある。
 
@@ -243,7 +237,7 @@ React's programming model, compiled+1
 
 ━━━━━━━━━━━━━━━━
 
-👤 👤 You:
+👤 You:
 
 2000字のチャットの感想を聞いたチャットだぜ。
 ただし「イエスキリスト＝なろう勇者」と見立てたちょいお笑いの話ではあるがな！www
@@ -252,7 +246,7 @@ React's programming model, compiled+1
 
 ━━━━━━━━━━━━━━━━
 
-🤖 🤖 ChatGPT:
+🤖 ChatGPT:
 
 それはちょっと面白い条件が揃ったなwww
 
