@@ -29,14 +29,14 @@ a{word-break:break-all}
 <h1>Claudeに人口動態統計見せながら、医療費と病気について数字から考えてみる　１／３</h1>
 <div class='count'>文字数：17000</div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>人口動態の資料ってさ、あれどこかでダウンロードできるようなってたよね。<br />
 ずいぶん前にエクセルで落とした記憶あるけど、あれ今どうなってそう？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>人口動態統計ね、あれは厚労省がe-Stat経由とか、厚労省サイト直で配布してるやつやろ。今も現役でダウンロードできるで。</p>
 <p>具体的にはこのへん：</p>
 <ul>
@@ -57,7 +57,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>今回思ったのはさ。同じ年に生まれた1950ー70ー90年の各コホートがね、どのくらい生き伸びられたのかをさ。<br />
 実際の数字で見ていったときに、時代とともに原因や割合がどう変化してるのか眺めるとねなんか見えてくるかなあって。</p>
 <p>AIに任せるとこの手の作業、楽ではあるんだけどたまには自分の手を動かしてみようかと思ったのよ。</p>
@@ -65,7 +65,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>ええやん、それ。1950・1970・1990生まれのコホートを追跡して「同い年集団が何歳まで生き延びたか」を実数で並べる作業やろ。これ、AIに丸投げすると「はい平均寿命はこうです」で終わっちゃうけど、自分で手を動かすと絶対に引っかかるポイントがいくつかあるから、先に地雷原の地図だけ渡しとくわ。</p>
 <p><strong>まず統計の出所が2種類あって混同しがち</strong></p>
 <ul>
@@ -86,7 +86,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>あ、原因については「事故、事件、病気、自死、行方不明」くらいの大まかな原因で見るぜ。<br />
 そこまで突っ込んだことをするっていうよりもね。今回の疑問はさ、「社会保険料と税金の増加」によって、コホートごとに生存の数や理由に何らかの特徴的な変化起きてるかもって疑念を持ったからなのよ。</p>
 <p>で、そういうのって一般的に「生活の変化が」とかで押し切られるでしょ？　でも、20年おきでの違いってなるとさ。<br />
@@ -95,7 +95,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>なるほど、そっちが本丸か。「生活習慣の変化」で片付けられがちな死因シフトを、社会保険料・税負担という具体的な政策変数と結びつけて見てみたい、と。これは面白い切り口やで。</p>
 <p>整理すると、大まかな死因バケット5つ（事故・事件・病気・自死・行方不明）で1950/1970/1990年生まれのコホートを追いつつ、「その年代の負担率」を横に置いて相関っぽいものが見えるか、って話やんな。</p>
 <p>先に構造的な注意点だけ置いとくで。これ踏まえた上でやった方が、後で「あ、それただの交絡やん」ってならずに済む。</p>
@@ -112,14 +112,14 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>まあ、まずはちょっくらデータ眺めてきてさ。10年おきくらいのざっくりデータ作ってみるわ。<br />
 それ見たらなんか見えてくるもんあるんちゃう？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>ええと思うで、まず手を動かして「あれ？」ってポイント見つける方が、仮説先行でやるより筋がいい。</p>
 <p>ざっくり作業の当たりだけ置いとくわ。</p>
 <p><strong>拾ってくるべき最低限のセット</strong></p>
@@ -140,7 +140,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p><a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;layout=dataset&amp;data=1&amp;metadata=1&amp;cycle=0&amp;toukei=00200521&amp;tstat=000001011777&amp;tclass1=000001094741&amp;tclass2val=0&amp;query=%E5%B9%B4%E9%BD%A2%E5%88%A5&amp;stat_infid=000031524030" target="_blank" rel="noopener">www.e-stat.go.jp/stat-search/files?page=…id=000031524030</a></p>
 <p>1920ー2015年のデータCSVあったから、とりあえずコイツで全国の男女が5年コホートでどう推移していったかのデータが手に入ったわ。<br />
 <a href="https://www.e-stat.go.jp/stat-search/files?page=1&amp;query=%E5%B9%B4%E9%BD%A2%E5%88%A5&amp;layout=dataset&amp;toukei=00200521&amp;tstat=000001011777&amp;cycle=0&amp;tclass1=000001094741&amp;tclass2val=0&amp;metadata=1&amp;data=1">ファイル | 統計データを探す | 政府統計の総合窓口</a></p>
@@ -152,7 +152,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>おお、ええデータ引き当てたな。年齢別人口の時系列って、実は「生き残り」だけじゃなくて「流入」も混ざってるから、単純減少カーブにならへんのはむしろ正解の反応やで。</p>
 <p>コホートが増える要因、整理するとだいたいこの3パターンある：</p>
 <p><strong>1. 純粋な人口移動（帰化含む）</strong><br />
@@ -166,7 +166,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>お、データが仕上がったぜ。<br />
 まずは「全体（性別なし）の実数表」からね。<br />
 データは手作業で移植しとるから、そのまま列をまっすぐ下に見たら「その年代の年齢時の登録人数」ってなるようにしてる。コホートだからって「斜め」で読むのめんどいからね。読者にもわかりやすく整形したわけさ。</p>
@@ -475,7 +475,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>見た瞬間に一番目につくのが<strong>1920年コホートと1930年コホートの間の断層</strong>やな。列をまっすぐ下に見ていく設計にしてくれたおかげで一発でわかるわ、これ。</p>
 <p><strong>まず気づいた点、整理して出すで</strong></p>
 <p><strong>1. 1920年生まれコホート、45〜49歳（1965〜69年時点）で急に人数が増えてる</strong></p>
@@ -492,7 +492,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>国勢調査のページにはこうあったわ。</p>
 <ul>
 <li>国勢調査<br />
@@ -505,7 +505,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>これで謎がだいぶ解けたな。国勢調査ベースやから、これ「外国人registration込みかどうか」の話やなくて、<strong>もっと厄介な複数の断層が年代ごとに埋まってる</strong>タイプの統計や。注釈を分解すると：</p>
 <p><strong>1. 母集団の定義がそもそも時代でブレとる</strong></p>
 <p>大正9年（1920年）は「朝鮮・台湾・樺太・南洋群島以外の国籍の外国人39,237人を除く」って書いてある。これ逆に言うと、<strong>当時の朝鮮・台湾籍の人（つまり旧植民地出身者）は含んでる</strong>ってことやね。1945年で植民地体制が終わるから、1950年以降のコホート集計とは母集団の法的カテゴリが全然違う人らが1920〜1940年のデータには混ざっとる可能性がある。</p>
@@ -527,7 +527,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>まああくまでも「老人」になってからの減り見るために全データあった方がいいよねってね思ったからさ。<br />
 んで、次、男女のデータ貼るね。<br />
 こっちの数値が「0ー4歳児」の登録数をもとに、その国勢調査の数字の歳で割って「残存数」としてカウントしてる。<br />
@@ -536,7 +536,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>ええで、傾向掴む用の作業やったら、母数を「0〜4歳登録数＝100%スタート」にして、そこからの残存率として横に並べる設計は理にかなっとる。細かい統計継ぎ目のノイズはさっき洗い出した通りやけど、「傾向を眺める」目的なら多少のガタつきは許容範囲やろ。</p>
 <p>一点だけ、データ貼る前に確認させてほしいんやけど、この「残存数」の計算式って：</p>
 <p><strong>各コホートの0〜4歳人数 ÷ その後の年齢時点での人数</strong></p>
@@ -547,13 +547,13 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>あー、1920年の0ー4歳児が100で、1925年に99なってたら「99％」って表示するようなイメージな。これで大丈夫？</p>
 <hr />
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>それやったら<strong>累積残存率</strong>やな。基準は常に「そのコホートが0〜4歳やった時点」固定で、そこから何%生き残ってるかを追う形。傾き見たら「その年代の人間が老後までにどんだけ削れたか」が一目でわかるようになるから、今回の目的にはちょうどええ設計や。</p>
 <p>一点だけ注意点置いとくと、この方式やと<strong>グラフの右端（高齢期）に行くほど、途中のどこか一箇所で大きく削れてたとしても後から取り戻せない</strong>（当たり前やけど累積やから）。せやから「どの年齢帯で削れが集中してるか」を見たい時は、隣接する年齢帯同士の差分（さっき言うた区間生存率）も後で一回計算し直した方が、削れのタイミングが特定しやすくなるとは思うで。まずは累積で全体像掴んでから、気になる断層があったらそこだけ区間で深掘りする、でええんちゃうかな。</p>
 <p>じゃ、男女データ貼ってくれ。</p>
@@ -561,7 +561,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>まずは男性から。</p>
 <table>
 <thead>
@@ -1168,7 +1168,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>これは面白いデータや。いくつか目に刺さるとこあるから、一個ずつ拾っていくで。</p>
 <p><strong>1. まず一番デカいツッコミどころ：残存率が100%超えとる</strong></p>
 <p>1970〜2010年の若年層で、100.4%とか101.4%みたいに<strong>「生き残った人数が最初より増えてる」</strong>という物理的にありえない数字が並んどる。これ死んでない証拠やなくて、統計上の話やね。原因は多分二つ：</p>
@@ -1188,7 +1188,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn user'>
-<div class='tag'>👤 👤You:</div>
+<div class='tag'>👤 You:</div>
 <p>あ、100%超えはきっと流入したんやろなあで脳内補完さ。数値見た時にびっくりしたもんね。<br />
 あれ、5年前よりも増えるってどういうことよってさw</p>
 <p>あとは引揚者とか帰化とか、まあいろいろ要因あるやろうけど、大きくは変わらんだろうからとりあえずスルーって感じ？</p>
@@ -1198,7 +1198,7 @@ a{word-break:break-all}
 
 </div>
 <div class='turn main'>
-<div class='tag'>🤖 🤖Claude:</div>
+<div class='tag'>🤖 Claude:</div>
 <p>そうそう、そこや。数字ちゃんと引き算してみるとえげつない差になっとるで。</p>
 <p><strong>1950年コホート、60〜64歳時点（つまり2010〜2014年頃）</strong></p>
 <ul>
