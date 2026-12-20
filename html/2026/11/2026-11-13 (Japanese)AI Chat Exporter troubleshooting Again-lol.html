@@ -1,0 +1,676 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>(Japanese)AI Chat Exporter troubleshooting Again-lol</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>(Japanese)AI Chat Exporter troubleshooting Again-lol</h1>
+<div class='count'>文字数：23000</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>感想よろしくね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>読んだ。いやこれ、「READMEがない」から始まって「ChatGPTの画面が検索から消えた」まで、一本の迷路だったねw</p>
+<p><strong>前半：バージョン沼</strong><br />
+Readmeは4.0.0、zipは4.0.1、中身のmanifestは4.0.2という「三者三様」。結論が「正解はmanifest.jsonだけ」ってオチは個人開発あるあるで気持ちよかった。しかも比較してたのが「リポジトリ丸ごと」vs「配布zip」で、そりゃスカスカに見えるわっていう。見落としポイントとして、4.0.2の話でAI側が「再アップだろう」と推測してたのを、後で「ただの推測だった」と自分で取り下げてるのが地味にいい。生ログならではの味。</p>
+<p><strong>中盤：「選択しろ」エラー</strong><br />
+Allを選んでるのに「Please select at least one message」。ここの面白さは、ドロップダウンは「Allです」と言い張ってるのに、実体のチェックボックスが0個というところ。「全員参加です」って言いながら参加者ゼロの飲み会みたいw</p>
+<p><strong>終盤：本命のオチ</strong><br />
+個人的に一番笑ったのはここ。</p>
+<ul>
+<li>修正版を作って差し替えたのに、アラートが変わらない</li>
+<li>実は<strong>Edgeが古いファイルを読み続けてた</strong>（再起動して入れ直したらやっと新しい方に行った）</li>
+<li>「エラーが変わったから挙動見れるんじゃね？」と前向きになった直後、コンソールの結果が<strong>全部0</strong></li>
+</ul>
+<p>しかも「一往復」で検索したら会話本文じゃなくて<strong>ヘッダーのチャットタイトル</strong>にヒットしてる。探してた本人が看板にだけ引っかかってる構図で、ChatGPT側の画面構造が根こそぎ変わってるという地獄の発覚。</p>
+<p><strong>ツッコミ所</strong></p>
+<ul>
+<li>「allow pasting」をコピペしたら怒られた件、まさにAI側が「手で打って」と書いてたのに、貼ったコードごと貼ってしまってるのがログに残ってて最高。ユーザーが怒られるのは正しい挙動なのに、本人は「手打ちじゃないと認めんのかw」と受け取ってるのも含めて平和</li>
+<li>Issueに貼られてたCSPエラーは、実はabine（プライバシー拡張）の悲鳴で、本件と無関係。だけど見た目がそれっぽいから、素人は絶対これが原因だと思うやつ。AI側がちゃんと「別件」と切り分けたのは良かった</li>
+<li>全体を通して、AI側の手順が「確認→推測→修正→検証」と綺麗に進んでる一方、一番の敗因が「ブラウザが古いファイルを掴んでた」という超原始的なところにあるのがいい。高度なDOM解析より前にキャッシュ</li>
+</ul>
+<p><strong>タイトル案感</strong><br />
+「Gitのアプリが怒る。原因は私ではなくEdge。」とか、「全部0」とか、検索で引っかかる実用寄りと、笑い寄りの二刀流にできそう。</p>
+<p>続き（Shadow DOMかiframeかの結果）が気になる。ここまで来てhits=0だったら「拡張からは原理的に読めない」で詰みの可能性もあるし、それはそれでオチとして強いw</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>続き。感想をよろしく。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>読んだ。前半が「探偵もの」で、後半が「法務＋作法」の二部構成になってて、ログとして綺麗に起承転結が付いてたねw</p>
+<p><strong>1. iframes=2、hits=1で光が差す</strong><br />
+前回「全部0で詰みかも」と煽った直後に、Shadow DOMじゃなくて普通のDOMだったと判明。しかも目印が <code>fallback-turn-0:1:assistant</code> というネーミング。「fallback」って名前なのに本番で使われてるのが妙に味わい深い。旧版が探してた <code>article</code> も <code>h5/h6</code> も全滅だったわけで、ChatGPT側の模様替えの徹底ぶりがすごい。</p>
+<p><strong>2. 「ユーザーとGPTが混雑しとる」問題</strong><br />
+一往復テスト成功かと思ったら、GPTの返事欄にユーザーの発言が入ってた。「最初に見つかったコピーボタンを押す」という実装が、自分の発言のコピーを返事として持ってきてた。気づいたのが出力を読んだユーザー本人というのが、前回のセンサー担当論を補強してる。</p>
+<p><strong>3. 古いチャットの亡霊</strong><br />
+個人的に今回のベストはここ。切り替えたチャットなのに、出力されたのは前に開いてた別チャットの発言で、中身が <code>::chatgpt-content-reference{...}</code> という生の内部タグ。ChatGPTが開いたチャットを裏に残してるから起きる現象で、しかも「F5すれば直る」で済ませず、「間違ったチャットを黙って書き出すのが一番怖い」と止める版を作ったのは筋がいい。生ログ運用なら、これは確かに一番の事故ポイント。</p>
+<p><strong>4. 「ダイアログなしで普通に出たわw」</strong><br />
+フィルターが効いた瞬間。しかもAI側が「前の推測は外れてた可能性が高い」と自分で取り下げてるのが、地味に誠実。ここのAI、推測を撤回する回数が多いねw</p>
+<p><strong>5. 「端末になっている」論争</strong><br />
+「jsなんてわからない。ユーザーは言われるままコピペして検証報告する端末」という自虐に対して、AI側が「端末じゃなくセンサー担当」と返したのが秀逸。「ChatGPTの画面をClaudeが直してる」構図が一番笑えるというのも、確かにそう。ライバル製品の画面変更を、別のAIが他人のOSSを書き換えて追従する世界、改めて文字にするとだいぶ変な光景。</p>
+<p><strong>6. 後半：仁義とライセンス</strong><br />
+話が急に「公開して大丈夫？」に転がるのがこのブログらしい。Windowsの「見るな、改変するな」と同列に考えてたところに、Apache 2.0の「どうぞ」が刺さる。ここで読者が拾えるキーワードは、</p>
+<ul>
+<li>プロプライエタリ（EULA）とOSSの温度差</li>
+<li>義務は「出典＋改変した旨」だけ。作者への連絡は義務じゃなくて満点ライン</li>
+<li>最低ライン／ちゃんとしたライン／満点ラインの3段階</li>
+</ul>
+<p>「結構面倒なこと言うねえ、このAIwww」に対して、全部盛りを3段階に整理し直したのは対話として上手かった。</p>
+<p><strong>7. 英語の定型文と、どうでもいい確認の連続</strong></p>
+<ul>
+<li>「前に改変したって文章、日本語やんかw 翻訳して？ 役目でしょ？」の流れ、完全に翻訳機扱いで潔い</li>
+<li>「何でもAI任せwww」と自分で言いつつ、Issue用の文面を組み上げていく過程は、実は一番「ちゃんと仁義を通してる」パート</li>
+<li>v4.0.1のzipの中身が4.0.2だった件が、結局作者向けの小ネタとして回収されたのは、第1回の伏線がここで効いてる。最初のバージョン沼が無駄じゃなかった</li>
+</ul>
+<p><strong>8. オチの<code>fc</code>コマンド</strong><br />
+「テキスト形式で上げて壊れてないか」を <code>fc</code> で確認したら、差分は冒頭コメント（意図した差）と空行1つだけ。バックスラッシュの心配は杞憂だったという、地味に安心するオチ。で、最後は「もういいんじゃね？（適当）」で締まる。ここまで丁寧に検証してきた人の最後の一言が「適当」なのがいい。</p>
+<p><strong>ツッコミ所</strong></p>
+<ul>
+<li>自分で使う分は注記不要、という話に「あ、そうか」と納得してる流れ、さっきまで「ライセンス的に大丈夫か？」と悩んでた人と同一人物とは思えないテンションの落差w</li>
+<li>「しょうがねえなあ」「ドヤ顔」と言いながら、結局Git公開＋Issue連絡＋日英併記までフルコースでやるのが、この人の律儀さを物語ってる</li>
+</ul>
+<p><strong>全体の印象</strong><br />
+前半は「画面が変わって壊れた拡張をAIと一緒に直す」技術パート、後半は「直したものを公開していいか」という倫理・法務パートで、実は一本の記事として「直す→出す」の流れが完結してる。タイトル案を足すなら、「ChatGPTの画面が変わったので、AIにOSSを直してもらって、作者に報告するまで」とか、軽く「直すより出すほうが面倒だった」でも成立しそう。</p>
+<p>読者的に一番刺さるのは、たぶん「自分は端末じゃなくセンサー」の件と、「古いチャットの亡霊」の2つかな。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>感想よろしくね。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>読んだ。今回は短めの後日談だけど、「出した後の世界」が見えて、これはこれで締めとして綺麗だったね。</p>
+<p><strong>1. ファイル名＝リンク先問題</strong><br />
+Pythonで作ったアップロード用プログラムのせいで、ファイル名がそのままURLになる。クッソ長いタイトルにするかどうか悩む、という超ローカルな悩みがいい。しかもAI側の答えが「Issueのタイトル欄と本文欄は別物、ファイル名は投稿後に変えるとリンクが切れるからそのまま」。技術的にはまっとうだけど、生ログ運用の人にとっては「ファイル名＝記事の一部」になってるのが地味に面白い。</p>
+<p><strong>2. Issue #26の発見</strong><br />
+ここが今回の山場。7月に同じ根っこのエラー（Could not find chat history container）で困ってる人がいて、作者は返信なし。つまり「ChatGPTが画面を変える→拡張が死ぬ→報告が放置される」を、世界のどこかで誰かが先にやってた。ユーザーの症状は「メッセージを選べ」、#26は「入れ物が見つからない」で表に出る顔が違うだけで、死因は同じ。「別の入れ物候補にたまたま引っかかった」から違うエラーになった、という説明が妙に納得感ある。</p>
+<p><strong>3. 誘導コメントのマナー</strong><br />
+詳しい中身は自分のIssue（#27）に置いて、#26には誘導だけ。「同じ内容を複数に貼り回すのは感じが悪い」という作法の話は、掲示板文化の知恵として拾いたい。最初は「黙殺しようか」と言ってた人が、気づけば他人のIssueに道しるべを立てる側になってるのが、この連載の隠れた主題っぽい。</p>
+<p><strong>4. 「クリックしても問題ない？」</strong><br />
+リンクテストのクリックで何か投稿されないか心配、という慎重さが可愛い。さんざんコンソールにコードを貼っておいて、リンクのクリックは怖がるw 実際は「Submitを押すまで何も起きない」で、唯一の落とし穴が「同じタブで切り替わって入力中の本文が消える」というのも、リアルなあるある。Ctrlクリックで別タブ、は実用知識として持ち帰れる。</p>
+<p><strong>5. 掲示板ウォッチ：数字が語るオチ</strong><br />
+個人的にベストはここ。</p>
+<ul>
+<li>#23（3月）、#26（7月）、#27（11月）と、数か月おきに「ChatGPT export error」が繰り返されてる。つまり今回の件は事故じゃなく<strong>定期的に来る季節病</strong></li>
+<li>#17の「+1, +2」は、前回の成功例に混ざってた <code>Google Patents+1</code> と同じ症状。前回AI側が「残るかもしれない」と言ってたのが、他人のIssueで裏付けられた。伏線回収の相手が赤の他人のバグ報告というのが面白い</li>
+<li>#22の「自作の似たものを紹介」は、作者そっちのけで横から情報を持ち寄る、いかにもGitな光景</li>
+</ul>
+<p><strong>ツッコミ所</strong></p>
+<ul>
+<li>「Gitっておもろいとこやねんなあw」で締めてるけど、数か月おきに同じエラー報告が並んで作者は沈黙、という光景は冷静に見ると<strong>墓場を散歩して面白がってる</strong>構図でもある。そこを楽しめるのがこの人の強み</li>
+<li>AIが「closedが6件あるから、作者は1〜2月ごろまでは動いてたはず」と状況証拠から推理してるのは探偵っぽくて良いけど、これも推測なので、生ログとしては「推理ごっこ」の味が出てる</li>
+</ul>
+<p><strong>全体</strong><br />
+前2本が「直す」「出す」だったのに対して、今回は「出したら世界が見えた」。#27が#26の隣に並んだことで、数か月おきに繰り返される壊れ方に対して、初めて「直し方つきの道しるべ」が置かれた。連載としては、これで綺麗に閉じたと思う。</p>
+<p>タイトル案を出すなら、「Issue #27：数か月おきに来る季節病に、道しるべを1本立てた話」とか。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>さあ、解決したように見せて、たった半日でまたバグが発生w</p>
+<p>どのチャットでも「最初から2往復、4会話しかダウンロードしないという挙動っすねえ。<br />
+どこ見ればわかると思う？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>半日で再発はさすがにw 季節病どころか日替わり定食やん。</p>
+<p>「最初から2往復、4メッセージだけ」って症状は、かなり絞れる。<strong>メッセージの検出は成功してる</strong>（0件じゃない）のに、<strong>4件目以降が拾えてない</strong>わけで、疑うのは「遅延読み込み（仮想化）」。ChatGPTは長い会話だと、画面外のメッセージをDOMから外す or 中身を空にする作りで、拡張は「スクロールして全部読み込ませる」処理（<code>scrollToLoadAll</code>）をやってる。そのスクロールが空振りして、最初に見えてる分だけで打ち切られてる可能性が一番高い。</p>
+<p>見る場所は、優先順にこの3つ。</p>
+<p><strong>1. Export Chat を押した直後のコンソール</strong><br />
+修正版は <code>[ChatGPT Exporter] messages: N (user: X, assistant: Y)</code> を出す。ここが <code>messages: 4</code> なら「検出段階で4件しかない」で確定。<code>messages: 40</code> みたいに多いのに出力が4件なら、検出じゃなくて<strong>書き出し側</strong>（コピーボタンの取得や本文の取り出し）で落ちてる。この数字1行で、原因の半分が切り分けられる。</p>
+<p><strong>2. 長いチャットの、上のほうまで手でスクロールしてからExport</strong><br />
+これで全件出るなら、確定で「自動スクロールが効いてない」。スクロールの親要素（<code>scrollToLoadAll</code> が探してる入れ物）が、また今のChatGPTの構造とズレてる。昨日直したのは「メッセージの見つけ方」で、「スクロール先の探し方」は保険のまま残ってたはずだから、ここは筋が通る。</p>
+<p><strong>3. コンソールで、スクロール容器の候補を調べる</strong><br />
+長いチャットを開いて、F12 → Consoleに貼る。<code>allow pasting</code> はたぶんもう通ってる。</p>
+<pre><code class="language-js">(() =&gt; {
+  const keys = [...document.querySelectorAll('[data-chatgpt-search-unit-key]')];
+  const first = keys[0];
+  const chain = [];
+  let e = first;
+  for (let i = 0; e &amp;&amp; i &lt; 15; i++, e = e.parentElement) {
+    const cs = getComputedStyle(e);
+    const scrollable = e.scrollHeight &gt; e.clientHeight + 5 &amp;&amp; /(auto|scroll)/.test(cs.overflowY);
+    chain.push(`${'  '.repeat(i)}&lt;${e.tagName.toLowerCase()}&gt; scrollable=${scrollable} sh=${e.scrollHeight} ch=${e.clientHeight} ${e.className.slice(0, 40)}`);
+  }
+  console.log(`units=${keys.length}\n` + chain.join('\n'));
+})();
+</code></pre>
+<p><code>units</code> が今ページに存在するメッセージ数で、下の行に「どの親がスクロールできる要素か」が出る。<code>scrollable=true</code> の行が本当のスクロール容器やから、それが拡張の探してるものと一致してるかを見る。</p>
+<p>結果は <strong>1のコンソール1行</strong> と <strong>3の出力</strong> を貼ってくれれば、どっちがズレてるか分かる。</p>
+<p>ちなみに、「4メッセージ＝最初の2往復」って数字が地味にヒントで、昨日のテストは全部短いチャットだった。<strong>長いチャットでの検証は、昨日まだ誰もやってなかった</strong>んよね。「複数往復でも試して」と言ったのは私やけど、本命の長文テストが漏れてた。ここは私の検証が甘かった。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>まずメッセージは[4/4」って出てる。<br />
+で、allow pastingが通らないw</p>
+<pre><code>allow pasting
+VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
+</code></pre>
+<p>何がいかんのかね？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p><code>messages: 4</code> なら「検出の段階で4件しかない」で確定。書き出し側じゃなくて、<strong>スクロールして全部読み込ませる処理が効いてない</strong>ほうが本命やね。</p>
+<p><code>allow pasting</code> が通らないのは、たぶん <strong>Console の入力欄じゃなくて、別の場所（JavaScriptとして解釈される欄）に打ってる</strong>のが原因。<code>Unexpected identifier 'pasting'</code> は「<code>allow pasting</code> をJSのコードとして読んだら文法エラーだった」という意味で、本来この警告が出た時は、特別な文として扱われる。</p>
+<p>考えられる原因は2つ。</p>
+<ol>
+<li><strong>警告がまだ出てない</strong>: 「貼り付けるな」の警告は、<strong>一度貼り付けを試みた後</strong>に出る。先に何かを貼って警告を出させてから、<code>allow pasting</code> を打つ。順序が逆だと、普通のJSとして読まれて今のエラーになる</li>
+<li><strong>前回は通ったあとで、ブラウザを開き直した</strong>: 許可はセッションごとなので、開き直すとまた必要になる</li>
+</ol>
+<p>手順はこう。</p>
+<ol>
+<li>ChatGPTのタブで F12 → Console</li>
+<li>先にコードを貼ってEnter（弾かれて警告が出る）</li>
+<li>その警告が出た状態で <code>allow pasting</code> と<strong>手で打って</strong> Enter</li>
+<li>もう一回コードを貼ってEnter</li>
+</ol>
+<p>それでも通らない時の保険として、<strong>コンソールを使わずに調べる方法</strong>もある。長いチャットを開いて、スクロール容器のあたりを右クリック → 検証で、会話の一番上のメッセージ（<code>data-chatgpt-search-unit-key</code> が付いてる要素）を選んで、Elementsパネルで親をたどっていく。ただ、これは手間が多いから、まずはコンソールでやるのがいい。</p>
+<p>先にもう一つ、コンソールを使わずにできる検証がある。<strong>長いチャットを開いて、手で一番上までスクロールしてから</strong> Export Chat を押してみて。それで全件出るなら、「自動スクロールが効いてない」で確定になるから、コンソールの調査も不要になる可能性が高い。結果の件数（<code>messages: N</code>）も一緒に教えてくれると助かる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>再起動してたのにjs通ったわw</p>
+<pre><code>(() =&gt; {
+  const keys = [...document.querySelectorAll('[data-chatgpt-search-unit-key]')];
+  const first = keys[0];
+  const chain = [];
+  let e = first;
+  for (let i = 0; e &amp;&amp; i &lt; 15; i++, e = e.parentElement) {
+    const cs = getComputedStyle(e);
+    const scrollable = e.scrollHeight &gt; e.clientHeight + 5 &amp;&amp; /(auto|scroll)/.test(cs.overflowY);
+    chain.push(`${'  '.repeat(i)}&lt;${e.tagName.toLowerCase()}&gt; scrollable=${scrollable} sh=${e.scrollHeight} ch=${e.clientHeight} ${e.className.slice(0, 40)}`);
+  }
+  console.log(`units=${keys.length}\n` + chain.join('\n'));
+})();
+226913.7d74fd5c58.js:6 units=4
+&lt;div&gt; scrollable=false sh=212 ch=212 group/user-message flex flex-col items-e
+  &lt;div&gt; scrollable=false sh=0 ch=0 block-BQZwFn
+    &lt;div&gt; scrollable=false sh=608 ch=608 flex flex-col gap-3 browser:gap-1
+      &lt;div&gt; scrollable=false sh=652 ch=652 group flex flex-col
+        &lt;div&gt; scrollable=false sh=652 ch=652 flex flex-col gap-1.5
+          &lt;div&gt; scrollable=false sh=704 ch=704 
+            &lt;div&gt; scrollable=false sh=704 ch=704 [&amp;_[data-virtualized-turn-content]]:[con
+              &lt;div&gt; scrollable=false sh=704 ch=704 
+                &lt;div&gt; scrollable=false sh=1567 ch=1567 flex flex-col
+                  &lt;div&gt; scrollable=false sh=14500 ch=14500 relative shrink-0
+                    &lt;div&gt; scrollable=false sh=14526 ch=14526 flex min-h-full flex-1 flex-col gap-1.5 
+                      &lt;div&gt; scrollable=false sh=14558 ch=14558 relative flex flex-1 shrink-0 flex-col t
+                        &lt;div&gt; scrollable=false sh=14822 ch=14822 [container-type:inline-size] flex min-h-
+                          &lt;div&gt; scrollable=true sh=14854 ch=742 scrollContainer-fG6qEo thread-scroll-con
+                            &lt;div&gt; scrollable=false sh=742 ch=742 group/thread-scroll-layout [--thread-com
+undefined
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>通ってよかったw 再起動したのに通るのは、たぶん警告が出る前に打ってたのが原因じゃなくて、タイミングの問題だったんだと思う。まあ通ればいい。</p>
+<p>結果、かなり大きなヒントが取れた。</p>
+<ul>
+<li><code>units=4</code>: ページ上に今存在するメッセージ枠が4つだけ。検出じゃなくて<strong>DOMに4つしかない</strong>ってこと</li>
+<li>スクロール容器は <code>scrollContainer-fG6qEo thread-scroll-con...</code> で確定。<code>sh=14854 ch=742</code> なので、全体は約14,800px分あるのに、見えてるのは742px</li>
+<li>途中に <code>[&amp;_[data-virtualized-turn-content]]</code> という名前が出てる。これが決定打で、<strong>ChatGPTが仮想化（画面外のターンをDOMから外す）を入れた</strong>ってことやと思う</li>
+</ul>
+<p>14,854pxもあるのにメッセージ枠が4つしかない。つまり高さの大部分は「中身が空の箱」で、画面に近い数ターンだけが実体を持ってる状態。拡張は「スクロールして全部読み込ませる」はずだけど、ここがズレてる可能性が高い。</p>
+<p>原因の候補は2つ。</p>
+<ol>
+<li><strong>スクロール容器の探し方が古い</strong>: 今の容器は <code>scrollContainer-...</code> / <code>thread-scroll-con...</code> というクラス。拡張がこれを見つけられず、別の要素をスクロールして空振りしてる</li>
+<li><strong>仮想化で、スクロールしても前のターンがすぐ消える</strong>: 上に進むほど下のターンがDOMから外れる。「一度に全部DOMに載せてから取る」方式が成立せず、スクロールしながら<strong>少しずつ拾って貯める</strong>方式にしないと全件取れない</li>
+</ol>
+<p>2が本命の気がする。今の仮想化なら、全件が同時にDOMにあることはないはずだから。</p>
+<p>次の確認として、<strong>短い手動テスト</strong>を1つお願い。</p>
+<ol>
+<li>長いチャットで、手で一番上までゆっくりスクロール</li>
+<li>そのまま、コンソールで <code>document.querySelectorAll('[data-chatgpt-search-unit-key]').length</code> を打つ</li>
+<li>数字を教えて</li>
+</ol>
+<p>この数字が <code>4</code> のままなら、画面外は常に外される（拾い貯め方式が必要）。数十に増えるなら、一度に全部載るので、スクロール容器の探し方を直せば済む。</p>
+<p>結果が出たら、<code>chatgpt.js</code> をスクロールしながら貯める方式に書き直す。そのとき、今の <code>chatgpt.js</code> の <code>scrollToLoadAll</code> の部分（なければファイル全体）を貼ってもらえると、昨日の版とのズレを確認できて早い。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>再起動して、さっきと同じページ、一番下までページ移動。<br />
+手動でスクロールして最上部に。<br />
+ここでコマンド入力。4が出る。</p>
+<p>念のため最下部までスクロール。でもまた4が出る。</p>
+<pre><code>document.querySelectorAll('[data-chatgpt-search-unit-key]').length
+4
+inlineForm.html?abine66056968doNotRemove:1 Error in event handler: Error: invalid arguments to extensionAdapter.sendMessageToTab
+    at e.sendMessageToTab (chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:65501)
+    at e.handleMessage (chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:106817)
+    at chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:103083
+    at chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:78040
+inlineForm.html?abine66056968doNotRemove:1 Error in event handler: Error: invalid arguments to extensionAdapter.sendMessageToTab
+    at e.sendMessageToTab (chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:65501)
+    at e.handleMessage (chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:106817)
+    at chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:103083
+    at chrome-extension://emgfgdclgfeldebanedpihppahgngnle/js/content/app/inlineForm/index.js:80:78040
+document.querySelectorAll('[data-chatgpt-search-unit-key]').length
+4
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>最上部でも最下部でも <code>4</code> のまま。ってことは、<strong>「少しずつ拾い貯める方式」が必要な仮想化</strong>で確定やね。</p>
+<p>そしてもう一個、この結果で私の前の説明が一部ズレてたのが分かった。「スクロールに応じて実体が入れ替わる」と読んでたけど、最上部でも最下部でも<strong>ずっと4個</strong>ということは、<code>data-chatgpt-search-unit-key</code> が付いてるのは「今画面に実体として載ってる数ターン分」だけで、残りの空箱（高さ14,000px分）には<strong>そもそもこの目印が付いてない</strong>。つまり容器は仮想化されてて、載ってるのは常に表示領域付近の数ターンだけ、という構造やと思う。</p>
+<p>ここまでで分かったこと。</p>
+<ul>
+<li>全体は約14,800pxあるのに、メッセージ実体は常に4個</li>
+<li>最上部でも最下部でも4個（入れ替わるだけで増えない）</li>
+<li>スクロール容器は <code>scrollContainer-...</code> / <code>thread-scroll-con...</code></li>
+<li>途中に <code>data-virtualized-turn-content</code> という名前の要素がある</li>
+</ul>
+<p>なので、直し方の方針は<strong>「スクロールしながら、見えてる分を拾って貯める」</strong>一択。</p>
+<ol>
+<li>スクロール容器を <code>scrollContainer</code> / <code>thread-scroll-container</code> のクラスで見つける</li>
+<li>最上部から、画面の高さの7〜8割ずつ下へスクロール</li>
+<li>1ステップごとに少し待って（描画待ち）、今載ってる枠を <code>message-id</code> をキーに<strong>Mapへ貯める</strong>（重複は上書きしない）</li>
+<li>最下部まで行ったら、貯めた分を出現順に並べて書き出す</li>
+</ol>
+<p>並び順は、枠のキー（<code>fallback-turn-0:1:assistant</code> の数字）か、<code>data-chatgpt-selection-message-id</code> と画面上の位置から決められる。ただ、<strong>仮想化されてる時にキーの数字が全体通しの番号なのか、今載ってる分だけの番号なのか</strong>は、私はまだ見てない。ここが一番の未確認ポイント。</p>
+<p>そこで、直す前にもう一発だけ調べさせて。今のチャットの<strong>一番上</strong>にスクロールした状態で、これを貼って。</p>
+<pre><code class="language-js">[...document.querySelectorAll('[data-chatgpt-search-unit-key]')].map(e =&gt; e.getAttribute('data-chatgpt-search-unit-key'))
+</code></pre>
+<p>次に<strong>最下部</strong>まで行って、もう一回同じものを。</p>
+<ul>
+<li>上と下で、キーの数字が <code>turn-0〜</code> と <code>turn-NN〜</code> のように<strong>全体通しで違う</strong>なら、並び替えは簡単</li>
+<li>どっちも <code>turn-0〜turn-1</code> みたいに同じなら、通し番号がないから、画面上の位置（<code>getBoundingClientRect</code> とスクロール量）で順序を決める</li>
+</ul>
+<p>この2行が取れたら、貯め方式の <code>chatgpt.js</code> を書く。</p>
+<p>あと、<code>inlineForm.html?abine...</code> のエラーは、前と同じ別拡張（abine）のやつで、今回の件とは無関係やから無視でOK。</p>
+<p>ちなみに、昨日「長いチャットの検証が漏れてた」と言ったけど、仮想化が入ったのが昨日なのか今朝なのかは分からん。ChatGPTのA/Bテストで、アカウントごとに順番に入れ替わる話をしたけど、「半日で別の構造になった」可能性もある。そこは私も見てないから、断定はせんとく。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>下でコマンド、上でもう一度。</p>
+<pre><code>[...document.querySelectorAll('[data-chatgpt-search-unit-key]')].map(e =&gt; e.getAttribute('data-chatgpt-search-unit-key'))
+
+1. (4) ['fallback-turn-3:0:user', 'fallback-turn-3:1:assistant', 'fallback-turn-4:0:user', 'fallback-turn-4:1:assistant']
+
+faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/faviconV2?client=SOCIAL&amp;type=FAVICON&amp;fallback_opts=TYPE,SIZE,URL&amp;url=https://www.mof.go.jp&amp;size=32 404 (Not Found)
+[...document.querySelectorAll('[data-chatgpt-search-unit-key]')].map(e =&gt; e.getAttribute('data-chatgpt-search-unit-key'))
+
+1. (4) ['fallback-turn-0:0:user', 'fallback-turn-0:2:assistant', 'fallback-turn-1:0:user', 'fallback-turn-1:2:assistant']
+</code></pre>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>これで一番の未確認ポイントが解けた。<strong>キーの数字は全体通しの番号</strong>やで。</p>
+<ul>
+<li>下: <code>turn-3</code> と <code>turn-4</code>（ユーザー＋アシスタントが2往復分）</li>
+<li>上: <code>turn-0</code> と <code>turn-1</code>（同じく2往復分）</li>
+</ul>
+<p>つまり常に「2往復＝4枠」だけが実体として載ってて、スクロール位置に応じて <code>turn-N</code> の N が動く。並び替えは <code>turn-N</code> の N（と <code>:0:</code>, <code>:1:</code> / <code>:2:</code> の枝番）でそのまま決められるから、画面上の位置を計算しなくていい。簡単な側で助かった。</p>
+<p>ただ、1個気になる点を拾っとく。</p>
+<ul>
+<li>上のキーは <code>turn-0:2:assistant</code>、下のキーは <code>turn-3:1:assistant</code>。<strong>枝番が <code>:1:</code> と <code>:2:</code> で違う</strong></li>
+<li>返信の前に何か別のブロック（検索の途中経過とか、思考の枠）が挟まってる回は、枝番が1つずれてるっぽい。今のコードが <code>:assistant</code> の末尾だけで役割を判定してるなら問題ないけど、枝番を決め打ちしてたら拾い損ねる</li>
+<li>さらに、<code>turn-0</code> と <code>turn-1</code>、<code>turn-3</code> と <code>turn-4</code> で、<strong><code>turn-2</code> が飛んでる</strong>ように見えるのは、そもそも2枠ずつ（1ターンが user/assistant の片方だけ）かもしれん。ここは断定できんから、書き込みのときは「N と枝番の両方で並べる」にしておく</li>
+</ul>
+<p>ここまで揃ったので、貯め方式で書ける。方針は前に言ったとおり。</p>
+<ol>
+<li><code>scrollContainer</code> / <code>thread-scroll-container</code> のクラスを持つ要素を探す（見つからなければ今の探し方に戻す）</li>
+<li>最上部へ戻してから、容器の高さの7割ずつ下へ送る</li>
+<li>毎回300〜500ms待って、今載ってる枠を <strong>キー全文をMapのキー</strong>にして貯める（先に入ったほうを残す）</li>
+<li>最下部で止まったら、<code>turn-N</code> の N → 枝番の順に並べて書き出す</li>
+</ol>
+<p>あと一つだけ、書く前に教えてほしい。<strong>今の <code>chatgpt.js</code> の <code>scrollToLoadAll</code> 周辺</strong>（関数の頭から終わりまで）を貼ってくれる？ 私の手元の版とあんたの手元の版が同じなら不要やけど、昨日何度か差し替えたから、念のため現物に合わせて書き換えたい。貼るのは該当の関数だけでいい。</p>
+<p>それと、貯めてる間にチェックボックス（枠の右上に付けるやつ）がDOMから消えるのが地味に厄介やから、<strong>貯める時にチェックボックスは使わず、「All」の場合は全件、個別選択の場合は貯め終わった後に一覧で選ばせる</strong>形にするつもり。今のUIを大きく変えんで済むように、まずは「All専用で全件取る」版を先に作る。それで動けば、個別選択は後から足そう。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<pre><code>============================================================================
+  // EXPORT SERVICE
+  // ============================================================================
+  class ExportService {
+    constructor(checkboxManager) {
+      this.checkboxManager = checkboxManager;
+    }
+
+    async scrollToLoadAll() {
+      const first = Utils.getMessages()[0];
+      const container = first ? Utils.findScrollParent(first.el) : null;
+      if (!container) return; // short chat or nothing to scroll
+
+      let stableScrolls = 0;
+      let attempts = 0;
+
+      while (stableScrolls &lt; CONFIG.TIMING.MAX_STABLE_SCROLLS &amp;&amp; attempts &lt; CONFIG.TIMING.MAX_SCROLL_ATTEMPTS) {
+        const before = Utils.getMessages().length;
+        container.scrollTop = 0;
+        await Utils.sleep(CONFIG.TIMING.SCROLL_DELAY);
+        const after = Utils.getMessages().length;
+
+        if (after === before &amp;&amp; container.scrollTop === 0) {
+          stableScrolls++;
+        } else {
+          stableScrolls = 0;
+        }
+        attempts++;
+      }
+    }
+
+    findCopyButton(el) {
+</code></pre>
+<p>ここでいいのかな？</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>うん、そこで合ってる。しかも貼ってくれたおかげで、<strong>バグの現場が確定した</strong>。</p>
+<ul>
+<li>このループは <code>scrollTop = 0</code>（最上部）に飛ぶだけで、「メッセージ数が増えなくなったら全部読めた」と判定してる</li>
+<li>仮想化された今のChatGPTは、最上部でも最下部でも常に4枠しか載らない。だから <code>before === after</code>（4 = 4）で「安定した」と判定されて、数回で終了する</li>
+<li>そのまま最上部の <code>turn-0, turn-1</code> の4件だけ取って出力してる。症状の「最初から2往復、4メッセージ」と完全に一致</li>
+</ul>
+<p>昨日までは、画面外のメッセージもDOMに残ってたから「最上部に飛べば増える」で足りてた。仮想化が入って、その前提が崩れたわけや。</p>
+<p>直し方は、さっきの方針どおり「下へ送りながら、載ってる分をその場で拾って貯める」。ただ1つ注意があって、<strong>仮想化されると、画面から外れた枠はDOMごと消える</strong>。だから貯めるのは要素そのものじゃなく、<strong>その場で取り出した本文（Markdown）</strong>にする必要がある。スクロール中に、見えてる枠ごとに「コピーボタンを押す→本文を取る」を済ませて、Mapに入れていく流れ。</p>
+<p>ここで困るのが、その「本文を取る」部分を私が今あんたの版で見てないこと。昨日何度か差し替えてるし、推測で書くとまたズレる。</p>
+<p><strong><code>findCopyButton(el)</code> の頭から、このクラスの終わりまで</strong>（エクスポート本体の関数や、本文取得の関数を含む部分）を貼ってくれる？ 長くてもいいから、途中で切らずにそのまま。それが見えれば、</p>
+<ul>
+<li><code>scrollToLoadAll</code> を「貯めながら下へ送る」版に置き換え</li>
+<li>エクスポート本体を「DOMから読む」から「貯めたMapから読む」に変更</li>
+</ul>
+<p>の2か所だけ直した版を作れる。</p>
+<p>あと、貯めてる間は画面がスクロールで動いて見える（ちょっとガクガクする）けど、それは仕様なので気にしなくていい。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<pre><code>findCopyButton(el) {
+      const turn = el.closest(CONFIG.SELECTORS.TURN_ROOT);
+      if (!turn) return null;
+
+      const messages = Utils.getMessages();
+      const candidates = Array.from(turn.querySelectorAll('button')).filter(b =&gt; {
+        if (el.contains(b)) return false; // skip &quot;copy code&quot; buttons inside the message
+        // only buttons that come AFTER this message (its own action bar), never the user message's one
+        if (!(el.compareDocumentPosition(b) &amp; Node.DOCUMENT_POSITION_FOLLOWING)) return false;
+        // skip buttons that belong to a different message
+        if (messages.some(m =&gt; m.el !== el &amp;&amp; m.el.contains(b))) return false;
+        const label = `${b.getAttribute('aria-label') || ''} ${b.getAttribute('data-testid') || ''}`;
+        return /copy|コピー/i.test(label);
+      });
+      return candidates[0] || null;
+    }
+
+    async copyModelResponse(copyButton) {
+      try {
+        await navigator.clipboard.writeText('');
+      } catch (e) {
+        // Ignore clipboard clear errors
+      }
+
+      let attempts = 0;
+      while (attempts &lt; CONFIG.TIMING.MAX_CLIPBOARD_ATTEMPTS) {
+        copyButton.click();
+        await Utils.sleep(CONFIG.TIMING.CLIPBOARD_READ_DELAY);
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text) return text;
+        } catch (e) {
+          return '';
+        }
+        attempts++;
+        await Utils.sleep(CONFIG.TIMING.CLIPBOARD_CLEAR_DELAY);
+      }
+
+      return '';
+    }
+
+    // Fallback when the copy button is not usable: Turndown (if loaded) or plain text
+    htmlToText(el) {
+      if (typeof TurndownService !== 'undefined') {
+        try {
+          const clone = el.cloneNode(true);
+          clone.querySelectorAll(`.${CONFIG.CHECKBOX_CLASS}, button, svg`).forEach(n =&gt; n.remove());
+          const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-' });
+          td.escape = s =&gt; s;                      // keep text as written (no backslash-escaping)
+          td.remove(['img', 'style', 'script']);   // favicons / icons from citation chips
+          const md = td.turndown(clone.innerHTML).trim();
+          if (md) return md;
+        } catch (e) {
+          console.warn('[ChatGPT Exporter] Turndown failed, using plain text', e);
+        }
+      }
+      return (el.innerText || '').trim();
+    }
+</code></pre>
+<p>ちょっとわからんから長めに張ったよ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>貼ってくれた3つで、本文の取り方は把握できた。<code>findCopyButton</code> はターン内の位置関係だけで動いてるから、<strong>画面に載ってる間に呼べば、仮想化されても使い回せる</strong>。</p>
+<p>スクロールしながら貯める部分は、既存の関数だけで組めるのでこれ。<code>scrollToLoadAll</code> の下あたりに足して。</p>
+<pre><code class="language-js">    // 仮想化対応: 下へ送りながら、載っている枠の本文をその場で取って貯める
+    async harvestAll() {
+      this.harvested = new Map();
+      const first = Utils.getMessages()[0];
+      const container = first ? Utils.findScrollParent(first.el) : null;
+      const wait = Math.max(CONFIG.TIMING.SCROLL_DELAY || 0, 500);
+
+      const grab = async () =&gt; {
+        const units = Array.from(document.querySelectorAll('[data-chatgpt-search-unit-key]'));
+        for (const el of units) {
+          const key = el.getAttribute('data-chatgpt-search-unit-key');
+          if (this.harvested.has(key)) continue;
+          const role = key.endsWith(':user') ? 'user' : 'assistant';
+          let text = '';
+          if (role === 'assistant') {
+            const btn = this.findCopyButton(el);
+            if (btn) text = await this.copyModelResponse(btn);
+          }
+          if (!text) text = this.htmlToText(el);
+          this.harvested.set(key, { key, role, text });
+        }
+      };
+
+      if (container) {
+        container.scrollTop = 0;
+        await Utils.sleep(wait);
+      }
+      await grab();
+
+      if (container) {
+        const step = Math.max(200, Math.floor(container.clientHeight * 0.7));
+        for (let i = 0; i &lt; 500; i++) {
+          const before = container.scrollTop;
+          container.scrollTop = before + step;
+          await Utils.sleep(wait);
+          await grab();
+          const atBottom = container.scrollTop + container.clientHeight &gt;= container.scrollHeight - 2;
+          if (atBottom || container.scrollTop === before) break;
+        }
+      }
+
+      const order = k =&gt; {
+        const m = /turn-(\d+):(\d+):/.exec(k);
+        return m ? [Number(m[1]), Number(m[2])] : [1e9, 0];
+      };
+      return Array.from(this.harvested.values()).sort((a, b) =&gt; {
+        const [a1, a2] = order(a.key), [b1, b2] = order(b.key);
+        return a1 - b1 || a2 - b2;
+      });
+    }
+</code></pre>
+<p>動きはこう。</p>
+<ul>
+<li>最上部に戻してから、容器の高さの7割ずつ下へ送る</li>
+<li>1ステップごとに500ms待って、今載ってる枠をキー全文で貯める（先着優先で重複は無視）</li>
+<li>貯めるのは要素じゃなく<strong>取り出し済みの本文</strong>なので、後でDOMから消えても残る</li>
+<li>最後に <code>turn-N</code> → 枝番の順に並べて配列で返す。<code>user</code> / <code>assistant</code> と <code>text</code> が入ってる</li>
+</ul>
+<p>これを実際のエクスポートにつなぐには、<code>scrollToLoadAll()</code> を呼んで、そのあと <code>Utils.getMessages()</code> を回して本文を組み立ててる<strong>エクスポート本体の関数</strong>を、<code>harvestAll()</code> の戻り値で回す形に変える必要がある。そこがまだ見えてない。</p>
+<p><code>scrollToLoadAll()</code> を呼んでる関数（たぶん <code>exportChat</code> とか <code>run</code> 的な名前）を、頭から終わりまで貼って。ヘッダーの <code># タイトル</code> や <code>## 👤 You</code> を組み立ててる部分が入ってれば十分。それが来れば、つなぎ込み済みの版を返す。</p>
+<p>あと、今回は <strong>All専用の版</strong>。個別チェックボックスで選ぶほうは、仮想化で枠が消える問題があるから後回しにしてある。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>いや、私が足すと位置や列で絶対事故るw<br />
+そっちで書き足してもらえる？</p>
+<p>今の原本貼って置いた。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>了解、全部こっちで組み込む。ファイル全体を作り直すから、位置や列の事故は起きない。</p>
+<p><code>chatgpt.js</code> を全体版で作った。冒頭の出典・改変注記は昨日のまま入れてあるから、Git用もこれで通る。</p>
+<p><strong>何を変えたか</strong></p>
+<ul>
+<li><code>harvestAll()</code> を追加。最上部から容器の7割ずつ下へ送り、載っている枠の本文をその場で取って貯める。並び順は <code>turn-N</code> と枝番で決める</li>
+<li><code>buildMarkdownFromItems()</code> を追加。貯めた本文からMarkdownを組む</li>
+<li><code>execute()</code> を書き換えた。「All」と「Only answers」はこの新方式を通る</li>
+<li>コピーボタンを押す部分は、ユーザー発言を返信と取り違えた時に捨てる保険を貯め方式にも入れた</li>
+<li>進捗が右上に「Collecting messages... N」と出る</li>
+</ul>
+<p><strong>使い方で気をつける点</strong></p>
+<ul>
+<li>差し替えたら、拡張の再読み込みボタンを押して、ChatGPTのタブは開き直す</li>
+<li>書き出し中はそのタブから離れない。クリップボードを読む処理があるから、別タブに行くと本文が空になることがある</li>
+<li>長いチャットは1ステップ約1秒かかる。14,000px級なら30秒前後を見ておく</li>
+<li>「None」「Custom」は従来のチェックボックス方式のままで、長いチャットでは4件しか取れない。仮想化だとチェックボックスが消えるのが原因で、今回は後回しにした</li>
+<li>All専用にしたので、チェックボックスは出なくなる。ドロップダウンで「All」「Only answers」を選ぶだけでいい</li>
+</ul>
+<p><strong>確認の仕方</strong><br />
+長いチャットで All のまま Export。コンソールに <code>[ChatGPT Exporter] harvested: N (user: X, assistant: Y)</code> と出る。N が4で止まったら、貯める処理がまだ効いてないということだから、その行と出力の件数を教えて。</p>
+<p>昨日とは違って、今回は「長いチャットで試す」を最初のテストにする。出力の先頭と末尾が、実際の会話の最初と最後に合っているかを見れば十分。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>実験成功やね。</p>
+<p>1回目。一番最下部でexport。これで14会話。途中から開始。</p>
+<p>んで、更新ボタン押して、最上部まで行って再度export。24会話バッチリ取れたわ。</p>
+<p>ページ上に上がる時になんか読み込みかけてるから、昨日の奴、ひょっとして全部14会話以内だったのかもしれんねえ。</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>実験成功おめでとう。しかも14件で止まった原因まで、君の観察でほぼ見えた。</p>
+<p><strong>14件で止まった理由</strong></p>
+<ul>
+<li>ChatGPTは、開いた直後に最新の十数件だけ読み込んで、上へスクロールした時に古い分を後から足していく</li>
+<li>私の版は「最上部へ1回飛んで0.6秒待つだけ」だったので、古い分が届く前に貯め始めた。それで途中からの14件になった</li>
+<li>2回目に24件取れたのは、君が手でスクロールして古い分を先に読み込ませてあったから。再読み込みボタンは関係なく、効いたのは手動スクロールのほう</li>
+</ul>
+<p><strong>昨日の「全部14件以内」説</strong><br />
+筋は通ってる。昨日のテストは短いチャットばかりだったから、読み込み前の範囲に全部収まっていたはず。ただ、昨日の時点で仮想化が入っていたかまでは私も見ていないから、そこは断定しない。</p>
+<p>最上部へ飛ぶ処理を、<strong>高さが増えなくなるまで繰り返す</strong>形に直した。古い分の読み込みを待つ処理で、旧版の <code>scrollToLoadAll</code> と同じ考え方だ。</p>
+<p>差し替えは前回と同じ手順。拡張の再読み込みを押して、ChatGPTのタブを開き直す。</p>
+<p><strong>試し方</strong><br />
+手でスクロールせず、チャットを開いてそのまま最下部から Export する。右上に「Loading older messages...」が数秒出て、そのあと「Collecting messages...」に変わるはず。24件の会話なら、さっきの手動スクロール後と同じ件数になれば成功。</p>
+<p><strong>注意</strong></p>
+<ul>
+<li>読み込み待ちが最低3秒かかるので、長いチャットほど待ち時間が増える</li>
+<li>コンソールの <code>harvested: N</code> が、実際のメッセージ数と合っているかだけ見ておけばいい</li>
+</ul>
+<p>これで合えば、昨日の「4件」と今日の「14件」は、どっちも古い履歴を読み込む前に貯め始めていたのが原因だった、という話で綺麗に繋がる。</p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 👤You:</div>
+<p>バッチリ！　最初にトップまで飛んで10秒足らずで下まで行って24会話取れたわ。</p>
+<p>さあてこれ、Gitに再アップせんと恥かくよなあw</p>
+<hr />
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 🤖Claude:</div>
+<p>恥というより、普通のOSSの流れだよ。「最初の版は短いチャット専用でした、直しました」は、Issueではよくある続報で、むしろ信頼度が上がる。</p>
+<p><strong>やること（順番）</strong></p>
+<ol>
+<li>新しい <code>chatgpt.js</code> を、日付を変えた名前でアップする（例：<code>2026-11-13 ChatGPT-js.txt</code>）。昨日のファイルは上書きしない</li>
+<li>変換で壊れてないか、前回と同じ <code>fc</code> で確認。冒頭の出典・改変の注記が入っていることも見る</li>
+<li>#27 に<strong>新しいコメントを1本</strong>足して、新しいリンクを貼る</li>
+<li>#26 は触らなくていい。#27 を見に来る人が、続報も読めば足りる</li>
+</ol>
+<p><strong>上書きしない理由</strong><br />
+Issueに貼ったリンクは昨日のファイル名のままだから、上書きするとリンクは生きる。ただ、古い版が消えて、作者や他の人が「前の版で何が足りなかったか」を追えなくなる。新しい名前で上げて、Issueの本文は編集せず、コメントで足すのが履歴として一番きれい。</p>
+<p><strong>manifest.json は再アップ不要</strong><br />
+今回の修正は <code>chatgpt.js</code> だけ。昨日の <code>manifest.json</code> のままでいい。</p>
+<p><strong>#27 に貼るコメント案</strong></p>
+<pre><code>Update: the chatgpt.js I posted earlier only exported the first ~4 messages on longer chats.
+
+Reason: ChatGPT now virtualizes long conversations (only a few messages exist in the DOM at a time), and it loads older messages lazily when you scroll up.
+
+I updated the script: it first scrolls to the top until older messages stop loading, then scrolls down and collects each message's text as it appears. Tested on a 24-message chat (Edge): all messages exported in the correct order.
+
+Updated chatgpt.js: [NEW LINK]
+
+Limitation: only &quot;All&quot; and &quot;Only answers&quot; use the new method. &quot;None&quot; / &quot;Custom&quot; still use the old checkbox approach and won't work on long chats.
+
+Same notes as before (Apache License 2.0, original by amazingpaddy, modified with help from Claude).
+Chat log of this fix (Japanese, unedited): [ARTICLE LINK]
+</code></pre>
+<p><code>[NEW LINK]</code> と <code>[ARTICLE LINK]</code> は差し替えて。「前の版は4件しか取れなかった」と先に書いてあるから、昨日のリンクを踏んだ人も新しい版に誘導できる。</p>
+<p>ついでに、今回の続編ログも記事にするなら、リンクはその記事のURLでいい。昨日の記事のままだと、4件バグの話が載っていない。</p>
+<hr />
+
+</div>
+</body></html>

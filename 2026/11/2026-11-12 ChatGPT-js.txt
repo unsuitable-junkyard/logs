@@ -1,3 +1,9 @@
+### ChatGPT-js
+
+　文字数：18000
+
+━━━━━━━━━━━━━━━━
+
 /**
  * ChatGPT Chat Exporter - Content script
  *

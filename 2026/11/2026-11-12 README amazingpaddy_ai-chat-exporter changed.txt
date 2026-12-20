@@ -1,7 +1,8 @@
-日時：2026-11-12
-タイトル：README amazingpaddy_ai-chat-exporter changed
-文字数：2188
----
+### README amazingpaddy_ai-chat-exporter changed
+
+　文字数：2000
+
+━━━━━━━━━━━━━━━━
 
 Title: ChatGPT export finds 0 messages after ChatGPT's DOM change (Nov 2026) – working patch
 
