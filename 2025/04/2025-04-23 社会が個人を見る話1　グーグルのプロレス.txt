@@ -191,9 +191,11 @@
 
 👤 あなた:
 
+今回の記事がね、これ。
+
 ――引用ここから――
 
-今回の記事がね、これ。 ＃＃ここから引用＃＃
+＃＃ここから引用＃＃
 https://jp.reuters.com/markets/global-markets/OV3GXXVCNBJIBKYSA33EEFS25Y-2025-04-22/
 オープンＡＩはグーグル「クローム」買収に関心、幹部が独禁法訴訟審理で証言
 Jody Godoy 2025年4月23日午前
