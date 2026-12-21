@@ -313,10 +313,6 @@ Copilotでは。。。
 
 🤖 Copilot:
 
-webを使用しています
-
-###### Copilot が送信しました:
-
 面白いメモですね！いくつかのキーワードから、いろいろなアイデアが浮かびます。例えば：
 
 - 音楽 早く増える：音楽のストリーミングやダウンロードが急速に増えていることを示しているかもしれません。
@@ -354,14 +350,6 @@ Copilot は、現在の Web ページ、ブラウザーの履歴、または Mic
 
 [設定の管理](https://edgeservices.bing.com/edgesvc/chat?udsframed=1&form=SHORUN&clientscopes=chat%2Cnoheader%2Cudsedgeshop%2Cchannelstable%2Cntpquery%2Cdevtoolsapi%2Cudsinwin11%2Cudsdlpconsent%2Cudsmrefresh%2Ccspgrd%2C&shellsig=75a5ef17117#sjevt|Discover.PostMessage|Discover.Chat.OpenSettings)
 
-Copilot
-
-このページを使用しています
-
-ページで情報を検索しています
-
-###### Copilot が送信しました:
-
 もちろんです！「フレームワーク」という観点から、Pythonでユーザー入力を受け取る方法についての要点をまとめました。
 
 - 基本的な使い方: input() 関数を使って、ユーザーからの入力を受け取ります。例えば、name = input("名前を入力してください: ") とすると、ユーザーが入力した名前が name 変数に格納されます。
@@ -386,10 +374,6 @@ Copilot
 ━━━━━━━━━━━━━━━━
 
 🤖 Copilot:
-
-webを使用しています
-
-###### Copilot が送信しました:
 
 なるほど、非常に興味深い視点ですね！高級の進化の歴史を、音楽や食べ物、さらには政治にまで適用するというアイデアは斬新です。
 
