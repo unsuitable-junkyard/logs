@@ -118,6 +118,8 @@ Copilot
 
 🤖 ChatGPT:
 
+ChatGPT
+
 20 秒の間、Thought about story refinement and analysis
 
 以下では、提示いただいたシナリオをベースに、「ストーリーの分析」「感想・魅力」「変更・追加アイデア」を織り交ぜながら、より膨らませる方向の提案をします。
@@ -217,6 +219,8 @@ o1
 ━━━━━━━━━━━━━━━━
 
 🤖 ChatGPT:
+
+ChatGPT
 
 18 秒の間、Thought about character motivations and plot expansion
 
