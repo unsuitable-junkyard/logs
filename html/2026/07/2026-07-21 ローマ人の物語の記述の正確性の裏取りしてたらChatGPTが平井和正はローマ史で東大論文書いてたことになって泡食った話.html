@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -386,13 +388,15 @@ a{word-break:break-all}
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>まあ、ここにきて最初のClaude予測がそれっぽく思えてくるわなあ。</p>
-<p>【今回の予測</p>
+
+<div class='quote'><p>【今回の予測】</p>
 <ol>
 <li>AIが「ローマ 属州 支配」的なクエリで検索を投げる</li>
 <li>検索エンジンは普通に「支配・属州・ローマ」に関連度高いページ（東大の博論含む）を素直に返す</li>
 <li>ここでAIが検索結果を要約・引用する段階で、なぜか著者名を勝手に「平井和正」に生成し直す</li>
 </ol>
-<p>つまり犯人は検索エンジンやなくて、検索結果を人間向けにまとめる時のAI自身の生成プロセスの方やねん。検索は正しい素材を持ってきてるのに、それを要約する最後の一手で、AIが手持ちの学習データの中にある「平井和正」という響きのいい日本人作家名を、なぜか無関係な文脈に接着剤で貼り付けてしまう。】</p>
+<p>つまり犯人は検索エンジンやなくて、検索結果を人間向けにまとめる時のAI自身の生成プロセスの方やねん。検索は正しい素材を持ってきてるのに、それを要約する最後の一手で、AIが手持ちの学習データの中にある「平井和正」という響きのいい日本人作家名を、なぜか無関係な文脈に接着剤で貼り付けてしまう。</p>
+</div>
 <p>データ精査するのも大変やわw　なんで私東大の論文真剣な顔でにらめっこしてるんや？ってなったものw</p>
 
 </div>
