@@ -293,7 +293,7 @@ http://blog.livedoor.jp/news23vip/archives/6223394.html
 | 2025年初頭〜春 | entity["organization","NATO",0]／欧州＋数十カ国で entity["international_treaty","Coalition of the Willing",0] を立ち上げ、「ウクライナ支援＋安全保障保証」をセットにした“停戦後フォーマット”の準備。戦後再建や軍の再編も意識。 citeturn0search59turn0search62 |  
 | 中盤〜11月前半 | 米国が仲介して和平案（最初は28項目）提示 → 当初案は「ロシア寄り」としてウクライナ・欧州から強い反発。 citeturn0search13turn0search26turn0search12  |  
 | 11月下旬 | 米国＋ウクライナで案を修正（28→おおよそ19項目に）→ 条件緩和。これにより「なんとかなるかも」ムードの一瞬の高まり。 citeturn0search19turn0search29turn0search12 |  
-| 直近（12月初週） | だが entity["people","Vladimir Putin",0] が和平案を拒否／受け入れ困難と表明。会談しても妥協せず、むしろ「欧州と戦争する準備ある」などの強気発言。 citeturn0search5turn0news37turn0news45<br>加えて、ロシア側はドローン・ミサイル攻撃を継続。最近ウクライナ国内でも大規模な被害報告（インフラ、民間施設への攻撃など）あり。 citeturn0news43turn0news41turn0news39 |  
+| 直近（12月初週） | だが entity["people","Vladimir Putin",0] が和平案を拒否／受け入れ困難と表明。会談しても妥協せず、むしろ「欧州と戦争する準備ある」などの強気発言。 citeturn0search5turn0news37turn0news45 加えて、ロシア側はドローン・ミサイル攻撃を継続。最近ウクライナ国内でも大規模な被害報告（インフラ、民間施設への攻撃など）あり。 citeturn0news43turn0news41turn0news39 |  
 
 要するに──「和解への期待
 → 微調整の模索 → ロシア硬化 →
