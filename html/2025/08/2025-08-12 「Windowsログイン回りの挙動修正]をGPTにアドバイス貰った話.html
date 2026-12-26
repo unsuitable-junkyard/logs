@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -345,9 +347,10 @@ sfc /scannow
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>2時間ぐらいかかって完走。ログ見る限り、エラーっぽいところ、出してきたよ。<br />
-2025-08-12 16:28:10, Info CBS Session: 31198042_2812890896 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~amd64<s>6.4.1.0 [HRESULT = 0x800f0805 -<br />
-CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:10, Info CBS Session: 31198042_2813049910 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~x86</s>6.4.1.0 [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:13, Info CSI 00003229 [SR] Verifying 100 components 2025-08-12 16:28:13, Info CSI 0000322a [SR] Beginning Verify and Repair transaction 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{33D6CF13-224E-459B-AD4F-AF8C5E3CC469}, revision: 202 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Mapping_Package_for_KB3089226_af-ZA_amd64~31bf3856ad364e35~amd64<s>10.0.10240.0, ApplicableState: 0, CurrentState:0 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{F5C17CB3-FDE1-4F01-9DDB-F66096EF9203}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5059093~31bf3856ad364e35~amd64</s>26100.3907.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{2D1C67EF-0367-4276-8F5D-D7FCC5D90970}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5050575~31bf3856ad364e35~amd64<s>26100.1588.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:14, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{BF870A5B-5837-4813-9F6B-E8368082A679}, revision: 200 2025-08-12 16:28:14, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5054273~31bf3856ad364e35~amd64</s>26100.3591.1.2, ApplicableState: 64, CurrentState:0 2025-08-12 16:28:14, Info CSI 0000322b [SR] Verify complete 2025-08-12 16:28:23, Info CBS Session: 31198042_2944306801 initialized by client WinMgmt 2025-08-12 16:28:23, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64<s>10.0.26100.1, this could be slow 2025-08-12 16:28:33, Info CBS Session: 31198042_3040766009 initialized by client WinMgmt 2025-08-12 16:28:33, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64</s>10.0.26100.1, this could be slow</p>
+<p>2時間ぐらいかかって完走。ログ見る限り、エラーっぽいところ、出してきたよ。</p>
+<pre><code>2025-08-12 16:28:10, Info CBS Session: 31198042_2812890896 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~amd64~~6.4.1.0 [HRESULT = 0x800f0805 -
+CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:10, Info CBS Session: 31198042_2813049910 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~x86~~6.4.1.0 [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:13, Info CSI 00003229 [SR] Verifying 100 components 2025-08-12 16:28:13, Info CSI 0000322a [SR] Beginning Verify and Repair transaction 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{33D6CF13-224E-459B-AD4F-AF8C5E3CC469}, revision: 202 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Mapping_Package_for_KB3089226_af-ZA_amd64~31bf3856ad364e35~amd64~~10.0.10240.0, ApplicableState: 0, CurrentState:0 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{F5C17CB3-FDE1-4F01-9DDB-F66096EF9203}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5059093~31bf3856ad364e35~amd64~~26100.3907.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{2D1C67EF-0367-4276-8F5D-D7FCC5D90970}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5050575~31bf3856ad364e35~amd64~~26100.1588.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:14, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{BF870A5B-5837-4813-9F6B-E8368082A679}, revision: 200 2025-08-12 16:28:14, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5054273~31bf3856ad364e35~amd64~~26100.3591.1.2, ApplicableState: 64, CurrentState:0 2025-08-12 16:28:14, Info CSI 0000322b [SR] Verify complete 2025-08-12 16:28:23, Info CBS Session: 31198042_2944306801 initialized by client WinMgmt 2025-08-12 16:28:23, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, this could be slow 2025-08-12 16:28:33, Info CBS Session: 31198042_3040766009 initialized by client WinMgmt 2025-08-12 16:28:33, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, this could be slow
+</code></pre>
 
 </div>
 <div class='turn main'>
@@ -743,7 +746,7 @@ slmgr /xpr
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>Windows11「風景画面でフリーズ風だけど矢印だけは元気」問題、ちょいちょい出てます。<br />
+<div class='quote'><p>Windows11「風景画面でフリーズ風だけど矢印だけは元気」問題、ちょいちょい出てます。<br />
 しかも「ピン入力画面に行かねえ！でもCtrl+Alt+Delで突破できる！」って、もう“ウィンドウズさんの気まぐれな思春期”って感じ。</p>
 <p>🧠【ざっくり原因：たぶん3択】<br />
 ログイン画面周りのUI描画バグ（explorer系 or lockscreen） Spotlight（＝あの風景スライドショー）で表示系がうまく切り替わってない。<br />
@@ -754,6 +757,7 @@ PIN画面描画のタイミングがズレてて、実際には裏で出てる�
 <p>Windows Hello周りのバグ<br />
 カメラや指紋とかのログイン方式を設定してて、何らかのデバイスが応答しないせいでPIN画面が出てこないことがある。</p>
 <p>###ここまでの経緯###</p>
+</div>
 <p>ってことでwindows helloをピンのみにして、スライドショーを画像固定。<br />
 再起動であっさり問題は解決。<br />
 次にこれから提案してくれたDISM /RestoreHealthに移ろうかと思うぜ。</p>

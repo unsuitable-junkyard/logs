@@ -332,8 +332,10 @@ DISM /Online /Cleanup-Image /RestoreHealth
 👤 あなた:
 
 2時間ぐらいかかって完走。ログ見る限り、エラーっぽいところ、出してきたよ。
+```
 2025-08-12 16:28:10, Info CBS Session: 31198042_2812890896 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~amd64~~6.4.1.0 [HRESULT = 0x800f0805 -
 CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:10, Info CBS Session: 31198042_2813049910 initialized by client WindowsUpdateAgent 2025-08-12 16:28:10, Info CBS InternalOpenPackage failed for Package_for_KB3025096~31bf3856ad364e35~x86~~6.4.1.0 [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to internally open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to create open package. [HRESULT = 0x800f0805 - CBS_E_INVALID_PACKAGE] 2025-08-12 16:28:10, Info CBS Failed to OpenPackage using worker session [HRESULT = 0x800f0805] 2025-08-12 16:28:13, Info CSI 00003229 [SR] Verifying 100 components 2025-08-12 16:28:13, Info CSI 0000322a [SR] Beginning Verify and Repair transaction 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{33D6CF13-224E-459B-AD4F-AF8C5E3CC469}, revision: 202 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Mapping_Package_for_KB3089226_af-ZA_amd64~31bf3856ad364e35~amd64~~10.0.10240.0, ApplicableState: 0, CurrentState:0 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{F5C17CB3-FDE1-4F01-9DDB-F66096EF9203}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5059093~31bf3856ad364e35~amd64~~26100.3907.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:13, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{2D1C67EF-0367-4276-8F5D-D7FCC5D90970}, revision: 201 2025-08-12 16:28:13, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5050575~31bf3856ad364e35~amd64~~26100.1588.1.0, ApplicableState: 112, CurrentState:112 2025-08-12 16:28:14, Info CBS WU creates the package, AppID:Appraiser Driver Scan, UpdateID:{BF870A5B-5837-4813-9F6B-E8368082A679}, revision: 200 2025-08-12 16:28:14, Info CBS Read out cached applicability from TiLight for package: Package_for_KB5054273~31bf3856ad364e35~amd64~~26100.3591.1.2, ApplicableState: 64, CurrentState:0 2025-08-12 16:28:14, Info CSI 0000322b [SR] Verify complete 2025-08-12 16:28:23, Info CBS Session: 31198042_2944306801 initialized by client WinMgmt 2025-08-12 16:28:23, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, this could be slow 2025-08-12 16:28:33, Info CBS Session: 31198042_3040766009 initialized by client WinMgmt 2025-08-12 16:28:33, Info CBS Enumerating Foundation package: Microsoft-Windows-Foundation-Package~31bf3856ad364e35~amd64~~10.0.26100.1, this could be slow
+```
 
 ━━━━━━━━━━━━━━━━
 
@@ -703,6 +705,8 @@ Lenovoの保証はだいたいこう：
 
 👤 あなた:
 
+――引用ここから――
+
 Windows11「風景画面でフリーズ風だけど矢印だけは元気」問題、ちょいちょい出てます。
 しかも「ピン入力画面に行かねえ！でもCtrl+Alt+Delで突破できる！」って、もう“ウィンドウズさんの気まぐれな思春期”って感じ。
 
@@ -718,6 +722,9 @@ Windows Hello周りのバグ
 カメラや指紋とかのログイン方式を設定してて、何らかのデバイスが応答しないせいでPIN画面が出てこないことがある。
 
 ###ここまでの経緯### 
+
+――引用ここまで――
+
 
 ってことでwindows helloをピンのみにして、スライドショーを画像固定。
 再起動であっさり問題は解決。
