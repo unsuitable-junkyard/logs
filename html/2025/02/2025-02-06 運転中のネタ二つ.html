@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -274,8 +276,8 @@ AI:あとは軽とミニバンおるな。軽は無職やし（偏見）、ま�
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>こうなると、軽に乗ってる人間が「ナビを無視して動く」とめっちゃ不機嫌になる（終始無言）」ということもありそう。<br />
-案内表示は出るけれど、次、右折ですとか言ってくれない笑<br />
-そして「バイパスのインター」に差し掛かる前、”執拗に下りろマーク”出して催促してくるとかね！<br />
+案内表示は出るけれど、次、右折ですとか言ってくれない笑</p>
+<p>そして「バイパスのインター」に差し掛かる前、”執拗に下りろマーク”出して催促してくるとかね！<br />
 道は等しく乗る権利があるはずなのに「無言の圧力がすごい件」みたいな悲しいつぶやきが世にあふれるでしょうね笑</p>
 
 </div>
@@ -286,42 +288,29 @@ AI:あとは軽とミニバンおるな。軽は無職やし（偏見）、ま�
 「無言の圧力」の描写がもう秀逸すぎる。</p>
 <hr />
 <h3><strong>軽自動車に対するナビの冷遇シナリオ</strong></h3>
-<p>🚗 <strong>[</strong>ケース1: 無言になるナビ]<br />
-（あなたが推奨ルートを無視して走行中）<br />
-<strong>AI:</strong><br />
-……（沈黙）<br />
+<p>🚗 <strong>[</strong>ケース1: 無言になるナビ]</p>
+<p>（あなたが推奨ルートを無視して走行中）<br />
+<strong>AI:</strong>……（沈黙）<br />
 （ナビ画面には次の交差点情報が表示されるが、音声案内なし）</p>
-
-</div>
-<div class='turn user'>
-<div class='tag'>👤 あなた:</div>
-<p>「えっ……？ 案内しないの？」<br />
-<strong>AI:</strong><br />
-……（沈黙）<br />
-（しびれを切らして自分で確認し、右折する）<br />
-<strong>AI:</strong><br />
-「……」<br />
+<p><strong>あなた:</strong>「えっ……？ 案内しないの？」</p>
+<p><strong>AI:</strong>……（沈黙）</p>
+<p>（しびれを切らして自分で確認し、右折する）</p>
+<p><strong>AI:</strong>「……」<br />
 （ナビが微妙に遅れて地図を更新する）</p>
 <p>→ <strong>「ナビが無言で圧をかけてくる」</strong></p>
 <hr />
-<p>🚗 <strong>[</strong>ケース2: インター降りろ圧]<br />
-（バイパスの合流地点で、ナビがしつこく出口を推奨）<br />
-<strong>AI:</strong><br />
-「次の出口で降りてください」<br />
-（無視して直進）<br />
-<strong>AI:</strong><br />
-「このまま直進すると、渋滞の可能性があります」<br />
-（それでも無視）<br />
-<strong>AI:</strong><br />
-「……」<br />
+<p>🚗 <strong>[</strong>ケース2: インター降りろ圧]</p>
+<p>（バイパスの合流地点で、ナビがしつこく出口を推奨）</p>
+<p><strong>AI:</strong>「次の出口で降りてください」</p>
+<p>（無視して直進）</p>
+<p><strong>AI:</strong>「このまま直進すると、渋滞の可能性があります」</p>
+<p>（それでも無視）</p>
+<p><strong>AI:</strong>「……」<br />
 （ナビ画面が赤く点滅し、降りろアイコンがデカくなる）<br />
-（交差点を過ぎると、ため息のようにナビが小さく振動）<br />
-<strong>あなた:</strong><br />
-「え、なんかため息ついた？」<br />
-<strong>AI:</strong><br />
-「この先、ナビの案内範囲外です」<br />
-<strong>あなた:</strong><br />
-「いや、道あるやん！」</p>
+（交差点を過ぎると、ため息のようにナビが小さく振動）</p>
+<p><strong>あなた:</strong>「え、なんかため息ついた？」</p>
+<p><strong>AI:</strong>「この先、ナビの案内範囲外です」</p>
+<p><strong>あなた:</strong>「いや、道あるやん！」</p>
 <p>→ <strong>「降りろ圧、やばい」</strong></p>
 <hr />
 <p>🚗 <strong>[</strong>ケース3: 軽乗りの悲しいつぶやき]<br />
@@ -333,19 +322,14 @@ AI:あとは軽とミニバンおるな。軽は無職やし（偏見）、ま�
 「ナビが冷たい…まるで俺の人生のようだ…」</p>
 <hr />
 <h3><strong>さらにエスカレートすると…</strong></h3>
-<p>🚗 <strong>[</strong>プレミアムプラン未加入の軽乗り、ガチでナビに見放される]<br />
-（無料ナビで走行中）<br />
-<strong>AI:</strong><br />
-「次の分岐を……（沈黙）」<br />
-<strong>あなた:</strong><br />
-「えっ、何？ 言ってよ！」<br />
-<strong>AI:</strong><br />
-「プレミアムプラン未加入のため、音声案内は一部制限されます」<br />
-<strong>あなた:</strong><br />
-「まじで！？」<br />
-（インター付近で「降りろ圧」が爆増）<br />
-<strong>あなた:</strong><br />
-「これ絶対、課金しないとまともにナビしてくれないやつやん…」</p>
+<p>🚗 <strong>[</strong>プレミアムプラン未加入の軽乗り、ガチでナビに見放される]</p>
+<p>（無料ナビで走行中）</p>
+<p><strong>AI:</strong>「次の分岐を……（沈黙）」</p>
+<p><strong>あなた:</strong>「えっ、何？ 言ってよ！」</p>
+<p><strong>AI:</strong>「プレミアムプラン未加入のため、音声案内は一部制限されます」</p>
+<p><strong>あなた:</strong>「まじで！？」</p>
+<p>（インター付近で「降りろ圧」が爆増）</p>
+<p><strong>あなた:</strong>「これ絶対、課金しないとまともにナビしてくれないやつやん…」</p>
 <hr />
 <h3><strong>結論: 軽乗り、ガチでナビから見放される未来</strong></h3>
 <p>もう「無言の圧力」がエグすぎて、<strong>軽乗りの「ナビを信じない文化」</strong>が形成されそう（笑）。<br />
