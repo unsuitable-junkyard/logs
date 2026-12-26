@@ -8,8 +8,6 @@
 
 コイツを読んで、引き続き作業行きますよ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -41,8 +39,6 @@ python -I compare_git.py --git "C:\Blog-tools3\gitlogs"
 
 あと、find_source.py の `--pool` に渡す「はてなのエクスポート」と「GPT生データ」のフォルダパスが引き継ぎには `<...>` のままやった。どこに置いてるかも一緒に教えてくれたら、次のコマンドを完成形で出すわ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -52,8 +48,6 @@ python -I compare_git.py --git "C:\Blog-tools3\gitlogs"
 
 連携取れてないから昨日もGitcloneしとるなあ、って思ったのよ。
 そういうの整理してから先に進もうぜ。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -95,8 +89,6 @@ Get-ChildItem C:\ -Directory -Filter .git -Recurse -Hidden -Depth 4 -ErrorAction
 
 あと、スクリプト本体の中身も設計の確認に使いたい。特に入出力のパスを決めてる冒頭あたり。全部貼ると重いから、まずは一覧から見て、怪しいやつだけ中身を出してもらう順番で行こか。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -104,8 +96,6 @@ Get-ChildItem C:\ -Directory -Filter .git -Recurse -Hidden -Depth 4 -ErrorAction
 まずは１．やってみたぜ。
 
 こんな感じな。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -177,15 +167,11 @@ Get-ChildItem C:\ -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue |
 
 4は、Cドライブ直下から3階層下までで、MDが1000本以上入ってるフォルダを探すコマンド。ちょっと時間かかるかも。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
 
 さっきのファイルに追記した。2，3，4実行後ね。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -252,8 +238,6 @@ Get-ChildItem C:\Blog-tools2\logs | Sort-Object LastWriteTime -Desc | Select-Obj
 
 その線引きのために一個だけ教えてほしい。**今、新しい記事を上げるときに毎回回してるのはどれ？** たぶん `md_to_txt.py` → `repo_uploader.py` の流れやと思うけど、そこが確定したら、残りは工事用か引退かに振り分けられる。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -264,8 +248,6 @@ Get-ChildItem C:\Blog-tools2\logs | Sort-Object LastWriteTime -Desc | Select-Obj
 レポジトリ用トークン
 
 ここにある奴と、その「直書き込まれてるって奴」。同じか確認するから、repoのURL、ちょっと正確にどこか教えてもらえる？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -290,8 +272,6 @@ git config --global --show-origin --get-regexp "url\..*"
 
 ひとつだけ事実として残る話をしとく。どのファイル由来であっても、さっきの貼り付けでトークンの値自体はこのチャットに載った。隔離ファイルと同じ値なら、そのトークンは作り直しておくのが安全やと思う。そこはそっちの判断で。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -299,8 +279,6 @@ git config --global --show-origin --get-regexp "url\..*"
 `git config --global --show-origin --get-regexp "url\..*"`
 
 これ、打ち込んでも何も出んね？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -330,15 +308,11 @@ Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploade
 
 If one of them reads from the isolated file and does `set-url`, that's case ③. In that case the isolation itself is working, and the script is writing the token back into `.git\config` every time it runs.
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
 
 回答、急に英語なってるわw　翻訳頼むwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -370,8 +344,6 @@ Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploade
 
 どっちかのスクリプトが隔離ファイルからトークンを読んで `set-url` してたら③。その場合、隔離そのものはちゃんと効いてる。ただ、スクリプトを回すたびに `.git\config` にトークンを書き戻してる、という状態やね。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -382,8 +354,6 @@ PS C:\Users\xxxxx> git -C C:\blog-tools\repo config --show-origin --get-all remo
 file:.git/config        https://github.com/unsuitable-junkyard/logs.git
 ```
 トークン？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -409,8 +379,6 @@ git -C C:\blog-tools\repo remote get-url origin
 
 ②かどうかは、さっきの `Select-String`（`set-url|remote|token` を探すやつ）を回したら分かる。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -421,8 +389,6 @@ PS C:\Users\xxxxx> git -C C:\blog-tools\repo remote get-url origin
 https://github.com/unsuitable-junkyard/logs.git
 ```
 やっぱ出てないんちゃう？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -445,8 +411,6 @@ Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploade
 - 引退（`_archive`）
 
 の3つに振り分けた整理案を出すわ。クローンを1本化する件と、消えたMD 5,700件の行方（HTMLchangeの中身の確認）も、その案に入れる。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -471,8 +435,6 @@ repo_uploader.py          134         f"https://{REPO_TOKEN}@github.com/{GITHUB_
 ```
 見た感じ、ちゃんと隔離できとるんちゃうかなあ？
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -491,8 +453,6 @@ git_cmd(["push", f"https://{REPO_TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git
 `.git\config` に残らへんから、今回みたいに「あれ、トークン出てる？」と驚くこともなくなる。急ぎやないから、整理のついでに直すリストに入れとくわ。
 
 ほな本題に戻ろ。**新しい記事を上げるとき、毎回回してるのはどれ？** `repo_uploader.py` が日常用で、`repo_reuploader.py` が今回の再アップ工事用、っていう見立てで合ってる？ あと、`md_to_txt.py` は日常で使ってる方？ ここが決まったら振り分け案を出すで。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -513,8 +473,6 @@ md2textはその際に作った緊急措置用で、今のところはまだ本�
 それ以外にも原本のテキストとか（別フォルダ管理）Claudeのログ（未取得）とかがあるわけでさ。
 
 別に今までの「gitに上げたもの（テキスト）」を正本にする必要はなくて。あー、こういう記事あったっけ、のインデックスくらいの感覚なのよ。それを参考に「MDをきれいに戻して保管する」ってね。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -584,8 +542,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 
 ①はゆっくり考えてくれてええ。②さえ分かれば、素材の棚卸しから先に進められる。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -605,8 +561,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 一応生ログと言いながらも、AIが事故って同じ出力2回してるようなやつは手作業で3．で修正するからね。
 4．まで上がったやつが一応私の中では「生ログ風味の最終出力物」になるかなって。
 別に厳密に修正もしてない、誤字放置とか普通やからねw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -655,8 +609,6 @@ GPTログの役割は、本文の供給元というより**「ラベルが欠け
 
 まずは棚卸しやね。はてなのエクスポートって、どこに置いてる？
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -667,8 +619,6 @@ GPTログの役割は、本文の供給元というより**「ラベルが欠け
 反対にどこが「発言者の頭か」って見るなら、そのままのほうがきれいになるじゃん？
 
 事故も防げるし、結局「HTML,TEXT」に変換する際に「発言者の頭に🤖AIネーム」ってする方がよくね？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -701,8 +651,6 @@ GPTログの役割は、本文の供給元というより**「ラベルが欠け
 
 この方針でいくなら、正本MDのラベル表記は**`**名前**` 単独行**で確定やね。html2md.py が今出してる形と比べて違いがあったら、そこだけ揃える。`md out\` の1本を頭から20行くらい貼ってくれたら、今どうなってるか見るわ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -713,8 +661,6 @@ GPTログの役割は、本文の供給元というより**「ラベルが欠け
 こういうのも結局アプリでログ取得する以上、そこの出力に縛られるし、統一ルールっていうよりも「記事がたまった、アップしようかな」ってフォルダから「正本MD」に移す際に異常があったら出力止めて確認。今までのリストであれば「正本MD」に移動っていうような動きでいいんじゃない？
 
 AI跨いで「感想読ませる記事」なんて時にさ「メインの会話AIを決めろ」っていうだけで**付与する相手決められるでしょ？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -765,8 +711,6 @@ main: ChatGPT
 
 関所の作り込みは、MDがそろってサーベイした後でええ。今は**はてなのエクスポートとGPTログの場所**さえ分かれば、棚卸しに進める。どこに置いてる？
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -803,8 +747,6 @@ message_types: text
 会話ができない状態になる原因やガイドラインはさまざまですが、一般的には以下のようなものがあります。
 ```
 今、こんな感じの形式なのさ。微妙に使いづらいやろ？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -854,8 +796,6 @@ Get-ChildItem $o -File -Recurse | Sort-Object Name | Select-Object -First 5 -Las
 
 あと一個だけ。GPTの5,700件がNASにあるなら、find_source.py を回すときは、その間だけローカルにコピーした方がええ。全文検索で何千本も読むから、ネットワーク越しやと3分では終わらんと思う。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -876,8 +816,6 @@ Name  Count
 .css      1
 ```
 数があわんなあw　多分、処理前のHTMLもこれカウントしてると思う。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -911,8 +849,6 @@ $n | Select-Object -First 5 Name; '...'; $n | Select-Object -Last 5 Name
 
 フォルダの件も了解。作業中はC直下に戻して、終わったら丸ごとどこかへ移設、の流れやね。ほんで最後に、それぞれのBlog-toolsに散らばった現役のpyを1か所に集めたら、「pyだらけで一杯」もだいぶマシになるはずや。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -920,8 +856,6 @@ $n | Select-Object -First 5 Name; '...'; $n | Select-Object -Last 5 Name
 ああ、ちゃうちゃう。はてなにアップした記事、1300前後やったと思うからさ。
 多分これ「過去テキストから復旧したHTML」も交じってる可能性あるわ。
 ちょっと精査して見んとすぐには私も回答できんな。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -948,8 +882,6 @@ $all | Group-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') } | Select-Object 
 
 急ぐ話やないから、精査はそっちのペースでやってくれたらええよ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -961,8 +893,6 @@ C:\Blog-tools2\html
 ここに980ファイルできたから、これがはてなのHTMLやね。
 さっきは空っぽなってたから、たぶんまたどこかに内容避難させたんやと思う。
 一気にいろんなことすると、自分でも何やってたか覚えてねえw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1000,8 +930,6 @@ $h = $all | Where-Object { Select-String -Path $_.FullName -Pattern 'hatena' -Si
 
 これを共通の `runlog.csv` に追記するだけ。各スクリプトの最後に数行足せば済む。そうしとけば、フォルダが空になってても「最後に何が書き込んで、何が持っていったか」を後から追える。今回の5,700件の行方探しも、これがあったら一発やったな。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1009,8 +937,6 @@ $h = $all | Where-Object { Select-String -Path $_.FullName -Pattern 'hatena' -Si
 C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ
 
 ここ、ざっと流し見た感じ、はてな出力のHTMLと内容一緒やw　多分これでわかるやろ（忘れる）ってwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1040,8 +966,6 @@ Compare-Object $ha $hb -Property N, H | Format-Table -AutoSize
 
 その次に気になるのは、はてなの記事数。980本と「1,300前後」の記憶で、300本ほど差がある。記憶違いか、エクスポートの取りこぼしか。これはE判定（Gitにしかない1,357本）と突き合わせる段階で、自然に見えてくると思う。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1056,7 +980,6 @@ PS C:\Users\xxxxx> Compare-Object $ha $hb -Property N, H | Format-Table -AutoSiz
 PS C:\Users\xxxxx> "html: $($ha.Count) 本 / 未アップ: $($hb.Count) 本"
 html: 979 本 / 未アップ: 979 本
 ```
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1088,15 +1011,11 @@ Rename-Item C:\Blog-tools2\html hatena_html
 
 次は、はてなの979本をMDにするところやね。まずは1本の中身を見せてくれる？ 頭から30行くらい。それで構造を見て、html2md.py がそのまま通るか、はてな用に手を入れる必要があるかを判断する。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
 
 ほい、こんな感じ。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1140,8 +1059,6 @@ python -I html2md.py --dry --src "C:\Blog-tools2\hatena_html" --out "C:\Blog-too
 
 そのためにも、**html2md.py 本体をここに貼ってもらえる？** 35KBあるから、ファイルで添付してくれたらええ。改造はこっちで書いて、差分か丸ごとで返すわ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1151,8 +1068,6 @@ python -I html2md.py --dry --src "C:\Blog-tools2\hatena_html" --out "C:\Blog-too
 
 フォルダ跨ぐと私絶対記憶で事故るからw（確信）
 ファイル、これな。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1198,8 +1113,6 @@ python -I hatena2md.py --dry
 
 まずは `--dry` の結果のサマリーを見せてくれる？ 特に `はてなSTATUS=Draft` が何本あるかと、manual候補の数が気になる。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1212,8 +1125,6 @@ C:\Blog-tools2>python -I hatena2md.py --dry
 
 html入ってるのここね。
 C:\Blog-tools2\html
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1244,8 +1155,6 @@ move "C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ" C:\Blog-
 
 ほな、`--dry` の結果待っとるで。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1254,8 +1163,6 @@ move "C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ" C:\Blog-
 リネームすると玉突き事故起こすやん。
 
 こういうの、とりあえず使うかはわからんけど安易なリネーム避けて、今回のpyを書き直したほうが後でpy全部読んだときに理解しやすくならん？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1277,8 +1184,6 @@ Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchange\*.py -Pattern
 
 `--dry` の結果も待っとるで。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1289,8 +1194,6 @@ C:\Blog-tools2>Select-String -Path C:\Blog-tools2\*.py, C:\Blog-tools2\HTMLchang
 
 CMDやとエラー、パワーシェルやと何もない、ただのスルー。
 どうしたらいいのかな？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1315,8 +1218,6 @@ New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
 Move-Item "C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ" C:\Blog-tools2\_archive\
 ```
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1332,8 +1233,6 @@ PS C:\Users\xxxxx> Move-Item "C:\Blog-tools2\未アップブログ記事TXTのHT
 PS C:\Users\xxxxx>
 ```
 こんな感じやね。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1365,8 +1264,6 @@ Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern "はてな" -Encoding U
 Move-Item "C:\Blog-tools2\_archive\未アップブログ記事TXTのHTMLしたやつ" C:\Blog-tools2\
 ```
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1386,7 +1283,6 @@ Move-Item : パス 'C:\Blog-tools2\未アップブログ記事TXTのHTMLした�
 ItemNotFoundE    xception
     + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.MoveItemCommand
 ```
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1405,8 +1301,6 @@ Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern "はてな" -Encoding U
 ```
 
 2行目（英字）で行番号が出て、3行目（日本語）が空なら、PowerShellの日本語検索がこの環境では当てにならへん、で確定やね。その場合は、検索をPythonでやる小さいスクリプトを書くわ。Pythonなら文字コードを自分で指定して読めるから、PowerShellの癖に左右されへん。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1434,7 +1328,6 @@ LineNumber
 ----------
          2
 ```
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1460,8 +1353,6 @@ python -I hatena2md.py --dry
 ```
 
 旧版のまま `--dry` を回しても、入力先が `hatena_html` のままやから、さっきと同じ「ねえよ」が出るだけ。害はないけど、差し替えてから回してな。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1512,7 +1403,6 @@ PS C:\Blog-tools2> python -I hatena2md.py --dry
   はてなSTATUS=Draft: 2
 レポート: C:\Blog-tools2\logs_hatena2md
 ```
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1562,8 +1452,6 @@ python -I hatena2md.py
 
 補ったAI名が合ってるかどうかは、記事のタイトルやカテゴリに「Gemini」「Claude」が入ってるかで、ある程度は機械的に判定できると思う。まずは上の数字を見てからやね。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1591,8 +1479,6 @@ C:\blog-tools\output\output_txt\2025-12-08 「半分で割る」ってあんま�
 勝手に補完して「AI名つける」ってのもね、あれ、欠落した超初期の記事からの復旧時の措置であって、ブログ記事は一応整えてるからもうその措置いらんと思う。
 
 コマンドはこの後に試すからちょい待って。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1640,8 +1526,6 @@ index.csv、全部読んだで。先に結論を言うと、はてなの素材�
 
 どっちかは、さっきのコマンドで出る「全部補完の月別分布」を見たら分かる。結果が出たら、補完をやめた版と日付修正をまとめて1回で渡すわ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1650,8 +1534,6 @@ index.csv、全部読んだで。先に結論を言うと、はてなの素材�
 あんま気にせんでもいいよ、どうせこのはてなの記事は日付もズレてるし、あくまでも「テキストで補完する欠落探るための」参考資料にすぎんのやからさ。
 
 きちんと同じにしなきゃっていうよりも「これと同じテキスト持ってる？」って探すためのMD作る目標っての忘れたらいかんよw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1688,8 +1570,6 @@ python -I find_source.py --target "C:\Blog-tools3\gitlogs" --pool "C:\Blog-tools
 `--pool` だけフルパスでBlog-tools2を指してる。フォルダを跨ぐのはこの1か所だけや。
 
 `found.txt` に入ったものは、はてなに本文が残ってた記事。`notfound.txt` に残ったものが、次にGPTログで探す分になる。本数が出たら教えて。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1743,8 +1623,6 @@ src_file: "2024-10-14_AIに神について聞いてみた。.html"
 
 さっきの「自動につけると事故んじゃね？」って奴じゃないこれ？
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -1789,8 +1667,6 @@ python -I hatena2md.py --clean
 
 One thing worries me. With this fix, the AI's body text comes out as Markdown quotes with `> ` at the start of each line. Since it was originally in a quote block, that's the faithful output. The question is whether find_source.py strips `>` before matching. The handoff notes only listed labels, `**`, `##`, whitespace, and HTML tags as things it strips. If it doesn't strip `>`, a 60-character excerpt that crosses a line break won't hit. Look at the part of find_source.py that normalizes before matching (the place where it strips the labels and `**`) and paste it here — I'll tell you whether it needs a fix.
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1831,8 +1707,6 @@ Copilot回答の
 ＞　←コイツ
 
 これ、なんでこうなるんだろ？　あとでトラブルの原因なったりしない？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1887,8 +1761,6 @@ report.csv は今回の `>` の件には関係ないから、開かずに置い�
 
 次は前に言うてた流れの2番目、Blog-tools3で `MD2txt.py` → `compare_git.py` やね。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1903,8 +1775,6 @@ MDにする時の文字飾り、結構落ちてるんやねえ。
 MDになければHTML戻す時に復活せんものねえ。
 
 お、返事日本語でねw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -1951,8 +1821,6 @@ MDになければHTML戻す時に復活せんものねえ。
 
 次は Blog-tools3 で `MD2txt.py --clean` → `compare_git.py` やね。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -1962,8 +1830,6 @@ MDになければHTML戻す時に復活せんものねえ。
 
 ただ、照合用とはいえここから記事復活して正本MDに昇格することもあり得るから、リンクと画像にくっついてるリンクがあれば、そいつは消さずにMDに入れたいかな？
 せやないと私が「おもろい画像やねん」とかって貼ってるリンク、あるかはわからんけどそういうのも消えてまうやん？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -2010,8 +1876,6 @@ python -I hatena2md.py --clean
 
 1点だけ。画像は元のURLを指してるだけで、画像ファイルそのものは手元に保存してへん。はてなフォトライフの画像は、はてなのアカウントが生きてる間は表示される。けど、引用元の外部サイトの画像は、そのうちリンク切れになるかもしれん。中身まで保存したいなら別の作業になるから、正本MDを作る段階で考えたらええと思う。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -2035,9 +1899,6 @@ GPT、広告導入はマジで失敗やったんちゃうか、裏目ってる�
 
 ――引用ここまで――
 
-
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -2060,8 +1921,6 @@ compare_git のサマリー（A・B・B2・C+・C-・C・D・E の本数）と�
 
 find_source を回す前に1個だけ確かめたいことがある。ユーザー発言の中の**本物の引用**は、今も `> ` 付きで残ってる。find_source が比べる前に `>` を落としてるかどうかが分からんから、find_source.py の中で、ラベルや `**` を落としてる部分（たぶん `normalize` とかそれっぽい名前の関数）をついでに貼ってくれると助かる。本物の引用はそこまで多くないはずやから、落としてなくても影響は小さいと思うけどな。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -2073,8 +1932,6 @@ usage: find_source.py [-h] --target TARGET --pool POOL [--list LIST] [--from DFR
 find_source.py: error: the following arguments are required: --target, --pool
 ```
 ほい、結果ね。ソース張ると英語なるから、日本語で頼むぜw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -2116,8 +1973,6 @@ Select-String -Path C:\Blog-tools3\find_source.py -Pattern "re.sub|replace\(" | 
 
 ここに `>` か、`[^\w]` みたいな「記号ぜんぶ」系の書き方が無ければ、`>` は落とされてないってことや。数行で済むはずやから、これを貼ってくれたらええよ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -2128,8 +1983,6 @@ Select-String -Path C:\Blog-tools3\find_source.py -Pattern "re.sub|replace\(" | 
 だから今回頭に張った引き継ぎ書や目的、今の状況とかをどこかに保管しておけばClaudeも迷走せんで済むやろw
 
 ファイル位置とかフォルダとか、そういうのもね。
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -2155,8 +2008,6 @@ Select-String -Path C:\Blog-tools3\find_source.py -Pattern "re.sub|replace\(" | 
 
 プロジェクトに入れるときは、このファイルをナレッジに置くのに加えて、プロジェクトの説明欄（指示）に「最初に引き継ぎ書を読んでから作業すること」と1行書いとくと確実やと思う。あと、次のチャットで新しいpyや結果が出たら、その都度この引き継ぎ書も更新しとくと、また迷子にならずに済むで。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -2164,8 +2015,6 @@ Select-String -Path C:\Blog-tools3\find_source.py -Pattern "re.sub|replace\(" | 
 引き継ぎ書とは別に「現在の進行と重要な注意事項等指示書」に書き加える方がいいんじゃね？
 
 Fabelが別チャットでそういってたw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -2198,8 +2047,6 @@ I split it into 3 files.
 
 As Fable said, your one job at the back of the line is to check whether the **things you argued for and won made it into ③**. Image links, folder renaming, auto-fill, the token, and drifting from the original goal are all in there, but if any fight is missing, tell me. Also, two things in ① are still just leanings, not final, so I left them that way: "two-track txt and HTML" and "no emoji in MD labels." Check those too.
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -2207,8 +2054,6 @@ As Fable said, your one job at the back of the line is to check whether the **th
 いってる尻から英語でしゃべりだして草www
 
 君らソース見ると英語脳になっていかんわあw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -2234,5 +2079,3 @@ As Fable said, your one job at the back of the line is to check whether the **th
 ③の8番は、次の自分が読んだら一番効く1行やと思う。決まりを書いた本人が、書いた直後に破っとるわけやからな。
 
 ほな、新しいプロジェクトの部屋で続きやろか。最初にやるのは、`_draft` の2本を戻して `hatena2md.py --clean`、それからBlog-tools3で `MD2txt.py` → `compare_git.py` や。
-
----

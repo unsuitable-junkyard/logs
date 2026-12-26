@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -31,7 +33,6 @@ a{word-break:break-all}
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>コイツを読んで、引き続き作業行きますよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -56,7 +57,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 <li>E（Gitにしかない分）は前回の見立てで1,357本。年月分布を見て、2024-10〜2025-12の「失われた時代」に固まってるかを確認する。固まってたら find_source.py の出番</li>
 </ul>
 <p>あと、find_source.py の <code>--pool</code> に渡す「はてなのエクスポート」と「GPT生データ」のフォルダパスが引き継ぎには <code>&lt;...&gt;</code> のままやった。どこに置いてるかも一緒に教えてくれたら、次のコマンドを完成形で出すわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -65,7 +65,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 どこに何があって、フォルダで使ってない奴整頓したりして、ちょっとまとめていかんとプログラムに埋め尽くされてまうｗ</p>
 <p>連携取れてないから昨日もGitcloneしとるなあ、って思ったのよ。<br />
 そういうの整理してから先に進もうぜ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -98,14 +97,12 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 <li><strong>スクリプト台帳</strong>：1本1行で「何をする・どのパイプラインの所属・今も使うか」</li>
 </ul>
 <p>あと、スクリプト本体の中身も設計の確認に使いたい。特に入出力のパスを決めてる冒頭あたり。全部貼ると重いから、まずは一覧から見て、怪しいやつだけ中身を出してもらう順番で行こか。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>まずは１．やってみたぜ。</p>
 <p>こんな感じな。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -258,13 +255,11 @@ Get-ChildItem C:\ -Directory -Recurse -Depth 3 -ErrorAction SilentlyContinue |
  ForEach-Object { &quot;{0}`t{1}本&quot; -f $_.FullName, (Get-ChildItem $_.FullName -Filter *.md -File).Count }
 </code></pre>
 <p>4は、Cドライブ直下から3階層下までで、MDが1000本以上入ってるフォルダを探すコマンド。ちょっと時間かかるかも。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>さっきのファイルに追記した。2，3，4実行後ね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -362,7 +357,6 @@ Get-ChildItem C:\Blog-tools2\logs | Sort-Object LastWriteTime -Desc | Select-Obj
 </table>
 <p>整理の考え方としては、<strong>「毎日使う運用」と「今回だけの復元工事」を分ける</strong>のが一番すっきりする。今は blog-tools 直下に、日常用と工事用（repo_reuploader）が混ざってるのが混線の元やね。</p>
 <p>その線引きのために一個だけ教えてほしい。<strong>今、新しい記事を上げるときに毎回回してるのはどれ？</strong> たぶん <code>md_to_txt.py</code> → <code>repo_uploader.py</code> の流れやと思うけど、そこが確定したら、残りは工事用か引退かに振り分けられる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -371,7 +365,6 @@ Get-ChildItem C:\Blog-tools2\logs | Sort-Object LastWriteTime -Desc | Select-Obj
 前回もそういって別ファイルに隔離したぜ？</p>
 <p>レポジトリ用トークン</p>
 <p>ここにある奴と、その「直書き込まれてるって奴」。同じか確認するから、repoのURL、ちょっと正確にどこか教えてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -389,14 +382,12 @@ git config --global --show-origin --get-regexp &quot;url\..*&quot;
 </code></pre>
 <p>1行目で <code>file:.git/config</code> と出たら①、2行目で何か出たら②やね。①やったら、隔離ファイルのトークンと同じ値かどうか目で照合したらええ。</p>
 <p>ひとつだけ事実として残る話をしとく。どのファイル由来であっても、さっきの貼り付けでトークンの値自体はこのチャットに載った。隔離ファイルと同じ値なら、そのトークンは作り直しておくのが安全やと思う。そこはそっちの判断で。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p><code>git config --global --show-origin --get-regexp &quot;url\..*&quot;</code></p>
 <p>これ、打ち込んでも何も出んね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -413,13 +404,11 @@ git config --global --show-origin --get-regexp &quot;url\..*&quot;
 <pre><code class="language-powershell">Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
 </code></pre>
 <p>If one of them reads from the isolated file and does <code>set-url</code>, that's case ③. In that case the isolation itself is working, and the script is writing the token back into <code>.git\config</code> every time it runs.</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>回答、急に英語なってるわw　翻訳頼むwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -437,7 +426,6 @@ git config --global --show-origin --get-regexp &quot;url\..*&quot;
 <pre><code class="language-powershell">Select-String -Path C:\blog-tools\repo_reuploader.py, C:\blog-tools\repo_uploader.py -Pattern 'set-url|remote|token' | Select-Object Filename, LineNumber, Line
 </code></pre>
 <p>どっちかのスクリプトが隔離ファイルからトークンを読んで <code>set-url</code> してたら③。その場合、隔離そのものはちゃんと効いてる。ただ、スクリプトを回すたびに <code>.git\config</code> にトークンを書き戻してる、という状態やね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -447,7 +435,6 @@ git config --global --show-origin --get-regexp &quot;url\..*&quot;
 file:.git/config        https://github.com/unsuitable-junkyard/logs.git
 </code></pre>
 <p>トークン？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -468,7 +455,6 @@ git -C C:\blog-tools\repo remote get-url origin
 <li>2行目にまだトークンが出て、1行目に <code>insteadOf</code> の行が出たら③。出所のファイル名もその行に一緒に出る</li>
 </ul>
 <p>②かどうかは、さっきの <code>Select-String</code>（<code>set-url|remote|token</code> を探すやつ）を回したら分かる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -478,7 +464,6 @@ PS C:\Users\xxxxx&gt; git -C C:\blog-tools\repo remote get-url origin
 https://github.com/unsuitable-junkyard/logs.git
 </code></pre>
 <p>やっぱ出てないんちゃう？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -495,7 +480,6 @@ https://github.com/unsuitable-junkyard/logs.git
 <li>引退（<code>_archive</code>）</li>
 </ul>
 <p>の3つに振り分けた整理案を出すわ。クローンを1本化する件と、消えたMD 5,700件の行方（HTMLchangeの中身の確認）も、その案に入れる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -517,7 +501,6 @@ repo_uploader.py          133         &quot;remote&quot;, &quot;set-url&quot;, &
 repo_uploader.py          134         f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/{REPO_NAME}.git&quot;
 </code></pre>
 <p>見た感じ、ちゃんと隔離できとるんちゃうかなあ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -530,7 +513,6 @@ git_cmd([&quot;push&quot;, f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/
 </code></pre>
 <p><code>.git\config</code> に残らへんから、今回みたいに「あれ、トークン出てる？」と驚くこともなくなる。急ぎやないから、整理のついでに直すリストに入れとくわ。</p>
 <p>ほな本題に戻ろ。<strong>新しい記事を上げるとき、毎回回してるのはどれ？</strong> <code>repo_uploader.py</code> が日常用で、<code>repo_reuploader.py</code> が今回の再アップ工事用、っていう見立てで合ってる？ あと、<code>md_to_txt.py</code> は日常で使ってる方？ ここが決まったら振り分け案を出すで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -544,7 +526,6 @@ git_cmd([&quot;push&quot;, f&quot;https://{REPO_TOKEN}@github.com/{GITHUB_USER}/
 後、「今までに下書きで置いてたHTML（※今回tool3のsrc_htmlに入れた）</p>
 <p>それ以外にも原本のテキストとか（別フォルダ管理）Claudeのログ（未取得）とかがあるわけでさ。</p>
 <p>別に今までの「gitに上げたもの（テキスト）」を正本にする必要はなくて。あー、こういう記事あったっけ、のインデックスくらいの感覚なのよ。それを参考に「MDをきれいに戻して保管する」ってね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -620,7 +601,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 </code></pre>
 <p>ツール類（Blog-tools / 2 / 3）は、とりあえず今の場所のままでええと思う。中を整理するのは後でいい。まずデータの置き場所を決めて、そこを見るように各スクリプトのパスを向け直していく順番やね。</p>
 <p>①はゆっくり考えてくれてええ。②さえ分かれば、素材の棚卸しから先に進められる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -634,7 +614,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 <p>一応生ログと言いながらも、AIが事故って同じ出力2回してるようなやつは手作業で3．で修正するからね。<br />
 4．まで上がったやつが一応私の中では「生ログ風味の最終出力物」になるかなって。<br />
 別に厳密に修正もしてない、誤字放置とか普通やからねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -705,7 +684,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 </ol>
 <p>日常の関所は小さいから先に作ってもええ。ただ、正本MDのラベル表記（🤖👤の書き方）が決まってからの方が手戻りが無いから、3. の後に置いといた。</p>
 <p>まずは棚卸しやね。はてなのエクスポートって、どこに置いてる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -714,7 +692,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 <p>出力の中にAIがChatGPTとか出してても<strong>ChatGPT</strong>みたいな形で出すこと稀だろうからさ。<br />
 反対にどこが「発言者の頭か」って見るなら、そのままのほうがきれいになるじゃん？</p>
 <p>事故も防げるし、結局「HTML,TEXT」に変換する際に「発言者の頭に🤖AIネーム」ってする方がよくね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -741,7 +718,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 <li><strong>モデル名をどこまで残すか</strong>：<code>**ChatGPT**</code> だけにするか、<code>**ChatGPT 4o**</code> <code>**ChatGPT 5.1**</code> まで書くか。過去記事のタイトルに「4o代わりに5.1」みたいなのがあるし、モデル違いで読み比べる記事もあるやろ。それなら、ラベルにモデル名を書けるようにしといて損はない。出力側で「🤖ChatGPT（4o）」にするか、ただの「🤖ChatGPT」にするかは後で決められる</li>
 </ul>
 <p>この方針でいくなら、正本MDのラベル表記は<strong><code>**名前**</code> 単独行</strong>で確定やね。html2md.py が今出してる形と比べて違いがあったら、そこだけ揃える。<code>md out\</code> の1本を頭から20行くらい貼ってくれたら、今どうなってるか見るわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -750,7 +726,6 @@ C:\Blog-git\logs\   Gitクローンは1本だけ
 これもMDが出そろって、記事の抜けが治った時点で全部サーベイしてどんなパターンがあるかの方向見とけばいいんやない？</p>
 <p>こういうのも結局アプリでログ取得する以上、そこの出力に縛られるし、統一ルールっていうよりも「記事がたまった、アップしようかな」ってフォルダから「正本MD」に移す際に異常があったら出力止めて確認。今までのリストであれば「正本MD」に移動っていうような動きでいいんじゃない？</p>
 <p>AI跨いで「感想読ませる記事」なんて時にさ「メインの会話AIを決めろ」っていうだけで**付与する相手決められるでしょ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -782,7 +757,6 @@ main: ChatGPT
 <p>ファイル名でやる手もあるけど、ファイル名は日付とタイトルでもうパンパンやし、全角・半角の「1」で2本上がった前科もあるからな。そこにさらに情報を詰めるのはやめといた方がええと思う。</p>
 <hr />
 <p>関所の作り込みは、MDがそろってサーベイした後でええ。今は<strong>はてなのエクスポートとGPTログの場所</strong>さえ分かれば、棚卸しに進める。どこに置いてる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -814,7 +788,6 @@ message_types: text
 会話ができない状態になる原因やガイドラインはさまざまですが、一般的には以下のようなものがあります。
 </code></pre>
 <p>今、こんな感じの形式なのさ。微妙に使いづらいやろ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -851,7 +824,6 @@ Get-ChildItem $o -File -Recurse | Sort-Object Name | Select-Object -First 5 -Las
 </code></pre>
 <p>本数・拡張子・ファイル名の付け方（日付が頭に付いてるか）が分かったら、次に1本の中身を見せてもらう。src html の下書きHTMLと同じ構造なら、html2md.py がほぼそのまま使えるかもしれん。</p>
 <p>あと一個だけ。GPTの5,700件がNASにあるなら、find_source.py を回すときは、その間だけローカルにコピーした方がええ。全文検索で何千本も読むから、ネットワーク越しやと3分では終わらんと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -869,7 +841,6 @@ Name  Count
 .css      1
 </code></pre>
 <p>数があわんなあw　多分、処理前のHTMLもこれカウントしてると思う。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -910,7 +881,6 @@ $n | Select-Object -First 5 Name; '...'; $n | Select-Object -Last 5 Name
 </code></pre>
 <p>「直下」が7,976本で、サブフォルダが出てこんかったら、二重の心配は無し。</p>
 <p>フォルダの件も了解。作業中はC直下に戻して、終わったら丸ごとどこかへ移設、の流れやね。ほんで最後に、それぞれのBlog-toolsに散らばった現役のpyを1か所に集めたら、「pyだらけで一杯」もだいぶマシになるはずや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -918,7 +888,6 @@ $n | Select-Object -First 5 Name; '...'; $n | Select-Object -Last 5 Name
 <p>ああ、ちゃうちゃう。はてなにアップした記事、1300前後やったと思うからさ。<br />
 多分これ「過去テキストから復旧したHTML」も交じってる可能性あるわ。<br />
 ちょっと精査して見んとすぐには私も回答できんな。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -936,7 +905,6 @@ $all | Group-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') } | Select-Object 
 </code></pre>
 <p>「痕跡あり」が1,300前後で出たら、ほぼ当たりや。ずれてたら、その差の分を何本か開いて、別の目印を探そか。</p>
 <p>急ぐ話やないから、精査はそっちのペースでやってくれたらええよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -946,7 +914,6 @@ $all | Group-Object { $_.LastWriteTime.ToString('yyyy-MM-dd') } | Select-Object 
 <p>ここに980ファイルできたから、これがはてなのHTMLやね。<br />
 さっきは空っぽなってたから、たぶんまたどこかに内容避難させたんやと思う。<br />
 一気にいろんなことすると、自分でも何やってたか覚えてねえw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -988,14 +955,12 @@ $h = $all | Where-Object { Select-String -Path $_.FullName -Pattern 'hatena' -Si
 2026-11-15 09:00, convert.py, C:\Blog-tools2\raw, C:\Blog-tools2\html, 980
 </code></pre>
 <p>これを共通の <code>runlog.csv</code> に追記するだけ。各スクリプトの最後に数行足せば済む。そうしとけば、フォルダが空になってても「最後に何が書き込んで、何が持っていったか」を後から追える。今回の5,700件の行方探しも、これがあったら一発やったな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ</p>
 <p>ここ、ざっと流し見た感じ、はてな出力のHTMLと内容一緒やw　多分これでわかるやろ（忘れる）ってwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1017,7 +982,6 @@ Compare-Object $ha $hb -Property N, H | Format-Table -AutoSize
 </ul>
 <p>一致が確認できたら、残す方を <code>hatena_html</code> にリネームして、はてな素材の置き場所は確定やね。</p>
 <p>その次に気になるのは、はてなの記事数。980本と「1,300前後」の記憶で、300本ほど差がある。記憶違いか、エクスポートの取りこぼしか。これはE判定（Gitにしかない1,357本）と突き合わせる段階で、自然に見えてくると思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1031,7 +995,6 @@ PS C:\Users\xxxxx&gt; Compare-Object $ha $hb -Property N, H | Format-Table -Auto
 PS C:\Users\xxxxx&gt; &quot;html: $($ha.Count) 本 / 未アップ: $($hb.Count) 本&quot;
 html: 979 本 / 未アップ: 979 本
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1094,13 +1057,11 @@ Rename-Item C:\Blog-tools2\html hatena_html
 </tbody>
 </table>
 <p>次は、はてなの979本をMDにするところやね。まずは1本の中身を見せてくれる？ 頭から30行くらい。それで構造を見て、html2md.py がそのまま通るか、はてな用に手を入れる必要があるかを判断する。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ほい、こんな感じ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1136,7 +1097,6 @@ Rename-Item C:\Blog-tools2\html hatena_html
 </code></pre>
 <p>出力先は <code>md out</code> と分けといた。下書きHTML由来のMDと、はてな由来のMDが混ざらんようにするためや。結果のサマリーと <code>manual_candidates.txt</code> の先頭を見せてくれたら、そこから「はてなモード」の中身を詰める。</p>
 <p>そのためにも、<strong>html2md.py 本体をここに貼ってもらえる？</strong> 35KBあるから、ファイルで添付してくれたらええ。改造はこっちで書いて、差分か丸ごとで返すわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1145,7 +1105,6 @@ Rename-Item C:\Blog-tools2\html hatena_html
 そいつをちょいと変更してtools2で独立運用した方がいいと思う。</p>
 <p>フォルダ跨ぐと私絶対記憶で事故るからw（確信）<br />
 ファイル、これな。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1177,7 +1136,6 @@ python -I hatena2md.py --dry
 <li><strong>ラベルの出力は今の <code>md out</code> と同じ <code>👤You:</code> / <code>🤖ChatGPT:</code> のまま</strong>にしてある。<code>**User**</code> 形式への統一は、MDが出そろってからまとめてやる話やったから、今は素材ごとに形がずれへん方を優先した</li>
 </ol>
 <p>まずは <code>--dry</code> の結果のサマリーを見せてくれる？ 特に <code>はてなSTATUS=Draft</code> が何本あるかと、manual候補の数が気になる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1188,7 +1146,6 @@ python -I hatena2md.py --dry
 <p>ねえよ、って言われたwww</p>
 <p>html入ってるのここね。<br />
 C:\Blog-tools2\html</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1208,7 +1165,6 @@ python -I hatena2md.py --dry
 move &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
 </code></pre>
 <p>ほな、<code>--dry</code> の結果待っとるで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1216,7 +1172,6 @@ move &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot
 <p>いや、ほら、はてなの切り出してHTMLするpyが「html」やったやろ？<br />
 リネームすると玉突き事故起こすやん。</p>
 <p>こういうの、とりあえず使うかはわからんけど安易なリネーム避けて、今回のpyを書き直したほうが後でpy全部読んだときに理解しやすくならん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1229,7 +1184,6 @@ move &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot
 </code></pre>
 <p>何も出えへんかったら移してOK。引っかかったら、そのフォルダは置いたままにしとこ。</p>
 <p><code>--dry</code> の結果も待っとるで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1239,7 +1193,6 @@ move &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot
 操作可能なプログラムまたはバッチ ファイルとして認識されていません。</p>
 <p>CMDやとエラー、パワーシェルやと何もない、ただのスルー。<br />
 どうしたらいいのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1255,7 +1208,6 @@ Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;上流のpy&quot;
 <pre><code class="language-powershell">New-Item -ItemType Directory C:\Blog-tools2\_archive -Force | Out-Null
 Move-Item &quot;C:\Blog-tools2\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\_archive\
 </code></pre>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1270,7 +1222,6 @@ PS C:\Users\xxxxx&gt; Move-Item &quot;C:\Blog-tools2\未アップブログ記事
 PS C:\Users\xxxxx&gt;
 </code></pre>
 <p>こんな感じやね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1295,7 +1246,6 @@ Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;はてな&quot; -
 <pre><code class="language-powershell"># 戻すときはこれ
 Move-Item &quot;C:\Blog-tools2\_archive\未アップブログ記事TXTのHTMLしたやつ&quot; C:\Blog-tools2\
 </code></pre>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1314,7 +1264,6 @@ Move-Item : パス 'C:\Blog-tools2\未アップブログ記事TXTのHTMLした�
 ItemNotFoundE    xception
     + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.MoveItemCommand
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1327,7 +1276,6 @@ Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;import&quot; | Se
 Select-String -Path C:\Blog-tools2\hatena2md.py -Pattern &quot;はてな&quot; -Encoding UTF8 | Select-Object -First 1 LineNumber
 </code></pre>
 <p>2行目（英字）で行番号が出て、3行目（日本語）が空なら、PowerShellの日本語検索がこの環境では当てにならへん、で確定やね。その場合は、検索をPythonでやる小さいスクリプトを書くわ。Pythonなら文字コードを自分で指定して読めるから、PowerShellの癖に左右されへん。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1353,7 +1301,6 @@ LineNumber
 ----------
          2
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1372,7 +1319,6 @@ cd C:\Blog-tools2
 python -I hatena2md.py --dry
 </code></pre>
 <p>旧版のまま <code>--dry</code> を回しても、入力先が <code>hatena_html</code> のままやから、さっきと同じ「ねえよ」が出るだけ。害はないけど、差し替えてから回してな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1421,7 +1367,6 @@ PS C:\Blog-tools2&gt; python -I hatena2md.py --dry
   はてなSTATUS=Draft: 2
 レポート: C:\Blog-tools2\logs_hatena2md
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1486,7 +1431,6 @@ Get-Content C:\Blog-tools2\logs_hatena2md\manual_candidates.txt | Select-Object 
 <pre><code class="language-powershell">python -I hatena2md.py
 </code></pre>
 <p>補ったAI名が合ってるかどうかは、記事のタイトルやカテゴリに「Gemini」「Claude」が入ってるかで、ある程度は機械的に判定できると思う。まずは上の数字を見てからやね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1507,7 +1451,6 @@ C:\blog-tools\output\output_txt\2025-12-08 「半分で割る」ってあんま�
 <p>なので、下書きのファイルも復旧させるわ、本体に。</p>
 <p>勝手に補完して「AI名つける」ってのもね、あれ、欠落した超初期の記事からの復旧時の措置であって、ブログ記事は一応整えてるからもうその措置いらんと思う。</p>
 <p>コマンドはこの後に試すからちょい待って。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1538,7 +1481,6 @@ C:\blog-tools\output\output_txt\2025-12-08 「半分で割る」ってあんま�
 <li>ラベルはあるのに、こっちの判定がそれを拾えてない</li>
 </ul>
 <p>どっちかは、さっきのコマンドで出る「全部補完の月別分布」を見たら分かる。結果が出たら、補完をやめた版と日付修正をまとめて1回で渡すわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1546,7 +1488,6 @@ C:\blog-tools\output\output_txt\2025-12-08 「半分で割る」ってあんま�
 <p>あ、そのあたりの「未来記事」もGitにそのまま上がってるからね。<br />
 あんま気にせんでもいいよ、どうせこのはてなの記事は日付もズレてるし、あくまでも「テキストで補完する欠落探るための」参考資料にすぎんのやからさ。</p>
 <p>きちんと同じにしなきゃっていうよりも「これと同じテキスト持ってる？」って探すためのMD作る目標っての忘れたらいかんよw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1571,7 +1512,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 </code></pre>
 <p><code>--pool</code> だけフルパスでBlog-tools2を指してる。フォルダを跨ぐのはこの1か所だけや。</p>
 <p><code>found.txt</code> に入ったものは、はてなに本文が残ってた記事。<code>notfound.txt</code> に残ったものが、次にGPTログで探す分になる。本数が出たら教えて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1621,7 +1561,6 @@ src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
 &gt; **🤖Copilot:**
 </code></pre>
 <p>さっきの「自動につけると事故んじゃね？」って奴じゃないこれ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1658,7 +1597,6 @@ src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
 </code></pre>
 <p><code>--clean</code> is there to clear out the broken MD from earlier and rewrite it. In the summary, <code>引用枠の中のラベル</code> (labels inside quote blocks) should show a nonzero count and <code>div.you後→AI補完</code> (AI fill after div.you) should be 0.</p>
 <p>One thing worries me. With this fix, the AI's body text comes out as Markdown quotes with <code>&gt; </code> at the start of each line. Since it was originally in a quote block, that's the faithful output. The question is whether find_source.py strips <code>&gt;</code> before matching. The handoff notes only listed labels, <code>**</code>, <code>##</code>, whitespace, and HTML tags as things it strips. If it doesn't strip <code>&gt;</code>, a 60-character excerpt that crosses a line break won't hit. Look at the part of find_source.py that normalizes before matching (the place where it strips the labels and <code>**</code>) and paste it here — I'll tell you whether it needs a fix.</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1695,7 +1633,6 @@ src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
 <p>Copilot回答の<br />
 ＞　←コイツ</p>
 <p>これ、なんでこうなるんだろ？　あとでトラブルの原因なったりしない？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1734,7 +1671,6 @@ src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
 <p>manual候補の30本は、いずれ見るとして急がんでええ。中身を見ると、漫才台本（コロン直結が数十個あるやつ）と、「花いちもんめ」みたいな複数AIの記事がほとんどやった。照合用としては今のMDのままで十分や。</p>
 <p>report.csv は今回の <code>&gt;</code> の件には関係ないから、開かずに置いてる。必要になったら見るわ。</p>
 <p>次は前に言うてた流れの2番目、Blog-tools3で <code>MD2txt.py</code> → <code>compare_git.py</code> やね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1746,7 +1682,6 @@ src_file: &quot;2024-10-14_AIに神について聞いてみた。.html&quot;
 <p>太字、斜字、文字フォントサイズあたりが反映されないのはちょっとだけ寂しくはある。<br />
 MDになければHTML戻す時に復活せんものねえ。</p>
 <p>お、返事日本語でねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1840,7 +1775,6 @@ MDになければHTML戻す時に復活せんものねえ。</p>
 <p>正本の作り方を決めるときに、一緒に決めたらええと思う。今は照合用やから、このまま進めてOKや。</p>
 <p>（report.csv は今回の質問とは関係なかったから、開いてへん。）</p>
 <p>次は Blog-tools3 で <code>MD2txt.py --clean</code> → <code>compare_git.py</code> やね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1849,7 +1783,6 @@ MDになければHTML戻す時に復活せんものねえ。</p>
 ここはもう割り切るべきか。</p>
 <p>ただ、照合用とはいえここから記事復活して正本MDに昇格することもあり得るから、リンクと画像にくっついてるリンクがあれば、そいつは消さずにMDに入れたいかな？<br />
 せやないと私が「おもろい画像やねん」とかって貼ってるリンク、あるかはわからんけどそういうのも消えてまうやん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1887,7 +1820,6 @@ MDになければHTML戻す時に復活せんものねえ。</p>
 <pre><code>python -I hatena2md.py --clean
 </code></pre>
 <p>1点だけ。画像は元のURLを指してるだけで、画像ファイルそのものは手元に保存してへん。はてなフォトライフの画像は、はてなのアカウントが生きてる間は表示される。けど、引用元の外部サイトの画像は、そのうちリンク切れになるかもしれん。中身まで保存したいなら別の作業になるから、正本MDを作る段階で考えたらええと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1904,8 +1836,6 @@ MDになければHTML戻す時に復活せんものねえ。</p>
 AIってお茶目だよねえwwwwwww　<br />
 GPT、広告導入はマジで失敗やったんちゃうか、裏目ってるでwww</p>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -1919,7 +1849,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 </code></pre>
 <p>compare_git のサマリー（A・B・B2・C+・C-・C・D・E の本数）と、<code>logs_compare\E_only_in_git_by_month.txt</code> の中身を貼ってくれたら、そこから find_source に進む。</p>
 <p>find_source を回す前に1個だけ確かめたいことがある。ユーザー発言の中の<strong>本物の引用</strong>は、今も <code>&gt; </code> 付きで残ってる。find_source が比べる前に <code>&gt;</code> を落としてるかどうかが分からんから、find_source.py の中で、ラベルや <code>**</code> を落としてる部分（たぶん <code>normalize</code> とかそれっぽい名前の関数）をついでに貼ってくれると助かる。本物の引用はそこまで多くないはずやから、落としてなくても影響は小さいと思うけどな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1930,7 +1859,6 @@ usage: find_source.py [-h] --target TARGET --pool POOL [--list LIST] [--from DFR
 find_source.py: error: the following arguments are required: --target, --pool
 </code></pre>
 <p>ほい、結果ね。ソース張ると英語なるから、日本語で頼むぜw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1959,7 +1887,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools3\find_source.py -Pattern &quot;re.sub|replace\(&quot; | Select-Object LineNumber, Line
 </code></pre>
 <p>ここに <code>&gt;</code> か、<code>[^\w]</code> みたいな「記号ぜんぶ」系の書き方が無ければ、<code>&gt;</code> は落とされてないってことや。数行で済むはずやから、これを貼ってくれたらええよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1969,7 +1896,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 仕様、すぐ忘れるやろチャット跨ぐとさ。<br />
 だから今回頭に張った引き継ぎ書や目的、今の状況とかをどこかに保管しておけばClaudeも迷走せんで済むやろw</p>
 <p>ファイル位置とかフォルダとか、そういうのもね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1990,14 +1916,12 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 </ol>
 <p>推定で書いたところ（split.py や convert.py の役割など）は「推定」と明記してある。違ってたら直してな。</p>
 <p>プロジェクトに入れるときは、このファイルをナレッジに置くのに加えて、プロジェクトの説明欄（指示）に「最初に引き継ぎ書を読んでから作業すること」と1行書いとくと確実やと思う。あと、次のチャットで新しいpyや結果が出たら、その都度この引き継ぎ書も更新しとくと、また迷子にならずに済むで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>引き継ぎ書とは別に「現在の進行と重要な注意事項等指示書」に書き加える方がいいんじゃね？</p>
 <p>Fabelが別チャットでそういってたw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2030,14 +1954,12 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 <li><strong><code>引き継ぎ_Blog-tools_正本MD化.md</code></strong>: the detailed specs for folders and scripts, kept as a reference dictionary. At the top I added &quot;the file that's authoritative on what's decided is 進行と決定事項.md,&quot; and marked the sections that were proposals as &quot;提案&quot; (proposal).</li>
 </ul>
 <p>As Fable said, your one job at the back of the line is to check whether the <strong>things you argued for and won made it into ③</strong>. Image links, folder renaming, auto-fill, the token, and drifting from the original goal are all in there, but if any fight is missing, tell me. Also, two things in ① are still just leanings, not final, so I left them that way: &quot;two-track txt and HTML&quot; and &quot;no emoji in MD labels.&quot; Check those too.</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>いってる尻から英語でしゃべりだして草www</p>
 <p>君らソース見ると英語脳になっていかんわあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2058,7 +1980,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 </ul>
 <p>③の8番は、次の自分が読んだら一番効く1行やと思う。決まりを書いた本人が、書いた直後に破っとるわけやからな。</p>
 <p>ほな、新しいプロジェクトの部屋で続きやろか。最初にやるのは、<code>_draft</code> の2本を戻して <code>hatena2md.py --clean</code>、それからBlog-tools3で <code>MD2txt.py</code> → <code>compare_git.py</code> や。</p>
-<hr />
 
 </div>
 </body></html>
