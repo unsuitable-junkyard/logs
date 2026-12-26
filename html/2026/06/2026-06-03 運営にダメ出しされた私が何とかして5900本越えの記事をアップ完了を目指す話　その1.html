@@ -20,11 +20,15 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
 a{word-break:break-all}
+details.tatamu>summary{cursor:pointer;color:#2b6cb0;font-weight:bold;margin:.5em 0}
+details.tatamu[open] .hiraku,details.tatamu:not([open]) .tojiru{display:none}
 </style></head><body>
 <h1>運営にダメ出しされた私が何とかして5900本越えの記事をアップ完了を目指す話　その１</h1>
 <div class='count'>文字数：16000</div>
@@ -126,7 +130,7 @@ Please note: This ticket will automatically close after 3 days of inactivity, bu
 
 <div class='quote'><p><a href="%5Bhttps://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#4-spam-and-inauthentic-activity-on-github%5D(https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#4-spam-and-inauthentic-activity-on-github)">4.GitHub における迷惑メールおよび不正なアクティビティ</a><br />
 GitHub においては、次のようなコンテンツまたはアクティビティを禁じます。</p>
-<ul>
+<details class='tatamu'><summary><span class='hiraku'>続きを開く（残り 約2,900字）</span><span class='tojiru'>畳む</span></summary><ul>
 <li>次のような、自動化された過度の一括アクティビティ、および組織的な不正なアクティビティ
 <ul>
 <li>迷惑メール送信</li>
@@ -145,9 +149,15 @@ GitHub においては、次のようなコンテンツまたはアクティビ�
 <li>不正使用が発生する前に黙示的にも明示的にもデュアルユース目的であることを示さず、当社プラットフォームを悪意ある実行ファイルを配信したり、サービス拒否攻撃を組織したり、コマンド アンド コントロール サーバーを管理したりといった攻撃インフラストラクチャとして使用するなど、技術的な危害を及ぼす<a href="%5Bhttps://docs.github.com/ja/site-policy/acceptable-use-policies/github-active-malware-or-exploits">非合法な能動的攻撃やマルウェア キャンペーン</a>を直接的に支援するもの、](https://docs.github.com/ja/site-policy/acceptable-use-policies/github-active-malware-or-exploits)%E3%82%92%E7%9B%B4%E6%8E%A5%E7%9A%84%E3%81%AB%E6%94%AF%E6%8F%B4%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE%E3%80%81)</li>
 <li>サービス、デバイス、データ、アカウント、またはネットワークに対する妨害もしくは妨害の試み、または未承認のアクセス権取得もしくは取得の試みのために、当社のサーバーを使用するもの。 <a href="%5Bhttps://bounty.github.com/">GitHub Bug Bounty プログラム</a>などのバグ報奨金プログラムで許可されている活動は「承認されていない」とは見なされませんが、バグ報奨金プログラムでその活動が承認されている組織のみが影響を受けるようにしなければならないことに注意してください。](https://bounty.github.com/)%E3%81%AA%E3%81%A9%E3%81%AE%E3%83%90%E3%82%B0%E5%A0%B1%E5%A5%A8%E9%87%91%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%A7%E8%A8%B1%E5%8F%AF%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E6%B4%BB%E5%8B%95%E3%81%AF%E3%80%8C%E6%89%BF%E8%AA%8D%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%81%AA%E3%81%84%E3%80%8D%E3%81%A8%E3%81%AF%E8%A6%8B%E3%81%AA%E3%81%95%E3%82%8C%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8C%E3%80%81%E3%83%90%E3%82%B0%E5%A0%B1%E5%A5%A8%E9%87%91%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0%E3%81%A7%E3%81%9D%E3%81%AE%E6%B4%BB%E5%8B%95%E3%81%8C%E6%89%BF%E8%AA%8D%E3%81%95%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E7%B5%84%E7%B9%94%E3%81%AE%E3%81%BF%E3%81%8C%E5%BD%B1%E9%9F%BF%E3%82%92%E5%8F%97%E3%81%91%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%97%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%81%AA%E3%82%89%E3%81%AA%E3%81%84%E3%81%93%E3%81%A8%E3%81%AB%E6%B3%A8%E6%84%8F%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82)</li>
 </ul>
-<p><a href="%5Bhttps://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#9-excessive-bandwidth-use%5D(https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#9-excessive-bandwidth-use)">9.過剰な帯域の使用</a> 本サービスの帯域制限は、利用する機能によって異なります。 帯域の利用が、同等の機能の他のユーザーと比較して過剰であると当社が判断した場合、帯域の消費を抑えられるまで、当社はお客様の「アカウント」を停止するか、ファイルのホスティングを抑制するなどをしてアクティビティを制限する権利を留保します。 また当社は、当社のインフラストラクチャに過度の負荷をかけていると判断するリポジトリを、事前通知を行った後に削除する権利を留保します。 リポジトリのオブジェクト ストレージの許可される使用に関するガイダンスについては、「<a href="%5Bhttps://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github">GitHub での大きいファイルについて</a>」を参照してください。](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github)%E3%80%8D%E3%82%92%E5%8F%82%E7%85%A7%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82) 特定機能の帯域制限に関する詳しい情報については、<a href="%5Bhttps://docs.github.com/ja/site-policy/github-terms/github-terms-for-additional-products-and-features">GitHub の追加の製品使用条件</a>を参照してください。](https://docs.github.com/ja/site-policy/github-terms/github-terms-for-additional-products-and-features)%E3%82%92%E5%8F%82%E7%85%A7%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82)</p>
+<p><a href="%5Bhttps://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#9-excessive-bandwidth-use%5D(https://docs.github.com/ja/site-policy/acceptable-use-policies/github-acceptable-use-policies#9-excessive-bandwidth-use)">9.過剰な帯域の使用</a><br />
+本サービスの帯域制限は、利用する機能によって異なります。<br />
+帯域の利用が、同等の機能の他のユーザーと比較して過剰であると当社が判断した場合、帯域の消費を抑えられるまで、当社はお客様の「アカウント」を停止するか、ファイルのホスティングを抑制するなどをしてアクティビティを制限する権利を留保します。<br />
+また当社は、当社のインフラストラクチャに過度の負荷をかけていると判断するリポジトリを、事前通知を行った後に削除する権利を留保します。<br />
+リポジトリのオブジェクト<br />
+ストレージの許可される使用に関するガイダンスについては、「<a href="%5Bhttps://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github">GitHub での大きいファイルについて</a>」を参照してください。](https://docs.github.com/ja/repositories/working-with-files/managing-large-files/about-large-files-on-github)%E3%80%8D%E3%82%92%E5%8F%82%E7%85%A7%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82)<br />
+特定機能の帯域制限に関する詳しい情報については、<a href="%5Bhttps://docs.github.com/ja/site-policy/github-terms/github-terms-for-additional-products-and-features">GitHub の追加の製品使用条件</a>を参照してください。](https://docs.github.com/ja/site-policy/github-terms/github-terms-for-additional-products-and-features)%E3%82%92%E5%8F%82%E7%85%A7%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82)</p>
 <p>＃＃ここまで＃＃</p>
-</div>
+</details></div>
 <p>曖昧過ぎてわからんよなあ、これ。</p>
 
 </div>
@@ -172,9 +182,24 @@ GitHub においては、次のようなコンテンツまたはアクティビ�
 
 <div class='quote'><p>＃＃ここから＃＃<br />
 ペーストは何枚作れるのでしょうか?<br />
-簡単に言うと、好きなだけ作成できます。 ただし、スパマーを防ぐための制限があります。 ゲストは24時間に最大10個の新しいペーストを作成できます。 無料会員は24時間に最大20個の新しいペーストを作成できます。 <a href="%5Bhttps://pastebin.com/pro">PRO会員</a>は24時間に最大250個の新しいペーストを作成できます。](https://pastebin.com/pro)%E3%81%AF24%E6%99%82%E9%96%93%E3%81%AB%E6%9C%80%E5%A4%A7250%E5%80%8B%E3%81%AE%E6%96%B0%E3%81%97%E3%81%84%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82) さらに制限は以下の通りです: ゲストは無制限の「パブリック」ペースト、無制限の「非公開」ペーストを作成できますが、「プライベート」ペーストは作成できません。 無料メンバーは無制限の「公開」ペースト、10個の「非公開」ペースト、10個の「プライベート」ペーストを作成できます。 <a href="%5Bhttps://pastebin.com/pro">PROメンバー</a>は無制限の「パブリック」ペースト、無制限の「非公開」ペースト、無制限の「プライベート」ペーストを作成できます。](https://pastebin.com/pro)%E3%81%AF%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E3%83%91%E3%83%96%E3%83%AA%E3%83%83%E3%82%AF%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%80%81%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E9%9D%9E%E5%85%AC%E9%96%8B%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%80%81%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82) しかし、その制限をはるかに超えて投稿している人もいるのを見かけます。どうしてそんなことが可能なのでしょうか? 一部のユーザーはアカウントに特別な権限を持っています。1日に250件以上のペーストを投稿したい場合は、<a href="%5Bhttps://pastebin.com/contact">ぜひお問い合わせください</a>。](https://pastebin.com/contact)%E3%80%82)<br />
+簡単に言うと、好きなだけ作成できます。<br />
+ただし、スパマーを防ぐための制限があります。<br />
+ゲストは24時間に最大10個の新しいペーストを作成できます。<br />
+無料会員は24時間に最大20個の新しいペーストを作成できます。<br />
+<a href="%5Bhttps://pastebin.com/pro">PRO会員</a>は24時間に最大250個の新しいペーストを作成できます。](https://pastebin.com/pro)%E3%81%AF24%E6%99%82%E9%96%93%E3%81%AB%E6%9C%80%E5%A4%A7250%E5%80%8B%E3%81%AE%E6%96%B0%E3%81%97%E3%81%84%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82)<br />
+さらに制限は以下の通りです:<br />
+ゲストは無制限の「パブリック」ペースト、無制限の「非公開」ペーストを作成できますが、「プライベート」ペーストは作成できません。<br />
+無料メンバーは無制限の「公開」ペースト、10個の「非公開」ペースト、10個の「プライベート」ペーストを作成できます。<br />
+<a href="%5Bhttps://pastebin.com/pro">PROメンバー</a>は無制限の「パブリック」ペースト、無制限の「非公開」ペースト、無制限の「プライベート」ペーストを作成できます。](https://pastebin.com/pro)%E3%81%AF%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E3%83%91%E3%83%96%E3%83%AA%E3%83%83%E3%82%AF%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%80%81%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E9%9D%9E%E5%85%AC%E9%96%8B%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%80%81%E7%84%A1%E5%88%B6%E9%99%90%E3%81%AE%E3%80%8C%E3%83%97%E3%83%A9%E3%82%A4%E3%83%99%E3%83%BC%E3%83%88%E3%80%8D%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%88%E3%82%92%E4%BD%9C%E6%88%90%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82)<br />
+しかし、その制限をはるかに超えて投稿している人もいるのを見かけます。どうしてそんなことが可能なのでしょうか?<br />
+一部のユーザーはアカウントに特別な権限を持っています。1日に250件以上のペーストを投稿したい場合は、<a href="%5Bhttps://pastebin.com/contact">ぜひお問い合わせください</a>。](https://pastebin.com/contact)%E3%80%82)<br />
 スパムフィルターはどのように機能しますか?<br />
-Pastebinは自動スパム防止システムを使用しており、新しいペーストを作成しようとすると時折キャプチャーの要求が表示されます。キャプチャーのリクエストが来たら、有効な返信を入力するために10分以内に行います。 10分以内にペーストを検証しなければ、自動的に削除します。 このキャプチャスパム防止を引き起こす要因はいくつかあります。 いくつかの例としては、 短期間で一定量の新しいペーストを作ること。(洪水音) - リンクを含むペーストの作成を試みる。 - 重複ペーストの作成を試みる。 - 「怪しい」キーワードを含むペーストを作成しようとする。 スパム防止 にはさまざまなレベルがあります。匿名ゲスト、無料会員、<a href="%5Bhttps://pastebin.com/pro">PROメンバー</a>はそれぞれスパム検出レベルが異なります。](https://pastebin.com/pro)%E3%81%AF%E3%81%9D%E3%82%8C%E3%81%9E%E3%82%8C%E3%82%B9%E3%83%91%E3%83%A0%E6%A4%9C%E5%87%BA%E3%83%AC%E3%83%99%E3%83%AB%E3%81%8C%E7%95%B0%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82) PROメンバーであれば、自動スパム防止が発動されずに「ほぼ」何でも投稿できます。<br />
+Pastebinは自動スパム防止システムを使用しており、新しいペーストを作成しようとすると時折キャプチャーの要求が表示されます。キャプチャーのリクエストが来たら、有効な返信を入力するために10分以内に行います。<br />
+10分以内にペーストを検証しなければ、自動的に削除します。<br />
+このキャプチャスパム防止を引き起こす要因はいくつかあります。<br />
+いくつかの例としては、<br />
+短期間で一定量の新しいペーストを作ること。(洪水音) - リンクを含むペーストの作成を試みる。 - 重複ペーストの作成を試みる。 - 「怪しい」キーワードを含むペーストを作成しようとする。<br />
+スパム防止 にはさまざまなレベルがあります。匿名ゲスト、無料会員、<a href="%5Bhttps://pastebin.com/pro">PROメンバー</a>はそれぞれスパム検出レベルが異なります。](https://pastebin.com/pro)%E3%81%AF%E3%81%9D%E3%82%8C%E3%81%9E%E3%82%8C%E3%82%B9%E3%83%91%E3%83%A0%E6%A4%9C%E5%87%BA%E3%83%AC%E3%83%99%E3%83%AB%E3%81%8C%E7%95%B0%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82) PROメンバーであれば、自動スパム防止が発動されずに「ほぼ」何でも投稿できます。<br />
 ＃＃ここまで＃＃</p>
 </div>
 <p>もっと表示</p>
