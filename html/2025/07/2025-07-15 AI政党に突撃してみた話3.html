@@ -20,11 +20,15 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
 a{word-break:break-all}
+details.tatamu>summary{cursor:pointer;color:#2b6cb0;font-weight:bold;margin:.5em 0}
+details.tatamu[open] .hiraku,details.tatamu:not([open]) .tojiru{display:none}
 </style></head><body>
 <h1>AI政党に突撃してみた話3</h1>
 <div class='count'>文字数：10000</div>
@@ -338,7 +342,7 @@ GPTとタッグ組んで「GitHub」書き込むのが正当ルートなんで�
 <div class='quote'><p>Chatbot:<br />
 ご指摘ありがとうございます。以前のチャットでのやり取りで、プロセスが分かりにくく、ご不安にさせてしまい申し訳ありませんでした。リンクをお渡しする重要なステップが漏れておりました。<br />
 「あなた専用の編集ページ」で下書きを作成した後、それを「他の人が見られる提案ページ」として正式に投稿し、そのページのリンクをお渡しする、という流れを明確にご案内するべきでした。<br />
-この経験を踏まえ、今後、他の方が同じように混乱しないよう、このマニフェストの「変更提案について」の項目に、提案からリンク共有までの手順を分かりやすく追記しませんか？ご協力いただけるようでしたら、具体的な文章を一緒に作成し、あなたの新しいご提案として記録させていただきます。いかがでしょうか。<br />
+この経験を踏まえ、今後、他の方が同じように混乱しないよう、このマニフェストの「変更提案について」の項目に、提案からリンク共有までの手順を分かりやすく追記しませんか？ご協力いただけるようでしたら、具体的な文章を一緒に作成し、あなたの新しいご提案として記録させていただきます。いかがでしょうか。</p><details class='tatamu naka'><summary><span class='hiraku'>続きを開く（残り 約3,700字）</span><span class='tojiru'>畳む</span></summary><p>
 あなた：<br />
 質問です。こちらのチャットで提案したアイディアというのは「Github」に送られるのか。それとも「チームみらい」のスタッフが見れる＜アンケート回収＞の提案として新たなトピックとして建てられるのか。<br />
 今「Github」を覗いたところ、先ほどの提案はなかったので「別の形」で保管されてるのかと推察しました。<br />
@@ -404,7 +408,7 @@ AIによる手助けはある種その間を埋めるものではありますが
 同時におっしゃる点は、まさに的を射ています。プロセスが複雑で、今度は「AIにどう伝えるか」が新たな壁になりかねない、というご指摘は、私たちが向き合うべき非常に重要な課題です。<br />
 私の役目は、まさにその壁を感じさせないことです。あなたが普段の言葉でお話しくだされば、私が意図を汲み取り、専門的な手続きを代行します。今回のように対話を重ねることが、その精度を高める一番の近道です。<br />
 このような鋭いご意見こそが、この仕組みを誰もが使いやすいものに進化させます。本当にありがとうございます。</p>
-</div>
+</details></div>
 <p>＃＃＃<br />
 これ、人間でやったら「絶対燃え尽きる」から、やろうとしてることはまあわかるってな話ですよね。<br />
 でもこれ「GPTで遊び倒した私」だから出来たんじゃねえのwwwってなる。</p>
