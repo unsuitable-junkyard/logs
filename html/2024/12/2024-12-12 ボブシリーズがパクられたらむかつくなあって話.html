@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -30,8 +32,9 @@ a{word-break:break-all}
 <div class='count'>文字数：16000</div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>さっき、こんな話をしてたんですね。<br />
-＜<br />
+<p>さっき、こんな話をしてたんですね。</p>
+
+<div class='quote'><p>＜<br />
 ＊＊シュメール、ボブのシリーズ要約＊＊</p>
 <p>コンセプト<br />
 ・現代の販売手法や、ステマなどが古代で使われていたという想像<br />
@@ -99,7 +102,7 @@ a{word-break:break-all}
 <p>「ボブ」シリーズの魅力:</p>
 <p>読者は歴史の重要な瞬間をユーモアを交えた視点で楽しみつつ学べる。<br />
 ボブの活躍が時代を超えて繋がり、「次はどの時代で活躍するのか？」と期待感を醸成。＞</p>
-
+</div>
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 ChatGPT:</div>
@@ -122,8 +125,9 @@ a{word-break:break-all}
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>これをブログで展開するか。いや、いっそ小説投稿サイトか？　ここで、気になったのが「AIの生成物」に著作権がないって問題。<br />
-別にマネタイズするつもりはなくっても、勝手にマネーにされて、一円も入らないのはちょっとむかつくなあと。<br />
+<p>これをブログで展開するか。いや、いっそ小説投稿サイトか？　<br />
+ここで、気になったのが「AIの生成物」に著作権がないって問題。</p>
+<p>別にマネタイズするつもりはなくっても、勝手にマネーにされて、一円も入らないのはちょっとむかつくなあと。<br />
 投稿サイトの規約もざっと目を通したんですが、特にAI生成の小説への言及はないし、そういうカテゴリーもなさそうなんですね。<br />
 これ、どう考えるのがいいんでしょうね？　そう思って相談してみました。</p>
 
@@ -182,9 +186,9 @@ a{word-break:break-all}
 <div class='tag'>👤 あなた:</div>
 <p>こんなのアイディアですからね。別に類似が出てきても、二次創作で楽しんでも全然かまわない。というかむしろもっとやろうぜってなもんですよ。<br />
 私がむかつくのは例えば「カクヨム」が出版しましたけど、あなたには一銭も入りません。映画化しましたけどね。<br />
-こういう、現実にはまあ、ありえないパターンですね。<br />
-人のふんどしで飯食うんか？　ちょっと激怒ポイント上がっちゃうぞ、ってな感じ。<br />
-AIによるフォローを受けて、例えば私が行段落直した。そもそも、直してなくても境目って、誰にもわからないんですよね。生成物って何だろうな？って思うところでもあります。</p>
+こういう、現実にはまあ、ありえないパターンですね。</p>
+<p>人のふんどしで飯食うんか？　ちょっと激怒ポイント上がっちゃうぞ、ってな感じ。</p>
+<p>AIによるフォローを受けて、例えば私が行段落直した。そもそも、直してなくても境目って、誰にもわからないんですよね。生成物って何だろうな？って思うところでもあります。</p>
 
 </div>
 <div class='turn main'>
@@ -245,7 +249,8 @@ AIによるフォローを受けて、例えば私が行段落直した。そも
 <div class='tag'>👤 あなた:</div>
 <p>先ほどは「プロンプト公開」とか、こうやってこの作品作ったぜ、みんなで遊ぼう！とか思ってたんですけどね。<br />
 どうもアイディアパクられてマネタイズされることに拒否感があるっぽいんですよね。<br />
-そのうえで「二次創作禁止！」　あのー、こっちが本家ですけどみたいな水掛け論とかね、考えるとイラつくわけですね。<br />
+<strong>そのうえで「二次創作禁止！」</strong><br />
+あのー、こっちが本家ですけどみたいな水掛け論とかね、考えるとイラつくわけですね。<br />
 先に作った、って言っても、最後は資本の差で「法廷でやりましょか」ってなると、まあ、勝ちにくいですからねー。</p>
 <p>ありえないと分かってても、想像したものに腹を立てちゃうわけですね。分岐した先に「あるかもしれない」ってなるとね。</p>
 
@@ -473,7 +478,12 @@ AIによるフォローを受けて、例えば私が行段落直した。そも
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>ある意味、小説の映画化における、原作者の立ち位置にも近い気はします。 原案：俺。 ラフスケッチと脚本の一部：俺 脚本：演出：監督：GPTさん 「どうしてこうなった笑」 こんなイメージですね。</p>
+<p>ある意味、小説の映画化における、原作者の立ち位置にも近い気はします。</p>
+<p><strong>原案：俺。</strong><br />
+<strong>ラフスケッチと脚本の一部：俺</strong><br />
+<strong>脚本：演出：監督：GPTさん</strong><br />
+「どうしてこうなった笑」</p>
+<p>こんなイメージですね。</p>
 
 </div>
 <div class='turn main'>

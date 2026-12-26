@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -33,7 +35,6 @@ a{word-break:break-all}
 <p>Claude conversation exporterってのを前に紹介してもらって満足してるんだけどさ。<br />
 今度はGPTの二年米のクッソ長い過去ログ。全文を出す必要に駆られてね。</p>
 <p>もとめてるのはMarkdownで、フリーソフトだけど、オープンソースになってる＆Chrome,Edgeで動くアプリみたいな感じ。一部分だけ読み取る「どのAIでも」ってんじゃなくてGPT専用ってのあるか探してこれる？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -50,14 +51,12 @@ a{word-break:break-all}
 <p><strong>二年分の量</strong>を考えると3番目のdaryllundy版が一番向いてる気がするわ。Full Account Dump一発で全部さらえるし、途中でブラウザ落ちても再開できるのはデカい。GPTの長期ログってどうせ途中でChrome固まるでしょ、あれ。</p>
 <p>Chrome Web Store経由じゃなくてchrome://extensionsのDeveloper mode → Load unpackedでソースから直接入れる形式やから、「オープンソースで動作確認したい」ニーズにも合ってる。</p>
 <p>一点だけツッコむと、2年分だと画像添付ファイルの量も相当あるはずやから、Markdown書き出し時に画像が別ファイル保存される仕様（これも対応済みやけど）でストレージ容量だけは事前に確認しといたほうがいいで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ああ、この際全文ダウンロードして、自分で探せるようにしておいた方が確実よね。<br />
 3番目試してみるかね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -75,14 +74,12 @@ a{word-break:break-all}
 </ol>
 <p>チェックポイント機能があるから、途中でポップアップ閉じても大丈夫って話やったな。二年分の全文って考えたらこれがないとまず心が折れる。</p>
 <p>ダウンロードしたZIP展開したら、フォルダ構成が{date}_{title}のMarkdownファイル群になってるはずやから、あとはローカルでgrepでも全文検索エディタでも好きに漁れる状態になる。何か特定のトピックだけ後で抜き出したい、みたいな用途もこの形式ならやりやすいと思うわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>これ、日付知ろうと思うとメタタグありとか選べるんやろうかね？<br />
 二重になるけどありと無し、両方あると「いつ書いた文章か」の検証に役立つんよなあ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -100,13 +97,11 @@ a{word-break:break-all}
 </blockquote>
 <p>これは<strong>フロントマターがトグル式</strong>、つまり「あり/なし両方出せる」の要件にど直球で応えてる。あとslyubarskiy/chatgpt-conversation-extractorもPython製でメタデータを網羅的に保持しつつMarkdownに変換するオープンソースツールやから、こっちはCLIでガチにメタ情報を握れるタイプ。</p>
 <p>ツッコミ入れとくと、「メタタグあり・なし両方出力して検証に使う」ってニーズなら、そもそも1回のエクスポートで両方出す機能を待つより、<strong>メタ付きで一回エクスポートしといて、あとはそっから正規表現でフロントマター剥がした「なし版」を自分で量産する</strong>方が確実やと思う。フリーソフト側の実装依存に賭けるより、自分の手元でコントロールできる工程を増やす方が「検証」の趣旨には合ってる気がするわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>あー、メタ付を剥がすのってすげえ手間かと思ってたんだけど、なんかそういう方法あるってわけ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -133,7 +128,6 @@ done
 <h2>もっと安全にやるなら</h2>
 <p>sedの一発芸だと稀に本文中に---（見出しの区切り線とか）があると誤爆する可能性があるから、Pythonで「ファイルの一番先頭が---で始まる場合だけ、2つ目の---までを消す」って書けば確実。これなら数百ファイルでも数秒で処理が終わる。</p>
 <p>要するに「メタ付き・メタ無しの二重持ち」は、<strong>エクスポート時に2回書き出す必要はなく、メタ付きで1回書き出して、そこから機械的に剥がした複製を作る</strong>だけで済む話やった。二年分の全文があるなら、この一括処理はほぼ確実に要る作業やと思うわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -141,7 +135,6 @@ done
 <p>さあ、試しに一チャット、ダウンロードしてみた。</p>
 <p>これ、明らかに最後の部分しか落とせてないし、同じ行出てるし失敗じゃね？<br />
 なんか間違ってたかもしれんなあ</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -159,14 +152,12 @@ done
 </ul>
 <p>正直、この2つが同時に起きてるのを見ると、<strong>このツール自体の実装が甘い</strong>可能性が高いわ。READMEの機能一覧が立派やからって、実装がそのクオリティに追いついてるとは限らんっちゅう話やな。GitHubのスター数が0っていうのも、実は結構重要なシグナルやった（誰も検証してへん個人リポジトリ）。</p>
 <p>他の候補（pionxzh/chatgpt-exporterとかFredySandoval版）も試してみる？あるいは今回失敗した現象（重複＋末尾のみ）をそのまま伝えて、GitHubのIssueで既知の不具合か確認してみる、って手もあるで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>いやあ、それ「作者」の仕事やろ（冷淡）　そんなバグだしに付き合う必要はないのさwww<br />
 だってワシ、ただの素人やしねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -182,13 +173,11 @@ done
 <p>このうち一番「壊れにくい」のは実は<strong>3番目のPython版</strong>やと思う。理由はシンプルで、ChatGPT公式の「設定→データ管理→エクスポート」で自分のアカウントの全会話JSONを一括ダウンロードできるから、そもそも<strong>スクレイピング（画面のDOMを読む）に依存してない</strong>。今回みたいな「重複」も「末尾しか取れてない」も、DOM抽出型ツール特有の弱点やから、公式JSON経由ならその手のバグを踏みにくい。</p>
 <p>手間は「拡張機能ワンクリック」よりちょい増える（Pythonのインストールとコマンド実行が要る）けど、二年分ガチで確実に欲しいなら、公式エクスポート→ローカル変換のルートの方が信頼性は高いと思うで。</p>
 <p>試してみる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>えーと、いわゆる公式のデータ作って、Python通して、チャットごとに切り分けてファイルにするっていうイメージでいいんかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -211,13 +200,11 @@ done
 </ul>
 <h2>一点だけ確認しときたい</h2>
 <p>Pythonの実行環境（pip installやコマンドライン操作）は触ったことある？ここだけ環境依存やから、慣れ具合によって手順の説明の細かさを変えたいんやけど。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>PythonはAI手助けで何回も触ってるから、環境は揃っとる。大丈夫さw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -240,14 +227,12 @@ pip install -e .
 <p>（正確なコマンド名・オプションはREADMEで要確認。--markdown-dirは「サブディレクトリなしで直接出力先を指定するオプション」やったはず）</p>
 <h2>一点だけ</h2>
 <p>このツールの正確なCLIオプション名（--gpt-names-xlsxとかの補助機能含め）は、READMEをもう一回精読してから確定させたい。コマンド打つ前に一回READMEフルで見とく？それとも公式エクスポートの申請だけ先に済ませて、届くの待ってる間にコマンド確認する？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>エクスポート申請してきた。昔はすぐ北記憶あるけど、官僚化で遅くなったのかねえw<br />
 ま、規模が規模やもんなあ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -260,7 +245,6 @@ pip install -e .
 </ul>
 <p>「官僚化」って表現、笑ったけど的を射てるとこあるわ。要は「個人がボタン押したらすぐ出てくる」って話やなくて、裏では<strong>大量リクエストをバッチでさばくジョブキュー</strong>が動いてて、そこに突っ込まれて順番待ちしてる状態のはずやから、体感「お役所仕事」感が出るのも無理はない。</p>
 <p>待ってる間に、さっきのslyubarskiyツールのREADME、正確なCLIオプション見とこか？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -268,7 +252,6 @@ pip install -e .
 <p>いや、ついでに一記事だけのもせっかくやし確認しとくわ。<br />
 いまのは「今までの」だけど、新しい記事に毎回これ使うのも面倒やしな。<br />
 サクッと一つだけ落としたいように、よさげな奴は入れておきたいところさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -298,14 +281,12 @@ pip install -e .
 <li>1チャット単位でMarkdown選んでダウンロード</li>
 </ol>
 <p>これなら「二年分の一括処理」は今回のPython経由でガチ処理、「今後の日常運用」はこっちでワンクリック、って綺麗に住み分けできるで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>Tampermonkey<br />
 これ、Claudeのツールで入れた奴やから、見当はつくわ。ほなコイツやってみようかね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -322,14 +303,12 @@ pip install -e .
 <h2>一応ツッコんどくと</h2>
 <p>さっきの失敗と違って、これは<strong>継続メンテされてるスクリプト</strong>やから信頼度は上がるけど、それでも「1個だけ試して即座に信用する」んやなくて、まず<strong>軽めの1チャットで中身確認</strong>してから本格運用に入るのが安全やと思う。前回みたいな重複や欠落がないか、ファイル開いて一発チェックしてから「よし今後コレでいくで」って判断するのが筋やろな。</p>
 <p>インストールできたら、試しに1本落として中身見せてもらってええで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p><a href="https://github.com/pionxzh/chatgpt-exporter">pionxzh/chatgpt-exporter: Export and Share your ChatGPT conversation history</a></p>
 <p>ここで本家であってそうかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -337,13 +316,11 @@ pip install -e .
 <p>それ本家で合ってるで。</p>
 <p>さっきの検索結果でもpionxzh/chatgpt-exporterのGitHubページとして同じURLが出てきてたし、他の記事群（DeepWiki、SourceForgeミラー、Releasesページ）も全部このリポジトリを指してた。SourceForgeの方でも「これはGitHubのpionxzh/chatgpt-exporterプロジェクトの完全ミラー」って明記されてるくらいやから、そっちが本家で確定。</p>
 <p>ページ開いたら、READMEの中にインストール用リンク（GreasyForkへのリンクが貼ってあるはず）があるから、そこ経由でTampermonkeyに登録するのが一番安全なルートやで。GitHubのReleasesページから直接.user.jsファイルを開く手もある。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>目が滑るな、このreadme　翻訳と見やすくちょっと要点頼んますw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -386,14 +363,12 @@ author: ChatGPT
 </ul>
 <h2>結論</h2>
 <p>今回の「1本サクッと」用途では、README通り<strong>普通に会話画面を開いてボタン押すだけ</strong>で十分。フロントマターも標準装備やから、そのまま使えばOKやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>js、ダウンロードしたらエラー出たねえ。</p>
 <p>さ、原因は何だろ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -414,13 +389,11 @@ author: ChatGPT
 <li>そこで「インストール」ボタンを押せば完了</li>
 </ol>
 <p>つまりさっきの手順で言うと、GreasyForkのページやGitHubの生リンクを<strong>直接ブラウザで開く</strong>方が確実（ダウンロードせずその場でTampermonkeyが検知する）。もう一回、リンクをブラウザのアドレスバーに直接開く形でやり直してみてや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ああ、了解w　ブラウザの上で開くのなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -439,20 +412,17 @@ author: ChatGPT
 <li>chatgpt.comを開き直して、エクスポート機能が生えてるか確認</li>
 </ol>
 <p>さっきダウンロードしたchatgpt.user.js（Downloadsフォルダに残ってるやつ）はもう使わへんから、放置か削除でOKやで。ブラウザ上で完結する話やから、この後は「ファイルを開く」操作自体が要らんようになる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>Tampermonkeyが自動的に反応</p>
 <p>ここがどうも詰まってるっぽいねえ。なんかダウンロードのところに次々jsが落ちてくる。</p>
-<ul>
-<li><a href="https://greasyfork.org/scripts/456055-chatgpt-exporter" target="_blank" rel="noopener">greasyfork.org/scripts/456055-chatgpt-exporter</a></li>
-<li>または <a href="https://raw.githubusercontent.com/pionxzh/chatgpt-exporter/master/dist/chatgpt.user.js" target="_blank" rel="noopener">raw.githubusercontent.com/pionxzh/chatgp…chatgpt.user.js</a></li>
-</ul>
+<pre><code>- https://greasyfork.org/scripts/456055-chatgpt-exporter
+- または https://raw.githubusercontent.com/pionxzh/chatgpt-exporter/master/dist/chatgpt.user.js
+</code></pre>
 <p>どっちも試してみたが結果は変わらず。</p>
 <p>Tampermonkey、画像の通り。前回入れた別のアプリが入ってるだけなのさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -476,7 +446,6 @@ Chrome/EdgeでTampermonkeyを使う場合、拡張機能の詳細ページで<st
 <li>Tampermonkeyの「詳細」を開いて、<strong>「ユーザースクリプトを許可する」</strong>というスイッチがあるか、あればONになってるか</li>
 </ul>
 <p>このへん確認できる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -488,7 +457,6 @@ Chrome/EdgeでTampermonkeyを使う場合、拡張機能の詳細ページで<st
 <p>初心者で出てくる<br />
 ユーザー スクリプト同期　ユーザー スクリプト同期を有効にする</p>
 <p>これがチェック入ってないね。ここのこと？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -507,13 +475,11 @@ Chrome/EdgeでTampermonkeyを使う場合、拡張機能の詳細ページで<st
 </ul>
 <p>これはEdgeやChrome（Manifest V3化以降）で追加された<strong>セキュリティ制限</strong>で、これがOFFのままやと拡張機能自体は動いてても「ユーザースクリプトを新規に登録する」機能だけがブロックされる、という状態になる。まさに今の症状（ダウンロードには落ちるがインストールダイアログが出ない）と一致するで。</p>
 <p>「詳細」ボタン押して、そのトグルの有無を見てもらってええ？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ひょっとして「許可サイトに」本家モンキーを入れてないから？　そんなことある？www</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -538,20 +504,19 @@ Chrome/EdgeでTampermonkeyを使う場合、拡張機能の詳細ページで<st
 <li><a href="https://raw.githubusercontent.com/*" target="_blank" rel="noopener">raw.githubusercontent.com/*</a></li>
 </ul>
 <p>これでその2サイト上でTampermonkeyが機能するようになって、.user.jsを開いた瞬間にインストール確認が出るはずやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>許可されたサイト<br />
-<a href="https://chatgpt.com/*" target="_blank" rel="noopener">chatgpt.com/*</a><br />
-<a href="https://claude.ai/*" target="_blank" rel="noopener">claude.ai/*</a><br />
-<a href="https://copilot.microsoft.com/*" target="_blank" rel="noopener">copilot.microsoft.com/*</a><br />
-<a href="https://gemini.google.com/*" target="_blank" rel="noopener">gemini.google.com/*</a><br />
-<a href="https://greasyfork.org/*" target="_blank" rel="noopener">greasyfork.org/*</a><br />
-<a href="https://raw.githubusercontent.com/*" target="_blank" rel="noopener">raw.githubusercontent.com/*</a></p>
+<pre><code>許可されたサイト
+https://chatgpt.com/*
+https://claude.ai/*
+https://copilot.microsoft.com/*
+https://gemini.google.com/*
+https://greasyfork.org/*
+https://raw.githubusercontent.com/*
+</code></pre>
 <p>せんせい！まだダウンロードのところに3つ目のファイル（JS）が降ってきますぜw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -570,13 +535,11 @@ EdgeはChromeよりも<strong>ダウンロードマネージャーの介入が�
 <li><a href="https://greasyfork.org/scripts/456055-chatgpt-exporter" target="_blank" rel="noopener">greasyfork.org/scripts/456055-chatgpt-exporter</a></li>
 </ul>
 <p>rawリンクの方は一旦置いといて、こっちのHTML経由のインストールボタンで反応するか確認したいわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>edge 諦めてChromeいったら動いた。その程度の話だったのかよwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -585,14 +548,12 @@ EdgeはChromeよりも<strong>ダウンロードマネージャーの介入が�
 <p>たぶん今回の犯人は、さっき挙げた<strong>「Edge特有のダウンロードマネージャーの介入」</strong>か、<strong>Edge側のTampermonkey実装のクセ</strong>（Edge独自のセキュリティレイヤーがManifest V3のユーザースクリプト検知を横取りしてた）のどっちかやと思う。実際、EdgeはChromiumベースでも拡張機能まわりの挙動に独自の制約を上乗せしてくることがようあって、特にTampermonkeyみたいな「ブラウザの通常フローに割り込む系」の拡張は相性が出やすい。</p>
 <p>原因の切り分けとしては、结局「サイト許可リストを直しても直らんかった」→「ブラウザそのものを変えたら一発」やったわけやから、<strong>Edge側の何かしらの制限がTampermonkeyの検知トリガーを潰してた</strong>という結論で大筋間違いなさそうやで。</p>
 <p>まあ結果オーライ。Chromeで動いたなら、今後の「サクッと1本」運用はChrome側でやればええ話や。ChatGPT開いて、単発チャットでエクスポートボタン試してみてや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>さて,monkeyにGPTExporter入ったまでは確認したんだけどさ。拡張機能には浮かび上がってこん。<br />
 で、GPTでもそれらしいアイコンも出ないと。次、もう一工夫いるのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -612,18 +573,17 @@ Tampermonkeyのダッシュボード（アイコン→ダッシュボード）�
 <li>なってたら、chatgpt.comのタブを一旦<strong>完全に閉じて</strong>、新しく開き直す</li>
 </ol>
 <p>この3つ、まず1と2の状態を教えてもらえる？画面キャプチャでもOKやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>イトへのアクセス<br />
-アクセスしたウェブサイト上にある自分の全データの読み取りと変更をこの拡張機能に許可します。<br />
-クリックされた場合のみ 特定のサイト すべてのサイト<br />
-ユーザー スクリプトを許可する<br />
-Google による審査を受けていないコードを拡張機能で実行できるようになります。安全でない可能性があるため、意図的に行う場合にのみ有効にしてください。</p>
+<pre><code>イトへのアクセス
+アクセスしたウェブサイト上にある自分の全データの読み取りと変更をこの拡張機能に許可します。
+クリックされた場合のみ 特定のサイト すべてのサイト
+ユーザー スクリプトを許可する
+Google による審査を受けていないコードを拡張機能で実行できるようになります。安全でない可能性があるため、意図的に行う場合にのみ有効にしてください。
+</code></pre>
 <p>夫、今インストールしたばかりだからスクリプトがオフなってたわ、これ、オンでいいんやね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -636,14 +596,12 @@ Google による審査を受けていないコードを拡張機能で実行で�
 <li>Chatgpt.comのタブを開き直す（すでに開いてるなら一回リロード）</li>
 <li>右上にエクスポート用のアイコン/ボタンが出てくるはず</li>
 </ol>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>Chrome再起動、GPT再更新。数回試すがそれっぽいアイコン、出てこねえなあ。<br />
 Claudeの方だと、なんか「組織ID」入れさせられたけど、そういうのはないのかね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -661,13 +619,11 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 ダッシュボードでChatGPT Exporterをクリックして詳細を開くと、「<strong>適用範囲（Matches / Includes）</strong>」という項目があるはず。そこにchatgpt.comが含まれてるか確認したい。</p>
 <h2>お願いしたいこと</h2>
 <p>Tampermonkeyのアイコン → <strong>ダッシュボード</strong>を開いて、インストール済みスクリプトの一覧（名前とON/OFFトグルが並んでる画面）をキャプチャしてもらえる？そこが今回の分岐点になりそうや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>まずはスクショな。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -687,7 +643,6 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <p><strong>3. 単純にUIの出現場所を見落としてる可能性</strong><br />
 このスクリプトはアイコンがブラウザツールバーに出るタイプやなくて、<strong>ChatGPTの画面内（サイドバーやチャット右上あたり）にボタンが追加される</strong>タイプのはず。ツールバーのTampermonkeyアイコンばかり見てて、ページ内の変化を見落としてないか。</p>
 <p>まず、今開いてるChatGPTのタブの<strong>URL（アドレスバー）のスクショ</strong>と、<strong>ページ全体のスクショ</strong>を見せてもらえる？どこにボタンが出てるはずか、実物と照合したい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -696,7 +651,6 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 押しても展開できない。<br />
 ２．今アクセスしてるGPTはここやね。<a href="https://chatgpt.com/c/67600fa3" target="_blank" rel="noopener">chatgpt.com/c/67600fa3</a>（以下略）<br />
 ３．画像見ての通り、とくにそれっぽいアイコン無し。右側のーが縦に並んでるのは、喋った部分のスクロールバーだね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -711,13 +665,11 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 </ol>
 <p>Tampermonkeyのスクリプトが「マッチはしてるけど実行時にJSエラーで止まってる」場合、ここに手がかりが出るはずや。特に、このpionxzhスクリプトは<strong>ChatGPTの内部API（backend-api/conversation）を叩く仕組み</strong>やから、OpenAI側の最近の仕様変更（API構造の変更、認証まわりの変更）にスクリプトのバージョンが追いついてない、という可能性も十分ある。バージョンが2.32.3で、これが「最新かどうか」もちょっと気になるところやわ。</p>
 <p>コンソールの中身、スクショで見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>こんな感じだね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -731,15 +683,15 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <h2>もう一つ、根本を疑う視点</h2>
 <p>そもそも<strong>このpionxzhスクリプトがOpenAIの内部API構造の変化に追従できてない</strong>可能性も捨てきれん。2023年頃から更新され続けてるスクリプトやけど、ChatGPTの内部UI・APIはOpenAI側で結構頻繁に変わるから、「エラーも出さずに何も起きない」= <strong>スクリプトのDOM監視条件（セレクタ）がもう現在のChatGPT UIと一致してない</strong>という、静かな形の非互換の可能性が高いと思う。</p>
 <p>まず「All levels」に変えてリロード後のログ、見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>7イシュー展開したらこんな感じ。</p>
-<p>Ignored @property rule Ignored @property rule An @property rule is ignored because it contains an invalid property or is missing a required one: Code</p>
-<p>initial-value: .5lh 1 source root-gp86v9y9.css:2</p>
-<hr />
+<pre><code>Ignored @property rule Ignored @property rule An @property rule is ignored because it contains an invalid property or is missing a required one: Code
+
+initial-value: .5lh 1 source root-gp86v9y9.css:2
+</code></pre>
 
 </div>
 <div class='turn main'>
@@ -752,13 +704,11 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <p>もう一つ、それより手っ取り早い確認方法がある：</p>
 <p><strong>Tampermonkeyアイコンをクリックした時のメニューに、このページ（chatgpt.com）用のスクリプト一覧が出るはず</strong>（前に見せてくれた「有効」「ChatGPT/Claude/Copilot...」が出てたあの画面）。そこに<strong>今回のChatGPT Exporter自体が表示されてるか</strong>を確認したい。表示されてへんかったら「サイトマッチングの条件（@match）に該当してない」ことになる。</p>
 <p>その画面、もう一度見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>コピーで取れんかったから,logファイルダウンロードした。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -789,13 +739,11 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <li>さっき出てた<strong>rashidazarang/chatgpt-chat-exporter</strong>（コンソールから直接動かすタイプ）を試す——これはDOM注入に依存せず、<strong>ボタン一発じゃなくコンソールに貼り付けて実行する方式</strong>やから、Reactのレンダリングサイクルと衝突しにくい可能性がある</li>
 </ol>
 <p>正直、あの「愛のあるディスり」で言わせてもらうと、<strong>READMEのスクショが古いバージョンのChatGPT UIのまま更新されてへん</strong>時点で、このスクリプトの化石化はある程度予見できた話やったな。次はコンソール実行型を試してみる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ということは、いったんこれ削除でいいよね？　残しておいてもしょうがないし。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -806,7 +754,6 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <p>さっきのスクショにも右端に🗑マークあったから、そこ一発で消せるはずやで。</p>
 <h2>次どうする？</h2>
 <p>コンソール貼り付け型のrashidazarang/chatgpt-chat-exporterを試すか、それとも一旦ここで「単発サクッと」用は保留にして、まず二年分の一括ダウンロード（公式エクスポート＋Pythonツール）の方を先に片付けるか。どっちからいく？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -814,7 +761,6 @@ Tampermonkeyのダッシュボードを開いて、インストール済みス�
 <p>エクスポート、まだうんとも言ってねえからなあ。メール来てないや。<br />
 FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 これもついでにみとこうか。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -837,7 +783,6 @@ FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 <h2>一点、ツッコんどくと</h2>
 <p>READMEの見た目が急にプロダクト感満載になってて（マーケティングコピーっぽい文言、Astro/Next.js/Docusaurus言及とか）、これ<strong>個人の趣味プロジェクトというよりちゃんと運用されてるプロダクト</strong>に育ってる印象。悪いことやないけど、「無料フリーソフト」と「ストア配布の正式プロダクト」の中間くらいの立ち位置になってきてる感じやな。</p>
 <p>Chrome Web Store版やから、Tampermonkeyの時みたいなインストールのややこしさは無いはず。試してみる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -845,7 +790,8 @@ FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 <p>あー、有料なるかもわからんやつなw<br />
 試してみた。今までが嘘のようにあっさり来たぜw</p>
 <p>mdがこんな感じ。</p>
-<p>USER<br />
+
+<div class='quote'><p>USER<br />
 ちょっとネタ帳のメモ書きを。「大学の先生が、レポート添削で＜ネットから拾ってないか＞意味の要約。そして採点までさせる世界線」<br />
 「テレビCMの作りで、マスメディアと、会社が消費者をどう見積もって言うrかわかるんじゃね説」</p>
 <h2>こんなネタってどうです？</h2>
@@ -908,9 +854,9 @@ FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 <hr />
 <p><strong>どちらも、「風刺」「コメディ」「分析」どの方向性でも展開できそうです！</strong></p>
 <h2>どちらを軸に広げてみます？それとも別の切り口を考えます？</h2>
+</div>
 <p>で、RAWJsonがこう。（添付になった）</p>
 <p>重たいなこれwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -932,13 +878,11 @@ FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 </ul>
 <p>つまり「Markdown＝人間が読む用の軽量な清書」「JSON＝機械可読な生データの塊」で、後者が重いのは仕様通り。<strong>日常使いはMarkdown、何かの拍子に「元データを検証したい」って時だけJSON掘る</strong>くらいの使い分けでええと思うで。</p>
 <p>これで「単発サクッと」の道具は決着ついたな。あとは公式エクスポートのメール待ちだけやね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ついでにただのJsonも。こっちがファイル大きくなるってどういうことなんだろ。いずれにせよこれ、タイムスタンプ入ってなくね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -967,32 +911,31 @@ FredySandoval/ChatGPT-CHROME_EXTENSION<br />
 <li>もしオプション設定で「Markdownにタイムスタンプを含める」的な項目があれば、それを有効化する</li>
 </ol>
 <p>オプションページ、覗いてみる？フロントマターやタイムスタンプ表示のトグルがないか確認したいわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>Options<br />
-Version 0.1.2<br />
-Chat Export<br />
-0 = start from your newest chat.<br />
-Leave empty to export all remaining chats after the skipped ones.<br />
-After a successful all-chats backup, automatically skip the chats<br />
-that were just exported next time.<br />
-Download Behavior<br />
-Delay between individual chat download requests.<br />
-Higher values are slower but gentler. Default is 2 seconds.<br />
-Delay between individual chat download requests.<br />
-Higher values are slower but gentler. Default is 2 seconds.<br />
-Labels<br />
-Supports plain text, markdown, or HTML.<br />
-Supports plain text, markdown, or HTML.<br />
-Markdown Export<br />
-Use .mdx if you want frontmatter support.<br />
-Enabled only when .mdx is selected. Use {{title}} to insert the chat title.</p>
+<pre><code>Options
+Version 0.1.2
+Chat Export
+0 = start from your newest chat.
+Leave empty to export all remaining chats after the skipped ones.
+After a successful all-chats backup, automatically skip the chats
+that were just exported next time.
+Download Behavior
+Delay between individual chat download requests.
+Higher values are slower but gentler. Default is 2 seconds.
+Delay between individual chat download requests.
+Higher values are slower but gentler. Default is 2 seconds.
+Labels
+Supports plain text, markdown, or HTML.
+Supports plain text, markdown, or HTML.
+Markdown Export
+Use .mdx if you want frontmatter support.
+Enabled only when .mdx is selected. Use {{title}} to insert the chat title.
+</code></pre>
 <p>アプリのオプション、こんな感じだね。<br />
 パッと見なさそう？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1014,33 +957,32 @@ Enabled only when .mdx is selected. Use {{title}} to insert the chat title.</p>
 </ul>
 <h2>確認したいこと</h2>
 <p>「Markdown Export」のところに、<strong>出力拡張子を選ぶドロップダウンかラジオボタン</strong>（.md / .mdx）があるはずやけど、それ見えてる？そこを.mdxに切り替えて、もう一回同じチャットをエクスポートしてみたら、タイムスタンプ入りのフロントマターが今度は先頭に出てくるはずやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>ChatGPT Backup Tool<br />
-Back up your conversations in seconds<br />
-Ready<br />
-From<br />
-Current Chat<br />
-All Chats<br />
-Current Project<br />
-Download as<br />
-Markdown.md<br />
-JSON.json<br />
-Raw JSON.jsonl<br />
-Progress<br />
-0%<br />
-Preparing current chat json backup...<br />
-17:56:37<br />
-1 / 1: Download complete<br />
-17:56:38<br />
-Download complete<br />
-17:56:38<br />
-<a href="chrome-extension://majboohgjfdnegkhadaialohhlimolcc/popup.html#">Options</a><a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION">GitHub</a></p>
+<pre><code>ChatGPT Backup Tool
+Back up your conversations in seconds
+Ready
+From
+Current Chat
+All Chats
+Current Project
+Download as
+Markdown.md
+JSON.json
+Raw JSON.jsonl
+Progress
+0%
+Preparing current chat json backup...
+17:56:37
+1 / 1: Download complete
+17:56:38
+Download complete
+17:56:38
+[Options](chrome-extension://majboohgjfdnegkhadaialohhlimolcc/popup.html#)[GitHub](https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION)
+</code></pre>
 <p>アプリのテキストコピって来た。シンプルなもんで、mdクリックしても切り替え出来ないっぽいね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1065,7 +1007,6 @@ Download complete<br />
 </ul>
 <p>ポップアップのボタンラベル表記は固定文言（見た目だけ）で、実際の出力形式は裏でオプションの設定に従う、というよくあるパターンやと思う。</p>
 <p>もう一度オプションページ開いてもらって、「Markdown Export」セクションの周辺に<strong>プルダウンかチェックボックスかトグル</strong>がないか、そこだけピンポイントで見てもらえる？さっきの文章の並びやと、たぶん見出しのすぐ下に隠れてるはずやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1073,21 +1014,18 @@ Download complete<br />
 <p>ああ、Claude言い勘してるわ。</p>
 <p>Markdown Export</p>
 <p>ここにラジオボタンで切り替えあったわw</p>
-<hr />
 
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
 <p>あー、それはこっちの早とちりやったな、すまんw ちゃんとポップアップとは独立してオプション側にラジオボタンあったってことか。</p>
 <p>ほな.mdx側に切り替えて、もう一回同じチャットをエクスポートしてみてや。フロントマターにcreate_time的なタイムスタンプ、あるいは日付が読める形（ISO形式とか）で入ってきてるか確認したいわ。出てきたら中身見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>やってみたけど同じファイルが出てきた。コピぺできなかったからスクショ取ったけど、こっちで調整がいるのかな？<br />
 なんかそれっぽくない？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1110,16 +1048,19 @@ date: &quot;{{date}}&quot;
 </code></pre>
 <h2>一点確認したいこと</h2>
 <p>このテンプレート欄、<strong>フリーテキストで直接編集できる</strong>タイプ（枠線があって、クリックしてカーソルが入る）か、それとも読み取り専用の見本表示なだけかを確認したい。編集可能なら{{date}}を追記して試してみてほしいんやけど、いける?</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<hr />
-<p>title: &quot;{{title}}&quot;</p>
-<h2>date: &quot;{{date}}&quot;</h2>
+<pre><code>---
+
+title: &quot;{{title}}&quot;
+
+## date: &quot;{{date}}&quot;
+</code></pre>
 <p>書き換えれたからこうしてみた。</p>
-<p>ファイルの重さ、同じ。私：”？”</p>
+<p>ファイルの重さ、同じ。<br />
+私：”？”</p>
 
 <div class='quote'><h2>＃＃ここから＃＃</h2>
 <p>title: &quot;ネタ発展アイデア&quot;</p>
@@ -1133,7 +1074,6 @@ date: &quot;{{date}}&quot;
 <p>＃＃ここまで＃＃</p>
 </div>
 <p>wwwww　そうじゃねえよwwwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1162,28 +1102,27 @@ date: &quot;{{date}}&quot;
 <h2>ぶっちゃけた所感</h2>
 <p>これ、<strong>「READMEはリッチだけど、実装の詳細ドキュメントは薄い」</strong>という、割とよくあるパターンのツールやな。マーケティングコピーは充実してるのに、実際に使い倒そうとすると細部の情報が足りん。とはいえタイムスタンプ自体は「存在しない」わけやなくJSON側に確実にあるから、<strong>逃した魚やなくて、置き場所が違っただけ</strong>という話や。</p>
 <p>ソースコード覗いて{{date}}系の実装を探るか、それとも「JSON併用でいったん手打ちする」で妥協するか、どっちがええ？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p><a href="https://github.com/FredySandoval/ChatGPT-CHROME_EXTENSION/blob/main/README.md" target="_blank" rel="noopener">github.com/FredySandoval/ChatGPT-CHROME_…/main/README.md</a></p>
 <p>見てみた。</p>
-<p>Better Markdown, MDX, and frontmatter output<br />
-Markdown export is designed to be practical, readable, and ready for modern content workflows.<br />
-Recent improvements include:</p>
-<ul>
-<li>better default markdown labels</li>
-<li>improved sizing and layout behavior</li>
-<li>richer content rendering</li>
-<li>frontmatter-related improvements</li>
-<li>customizable USER / ASSISTANT label sections</li>
-<li>support for plain text, markdown, or HTML label content</li>
-<li>cleaner output for users who want to move conversations into MDX-based docs, blogs, notes, or knowledge bases</li>
-</ul>
-<p>If you publish content with tools like Astro, Next.js, Docusaurus, Contentlayer, or any markdown-based documentation site, frontmatter support makes exported chats easier to organize and reuse. That means you can take a ChatGPT conversation and turn it into something closer to publishable content, with metadata and structure that fit modern markdown workflows.</p>
+<pre><code>Better Markdown, MDX, and frontmatter output
+Markdown export is designed to be practical, readable, and ready for modern content workflows.
+Recent improvements include:
+
+- better default markdown labels
+- improved sizing and layout behavior
+- richer content rendering
+- frontmatter-related improvements
+- customizable USER / ASSISTANT label sections
+- support for plain text, markdown, or HTML label content
+- cleaner output for users who want to move conversations into MDX-based docs, blogs, notes, or knowledge bases
+
+If you publish content with tools like Astro, Next.js, Docusaurus, Contentlayer, or any markdown-based documentation site, frontmatter support makes exported chats easier to organize and reuse. That means you can take a ChatGPT conversation and turn it into something closer to publishable content, with metadata and structure that fit modern markdown workflows.
+</code></pre>
 <p>どう？　やっぱ書いてない感じ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1201,7 +1140,6 @@ Recent improvements include:</p>
 <p>これなら<strong>今すぐ運用開始できる</strong>し、ツールの実装のクセを深追いする必要もない。二重持ちで日付検証したいという当初の目的も、形は違えど達成できてる。</p>
 <h2>提案</h2>
 <p>正直、ここは<strong>案Bで手打ち</strong>が一番建設的やと思う。ソース読みに行くのは、もし「どうしても.mdx単体に日付を埋め込みたい」ってこだわりが出てきた時の保留カードにしとくくらいでちょうどええんちゃうかな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1211,7 +1149,6 @@ Recent improvements include:</p>
 アップのためのテキスト変換。もともと作成日でタイトルにくっつけるからさ。</p>
 <p>つまりすべてのやり取りに時間も要らんし、ダウンロードしたJsonも、ぶっちゃけ保存、検索で探せたらいいだけだし。</p>
 <p>なんというか融通が効かんよね、この手の作業ってさw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1229,14 +1166,12 @@ WindowsならPowerShellで</p>
 <h2>で、ツッコんどくと</h2>
 <p><strong>この手の話、実は「フロントマターで頑張る」より最初から筋が悪かった</strong>んよな。フロントマターは「Markdownの中身」を弄る話で、「ファイルシステム上のメタ情報」とは別レイヤーの話やのに、途中から混同して深追いしてもうた。おっしゃる通り、この手のツールは「作者が想定した用途」からズレた瞬間に途端に融通利かんくなる。「フロントマターでMDXの出版ワークフローに載せたい人」向けの機能を、「ファイル作成日を検証したいだけの人」が使おうとしたら、そら噛み合わへんわ。</p>
 <p>JSON側のcreate_timeをメモ代わりに控えとくのが結局一番シンプルで、あとはリネームかファイル日時変更で十分やと思うで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ってことは今回はHTMLに仕立て直して、いつも通りの形式にしたらサクッと書き換えて。<br />
 あとはどうするかよなあ。運営が送ってくるファイルってさ。ひとつながりの巨大ファイルなっとるの。確定じゃね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1254,7 +1189,6 @@ WindowsならPowerShellで</p>
 <p>届いたら、slyubarskiy/chatgpt-conversation-extractor（もしくは今回動作確認できたFredySandoval拡張の「All Chats」機能）のどちらかに食わせて、1本ずつのファイルに分解する流れやね。</p>
 <hr />
 <p>さて、今回の1本の方、HTML清書に取り掛かるで。まず本文を見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1263,7 +1197,6 @@ WindowsならPowerShellで</p>
 いや、今回このソフトに「軽いJson」と「Markdown」で、全ダウンロード入っとるやん？<br />
 一回やってみっか？って思ったわけさ。めちゃ重くなったらもう一度考えるけどね。</p>
 <p>今の6万字で264kbとかだったから、MDで。Jsonだと934kbですよw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1289,13 +1222,11 @@ WindowsならPowerShellで</p>
 <li>「Full Account Dump」相当の機能が「All Chats」ボタンにあるはずやから、まずはポチッとやってみて、<strong>実際どれくらいの時間とファイルサイズになるか観測する</strong>のが一番早い</li>
 </ul>
 <p>やってみて、重すぎたりエラー吐いたりしたら、その時また「じゃあPython側で公式JSONから変換するルートに切り替えるか」って判断すればええ話やな。まずは試してみてや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>なんか妙に速いなあと思ったら1/40.おい、40個限定かよwwwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1313,13 +1244,11 @@ WindowsならPowerShellで</p>
 この一文、地味に重要で、<strong>「一回エクスポートしたチャットは次回自動でスキップする」設計</strong>になってる。つまりこのツールは<strong>最初から「小分けにして少しずつ進める」前提の作り</strong>になってて、「一発で全部」というより「複数回に分けて回す」運用が正解、という可能性がある。</p>
 <h2>確認してほしいこと</h2>
 <p>もう一度オプション画面（Chat Exportのセクション）を開いて、<strong>開始位置・終了位置を指定する数値欄に、何か値が入ったままになってないか</strong>見てもらえる？そこが空欄なら「全部」、数値が入ってたら「そこで打ち切り」になるはずやから。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>おったわw　これ、どれを落としたかどうやってチェックするんやろ。それが気になるよなあ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1345,7 +1274,6 @@ WindowsならPowerShellで</p>
 <p><strong>2. 手動で確認したいなら、ダウンロードされたファイルの「日付」を見て、境界を推測する</strong><br />
 40件ずつ、新しい方から順に処理してるはずやから、<strong>1回目でダウンロードされた40件の中の一番古い日付</strong>が、次の40件の「新しい方の端っこ」と繋がるはず。ここに抜け漏れがないか検算はできる。</p>
 <p>まず一番早いのは、<strong>もう一度オプション画面を開き直して、「Skip newest chats」の数値が40のままか80に変わってるか</strong>を見ること。それが自動更新されてれば、この不安はほぼ解消されると思うで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1353,7 +1281,6 @@ WindowsならPowerShellで</p>
 <p>ああ、もっかいやったら「80/40」なってるから、これでやりかたはわかった。</p>
 <p>問題、今落としたファイルさ、解答したら小分けになったMDあるのはいいんだけど。これ「ひたすら私とClaudeの記事」読んで、ちょっとだけGPTが答えとる査読集なっとるwww</p>
 <p>そりゃあ重いわよ。というか直近のファイル、たぶんいらない奴ばっかりだwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1372,13 +1299,11 @@ WindowsならPowerShellで</p>
 <li>あるいは律儀に40件ずつ進めて、<strong>査読ログの束は束で「これはこれで観察記録として面白いから残す」と割り切る</strong></li>
 </ol>
 <p>正直、「不適合者のジャンクヤード」のコンセプト的には、<strong>この査読ログの束自体も、貝塚に積む価値のあるゴミ</strong>な気がするけどなw どうする、スキップ数を大きく飛ばして本命の古いログを先に掘りに行く？それとも律儀に40件ずつ順番に消化してく?</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ゴミっちゃあゴミだけどさ。これアップするか？ってならん？　だってGPTが最後に2000字くらい回答してるだけなんだぜ？www</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1393,7 +1318,6 @@ WindowsならPowerShellで</p>
 <h2>つまり結論</h2>
 <p>今回落とした直近40件は、<strong>「記事の元ネタ」というより「バックアップの中身」</strong>として割り切って保管しとくのが妥当そうやな。「これはアップする」「これはアーカイブだけ」の仕分けは、どうせ二年分掘り進めたら<strong>古い方にはもっと濃いログもゴロゴロ出てくる</strong>やろうから、そっちで濃度の高いのを拾えばええ話や。</p>
 <p>とりあえず今回の40件は「即記事化」対象からは除外、でOK?</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1401,7 +1325,6 @@ WindowsならPowerShellで</p>
 <p>そうやねえ、適当に見ようにも、これ本家のデータから日付見て取り出した方が早い気してきたわw<br />
 だって私GPTと何チャットしたのが最後かとか覚えとらんしね。<br />
 GPTに昔から査読お願いしてるのも当然やったしなあw　これはちょっと予想外だったなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1416,14 +1339,12 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <h2>つまり今回の学び</h2>
 <p><strong>ブラウザ拡張の「新しい順40件ずつ」方式は、「とりあえず最近のをサクッと」には向いてるけど、「二年分を筋道立てて掘る」には不向き</strong>やったってことやな。今回のお試しで、査読ログの存在に気づけたのも、ある意味収穫や（本命の抽出作業に入る前に「あ、ノイズ多いわ」と分かったのはむしろラッキー）。</p>
 <p>公式エクスポートのメール、まだ来てへんのやったな。届いたら、Pythonで「日付範囲指定」＋「文字数フィルタ」くらいの簡単な仕分けスクリプトを組んで、一気に本命だけ抜き出す方向で進めるのがよさそうやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>だね。後は査読文のテンプレあるから、あとは「該当するファイル」削除するのとかもできる気するしね。<br />
 タイトルに「査読」ってつけろとかさw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1447,7 +1368,6 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <li>逆に「本文がめちゃくちゃ長い（数万字）のに、GPTの返答が短い（2000字程度）」という<strong>量的な比率</strong>でも判定できる（これはテンプレ文言が多少揺れてても拾える保険になる）</li>
 </ul>
 <p>両方組み合わせたら、かなり機械的に「これは査読、これは本編」の仕分けができそうやな。実際にJSON届いたら、そのテンプレ文言の実物（一例でいい）を見せてもらえたら、判定スクリプトの精度が一気に上がると思うで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1455,7 +1375,6 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <p>実際にダウンロードした12－16日のデータ。<br />
 頭の文章検索してみたら3分割して12/18にアップしてた私www</p>
 <p>ちゃんと仕事してるじゃんバカあ！！</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1470,7 +1389,6 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <h2>教訓</h2>
 <p>「GPTの返答が短い」=「ノイズ」という判定基準は、<strong>今回の実例で見事に反証された</strong>な。文字数比率だけで機械的に切り捨てるんやなく、<strong>実際にブログ側（unsuitable-junkyard/logsとか）の投稿履歴と突き合わせて、「もう記事化済みかどうか」で判定する</strong>方が、多分正しい仕分け方や。</p>
 <p>つまり本当に必要なんは「査読か否か」やなく、<strong>「すでにアップ済みか、まだ手つかずか」</strong>の判定やったってわけやな。これやと、ブログの投稿日と会話のcreate_timeを突き合わせる作業が要る。地道やけど、こっちの方が確実な仕分けになりそうやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1478,7 +1396,6 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <p>結局加工した日付がいつかで、そういうことなるわなあ。<br />
 毎回当日に記事にできてたかって言うと怪しいものw<br />
 ま、そんなもんよなあ、ツールなかった時代。手作業でやってたわけだしねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1497,7 +1414,6 @@ GPTに昔から査読お願いしてるのも当然やったしなあw　これ�
 <li>「これ記事化されたっけ?」の確認は、<strong>気になった時にブログ側を検索して都度確認</strong>する、くらいのゆるさでええんちゃうかな</li>
 </ul>
 <p>無理に自動化しようとして手間が倍増するより、<strong>「ログの塊はただの倉庫、記事化はいつも通り気が向いた時に掘り出す」</strong>という今までのスタイルの方が、結局この作業には合ってる気がするわ。</p>
-<hr />
 
 </div>
 </body></html>
