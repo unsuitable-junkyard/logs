@@ -10,8 +10,6 @@
 
 何か良いアイディアある？
 
-5月28日
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -41,8 +39,6 @@ Gitって書いてるってことはMSFT直下じゃねえかw　
 
 こうなりそうで大草原www
 
-5月28日
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -70,8 +66,6 @@ GitLab、確かに「またMSFT系か」はないけど、今度は**EU本拠地
 
 このあたりが条件でGit試したわけだからね。Banされてるけどw
 
-5月28日
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -98,6 +92,8 @@ Pintoよ、早く返事くれw
 
 今暇任せにBingで「はてな　記事　自動投稿」って入れたらAIがこんなん言ってきたんだが？
 
+――引用ここから――
+
 はてなブログ自動投稿ツールの作成と活用 はてなブログへの自動投稿ツールの作成と活用について、以下の方法があります：
 
 - [GitHub Actions: Qiita、Zenn、DEV.to、X（旧Twitter）への自動投稿機能を追加し、GitHub Actionsワークフローに統合することができます。]([https://www.bing.com/ck/a?!&&p=e62dacf7585e2867652d1f084748cb841acc340bb4e9c96ea9148bd3bff5a329JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly96ZW5uLmRldi9iZWFjaG9uZTExNTUvYXJ0aWNsZXMvMjAyNTExMDEtaGF0ZW5hLWF1dG9tYXRpb24&ntb=1](https://www.bing.com/ck/a?!&&p=e62dacf7585e2867652d1f084748cb841acc340bb4e9c96ea9148bd3bff5a329JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly96ZW5uLmRldi9iZWFjaG9uZTExNTUvYXJ0aWNsZXMvMjAyNTExMDEtaGF0ZW5hLWF1dG9tYXRpb24&ntb=1)) [1]([https://www.bing.com/ck/a?!&&p=e62dacf7585e2867652d1f084748cb841acc340bb4e9c96ea9148bd3bff5a329JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly96ZW5uLmRldi9iZWFjaG9uZTExNTUvYXJ0aWNsZXMvMjAyNTExMDEtaGF0ZW5hLWF1dG9tYXRpb24&ntb=1](https://www.bing.com/ck/a?!&&p=e62dacf7585e2867652d1f084748cb841acc340bb4e9c96ea9148bd3bff5a329JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly96ZW5uLmRldi9iZWFjaG9uZTExNTUvYXJ0aWNsZXMvMjAyNTExMDEtaGF0ZW5hLWF1dG9tYXRpb24&ntb=1))
@@ -107,6 +103,9 @@ Pintoよ、早く返事くれw
 - [メールアドレス経由: メールアドレスを介してはてなブログに記事を投稿する方法もあります。]([https://www.bing.com/ck/a?!&&p=1b2fb91f285e4ab06d0009dd6ada23998c92622ceb7850fe3b6100f868416b67JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9ub3RlLmNvbS9weXRob25fbGFiL24vbjM1Mjk2MmE2YjQ0NQ&ntb=1](https://www.bing.com/ck/a?!&&p=1b2fb91f285e4ab06d0009dd6ada23998c92622ceb7850fe3b6100f868416b67JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9ub3RlLmNvbS9weXRob25fbGFiL24vbjM1Mjk2MmE2YjQ0NQ&ntb=1)) [1]([https://www.bing.com/ck/a?!&&p=1b2fb91f285e4ab06d0009dd6ada23998c92622ceb7850fe3b6100f868416b67JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9ub3RlLmNvbS9weXRob25fbGFiL24vbjM1Mjk2MmE2YjQ0NQ&ntb=1](https://www.bing.com/ck/a?!&&p=1b2fb91f285e4ab06d0009dd6ada23998c92622ceb7850fe3b6100f868416b67JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9ub3RlLmNvbS9weXRob25fbGFiL24vbjM1Mjk2MmE2YjQ0NQ&ntb=1))
 - [カスタムURL設定: Pythonを使ってカスタムURLを設定する方法もあります。]([https://www.bing.com/ck/a?!&&p=9a9f3774a0eba47d70931e321aa388f19b427319d2f13cb6e4f3f55cad3c46c7JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9oYWNrLW5vdGUuY29tL3Byb2dyYW1taW5nL3B5dGhvbi1oYXRlbmEtYmxvZy1jdXN0b20tdXJsLw&ntb=1](https://www.bing.com/ck/a?!&&p=9a9f3774a0eba47d70931e321aa388f19b427319d2f13cb6e4f3f55cad3c46c7JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9oYWNrLW5vdGUuY29tL3Byb2dyYW1taW5nL3B5dGhvbi1oYXRlbmEtYmxvZy1jdXN0b20tdXJsLw&ntb=1)) [1]([https://www.bing.com/ck/a?!&&p=9a9f3774a0eba47d70931e321aa388f19b427319d2f13cb6e4f3f55cad3c46c7JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9oYWNrLW5vdGUuY29tL3Byb2dyYW1taW5nL3B5dGhvbi1oYXRlbmEtYmxvZy1jdXN0b20tdXJsLw&ntb=1](https://www.bing.com/ck/a?!&&p=9a9f3774a0eba47d70931e321aa388f19b427319d2f13cb6e4f3f55cad3c46c7JmltdHM9MTc3OTkyNjQwMA&ptn=3&ver=2&hsh=4&fclid=085803cb-f48b-61cd-3f63-15dcf5ea6010&u=a1aHR0cHM6Ly9oYWNrLW5vdGUuY29tL3Byb2dyYW1taW5nL3B5dGhvbi1oYXRlbmEtYmxvZy1jdXN0b20tdXJsLw&ntb=1))
 これらの方法を活用することで、はてなブログへの記事の自動投稿が可能になります。
+
+――引用ここまで――
+
 
 これ、信憑性高いのかね？
 
@@ -142,8 +141,6 @@ Pinto,
 GitHub Support.
 Please note: This ticket will automatically close after 3 days of inactivity, but it can always be reopened with a reply or follow-up.
 
-5月28日
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -166,10 +163,6 @@ Pintoありがとうwwww
 
 ※Claudeスクリプトを”うっかり”直張りする私
 
-もっと表示
-
-5月28日
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -191,8 +184,6 @@ Pintoありがとうwwww
 👤 あなた:
 
 おっとやっちまったぜ！無効化してくるわ
-
-5月28日
 
 ━━━━━━━━━━━━━━━━
 
