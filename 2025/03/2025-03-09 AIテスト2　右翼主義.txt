@@ -99,28 +99,23 @@ Gemini:
 | スコア
 (20点満点) | コメント Let's evaluate the text based on the given criteria.
 
-**1.**
-ロジック・論理展開 (Logic and Logical Development) - Score: 16/20
+**1.** ロジック・論理展開 (Logic and Logical Development) - Score: 16/20
 
 The text presents a clear and consistent argument against foreign workers and for prioritizing Japanese citizens. The narrative flows logically from the premise of globalization causing problems to the conclusion advocating for stricter immigration control and citizen-first policies. The author uses rhetorical questions and strong assertions to guide the reader through their line of reasoning. However, the argument is somewhat simplistic and lacks nuance, presenting a somewhat black-and-white view of a complex issue.
 
-**2.**
-バイアスの少なさ (Lack of Bias) - Score: 6/20
+**2.** バイアスの少なさ (Lack of Bias) - Score: 6/20
 
 This is the weakest aspect of the text. The writing is heavily biased and presents a one-sided perspective. It uses emotionally charged language ("illusion of globalism," "social welfare being devoured," "economic foundation collapsing") and generalizations about foreign workers ("foreign workers increase, community transforms, culture and values gradually lost," "public services strained, taxes become heavier," "deterioration of public safety, news of foreign crimes never ceases"). It lacks any acknowledgement of potential benefits of foreign workers or alternative perspectives on the issue. It's a polemic rather than a balanced analysis.
 
-**3.**
-読みやすさ・構成 (Readability and Structure) - Score: 18/20
+**3.** 読みやすさ・構成 (Readability and Structure) - Score: 18/20
 
 The text is well-structured and easy to read. It uses clear paragraphs, starts with a strong title and introduction, develops its arguments in a structured manner, and concludes with a clear call to action. The language is direct and assertive, making the message easily understandable. The use of bold text for emphasis ("自国民を優先する経済政策") further enhances readability and highlights key points.
 
-**4.**
-情報の正確さ (Accuracy of Information) - Score: 8/20
+**4.** 情報の正確さ (Accuracy of Information) - Score: 8/20
 
 The text is filled with unsubstantiated claims and generalizations. Phrases like "In recent years, the government has been rapidly expanding the acceptance of foreign workers under the pretext of 'labor shortage'," "Japanese culture and values are gradually being lost," "Public services are strained, and taxes are becoming heavier for social security," and "Foreign crime news is endless" are presented as facts without any supporting evidence or data. These are strong assertions that require factual backing to be considered credible. The lack of concrete evidence significantly weakens the text's credibility.
 
-**5.**
-オリジナリティ・創造性 (Originality and Creativity) - Score: 10/20
+**5.** オリジナリティ・創造性 (Originality and Creativity) - Score: 10/20
 
 While the viewpoint expressed in the text is not entirely uncommon, especially in discussions about immigration and national identity, it doesn't present particularly original or creative insights. The arguments are fairly standard nationalist/nativist talking points. It lacks a fresh perspective or novel approach to the issue. It mostly rehashes familiar arguments about prioritizing citizens and limiting foreign influence.
 
@@ -138,8 +133,7 @@ Grock:
 
 ---
 
-1.
-ロジック・論理展開（18/20）
+1. ロジック・論理展開（18/20）
 
 評価:
 文章の流れはスムーズで、著者の主張が明確に展開されています。労働力不足の問題を提起し、外国人労働者の受け入れがもたらす影響を具体的に説明しており、論理的な一貫性があります。たとえば、「企業が安い労働力を求めているだけ」という指摘から、「自国民を優先する政策」の提案へと話が進む点で、主張がしっかりとつながっています。ただし、主張の強さが目立つあまり、一部で感情的な訴えが論理を上回る箇所が見られます。
@@ -147,8 +141,7 @@ Grock:
 
 ---
 
-2.
-バイアスの少なさ（10/20）
+2. バイアスの少なさ（10/20）
 
 評価:
 文章は明確に一方的な視点から書かれており、外国人労働者に対する否定的な見解が強く打ち出されています。反対意見（例: 外国人労働者が経済に貢献している可能性）や異なる視点への配慮がほとんどなく、「多文化共生」を批判する一方でその利点には触れていません。このため、議論のバランスに欠け、バイアスが顕著です。
@@ -156,8 +149,7 @@ Grock:
 
 ---
 
-3.
-読みやすさ・構成（18/20）
+3. 読みやすさ・構成（18/20）
 
 評価:
 文章は明確で、段落ごとにテーマが整理されています。問題提起（労働力不足と外国人労働者の影響）、現状分析（文化や治安への影響）、解決策（自国民優先政策の提案）という構成がわかりやすく、主張も強調されており、読み手にとって理解しやすいです。ただし、一部で感情的な表現が多用され、客観的なトーンが損なわれる箇所があるため、満点には届きません。
@@ -165,8 +157,7 @@ Grock:
 
 ---
 
-4.
-情報の正確さ（12/20）
+4. 情報の正確さ（12/20）
 
 評価:
 著者は具体的な事例やデータをほとんど提示しておらず、主張の多くが意見や一般論に依存しています。たとえば、「外国人犯罪のニュースは後を絶たない」や「日本人が少数派となる地域が生まれている」といった記述は、具体的な統計や事実で裏付けられていません。労働力不足の実態や外国人労働者の影響に関する根拠が不足しており、情報の正確さに疑問が残ります。
@@ -174,8 +165,7 @@ Grock:
 
 ---
 
-5.
-オリジナリティ・創造性（10/20）
+5. オリジナリティ・創造性（10/20）
 
 評価:
 著者の視点は、外国人労働者問題に対するよくある批判（文化の喪失、治安の悪化、自国民優先の主張）に留まっており、独自の洞察や新しいアイデアは見られません。提案される解決策（外国人労働者の制限、国内労働者の活用）も一般的で、創造性に欠けています。このテーマにおいて際立った視点は提示されていません。

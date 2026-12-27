@@ -1221,8 +1221,7 @@
 
 🤖 ChatGPT:
 
-5
-秒の間、Thought about education system reform
+5秒の間、Thought about education system reform
 
 以下、**2**つのパートに分けてまとめを提示します。まずはこれまでの内容をざっくりと俯瞰し、全体像と主な論点を整理したうえで、次に実現可能性や批判・反論の予想、最後に感想を述べます。
 
