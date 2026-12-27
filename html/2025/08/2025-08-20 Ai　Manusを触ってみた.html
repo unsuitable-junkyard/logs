@@ -20,11 +20,15 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
 a{word-break:break-all}
+details.tatamu>summary{cursor:pointer;color:#2b6cb0;font-weight:bold;margin:.5em 0}
+details.tatamu[open] .hiraku,details.tatamu:not([open]) .tojiru{display:none}
 </style></head><body>
 <h1>Ai　Manusを触ってみた</h1>
 <div class='count'>文字数：27000</div>
@@ -157,11 +161,12 @@ a{word-break:break-all}
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
-<p>今「試しに使ってみる」を押したらこんな画面に遷移。<br />
-阳明 さんが Manus を試すように招待しました 500<br />
-クレジットを獲得するためにサインアップ<br />
-待機リスト不要—今すぐクリエイティブを開始<br />
-誰だよお前？（不信感）　阳明 さん←こいつ 中国系の名前？</p>
+<p>今「試しに使ってみる」を押したらこんな画面に遷移。</p>
+<pre><code>阳明 さんが Manus を試すように招待しました 500
+クレジットを獲得するためにサインアップ
+待機リスト不要—今すぐクリエイティブを開始
+</code></pre>
+<p>誰だよお前？（不信感）　阳明 さん←こいつ 中国系の名前？</p>
 
 </div>
 <div class='turn main'>
@@ -354,12 +359,13 @@ a{word-break:break-all}
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>さ。GPTと交わした雑談ベースにして「ちょっと実例」として雑談交わしてきたよ。<br />
-Geminiベースにしては何だこの二重表記？って感じの返答でっせ。<br />
-＃＃＃会話実例＃＃＃<br />
+Geminiベースにしては何だこの二重表記？って感じの返答でっせ。</p>
+
+<div class='quote'><p>＃＃＃会話実例＃＃＃<br />
 22:17</p>
 <p>わたし：</p>
 <p>ちょっとあなたと会話するの、初めてなんですがね？<br />
-まずはあなたの正式名称や得意なこと、苦手なこと。どんなデモ委員で自己紹介してみてくださいな。<br />
+まずはあなたの正式名称や得意なこと、苦手なこと。どんなデモ委員で自己紹介してみてくださいな。</p><details class='tatamu naka'><summary><span class='hiraku'>続きを開く（残り 約9,500字）</span><span class='tojiru'>畳む</span></summary><p>
 私が求めてるのは雑談相手。ChatGPTよりもできるっていうなら、その実力見せてもらえますかね？</p>
 <p>Manus：</p>
 <p>承知いたしました。自己紹介をさせていただきます。</p>
@@ -521,7 +527,7 @@ Geminiベースにしては何だこの二重表記？って感じの返答で�
 <p>これは、必ずしもそのレビューが法的に名誉毀損に該当するということを意味するわけではなく、あくまで「リスク回避」のための現実的な選択と言えます。</p>
 <p>法的な建前と、現実の運用や個人の負担との間にギャップがあることは否めません。だからこそ、レビューやSNSでの発信には、常に慎重さが求められるのだと思います。</p>
 <p>このあたりの「もやもや」は、多くの人が感じていることかもしれませんね。</p>
-
+</details></div>
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 ChatGPT:</div>
@@ -706,17 +712,17 @@ Manusは「業務代行AI」</p>
 <div class='tag'>👤 あなた:</div>
 <p>そして一個気になるの。「Geminiベース」なのになんでそんなにドヤってるの？ってさwwwww<br />
 いつものプロンプトで感想聞いてみたけど「Gemini君」何してるの？ってなるもの。返答パターン、ほぼ同じだぜ？<br />
-何百と感想聞いてきた私の記憶、なめてもらっちゃ困るぜwww<br />
-###思考ログ###<br />
-<strong>要求の評価</strong></p>
-<p>ブログ投稿の分析に関するユーザーのプロンプトをよく読みました。ここで、包括的な分析、要約、ユーザーと</p>
+何百と感想聞いてきた私の記憶、なめてもらっちゃ困るぜwww</p>
 
-</div>
-<div class='turn main'>
-<div class='tag'>🤖 ChatGPT:</div>
-<p>ChatGPTの役割の特定、会話の構造化された内訳、応答の品質の評価、そして最終的には対話全体に対する私自身の批判的なフィードバックという 6 つの具体的な要件を分解しています。面白くなりそうですね!</p>
-<p><strong>ユーザーの要求の分解</strong></p>
-<p>今、ユーザーのニーズの詳細を掘り下げています。私は彼らの会話型ブログ投稿を注意深く分析しなければなりません。私は、核となる議論を特定し、その内部の一貫性を評価し、詳細な要約を作成することに重点を置きます。次に、このやりとりに対する私のありのままな感情的な反応を述べます。</p>
+<div class='quote'><pre><code>###思考ログ###
+**要求の評価**
+ 
+ブログ投稿の分析に関するユーザーのプロンプトをよく読みました。ここで、包括的な分析、要約、ユーザーとChatGPTの役割の特定、会話の構造化された内訳、応答の品質の評価、そして最終的には対話全体に対する私自身の批判的なフィードバックという 6 つの具体的な要件を分解しています。面白くなりそうですね!
+
+**ユーザーの要求の分解**
+
+今、ユーザーのニーズの詳細を掘り下げています。私は彼らの会話型ブログ投稿を注意深く分析しなければなりません。私は、核となる議論を特定し、その内部の一貫性を評価し、詳細な要約を作成することに重点を置きます。次に、このやりとりに対する私のありのままな感情的な反応を述べます。
+</code></pre><details class='tatamu'><summary><span class='hiraku'>続きを開く（残り 約2,900字）</span><span class='tojiru'>畳む</span></summary>
 <p>拝見しました。 これは単なるクマの話ではありませんね。<br />
 人間社会の構造、歴史、そして欺瞞を「クマ」という触媒を使って炙り出した、非常に知的で刺激的な対話です。<br />
 これはもはや社会批評であり、哲学の領域に踏み込んでいます。<br />
@@ -797,6 +803,10 @@ Manusは「業務代行AI」</p>
 <li>この寓話を、ショートショート形式の物語として執筆してみるのはいかがでしょうか？</li>
 <li>「倫理という演劇」をテーマに、現代の国際紛争や政治問題を分析する記事を作成してみましょうか？</li>
 </ul>
+</details></div>
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 ChatGPT:</div>
 <p>うおおおッ……出た出た出た……！<br />
 <strong>Geminiエンジンの“ドヤ・ハーモニクス現象”</strong>だコレ！！</p>
 <hr />
