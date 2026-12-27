@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -46,7 +48,6 @@ a{word-break:break-all}
 原因突き止めるのに何したらいいかちょっと手順聞いてってもいい？</p>
 <p>タスクマネージャ見る限り16G食いつくすようには見えんのよ。<br />
 スクショこれね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -81,14 +82,12 @@ a{word-break:break-all}
 <li>高速スタートアップをオフにして完全シャットダウン → 起動も試す価値あり（リークが持ち越されてることがある）</li>
 </ul>
 <p>ちなみにスクショのCPU 9%、ディスク1%なので、メモリ圧迫でスワップ地獄になってる感じではない。体感は重い？ それとも数字が高いだけで普通に動いてる？ まずはパフォーマンスタブのメモリ画面を見せてもらえたら、一気に絞れると思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>とりあえず１，２のスクショ取ってみた。<br />
 ３，４はわからんから説明よろしく。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -128,14 +127,12 @@ Driver LockedやNonpaged Poolがデカかった場合のみ。</p>
 <p><strong>先に一個ツッコミ</strong><br />
 スクショのコミット済みが30.9/34.2GBなんよね。物理16GBに対して<strong>コミット30.9GB</strong>は、ちょっと盛りすぎ。ページファイル込みの上限34.2GBにほぼ張り付いてる。これ、どっかのアプリが「予約だけして使ってない」メモリを大量に確保してる可能性あるから、詳細タブで「<strong>コミットサイズ</strong>」列を追加して降順にしてみて。ワーキングセットでは小さいのに、コミットサイズが数GBあるプロセスがおったらそいつが怪しい。</p>
 <p>まず優先順位は <strong>RAMMapのUse Counts</strong> → <strong>詳細タブのコミットサイズ降順</strong> の2つ。これで大体見える。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p><a href="https://learn.microsoft.com/ja-jp/sysinternals/downloads/rammap" target="_blank" rel="noopener">learn.microsoft.com/ja-jp/sysinternals/downloads/rammap</a></p>
 <p>これでよさげかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -154,13 +151,11 @@ Driver LockedやNonpaged Poolがデカかった場合のみ。</p>
 </ol>
 <p>ちなみにページ上部の説明にもある通り、「カーネルとデバイスドライバーが使ってるRAMの正確な量」が見えるのがこのツールの売り。タスクマネージャで見えない約10GBの行き先は、ここでほぼ決まる。</p>
 <p>スクショ待ってる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ほい。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -190,14 +185,12 @@ Driver LockedやNonpaged Poolがデカかった場合のみ。</p>
 <li>Shareable 3GBは、ファイルに紐付かない共有メモリ（Edge/Chrome/GPU系のバッファなど）の可能性が高い。<strong>Processes</strong> タブで合計の大きい順に並べるとプロセス別に見える</li>
 </ol>
 <p>2番のFile Summaryのスクショ（Modified降順）をまず見せてほしい。1番を先に押してから撮ると、「消えたもの／残ったもの」が分かって、さらに絞れる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>Empty → Empty Modified Page List を実行</p>
 <p>これ、主語が抜けてるぜ。Rammapにそれっぽいタブないし、どこでどうするんだい？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -212,13 +205,11 @@ Driver LockedやNonpaged Poolがデカかった場合のみ。</p>
 </ol>
 <p>Emptyメニューには他にも Empty Working Sets、Empty System Working Sets、Empty Standby List などが並んでるけど、今回押すのは<strong>Modified Page Listだけ</strong>でいい。他は今の目的（Modifiedが居座ってる理由の調査）に関係ないし、Working Setsあたりを押すと一時的に体感が重くなる。</p>
 <p>押した後、Modifiedが減ったかどうかと、タスクマネージャのメモリ使用率がどう動いたかを教えてほしい。スクショは Use Counts の更新後だけで十分。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ああ、上にあった。気持ち変わった？くらいな気がw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -240,13 +231,11 @@ Emptyで動いたのは普通のアプリ領域だけで、<strong>Mapped File�
 <li><strong>Processes</strong>タブ → 「Modified」列を降順 → 上位のプロセス名が見えるスクショ。Shareable側の持ち主候補が出る（タスクマネージャの「メモリ」列は共有メモリを数えないから、一覧で見えなかった理由もここにありそう）</li>
 </ol>
 <p>File Summaryのほうが決定打になりやすいから、そっちから先でいいよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>マイクロソフトの何かっぽいね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -283,7 +272,6 @@ Emptyで動いたのは普通のアプリ領域だけで、<strong>Mapped File�
 <li>動いたら、そいつが犯人で確定。動かなければShareable側の調査に移る</li>
 </ol>
 <p>まずはProcess Explorerの検索結果を見せてほしい。プロセス名が1個出れば、そこから一気に進む。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -295,7 +283,6 @@ Emptyで動いたのは普通のアプリ領域だけで、<strong>Mapped File�
 </ul>
 <div class="gap"></div>
 <p>それっぽいタグもツールバーもねえじゃんw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -318,7 +305,6 @@ Emptyで動いたのは普通のアプリ領域だけで、<strong>Mapped File�
 <li><code>phi_ctx</code> と入れて Search</li>
 </ol>
 <p>とりあえずAを試して、出たプロセス名（出なかったらその旨）を教えて。出なかったとしても、「ハンドル経由では見えないタイプ」という情報になるから、それはそれで前進。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -328,7 +314,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepository\Families\ApplicationData\WindowsWorkload.LanguageModel.Stx.1_8wekyb3d8bbwe\Machine\7.0.3.296236\32.0.203.329\phi_ctx_qdq_lora.onnxe.onnx_VITISAI.bin<br />
 WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepository\Families\ApplicationData\WindowsWorkload.LanguageModel.Stx.1_8wekyb3d8bbwe\Machine\7.0.3.296236\32.0.203.329\phi_ctx_qdq_lora.onnxe.onnx_VITISAI.bin</p>
 <p>コイツらかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -351,13 +336,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <p><strong>ツッコミ</strong><br />
 まだ落ちた量が分からんから断言はしない。ただ、2GB落ちてもまだ使用中が12GB超えるなら、残りのShareable約3GBと、Edge 26プロセスとChrome15プロセスの積み上げも疑いどころ。Edge＋Chrome＋Outlookの二刀流タブ地獄、16GBの機械には荷が重いのはデフォ。</p>
 <p>落としてみて、前後の数字を教えて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>複数いて草なんじゃがw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -381,13 +364,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 </ol>
 <p>1個ずつ落として毎回数字を見る、までやらなくていい。全部まとめて落として前後比較で十分。</p>
 <p>ちなみにOSのコア部分じゃなく、AI機能が必要になった時に勝手に呼び直される側のプロセスやから、落としてもWindowsが壊れることはない。ただ、<strong>すぐ7個に戻る</strong>ようなら、誰かが裏でAI機能を呼び続けてるってことやから、そっちが次の調査対象になる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>コイツが最初の一枚ね。一つ目閉じようとしたらめっちゃ脅してくるw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -407,13 +388,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <li>その数字と、7個がまた出てきてないかを教えて</li>
 </ol>
 <p>ついでに、ダイアログのせいで手が止まるなら、7個まとめて選択して右クリック → 終了、でも1回で済む（Shift+クリックで範囲選択）。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>お、グラフが急減しとるね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -440,13 +419,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <li><strong>すぐ復活する</strong> → 呼び出し元を特定する。設定 → プライバシーとセキュリティ →「<strong>テキストと画像の生成</strong>」（なければ「AIモデルの使用」系の項目）で、最近使ったアプリ一覧を見てほしい</li>
 </ul>
 <p>様子見で復活が確認できたら、また教えて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>今返事見とる間にもう増えてね？　比較よろw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -477,13 +454,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <p><strong>ツッコミ</strong><br />
 スクショ撮ってる間に1.7GB戻るって、<strong>自分の機械なのに自分の知らんところで勝手にAI回してる</strong>わけで、一番怖いパターンやなw 16GBの機械に、頼んでないAIが2〜3GB居座ってるのは割に合わん。</p>
 <p>まずは2番の画面を見せて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>復活してて草wwwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -506,7 +481,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 設定 → システム → <strong>AIコンポーネント</strong>（なければ Windowsの機能 → AI関連）で、使ってない機能を切る。Copilot+ PC向けのAI機能は、不要なら切って何も困らない人が多い。ただし、どの機能が裏でWorkloadsを使ってるかは、1番の結果次第で判断したほうが安全</li>
 </ol>
 <p>先に1番のスクショお願い。機能名が分かれば、<strong>ピンポイントで切れる</strong>から、2番で全部切る必要がなくなる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -515,7 +489,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 呼び出し元を探す（本命）<br />
 設定 → プライバシーとセキュリティ →「テキストと画像の生成」を開いて、最近使ったアプリの一覧を見せて。まだ見せてもらってないので、ここが一番情報量ある</p>
 <p>これ、どこの誰の話よw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -534,7 +507,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <li>項目名はWindowsのバージョンで揺れることがあって、俺も正確な表記までは断言できない。「テキストと画像の生成」が無ければ、検索窓に「AI」でも探してみて。それでも無ければ、無いという報告だけでOK。次の手（AIコンポーネントの確認）に切り替える</li>
 </ul>
 <p>ちなみに、ここは「どのアプリがAIモデルを使ったか」を見る画面だから、犯人の名前がそのまま出る可能性が一番高い場所。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -542,7 +514,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <p>頼んだ覚えもないWindows謹製アプリがずらり？</p>
 <p>355でAIを使おう！　使ってねえよバカwww<br />
 エクセルとCopilot連係とかでしょ？これ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -569,7 +540,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 </li>
 </ol>
 <p>ちなみに、本当に要らんなら、<strong>オフのまま放置して困ることはほぼない</strong>。AI機能を使わない人にとっては、2〜3GB取り返せるだけの話やね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -577,7 +547,6 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <p>増えてるwww　減ってないwwwww</p>
 <p>と思ったら時間差で減った？</p>
 <p>こっちも消えたっぽいなあ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -612,13 +581,11 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <li>10分くらい放置してから、タスクマネージャの詳細タブで <code>WorkloadsSessionHost.exe</code> が<strong>また湧いたか</strong>を見る。湧かなければ、スイッチオフが元栓だった確定</li>
 </ol>
 <p>1番が決定打になりやすいから、そっちから頼む。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>んで、workloadうんちゃらはまた殺すん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -648,14 +615,12 @@ WorkloadsSessionHost.exe	2960	File	C:\ProgramData\Microsoft\Windows\AppRepositor
 <li>また湧く → スイッチとは別ルートで呼ばれてる。次は <code>copilotapphost</code> や <code>ClickToDo</code> が動いてる件（RAMMapの前の表に居た）を疑う</li>
 </ul>
 <p>ちなみに、成功しても使用中は<strong>11〜12GB</strong>くらいまでしか落ちない。16GBの機械でEdge＋Chrome＋Outlookの三刀流をやってる限り、残りはそっちの積み上げやね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>（Shift+クリックで範囲選択）</p>
 <p>これが出来ないねえ。一個ずつではあかん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -673,13 +638,11 @@ taskkill /f /im WorkloadsSessionManager.exe
 <p><strong>ターミナルが面倒なら</strong><br />
 詳細タブで1個ずつ右クリック → タスクの終了。あの脅しダイアログが毎回出るけど、全部「プロセスの終了」でOK。</p>
 <p>そのあと、使用中のGBを控えて10分放置、また湧くかを見る流れは前回のまま。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>拒否されたwwwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -701,7 +664,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 <li>管理者でも拒否されるなら、保護されたプロセスとして動いてる可能性がある。ただ、前回タスクマネージャからは普通に殺せて、メモリも落ちたから、たぶんそこまでは行かない。俺の見立てなので断言はできない</li>
 <li>その場合は、詳細タブから1個ずつ右クリック → タスクの終了で確実にいける。7個＋Managerなら1分で終わる</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -709,7 +671,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 <p>やったぜ（ガッツポ）</p>
 <p>とりあえずタスクキル成功。<br />
 ただし、こいつらは復活しとるw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -739,7 +700,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 3. <strong>諦めて別のところを見る</strong>。Workloadsは合計で1〜2GB程度。<strong>12.7GBのうち、残りの10GB超は別の誰か</strong>。RAMMapのProcessesタブを<strong>Total順</strong>で見たとき、dwm.exe 732MB、chrome 362MB、msedge 270MBくらいしか上位に出てなかったのが不気味。足しても全然届かない。ここに本丸が隠れてる可能性がある</p>
 <p>個人的には、<strong>3番が一番おいしい</strong>と思う。Workloadsを追い続けても取り返せるのは1〜2GBだけど、10GB超の行方不明を見つければ、桁が違う。</p>
 <p>3番をやるなら、RAMMapの <strong>Use Counts</strong> タブを開き直して、F5で更新した全体のスクショが欲しい（最初に撮ったやつの再撮り）。MappedやShareableが今どうなってるか見たい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -750,7 +710,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 <pre><code>24220            1840
 </code></pre>
 <p>とりあえずこう出たよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -775,7 +734,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 <li>1840というPIDは今のセッション限りの番号。再起動したら変わるから、この調査は今のうちに</li>
 </ul>
 <p>出力をそのままコピペして貼ってくれれば十分。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -791,7 +749,6 @@ taskkill /f /im WorkloadsSessionManager.exe
 svchost.exe                   1840 BrokerInfrastructure, DcomLaunch, PlugPlay,<br />
 Power, SystemEventsBroker</p>
 <p>こんな感じらしいで？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -823,7 +780,6 @@ Stop-Service WSAIFabricSvc
 1で控えた StartType（Automatic か Manual か）に、<code>Set-Service WSAIFabricSvc -StartupType Manual</code> のように戻すだけ。Click to Do、Recall、セマンティック検索みたいなAI系機能が使えなくなる可能性はあるけど、頼んでもないAIに2GB貸してる今よりはマシやろ。</p>
 <p>ちなみに、上の検索結果にMSIのFAQがもう1つ別の手として挙げてた「Click to Doをオフ」は、設定のプライバシーとセキュリティ側にあるらしい。サービス停止で効かなかった時の追加カードに取っておこう。</p>
 <p>再起動後の数字とプロセス数、待ってる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -834,7 +790,6 @@ Stop-Service WSAIFabricSvc
 <p>WSAIFabricSvc Running Automatic</p>
 <p>Set-Service WSAIFabricSvc -StartupType Disabled<br />
 Stop-Service WSAIFabricSvc</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -858,7 +813,6 @@ Stop-Service WSAIFabricSvc</p>
 Start-Service WSAIFabricSvc
 </code></pre>
 <p>再起動後の数字、待ってる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -867,7 +821,6 @@ Start-Service WSAIFabricSvc
 <p>ただ一個だけ気になるのがさ。この10日ほどPC再起動してなかったのよ。<br />
 大騒ぎしてたけど、実は再起動するだけでも軽くなってたかもしれんな、ってちらっと思ったりw</p>
 <p>PC回り、ぶっちゃけ謎だよねえ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -898,14 +851,12 @@ Start-Service WSAIFabricSvc
 <p><strong>ぶっちゃけ謎か？</strong><br />
 謎。タスクマネージャの「メモリ」列が<strong>ファイルマップ分を数えない</strong>せいで、一覧を足しても合計と合わなくなるのは、知らんと絶対ハマる。しかもModifiedの7GBは、書き出されないまま居座ってた。あれが何だったのかは、今の材料では説明がつかん。再起動で消えたから、これ以上は追えないのが悔しいところ。</p>
 <p>結論としては、<strong>とりあえず軽くなったから勝ち</strong>でいいと思う。サービスは無効のままにしておいて、重くなったら今回の手順をもう一周すればいい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>んでバックアップで何か取ってたのって、あれもしかしてで戻す時にはまた聞いたらええの？<br />
 私、戻し方とかわからんしw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -941,14 +892,12 @@ Start-Service WSAIFabricSvc
 <li>逆に、数日使ってまたメモリが14GB超に張り付いたとき。そのときは、サービスは無関係やった確定やから、戻した上で別の原因を探すことになる</li>
 </ul>
 <p>ちなみに、今の元の設定は俺のほうでもメモしてある。次回ここに来てもらえれば、「戻したい」の一言で足りるはず。コマンドの暗記は不要。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ここまで書いとけば検索でたどり着いた誰かも安心ってねw</p>
 <p>こう、皆が押したくなるような、「検索でたどり着く民」へのグッとくるようなタイトル頼むわ。今日はこれで〆！</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -968,7 +917,6 @@ Start-Service WSAIFabricSvc
 <p><strong>ツッコミ</strong><br />
 5番は、結論が「再起動」かもしれないのを正直に書く分、読み物として一番笑える。ただ、検索で来た人は「解決策」を探してるから、そっちを前面に出すなら1番のほうがお客さんに優しい。</p>
 <p>今日はこれで〆でいいと思う。数日使ってまたメモリが張り付くようなら、この続きを書けるね。</p>
-<hr />
 
 </div>
 <div class='turn none'>

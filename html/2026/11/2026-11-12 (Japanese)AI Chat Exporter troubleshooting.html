@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -81,7 +83,6 @@ Original file line number	Diff line number	Diff line change
 </code></pre>
 </div>
 <p>こんな感じ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -109,7 +110,6 @@ src/lib/turndown.js
 <p>これが揃ってれば、それが正常な4.0.1の完成形。<code>src/lib/turndown.js</code> があるかが一番の目印で、これが無かったらダウンロードしたのが古いzipか、ダウンロード元を間違えてる。</p>
 <p>READMEとか全部入りが欲しいなら、Releasesのzipじゃなくて、リポジトリの「Code」→「Download ZIP」か <code>git clone</code> で丸ごと取るのが手っ取り早い。Gitで運用してるなら、今のフォルダで <code>git pull</code> して <code>git checkout v4.0.1</code>（タグ名が合ってれば）が一番きれいだと思う。</p>
 <p>ちなみに、今のChromeに入れてる拡張が動いてるなら、4.0.0でTurndown欠けのまま使ってる可能性もあるから、Geminiのエクスポートが変な挙動してないかだけ気にしておくといいよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -138,7 +138,6 @@ src/lib/turndown.js
 </div>
 <p><a href="https://github.com/amazingpaddy/ai-chat-exporter/releases/download/v4.0.1/ai-chat-exporter.zip" target="_blank" rel="noopener">github.com/amazingpaddy/ai-chat-exporter…at-exporter.zip</a></p>
 <p>ここからダウンロードした内容ね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -154,7 +153,6 @@ src\lib\turndown.js
 <p>この <code>src\lib\turndown.js</code> があれば4.0.1の修正がちゃんと効いてる状態。ここだけ見ればOK。</p>
 <p>ついでにツッコむと、4.00側のフォルダも「4.0.0のzipを解凍したもの」じゃなくて「main の最新」を落としたものだから、厳密にはmainが4.0.1以降に進んでる可能性もある。バージョン確認は中の <code>manifest.json</code> の <code>&quot;version&quot;</code> を見るのが確実。4.0.1のほうは <code>4.0.1</code> のはず。</p>
 <p>Chromeに入れ直すなら、4.0.1の <code>ai-chat-exporter</code> フォルダを <code>chrome://extensions</code> の「パッケージ化されていない拡張機能を読み込む」で指定すればいいよ。READMEが欲しいだけなら、<code>-main</code> のほうに残ってるからそっちを参照でOK。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -198,7 +196,6 @@ src\lib\turndown.js
 </code></pre>
 </div>
 <p>どういうこと？www</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -219,7 +216,6 @@ src\lib\turndown.js
 </ul>
 <p>READMEの「What's New in v4.0.0」だけ見て「今4.0.0だ」と思うのも、zipのファイル名だけ見て「4.0.1だ」と思うのも、どっちも外れで、<strong>正解はmanifest.jsonの <code>version</code> だけ</strong>ってオチw 個人開発のバージョン表記あるあるだね。</p>
 <p>気になるなら、リポジトリのReleasesページで最新が何になってるか見てみるといい。4.0.2が出てるなら、それが今の本流。今入れてる拡張はこのまま4.0.2として使って問題なし。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -230,7 +226,6 @@ src\lib\turndown.js
 <p>一か月前はうまくエクスポートできてたChatGPT。今、なんか「選択しろ」ってエラーになってね。<br />
 なんかこのバージョンアップでうまくいくのかしら？って探してたのさ。</p>
 <p>もちろん私が使い方間違てる可能性もある。久しぶりに触ったからねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -245,13 +240,11 @@ src\lib\turndown.js
 <p>まず試す順番としては、<code>chrome://extensions</code> で拡張を「再読み込み」して、ChatGPTのタブもリロードしてからチェックボックスが出るか見る。出るなら全選択して実行。出ないなら壊れてる判定でいいと思う。</p>
 <p>壊れてたら、リポジトリの <strong>Issues</strong> タブを見てみて。同じ症状の報告が上がってれば原因が分かるし、上がってなければ自分で報告してもいい。あと、気づいたかもしれんけど、さっきの <code>Closes #12 #11</code> の通り、この作者はIssueには反応してるので、完全放置ではなさそう。</p>
 <p>ちなみに、ChatGPT側は公式のデータエクスポート（設定→データ管理→データをエクスポート）でも全会話が取れる。Markdownじゃなくてjson/htmlだけど、拡張が死んだときの保険にはなるよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>こんな感じ。ファイル名、適当にやって、ＡＬＬ選んでエクスポートするとこのエラーが出るのよねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -267,7 +260,6 @@ src\lib\turndown.js
 </ol>
 <p>ちなみにスクショの会話は「電磁石で弾を加速」の話みたいだけど、ここが長大な会話なら3が効く可能性はそこそこある。短いチャットで動くなら、拡張は生きてて長い会話だけ検出に失敗してるってことになる。</p>
 <p>それも駄目なら、Claudeとかに拡張の <code>chatgpt.js</code> を読ませて、今のChatGPTのDOMに合わせて直してもらう手もある。ソースは数百行のはずだし、Gitで管理してるなら直したやつを自分のフォークに置いておけるから、地味に相性いい案だと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -279,7 +271,6 @@ src\lib\turndown.js
 </ol>
 </div>
 <p>ここまで失敗やなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -293,7 +284,6 @@ src\lib\turndown.js
 <li><strong>別ルートで取る</strong>: ChatGPT公式の「データをエクスポート」（設定→データ管理）なら全会話が取れる。Markdownじゃないけど、とりあえず保険にはなる</li>
 </ol>
 <p>個人的には2が一番面白そう。数百行のJSならすぐ読めるし、直したらGitで管理してる自分の手元に置けるから、また壊れても自分で追える。やるなら <code>chatgpt.js</code> をそのまま貼って。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -301,7 +291,6 @@ src\lib\turndown.js
 <p>\Downloads\ai-chat-exporter-main\ai-chat-exporter-main\src\content_scripts\chatgpt.js&quot;</p>
 <p>この中身ね。<br />
 こんな感じ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -323,7 +312,6 @@ src\lib\turndown.js
  document.querySelectorAll('[data-message-author-role]').length]
 </code></pre>
 <p>3つの数字で「どこが壊れてるか」が分かる。全部0なら、ChatGPTのHTMLがそもそも別物になってる（Shadow DOMとか）って話になるから、その時はセレクタを根本から探し直しだね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -342,8 +330,6 @@ inlineForm.html?abine73387874doNotRemove:13 Unchecked runtime.lastError: You do 
 5chatgpt.js:571 Storage access error: Error: Extension context invalidated.
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -376,7 +362,6 @@ ChatGPTのタブで <code>F12</code> を押して、上のタブから <strong>C
 <li><code>boxes</code> が1以上なら、チェックボックスは付いてるのにスクショで見えてないだけ。位置の問題で、それなら直し方が変わる</li>
 </ul>
 <p>数字が4〜5個出るだけだから、結果を貼ってくれれば原因はほぼ確定する。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -387,7 +372,6 @@ ChatGPTのタブで <code>F12</code> を押して、上のタブから <strong>C
 で、ファイルだけど旧ファイルは597行。名前変えて-oldってつけてて、新しくコピったほうは654行で、こっちが書いてくれた奴と同じ行数だから間違ってはないと思う。名前のパスコピーもこう。<br />
 &quot;Downloads\ai-chat-exporter-main\ai-chat-exporter-main\src\content_scripts\chatgpt.js&quot;</p>
 <p>2のコンソールは次に試すからちょっと待ってね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -402,7 +386,6 @@ ChatGPTのタブで <code>F12</code> を押して、上のタブから <strong>C
 </ol>
 <p>それでアラートの2行目が出れば修正版が動いてる。そこから先は、チェックボックスが出るか、エクスポートが通るかを見ればいい。</p>
 <p>もし「ソース」が正しいフォルダなのに2行目が出ないなら、その時は拡張が2つ入ってる線を疑って、一覧に同名がないか見てみて。コンソールの確認は、修正版が動いてからのほうが意味ある数字が取れるから、後回しでいいよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -410,7 +393,6 @@ ChatGPTのタブで <code>F12</code> を押して、上のタブから <strong>C
 <p>拡張機能の読み込み元はこうだね。<br />
 Downloads\ai-chat-exporter-main\ai-chat-exporter-main</p>
 <p>あってるでしょ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -423,7 +405,6 @@ Downloads\ai-chat-exporter-main\ai-chat-exporter-main</p>
 </ol>
 <p>拡張機能の一覧で、AI Chat Exporterが2枚ないか見てみて。あったら、今のフォルダ（<code>ai-chat-exporter-main</code>）のやつ以外は削除。1枚しかなければ1の再読み込みをもう一回やって、結果を教えて。</p>
 <p>それでもまだ古い挙動なら、コンソールの <code>boxes</code> の数字を取れば、動いてるコードがどっちか分かるから、その時はそっちに進もう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -432,7 +413,6 @@ Downloads\ai-chat-exporter-main\ai-chat-exporter-main</p>
 こっちが4.01のパスコピーだから、たぶん重複はしてないと思う。</p>
 <p>んで今Edge消して再起動（拡張切って）んで入れ直したら新しい方に行ったっぽい。</p>
 <p>エラーが変わったから、これで挙動見れるんじゃね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -464,7 +444,6 @@ Downloads\ai-chat-exporter-main\ai-chat-exporter-main</p>
 </code></pre>
 <p>出力は上に数字の行、その下に「文章が入ってる要素から親をたどった一覧」が出る。全部そのままコピーして貼って。会話の中身は文字数を40字で切ってるし、ユーザーの発言（<code>一往復</code> の部分）しか拾わないから、変な情報は出ないはず。</p>
 <p>ここが見えれば、メッセージを探す条件をそれに合わせて書き換えるだけで済むと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -540,7 +519,6 @@ undefined
 </div>
 <p>こんな感じ。エラーはClaudeのallow pastingコピペしたらなんか怒られた感じな。<br />
 手打ちじゃないと認めんって言われてたんかなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -582,7 +560,6 @@ undefined
 <li><code>hits=0</code> で全部0なら、本文が閉じたShadow DOMの中にある可能性が高い。その場合、拡張からは原理的に読めないから、保険に挙げた公式の「データをエクスポート」が現実的な逃げ道になる</li>
 </ul>
 <p>結果次第で、直せるか詰みかが決まる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -604,7 +581,6 @@ undefined
 </code></pre>
 </div>
 <p>後、スクショしてるように右上にJSの番号あった。コピペできんかったから一応報告な。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -629,7 +605,6 @@ undefined
 <p><strong>確認の仕方</strong><br />
 Export Chatを1回押すとコンソールに <code>[ChatGPT Exporter] messages: 2 (user: 1, assistant: 1)</code> みたいな行が出る。テストチャットなら2件になるはず。</p>
 <p>自分の発言側のキーは、見たのが返信側だけだから「たぶん <code>...:user</code>」という推測で書いてる。<code>user: 0</code> と出たら、ユーザー発言だけ見つかってないってことだから、その行を貼ってくれれば、そっちの目印を調べ直す。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -658,7 +633,6 @@ Export Chatを1回押すとコンソールに <code>[ChatGPT Exporter] messages:
 <p>と思ったけど、実際のGPT返事はこう。</p>
 <p>「テスト受信。返事は一往復、正常に届いてますよ。実験成功です（笑）。」</p>
 <p>ユーザーとGPTが混雑しとるねきっと。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -673,7 +647,6 @@ Export Chatを1回押すとコンソールに <code>[ChatGPT Exporter] messages:
 <p>さっきと同じく <code>src\content_scripts\chatgpt.js</code> を差し替えて、拡張の再読み込みボタンを押し、ChatGPTのタブを開き直してからもう一回試して。今度は「テスト受信。返事は一往復、正常に届いてますよ。実験成功です（笑）。」が ChatGPT の欄に入るはず。</p>
 <p>まだ自分の発言が混ざる場合は、コピーボタンの位置の読みが外れてるってことだから、その時は出力をそのまま貼って。</p>
 <p>ついでに、複数往復のチャットでも一回試して、全部の返事が正しい順で入ってるか見てほしい。1往復だと「ずれて入ってる」のが分かりにくいから。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -806,7 +779,6 @@ Google Patents+1
 <p>＃＃ここまで＃＃</p>
 </div>
 <p>ポイントは、見たチャットのデータが残ってリフレッシュされないってイメージなのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -829,7 +801,6 @@ Google Patents+1
 </ul>
 <p>試すなら、チャットを切り替えてF5せずにExport Chatを押してみて。正常に今のチャットが出ればフィルターが効いてる。確認ダイアログが出たら、ChatGPT側で今のチャットがまだ拾えてない状態だから、F5を押すといつもの手順に戻る。</p>
 <p>このダイアログが毎回出てしまうなら、会話IDの照合が外れてるってことだから、その時はそう教えて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -838,7 +809,6 @@ Google Patents+1
 <p>すげえなあClaude！</p>
 <p>「jsなんてわからない。ユーザーは言われるままClaudeのコピペをして検証報告する端末になっている」</p>
 <p>世の中、どえらいことなってるねえ？www</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -852,7 +822,6 @@ Google Patents+1
 </ul>
 <p>役割としては端末というより、<strong>センサー担当</strong>。Claudeは「ここ測って」って頼んだだけで、現場の情報はぜんぶそっちから来てる。しかも、ChatGPTの画面をClaudeが直してるって構図が、地味にいちばん笑える。</p>
 <p>ChatGPTは画面をしょっちゅういじるから、また同じエラーが出る日は来ると思う。その時は今回のコンソールの調べ方がそのまま使えるし、旧ファイルの <code>-old</code> も消さずに置いといたほうが、何かあった時に差分が取れて楽やで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -862,7 +831,6 @@ Google Patents+1
 <p>ほら、Windowsとかよく言うやん？　見るな、改変するなって。<br />
 こういうの、仁義上、規約上問題ないか、チェックよろしくw</p>
 <p>揉めるの嫌やからねえ。あかんかったらこのチャットはそのままgitに出さずに黙殺さw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -892,14 +860,12 @@ Apache 2.0の第4条が条件で、今回あてはまるのはこのあたり。
 <code>C:\Users\XXXX\</code> は伏字になってるから問題なし。メールアドレスなど個人情報は、このログには出てなかったと思う。</p>
 <p>「Windowsよく言うやん」のツッコミだけ。あれは<strong>プロプライエタリ（EULAで禁止）</strong>の話で、今回はOSSの中でも緩い部類のライセンスやから、むしろ「どうぞ改変して」と言われてる側やで。黙殺するほどの案件じゃないと思う。</p>
 <p>Sources: <a href="https://github.com/amazingpaddy/ai-chat-exporter/blob/main/LICENSE">ai-chat-exporter LICENSE</a></p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>つうことは、別のテキストファイルで記述して、Gitに上げて、作者に連絡ってのが一番スマート？</p>
 <p>結構面倒なこと言うねえ、このAIwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -919,7 +885,6 @@ https://github.com/amazingpaddy/ai-chat-exporter
 改変者: （あんたの名前かハンドル）
 </code></pre>
 <p>これだけなら5分で終わる。ついでに言うと、黙殺して出さないのが一番もったいない。あんたが調べた内容は、作者や同じ症状で困ってる人にも役に立つ情報やからね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -929,7 +894,6 @@ https://github.com/amazingpaddy/ai-chat-exporter
 <p>Gitの仕組み、こっちは全然わかってないんやからな（なぜかドヤ顔）</p>
 <p>んじゃ、しょうがないから、こういう時の定型文で「Claude使って11/12時点で読み込めるように改変した、リンクはこれな」みたいなやつ。英語で書いてもらえるかい？</p>
 <p>何でもAI任せwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -943,14 +907,12 @@ https://github.com/amazingpaddy/ai-chat-exporter
 <p>連絡の場所は、メールやDMよりリポジトリの <strong>Issues</strong> に新規投稿が自然。ここまで詳しく見てきた症状と一致するIssueが既にあれば、そこへのコメントでもいい。</p>
 <p>文面は2案にした。短いのは挨拶と報告だけで、詳しいのは「何が変わってて、どう直したか」まで書いてある。作者が取り込む気になった時に使えるのは詳しいほうだけど、重いと感じたら短いほうでいい。</p>
 <p>詳しいほうには、<code>v4.0.1</code> のzipの中身が <code>4.0.2</code> だった件も、作者向けの小ネタとして入れておいた。これを知らない作者なら、リリース手順のミスに気づけるかもしれない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>前に改変したって文章、日本語やんかw</p>
 <p>翻訳して？　やくめでしょ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -960,14 +922,12 @@ https://github.com/amazingpaddy/ai-chat-exporter
 <p>足すなら、英語はこんな感じ。</p>
 <p><code>Also changed manifest.json to load src/lib/turndown.js for ChatGPT pages.</code></p>
 <p>あと、「Claudeの力を借りて直した」と明記したいなら、<code>Changes:</code> の行の最後に <code>(with help from Claude, an AI assistant)</code> を足すだけでいい。必須じゃないけど、Issueのほうの文面ではもう書いてあるから、揃えとくと筋が通る。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>後はこのやり取りした記事リンクも必要やなw<br />
 なんて英語で説明したらいいんやろね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -986,7 +946,6 @@ https://github.com/amazingpaddy/ai-chat-exporter
 <li><strong>出典メモ（MDファイル）</strong>: 同じ行を末尾に足しておくと、後から見た人も経緯が追える</li>
 </ul>
 <p>もし記事タイトルが日本語のままなら、リンクの前に「(Japanese)」を付けておくだけで、英語圏の人にも優しい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1014,8 +973,6 @@ The full chat log with Claude (in Japanese, unedited), including how I investiga
 ARTICLE LINK:
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -1039,7 +996,6 @@ Apache 2.0の条件は「<strong>変更したファイル自体に</strong>、�
 </code></pre>
 <p><code>manifest.json</code> はJSONだからコメントが書けない。そっちは、さっきのノートの「Also changed manifest.json...」の一行が注記の役を果たすから、それで足りる。</p>
 <p>あとは、リンクを埋める時に、<code>chatgpt.js link:</code> と <code>manifest.json link:</code> が<strong>誰でも開ける公開ページ</strong>になってるか、シークレットウィンドウで1回開いて確かめるのが確実。記事が仕上がったら、<code>ARTICLE LINK</code> を埋めて投稿でいいと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1047,7 +1003,6 @@ Apache 2.0の条件は「<strong>変更したファイル自体に</strong>、�
 <p>jsのファイルをテキスト形式で上げるってのは問題ないんかな？<br />
 私のほら、作ってもらったアップロードのプログラム、テキスト変換やからねえ。<br />
 MDで保管して、TXTにしてアップって流れやからさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1064,7 +1019,6 @@ MDで保管して、TXTにしてアップって流れやからさ。</p>
 <p>「相違点は見つかりませんでした」と出れば完全に一致。出なければ、その差分の行が壊れてる場所。</p>
 <p>さらに確実にやるなら、<strong>Gitに上げたあとの公開ページから、もう一度ダウンロードし直して</strong>同じ比較をするといい。保管、変換、アップ、表示のどこで変わっても、最終的に読者が受け取るものが正しいかが分かる。</p>
 <p>あと、読者向けの一言として、ファイルの冒頭か記事の中に「保存する時は <code>chatgpt.js</code> という名前に戻してね」と書いておくと、他の人が試す時に親切。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1105,7 +1059,6 @@ MDで保管して、TXTにしてアップって流れやからさ。</p>
 </code></pre>
 </div>
 <p>普通にこれ、コピペして、今の出力ファイル（Gitに上げるやつ）にテキストで上書きで解決できそうやな！</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1118,14 +1071,12 @@ MDで保管して、TXTにしてアップって流れやからさ。</p>
 <p>バックスラッシュが壊れてないか心配してたけど、<code>\/</code> や <code>\.</code> を使う正規表現の部分は、1文字も違ってなかった。保管、変換、テキスト化の流れでは、コードの中身は壊れてないってことやね。</p>
 <p>「上書きで解決」は、<strong>向きを間違えんようにだけ注意</strong>。今のChrome（Edge）に入れてる <code>chatgpt.js</code> をテキストにコピペして上書きすると、せっかく入れた冒頭の注記が消えて、改変の表示が抜ける。上書きするなら、<code>CHATGPT_CHECK.JS</code>（注記入り）のほうを元にして、増えた空行を1行消すだけで十分。</p>
 <p>空行は消さなくても動くから、気にならなければ放置でもいい。完全一致を見たい人は、消してからもう一回 <code>fc</code> を回して「相違点は見つかりませんでした」を確認すれば、見た目もスッキリするよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、そうか。自分で使ってる分は注意書き変えてねえもんねw<br />
 じゃ、もういいんじゃね？（適当）</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1138,7 +1089,6 @@ MDで保管して、TXTにしてアップって流れやからさ。</p>
 <li>最後に「使っても無視してもいい」の一文が残ってる</li>
 </ul>
 <p>これで、仁義は果たせたと言っていいと思う。作者から返事が来たらラッキー、来なくても何も困らんしね。ChatGPTがまた画面をいじった時は、今回のコンソールの調べ方で、また一緒に直そう。</p>
-<hr />
 
 </div>
 </body></html>

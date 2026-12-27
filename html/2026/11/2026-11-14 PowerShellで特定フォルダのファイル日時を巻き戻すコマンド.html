@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -32,7 +34,6 @@ a{word-break:break-all}
 <div class='tag'>👤 You:</div>
 <p>powershellまたはCMDで、特定フォルダに入ったファイルの「日時だけ」を更新、作成の日付だけを巻き戻す簡単なコマンド書いてもらえる？</p>
 <p>毎回書いては無くしてるので、今回ちょっとメモ帳に残しておこうと思ってw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -60,14 +61,12 @@ a{word-break:break-all}
 <pre><code class="language-cmd">powershell -Command &quot;Get-ChildItem 'C:\target\folder' -File | ForEach-Object { $_.CreationTime = '2026-01-01 00:00:00' }&quot;
 </code></pre>
 <p>毎回なくす問題は、これを <code>.ps1</code> で保存してデスクトップに置いとけば、メモ帳すら要らなくなるぞw</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>時間は据え置き、3種類の日時、日付だけ指定日にするには？<br />
 要するにだな、3日前の記事を経ダウンロードしたときに便宜上3日前にしたいけど時間の指定まではしたくないズボラなわたし用さw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -97,7 +96,6 @@ Get-ChildItem &quot;C:\target\folder&quot; -File | ForEach-Object {
 <li>サブフォルダも含めるなら <code>Get-ChildItem</code> に <code>-Recurse</code> を足す</li>
 </ul>
 <p>メモ帳に貼るなら、2つ目の「3日前版」を丸ごと保存しとけば、数字を変えるだけで使い回せるぞw</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -123,7 +121,6 @@ PS C:\Users\xxxxx&gt; Get-ChildItem &quot;C:\Users\xxxxx\Downloads\11-13&quot; -
 &gt;&gt;     $_.LastAccessTime = $d.Date + $_.LastAccessTime.TimeOfDay
 
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -144,14 +141,12 @@ PS C:\Users\xxxxx&gt; Get-ChildItem &quot;C:\Users\xxxxx\Downloads\11-13&quot; -
 <pre><code>Get-ChildItem &quot;C:\Users\xxxxx\Downloads\11-13&quot; -File | Select Name, CreationTime, LastWriteTime
 </code></pre>
 <p>メモ帳に残すなら、この1行版が一番事故らないぞw 日数だけ <code>-1</code> の数字を変えれば使い回せる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>細かいけど、そういうの解らんのよなあ。<br />
 ここまでやって「記事になる」　無知を晒すのは気にすんなwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -165,7 +160,6 @@ PS C:\Users\xxxxx&gt; Get-ChildItem &quot;C:\Users\xxxxx\Downloads\11-13&quot; -
 <li>貼ったあと何も反応せず <code>&gt;&gt;</code> が出たら、括弧が閉じてない合図。<code>Ctrl + C</code> で脱出</li>
 </ul>
 <p>つまり「枠の中だけ、ボタンで」。これがメモ帳に書くべき本体かもなw コマンドより、この一行のほうが毎回なくす人には効く。</p>
-<hr />
 
 </div>
 </body></html>

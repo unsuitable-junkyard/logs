@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -34,7 +36,6 @@ a{word-break:break-all}
 <p>ここを主戦場に今回のミッションね。<br />
 まずはここで前回やってた「はてな」のデータを切り分ける作業。二つのpy見て、何をしてたかまずは前提把握して。</p>
 <p>次に今回は「ChatGPT」から切り出した過去ログMDあるので、そいつを整頓してすっきりしたMDにするのが目的ってことで。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -79,14 +80,12 @@ a{word-break:break-all}
 </ul>
 <p>ただしこれは想像や。実物を見ずにルールを書くと、はてなの時みたいに後で泣く。</p>
 <p>進めるのに必要なのは <strong>MDの実物サンプル</strong>。5本くらいでええから、短いのと長いの、できれば表記が違うのを混ぜてアップしてほしい。あとは <code>C:\Blog-tools2</code> 配下のどこにMDがあるか（フォルダ名）と、出力先を <code>md\</code> にするかの指示があれば足りる。サンプルが来たら、まず survey のMD版を書いて汚れの棚卸しからやるわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、今回は形式も表記も変わらんと思う。言うて、GPTのダウンロードやからね。</p>
 <p>ここから取り除くのを口頭で指示すれば調査終わるくらい、たぶんpy作らんでも行けるレベルじゃないかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -122,7 +121,6 @@ a{word-break:break-all}
 <pre><code class="language-powershell">Get-ChildItem *.md | Select-String '^(message_types|code_messages):' | Group-Object Line | Sort Count -Desc | Select Count,Name
 </code></pre>
 <p>全部 <code>text</code> / <code>0</code> なら、このまま変換pyを書く。<code>md\</code> に出力して元は触らん。件数や文字数の増減ログも出す。違う値が出たら、その出力を貼って。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -144,7 +142,6 @@ a{word-break:break-all}
 全ログ操作せんと出てこんやつやから。</p>
 <p>パラグラフごとに、前と同じじゃないかをチェックするなんて言っても、どこまでがパラグラフかわからんもんね？</p>
 <p>全件の捜索はファイル出そろい次第やるわ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -182,7 +179,6 @@ a{word-break:break-all}
 <li><strong>レポートに出る全件の分布</strong>: <code>message_types</code> と <code>code_messages</code> の分布、モデル名の出現数も出る。さっきのPowerShell1行は要らんくなった。</li>
 </ul>
 <p>未確認なのは、実データの重複の形そのもの。3本には1件も無かった。出そろったら全件を回して、レポートの重複欄を貼ってくれたら、そこから詰める。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -210,7 +206,6 @@ a{word-break:break-all}
 <p>「fee」と「price」の違いについて、「もの」と「人」の料金の差以外に感じられるニュアンスを掘り下げてみましょう。</p>
 </div>
 <p>こんな感じなら「あ、いつもの奴や」って感じられる。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -229,7 +224,6 @@ a{word-break:break-all}
 <li><strong>時刻</strong>: 見出しの下の <code>*…Z*</code> と <code>*…Z · gpt-4o*</code> の行は、前に決めた通り全部消える。</li>
 </ul>
 <p>3本で確かめ直したら、本文は1文字も変わってなかった。「Fee と Price」みたいにモデル名が変なところに入ってる形も、<code>## Assistant</code> の直後のタイムスタンプ行から取る仕組みやから、同じ処理で拾える。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -239,7 +233,6 @@ a{word-break:break-all}
 <div class='quote'><h2>Assistant → <strong>🤖ChatGPT:</strong></h2>
 </div>
 <p>これで問題ないぜ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -253,13 +246,11 @@ a{word-break:break-all}
 </code></pre>
 <p>3本で確かめ直しても、本文は1文字も変わってなかった。</p>
 <p>User側は、まだ <code>## 👤User</code> のままにしてある。AI側が太字ラベルになったから、見た目が揃ってない。揃えるなら <code>**👤You:**</code> にするのが自然やと思うけど、そのままでもええなら触らん。変えるときは <code>convert_md.py</code> の <code>LABELS</code> の1行を直すだけや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p><code>**👤You:**　こっちに変更でよろしくね。</code></p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -279,7 +270,6 @@ a{word-break:break-all}
 </code></pre>
 <p>3本で確かめ直しても、本文は1文字も変わってなかった。見た目は前のブログの形（<code>👤You:</code> と <code>🤖ChatGPT:</code>）に揃ったはずや。</p>
 <p>ファイルが出そろったら <code>md_raw\</code> に入れて <code>python convert_md.py</code> を回して。出たレポートの先頭と、重複ブロックの欄を貼ってくれたら、そこから詰める。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -287,7 +277,6 @@ a{word-break:break-all}
 <p>convert_md.py　回してみてるけど、一分経っても反応薄いねえ。<br />
 かなり重いのかなこれ？</p>
 <p>タスクマネージャで見る限り変動してるからPython動いてるとは思うんだけど。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -311,7 +300,6 @@ a{word-break:break-all}
 <li>「ほぼ重複」は、出だしが12文字以上違うものを拾えんくなった。報告専用やから害は薄いけど、頭がズレた重複もあるなら言うて。</li>
 </ul>
 <p>今回す途中のやつは、止めてええ。差し替えてもう一回回したら、進捗が出るはずや。それでも止まってるように見えたら、出てる件数を教えて。そこから次を当たる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -319,7 +307,6 @@ a{word-break:break-all}
 <p>これ、三分待ったら旧版で出たから先だしとくわ。<br />
 重複の文字、ちらちらあるからさ。こっちでもちょっと別に保管してわけとくわ。<br />
 なんかに使えるかもしれんし。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -349,7 +336,6 @@ a{word-break:break-all}
 <li>本文が消えたのは、この重複ぶんだけや。</li>
 </ul>
 <p>速度は600件で約1.4秒のまま。今度の全件は、前の3分より、だいぶ短く済むはずや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -363,7 +349,6 @@ a{word-break:break-all}
 <p>わたし：「そんなことありません」ってお前書いてるけど、言っとるがな！</p>
 </div>
 <p>こういうやり取りさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -377,7 +362,6 @@ a{word-break:break-all}
 </ul>
 <p>「考えています」の見立ては筋が通ってると思う。画面からコピペすると、「…考えています」の見出しと本文がまとめて貼られる。それなら、重複はあんたのUser発言の側（貼り付けの中）にあるはずや。公式ログ側の <code>message_types</code> に <code>thoughts</code> はあるけど、中身は別管理で、本文には混ざってないのかもしれん。公式の方には居らんかった、という今回の結果とも噛み合う。</p>
 <p>そうなると、User発言の中の貼り付け重複は、この変換では触らん。生ログ優先の方針とも合う。もし貼り付け側の重複も消したくなったら、User発言にも同じ判定をかける設定を足せる。ただ、さっきの「そんなことありません」みたいな、人が意図して引用してる場面の誤爆リスクはある。要るかどうかは、数が見えてからでええと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -417,7 +401,6 @@ a{word-break:break-all}
 重複ブロック: 10 件 / ほぼ重複: 1 件 / 文字数要確認: 0 件<br />
 詳細: C:\Blog-tools2\logs\md_report.txt</p>
 <p>レポート見たけど色々調べてんなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -445,7 +428,6 @@ a{word-break:break-all}
 <li><strong>画像付き</strong>（<code>multimodal_text</code>、209件）: 中の画像の記述がどう出てるか、1本だけ見てほしい。ここは本文を触ってないから壊れてはないはずやけど、変な参照行が混じってるかもしれん。</li>
 </ul>
 <p>「考え中」集計欄が邪魔なら、外した版を出す。それと、このMDを次にHTML化するなら、前回の <code>convert.py</code> の枠・ラベル処理とは前提が違うから、別途組み直すことになる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -466,7 +448,6 @@ a{word-break:break-all}
 &quot;C:\Blog-tools2\md\2024-12-03 ビジネスと倫理的判断 (2).md&quot;<br />
 &quot;C:\Blog-tools2\md\2024-12-03 ビジネスと倫理的判断.md&quot;</p>
 <p>同時刻でこんな感じになってるのさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -488,7 +469,6 @@ a{word-break:break-all}
 <li>どっちもやらずこのまま</li>
 </ul>
 <p>今の状態でも読めるなら、マーカー除去だけ足すのが一番コスパいいと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -496,7 +476,6 @@ a{word-break:break-all}
 <p>あー、謎の豆腐あったね。なんやこれ？って思ってたw<br />
 アイツはオミットで。</p>
 <p>後、じゃあいったん今までの作成したMD全消去して、新たにpy作ってもらって再生成が一番美しいかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -521,14 +500,12 @@ a{word-break:break-all}
 </ul>
 </li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>おお、重複ファイルの原因はなんかあるの？　見た目に美しくないんだがw<br />
 あと地味に消すのめんどくせえw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -544,14 +521,12 @@ a{word-break:break-all}
 <li><strong>テスト</strong>: 合成ファイルで確認済み。同一なら落ちて、違う中身の <code>(2)</code> や単独の <code>(2)</code> は残る。実データでの落ちる件数は回した後のレポートで見てね。</li>
 </ul>
 <p>265件ある連番ファイルのうち、どれだけ消えるかが気になるところ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ほんとや、MD_rawで重複しとるやんかwww</p>
 <p>これ、こっちのミスで濡れ衣着せたねすまんすまん。重複デュプリケーターでちょっとやっつけてくるわ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -560,13 +535,11 @@ a{word-break:break-all}
 <p>重複デュプリケーターでやっつけてくれるなら、<code>md_raw</code> が先にきれいになるはず。そうなると今回足した <code>SKIP_SAME_FILES</code> は、出番がほぼなくなる。入れたままで害はないから、そのままにしといて大丈夫。</p>
 <p>やっつけた後は、<code>md\</code> を <code>md_old</code> に改名して、新しい <code>convert_md.py</code> で作り直す流れでいいと思う。</p>
 <p>回した後のレポートで、「引用マーカー除去（行）」の件数と「同じ中身のため出力しなかった連番ファイル」が0件近くになってれば、きれいに片付いた目印になる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>さ、これが重複消した後のログ。まあすっきりしたんじゃね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -585,7 +558,6 @@ a{word-break:break-all}
 </ul>
 <p>おまけで、モデル名が <code>gpt-5-4-t-mini</code> や <code>research</code> のまま「〜が回答しました」と出るやつがある。見た目を揃えたければ <code>MODEL_MAP</code> に足せば直るけど、情報としては十分読めるから、放置でもいいと思う。</p>
 <p>これで過去ログMDは完成でいいんじゃないかな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -593,7 +565,6 @@ a{word-break:break-all}
 <p>豆腐は消えてるわ。<br />
 で、肉眼で読んでも繰り返しっての、マジでわからんのよねえ。<br />
 私の目が滑ってるのかしら。　重複ある？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -614,7 +585,6 @@ a{word-break:break-all}
 </ul>
 <p>スクリプトが取れなかったのは、さっき言った通り、1周目と2周目の最初の段落が微妙に違ってて、「隣り合った同じ並び」の条件を外れたから。</p>
 <p>直すなら、手で49〜55行目を消すのが一番早い。1件だけだし。スクリプトで拾うようにするなら、「句点を揃えた類似度で、同じ並びをゆるく探す」処理を足すことになる。誤検出が増えそうだから、私は手で消す方を推すよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -623,7 +593,6 @@ a{word-break:break-all}
 <p>多分これ、繰り返しになってんの、再生成か、途中で中止ボタン押したか。<br />
 なんかそういうのを生ログでは保管してるっての思い出したwww<br />
 こっちがあ、今の無しって編集ボタン押した時でも、そこしっかり前の誤字残ってたりとかねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -632,7 +601,6 @@ a{word-break:break-all}
 <p>ただ、繰り返し自体は、再生成や中止とは別のバグな気がする。再生成なら普通は別メッセージ（枝）として残るから、1つの発言の中に同じ段落が2周するのはちょっと違う。モデルが同じところをループして、そのまま止まったか止められたか、のほうがしっくりくる。生ログはその「ループ中の途中経過」をそのまま持ってるだけ、ってやつ。</p>
 <p>それを裏付けるのが、さっきのレポート。重複ブロック10件は全部2024-11〜2025-01のファイルで、それ以降は1件も出てない。4o時代の一時期にだけ出た不具合っぽい。偶然にしては綺麗に固まってる。</p>
 <p>編集ボタンで「今の無し」にした時に、前の誤字が残ってる話は、エクスポートが枝を全部持ってるか現行の枝だけかで変わる。今回の出力では、それが混ざってるのかは私からは判別できてない。もし「編集前の発言が残ってる」ケースを見つけたら、そのファイルを見せてくれれば、重複と同じ種類の話なのか切り分けられるよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -640,7 +608,6 @@ a{word-break:break-all}
 <p>ま、すっきりしたところでこれはこれで。<br />
 結局自分で出力コピペすれば「二重に移ることがまれにあり」、生ログ取り寄せても「二重に出てる事がある」。<br />
 これ周知できればいいんじゃね？　誰が見てるかは知らんがwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -658,7 +625,6 @@ a{word-break:break-all}
 </ul>
 <p>あと一応ツッコんどくと、「生ログにも出る」は面白い発見だけど、0.2%を「よくある」とは言えないから、「まれにある」止まりが正確。</p>
 <p>重複を自動で消す処理は、完全一致だけ消して、それ以外は報告だけにしてあるから、残りの取りこぼしは今のままで十分。ひとまずこの作業はここで完了でいいと思う。</p>
-<hr />
 
 </div>
 </body></html>

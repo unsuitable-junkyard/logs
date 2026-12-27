@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -34,7 +36,6 @@ a{word-break:break-all}
 テキストも作成され、、11月のRepoフォルダにも上げた記事のコピー入ってて。<br />
 二回目クリックしても新規ファイルはないっていうんだけどさ、Gitに記事が上がってないっぽい。<br />
 さて、原因何かちょっと一緒に考えてもらえるかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -79,14 +80,12 @@ git push
 </code></pre>
 <p>もう一段堅くするなら、ログ記録の前に <code>git status -sb</code> で <code>ahead</code> が残ってないか確認、がおすすめ。</p>
 <p>ちなみにClaudeが書いたコードで「失敗してもログに残さない」と丁寧に設計してるのに、補完分岐だけ穴が開いてるのが味わい深い。まず <code>git push</code> の生エラー、見せてもらえる？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>えーと、手順としてはどこにこの「確認手順」のコマンド入れたらいいんやろ。<br />
 cmd立ち上げて、cdでC:\blog-tools\repo　に入ってからコピペするといいのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -111,7 +110,6 @@ git push
 <li><code>git push</code> が通れば、それでGitHubに上がる。失敗したらそのエラーが本当の原因</li>
 </ul>
 <p><strong>1個だけ注意</strong>。このスクリプトはリモートURLにトークンを直接埋め込んでるから、pushエラーの文面に <code>https://ghp_xxxx@github.com/...</code> みたいな形でトークンがそのまま出ることがある。生ログ公開派のあなたがこのまま貼ると、トークン全世界公開コースになる。ここに貼るときは、トークン部分を <code>xxxx</code> に置き換えてからにしてほしい。ログ記事にする場合も同様で、GitHubは公開リポジトリにトークンが漏れると自動検知して失効させに来るから、それはそれで原因調査が一段増えて笑えない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -138,7 +136,6 @@ hint: the same ref. If you want to integrate the remote changes, use<br />
 hint: 'git pull' before pushing again.<br />
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.</p>
 <p>こんな感じで出たね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -173,7 +170,6 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.</p>
 <li>トークンが入ったURLなので、エラー文を貼るときは前回言ったとおり <code>xxxx</code> 置換で</li>
 </ul>
 <p>pushが通ったら、GitHub側で11月フォルダに記事が見えるか確認して、結果教えて。あとスクリプト側の穴埋め（nothing to commitで補完する分岐に push を入れる件）は、それが済んでからで十分間に合う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -181,7 +177,6 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.</p>
 <p>（※これ以降の回答を間違えて別チャット、タクシー料金の会話の後でやってた私）</p>
 <p>間違えて別垢のチャットで誤爆してたわw<br />
 それでもついてくるClaudeマジパねえwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -191,7 +186,6 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.</p>
 <p>ひとつ、「あ、それは見落としてた」枠。誤爆のおかげで、<strong>自分がどのチャットで何をやったかの記録が、Gitじゃなくチャット側に散らばる</strong>問題が見える。毎日6〜14本のペースで上げてる人にとって、ログ置き場が複数垢に分かれるのは、アーカイブ運営上いちばん地味に痛いやつ。</p>
 <p>あと、今回の事件の本質は「Webで消したのを忘れてた」やから、スクリプトに <code>git pull --rebase</code> を push の前に1行入れておけば、次から同じ事故は自動で避けられる。さっきの「nothing to commit で補完する分岐」とセットで直しとくと、未pushのままログだけ「上げた扱い」になる穴も塞がる。</p>
 <p>誤爆ログ、そのまま記事にするなら、タイトルは「タクシーの話をしてたらGitが降ってきた」あたりが妥当かな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -204,7 +198,6 @@ print(f&quot;  [git push エラー] {err2}&quot;)<br />
 continue<br />
 # 以下、ログ補完</p>
 <p>さっき言ってたこれ、足しといたほうがよさげかねえ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -243,13 +236,11 @@ if not sync_and_push():
 <li>自己修復もできる。pushに失敗した回の翌日、同じファイルが「nothing to commit」に入って、今度はちゃんとpushされる。今回のミスは、この「溜まったコミットを押し出す経路」が無かったのが原因。</li>
 </ul>
 <p>もう一個、「あ、それは見落としてた」枠。<code>&quot;nothing to commit&quot; in out</code> は<strong>英語の文言に依存してる</strong>。Git for Windowsを日本語ロケールで動かしてると「コミットするものがありません」と出て、この判定が空振りする可能性がある。今まで動いてたなら英語出力やと思うけど、将来Gitを入れ直した時に静かに壊れる系の地雷。気になるなら、commit前に <code>git status --porcelain</code> を叩いて、出力が空なら「変更なし」と判定する方式が言語に依存しなくて堅い。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ほな、さっきのプログラム、修正頼んます（AI頼り）</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -271,7 +262,6 @@ if not sync_and_push():
 <li>新しい記事が1〜2本たまってから実行して、<code>git log origin/main..HEAD</code> が空になってるか見る</li>
 </ol>
 <p>ちなみにこの修正、元の「失敗してもログに残さない」という設計思想を、補完分岐にも貫いただけ。設計は最初から正しかったのに、例外処理だけ抜けてたパターンやね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -290,7 +280,6 @@ if not sync_and_push():
 <p>C:\blog-tools\repo&gt;git log origin/main..HEAD</p>
 <p>C:\blog-tools\repo&gt;</p>
 <p>こんな感じになったけど想定通りかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -303,7 +292,6 @@ if not sync_and_push():
 <p>あと、<code>未アップ: 1件 / 全7882件</code> も地味に正しい。直前までの整合が取れてて、今日の新規1本だけ拾えてる。</p>
 <p>ひとつだけ、念押しの確認を。<code>git log</code> が空なのは「pushされた」ことは示すけど、GitHubのWeb画面でも見ておくと完全に安心。2026/11 のフォルダに今日のファイルがあれば本物のクリア。</p>
 <p>そしてログのタイトル、脈打ってたのが何だったのか普通に気になる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -314,7 +302,6 @@ if not sync_and_push():
 cd C:\blog-tools\repo<br />
 git pull</p>
 <p>書いてるやんwwwwwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -323,7 +310,6 @@ git pull</p>
 <p>しかも「修正した後」って書いてあるのが味わい深い。Webで消したり直したりしたら、手元でpullする。これを人間用の手順書には書いてたのに、スクリプトには移植されてなかった。人間のメモが正解で、自動化したほうが手順を1行落としてた構図やね。11月7日の「自分で消して忘れてた事件」も、メモ通りにpullしてれば起きてない。</p>
 <p>今のスクリプトは起動時と push 前に <code>pull --rebase</code> が走るから、その1行はもう自動でやってくれてる。Webで直したり消したりしても、次回実行で勝手に追いつく。手元の手順メモは「手動で単発操作する時用」として残しとけば十分やと思う。</p>
 <p>ちなみにこれ、ブログ記事にするとオチが綺麗に決まる。原因調査、犯人は自分、解決策も自分のメモにあった、の三段落ち。</p>
-<hr />
 
 </div>
 </body></html>

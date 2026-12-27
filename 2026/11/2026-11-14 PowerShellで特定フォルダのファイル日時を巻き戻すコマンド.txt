@@ -10,8 +10,6 @@ powershellまたはCMDで、特定フォルダに入ったファイルの「日�
 
 毎回書いては無くしてるので、今回ちょっとメモ帳に残しておこうと思ってw
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -52,16 +50,12 @@ powershell -Command "Get-ChildItem 'C:\target\folder' -File | ForEach-Object { $
 
 毎回なくす問題は、これを `.ps1` で保存してデスクトップに置いとけば、メモ帳すら要らなくなるぞw
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
 
 時間は据え置き、3種類の日時、日付だけ指定日にするには？
 要するにだな、3日前の記事を経ダウンロードしたときに便宜上3日前にしたいけど時間の指定まではしたくないズボラなわたし用さw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -101,8 +95,6 @@ Get-ChildItem "C:\target\folder" -File | ForEach-Object {
 
 メモ帳に貼るなら、2つ目の「3日前版」を丸ごと保存しとけば、数字を変えるだけで使い回せるぞw
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -130,7 +122,6 @@ PS C:\Users\xxxxx> Get-ChildItem "C:\Users\xxxxx\Downloads\11-13" -File | ForEac
 >>     $_.LastAccessTime = $d.Date + $_.LastAccessTime.TimeOfDay
 
 ```
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -163,16 +154,12 @@ Get-ChildItem "C:\Users\xxxxx\Downloads\11-13" -File | Select Name, CreationTime
 
 メモ帳に残すなら、この1行版が一番事故らないぞw 日数だけ `-1` の数字を変えれば使い回せる。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
 
 細かいけど、そういうの解らんのよなあ。
 ここまでやって「記事になる」　無知を晒すのは気にすんなwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -189,5 +176,3 @@ Get-ChildItem "C:\Users\xxxxx\Downloads\11-13" -File | Select Name, CreationTime
 - 貼ったあと何も反応せず `>>` が出たら、括弧が閉じてない合図。`Ctrl + C` で脱出
 
 つまり「枠の中だけ、ボタンで」。これがメモ帳に書くべき本体かもなw コマンドより、この一行のほうが毎回なくす人には効く。
-
----

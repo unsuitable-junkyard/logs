@@ -11,8 +11,6 @@
 それやのに政府も広報も「素敵なんやからさあ雇うぞ、文句言う奴はしまっちゃおうね！」っての。やってると。
 まあAI的には「それはちょっと」なんて思わず反論したくなるけど、まああくまで差別のために行ってるわけじゃないってことで聞いてもらえる？
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -39,8 +37,6 @@ Sources:
 - [特定技能 給食で受け入れ再開へ (共同通信)](https://www.kanaloco.jp/news/social/article-1313638.html)
 - [Japan's "Foreigner Policy" (nippon.com)](https://www.nippon.com/en/in-depth/d01206/)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -52,8 +48,6 @@ Sources:
 あれも「当時の最安の差かな」だったってだけで、彼らも今じゃきっとタラ食えなくなってきてんじゃね？
 
 パンガシウスとかさw　日本の「フィッシュオレオ」が企業努力（笑）で何とか維持されてるようなもんさwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -83,8 +77,6 @@ Sources:
 - [Fish and Chip Day: The Jewish history of a British food institution](https://uk.news.yahoo.com/fish-chip-day-jewish-history-115200441.html)
 - [Fish and chips (Wikipedia)](https://webcf.waybackmachine.org/web/20220420200845/https://en.wikipedia.org/wiki/Fish_and_chips)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -92,8 +84,6 @@ Sources:
 ちょいと、銀鱈高級魚ってうそやろ！？
 歴史探ってきてえな。多分どっかでかずへって「たかくなった」だけじゃねえの？
 この200年、イギリスとか欧州でちょいと調べてきて？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -136,8 +126,6 @@ Sources:
 - [Finding an alternative (Fry Magazine)](https://frymagazine.com/features/fish/finding-an-alternative/)
 - [Cod: A Biography of the Fish that Changed the World (Kurlansky, summary)](https://www.desiquintans.com/booksihaveread/47)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -151,8 +139,6 @@ Sources:
 ちょっと近海を編み入れるだけで「タラがわんさか」取れて。足速いから安く叩き売ってた。
 
 ソウルフード＝廃品扱い。よくあるっしょこういうのね？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -195,8 +181,6 @@ Sources:
 - [A Brief History Of Oysters (Mr Porter)](https://www.mrporter.com/en-ro/journal/lifestyle/a-brief-history-of-oysters-569856)
 - [The Expensive Delicacy That Was Once Served To Prisoners](https://tastingtable.com/786501/the-expensive-delicacy-that-was-once-served-to-prisoners)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -209,8 +193,6 @@ Sources:
 やってること「クッソ高値になったディストピア飯の再現」を、縁もゆかりもない奴が「時代と土地を感じる」ために食わされてるってところw
 
 やっぱり「移動する民」（移民）は情弱にもなるし、「一発かましたれ」ってグレーで金稼ごうとたくましく（主観）なるんやなあw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -247,8 +229,6 @@ Sources:
 - [京都市営バス二重価格と姫路城の事例 (Business Insider Japan)](https://www.businessinsider.jp/article/2605-kyoto-city-bus-dual-pricing-for-overtourism-expert-commentary/)
 - [Business Insider Japan インバウンド記事一覧](https://www.businessinsider.jp/tag/inbound/)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -261,8 +241,6 @@ Sources:
 わしら庶民はいつもパンガシウスになるし、深海魚扱いされてる。そんな気分になったのさ。
 
 鰻が下魚やった時代。絶対あると思うのよwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -303,5 +281,3 @@ Sources:
 - [Nepal: Remittances, percent of GDP (TheGlobalEconomy)](https://www.theglobaleconomy.com/Nepal/remittances_percent_GDP/)
 - [Government efforts to boost diaspora remittances (Migration Policy Institute)](https://www.migrationpolicy.org/journal/feature/government-efforts-boost-diaspora-remittances-earn-mixed-results)
 - [How Entire Nations Survive on Money Sent Home](https://wpr-newsletter.beehiiv.com/p/how-entire-nations-survive-on-money-sent-home)
-
----

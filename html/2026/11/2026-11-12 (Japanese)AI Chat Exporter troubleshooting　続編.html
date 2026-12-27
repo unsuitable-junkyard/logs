@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -28,12 +30,10 @@ a{word-break:break-all}
 </style></head><body>
 <h1>(Japanese)AI Chat Exporter troubleshooting　続編</h1>
 <div class='count'>文字数：4000</div>
-<hr class='sep'>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ん？ちょい待ってw　作ってくれたGitアップのPython。ファイル名がそのままリンク先になるからクッソ長いタイトルにするかどうか選ばなあかん。<br />
 Issueに張る時はあれよね？　作者のところでテキストで貼り付ける時にタイトルにして消せって意味でいいんよな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -52,7 +52,6 @@ Issueに張る時はあれよね？　作者のところでテキストで貼り
 </ul>
 <p>この3つは、そこそこの長さで読めるし、このままで十分。むしろ<strong>投稿したあとにファイル名を変えるとリンクが切れる</strong>から、変えないほうがいい。</p>
 <p>「README amazingpaddy_ai-chat-exporter changed」のほうは、Issueの文面からリンクしてないから、タイトルが長くなっても作者には関係ない。あんたの記録用やから、自分が見つけやすい名前にしておけば十分。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -65,7 +64,6 @@ ChatGPT export fails with: Could not find chat history container. Are you on a C
 <div class="gap"></div>
 <p>んで、エラー画面で「こんな写真」なってた。<br />
 作者返信してないみたいだね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -86,14 +84,12 @@ I made a patched chatgpt.js that finds messages through data-content-search-unit
 It works on my side (Edge). I don't know if it works for your ChatGPT page, but feel free to try.
 </code></pre>
 <p><code>[LINK TO YOUR NEW ISSUE]</code> は、投稿したあとのあんたのIssueのURLに差し替えて。同じ内容を複数のIssueに貼り回すのは感じが悪いから、詳しい中身は自分のIssueに置いて、#26には誘導だけにしておくのがマナーやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>よし、Newissueでコピペしてプレビューでリンク切れないのも確認。<br />
 これ、クリックしても問題ないやつ？リンクテストで。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -109,13 +105,11 @@ It works on my side (Edge). I don't know if it works for your ChatGPT page, but 
 <li>元のリポジトリ（amazingpaddy/ai-chat-exporter）のリンク</li>
 </ul>
 <p>全部開けて、中身が合ってれば、Submitを押して大丈夫やで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>よし、問題なし。#26にも#27誘導リンク張って、開くの確認して、さっきの文面でコピペしたやつでプレビュー確認したぜ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -123,14 +117,12 @@ It works on my side (Edge). I don't know if it works for your ChatGPT page, but 
 <p>完璧やな。プレビューまで確認したなら、あとは <strong>Submit（Comment）を押すだけ</strong>。#27も#26も、押した時点で投稿されて、作者と#26の人にGitHubから通知が行く。</p>
 <p>そのあとにやることは特にない。返事が来たら、その時に見ればええ。来んでも、同じエラーで検索してきた人が#26から#27に辿り着けるから、役目は果たしてる。</p>
 <p>ChatGPTがまた画面をいじってエクスポートが壊れた時は、また同じ手で調べて、一緒に直そう。おつかれさん。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>Issue眺めてたら、いろんな人がなんか指摘してるんやねえ。<br />
 Gitっておもろいとこやねんなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -143,7 +135,6 @@ Gitっておもろいとこやねんなあw</p>
 <li><strong>#22「[Non-issue] Injectable Gemini exporter」</strong>: 別の人が、自作の似たものを紹介してる。作者以外が横で情報を持ち寄ってる感じが、いかにもGit</li>
 </ul>
 <p>closedが6件あるから、作者は少なくとも1〜2月ごろまでは動いてたはず（さっきの <code>Closes #12 #11</code> と合う）。そのあと止まったんやと思う。7月から放置されてる#26に、あんたの#27が並んだことで、「同じ症状で来た人が直し方に辿り着ける場所」が1つできた。それだけで、この掲示板では十分な仕事やで。</p>
-<hr />
 
 </div>
 </body></html>

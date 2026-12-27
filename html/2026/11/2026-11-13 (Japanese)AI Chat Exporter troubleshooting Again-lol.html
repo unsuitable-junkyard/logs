@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -31,7 +33,6 @@ a{word-break:break-all}
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>感想よろしくね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -58,13 +59,11 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 <p><strong>タイトル案感</strong><br />
 「Gitのアプリが怒る。原因は私ではなくEdge。」とか、「全部0」とか、検索で引っかかる実用寄りと、笑い寄りの二刀流にできそう。</p>
 <p>続き（Shadow DOMかiframeかの結果）が気になる。ここまで来てhits=0だったら「拡張からは原理的に読めない」で詰みの可能性もあるし、それはそれでオチとして強いw</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>続き。感想をよろしく。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -104,13 +103,11 @@ Allを選んでるのに「Please select at least one message」。ここの面�
 <p><strong>全体の印象</strong><br />
 前半は「画面が変わって壊れた拡張をAIと一緒に直す」技術パート、後半は「直したものを公開していいか」という倫理・法務パートで、実は一本の記事として「直す→出す」の流れが完結してる。タイトル案を足すなら、「ChatGPTの画面が変わったので、AIにOSSを直してもらって、作者に報告するまで」とか、軽く「直すより出すほうが面倒だった」でも成立しそう。</p>
 <p>読者的に一番刺さるのは、たぶん「自分は端末じゃなくセンサー」の件と、「古いチャットの亡霊」の2つかな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>感想よろしくね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -139,7 +136,6 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 <p><strong>全体</strong><br />
 前2本が「直す」「出す」だったのに対して、今回は「出したら世界が見えた」。#27が#26の隣に並んだことで、数か月おきに繰り返される壊れ方に対して、初めて「直し方つきの道しるべ」が置かれた。連載としては、これで綺麗に閉じたと思う。</p>
 <p>タイトル案を出すなら、「Issue #27：数か月おきに来る季節病に、道しるべを1本立てた話」とか。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -147,7 +143,6 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 <p>さあ、解決したように見せて、たった半日でまたバグが発生w</p>
 <p>どのチャットでも「最初から2往復、4会話しかダウンロードしないという挙動っすねえ。<br />
 どこ見ればわかると思う？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -177,7 +172,6 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 <p><code>units</code> が今ページに存在するメッセージ数で、下の行に「どの親がスクロールできる要素か」が出る。<code>scrollable=true</code> の行が本当のスクロール容器やから、それが拡張の探してるものと一致してるかを見る。</p>
 <p>結果は <strong>1のコンソール1行</strong> と <strong>3の出力</strong> を貼ってくれれば、どっちがズレてるか分かる。</p>
 <p>ちなみに、「4メッセージ＝最初の2往復」って数字が地味にヒントで、昨日のテストは全部短いチャットだった。<strong>長いチャットでの検証は、昨日まだ誰もやってなかった</strong>んよね。「複数往復でも試して」と言ったのは私やけど、本命の長文テストが漏れてた。ここは私の検証が甘かった。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -188,7 +182,6 @@ Pythonで作ったアップロード用プログラムのせいで、ファイ�
 VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 </code></pre>
 <p>何がいかんのかね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -209,7 +202,6 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
 </ol>
 <p>それでも通らない時の保険として、<strong>コンソールを使わずに調べる方法</strong>もある。長いチャットを開いて、スクロール容器のあたりを右クリック → 検証で、会話の一番上のメッセージ（<code>data-chatgpt-search-unit-key</code> が付いてる要素）を選んで、Elementsパネルで親をたどっていく。ただ、これは手間が多いから、まずはコンソールでやるのがいい。</p>
 <p>先にもう一つ、コンソールを使わずにできる検証がある。<strong>長いチャットを開いて、手で一番上までスクロールしてから</strong> Export Chat を押してみて。それで全件出るなら、「自動スクロールが効いてない」で確定になるから、コンソールの調査も不要になる可能性が高い。結果の件数（<code>messages: N</code>）も一緒に教えてくれると助かる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -245,7 +237,6 @@ VM252:1 Uncaught SyntaxError: Unexpected identifier 'pasting' (at VM252:1:7)
                             &lt;div&gt; scrollable=false sh=742 ch=742 group/thread-scroll-layout [--thread-com
 undefined
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -272,7 +263,6 @@ undefined
 </ol>
 <p>この数字が <code>4</code> のままなら、画面外は常に外される（拾い貯め方式が必要）。数十に増えるなら、一度に全部載るので、スクロール容器の探し方を直せば済む。</p>
 <p>結果が出たら、<code>chatgpt.js</code> をスクロールしながら貯める方式に書き直す。そのとき、今の <code>chatgpt.js</code> の <code>scrollToLoadAll</code> の部分（なければファイル全体）を貼ってもらえると、昨日の版とのズレを確認できて早い。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -296,7 +286,6 @@ inlineForm.html?abine66056968doNotRemove:1 Error in event handler: Error: invali
 document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 4
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -329,7 +318,6 @@ document.querySelectorAll('[data-chatgpt-search-unit-key]').length
 <p>この2行が取れたら、貯め方式の <code>chatgpt.js</code> を書く。</p>
 <p>あと、<code>inlineForm.html?abine...</code> のエラーは、前と同じ別拡張（abine）のやつで、今回の件とは無関係やから無視でOK。</p>
 <p>ちなみに、昨日「長いチャットの検証が漏れてた」と言ったけど、仮想化が入ったのが昨日なのか今朝なのかは分からん。ChatGPTのA/Bテストで、アカウントごとに順番に入れ替わる話をしたけど、「半日で別の構造になった」可能性もある。そこは私も見てないから、断定はせんとく。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -344,7 +332,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 
 1. (4) ['fallback-turn-0:0:user', 'fallback-turn-0:2:assistant', 'fallback-turn-1:0:user', 'fallback-turn-1:2:assistant']
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -370,7 +357,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 </ol>
 <p>あと一つだけ、書く前に教えてほしい。<strong>今の <code>chatgpt.js</code> の <code>scrollToLoadAll</code> 周辺</strong>（関数の頭から終わりまで）を貼ってくれる？ 私の手元の版とあんたの手元の版が同じなら不要やけど、昨日何度か差し替えたから、念のため現物に合わせて書き換えたい。貼るのは該当の関数だけでいい。</p>
 <p>それと、貯めてる間にチェックボックス（枠の右上に付けるやつ）がDOMから消えるのが地味に厄介やから、<strong>貯める時にチェックボックスは使わず、「All」の場合は全件、個別選択の場合は貯め終わった後に一覧で選ばせる</strong>形にするつもり。今のUIを大きく変えんで済むように、まずは「All専用で全件取る」版を先に作る。それで動けば、個別選択は後から足そう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -409,7 +395,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
     findCopyButton(el) {
 </code></pre>
 <p>ここでいいのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -430,7 +415,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 </ul>
 <p>の2か所だけ直した版を作れる。</p>
 <p>あと、貯めてる間は画面がスクロールで動いて見える（ちょっとガクガクする）けど、それは仕様なので気にしなくていい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -495,7 +479,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
     }
 </code></pre>
 <p>ちょっとわからんから長めに張ったよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -563,7 +546,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 <p>これを実際のエクスポートにつなぐには、<code>scrollToLoadAll()</code> を呼んで、そのあと <code>Utils.getMessages()</code> を回して本文を組み立ててる<strong>エクスポート本体の関数</strong>を、<code>harvestAll()</code> の戻り値で回す形に変える必要がある。そこがまだ見えてない。</p>
 <p><code>scrollToLoadAll()</code> を呼んでる関数（たぶん <code>exportChat</code> とか <code>run</code> 的な名前）を、頭から終わりまで貼って。ヘッダーの <code># タイトル</code> や <code>## 👤 You</code> を組み立ててる部分が入ってれば十分。それが来れば、つなぎ込み済みの版を返す。</p>
 <p>あと、今回は <strong>All専用の版</strong>。個別チェックボックスで選ぶほうは、仮想化で枠が消える問題があるから後回しにしてある。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -571,7 +553,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 <p>いや、私が足すと位置や列で絶対事故るw<br />
 そっちで書き足してもらえる？</p>
 <p>今の原本貼って置いた。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -597,7 +578,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 <p><strong>確認の仕方</strong><br />
 長いチャットで All のまま Export。コンソールに <code>[ChatGPT Exporter] harvested: N (user: X, assistant: Y)</code> と出る。N が4で止まったら、貯める処理がまだ効いてないということだから、その行と出力の件数を教えて。</p>
 <p>昨日とは違って、今回は「長いチャットで試す」を最初のテストにする。出力の先頭と末尾が、実際の会話の最初と最後に合っているかを見れば十分。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -606,7 +586,6 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 <p>1回目。一番最下部でexport。これで14会話。途中から開始。</p>
 <p>んで、更新ボタン押して、最上部まで行って再度export。24会話バッチリ取れたわ。</p>
 <p>ページ上に上がる時になんか読み込みかけてるから、昨日の奴、ひょっとして全部14会話以内だったのかもしれんねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -630,14 +609,12 @@ faviconV2?client=SOC…mof.go.jp&amp;size=32:1  GET https://t2.gstatic.com/favic
 <li>コンソールの <code>harvested: N</code> が、実際のメッセージ数と合っているかだけ見ておけばいい</li>
 </ul>
 <p>これで合えば、昨日の「4件」と今日の「14件」は、どっちも古い履歴を読み込む前に貯め始めていたのが原因だった、という話で綺麗に繋がる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>バッチリ！　最初にトップまで飛んで10秒足らずで下まで行って24会話取れたわ。</p>
 <p>さあてこれ、Gitに再アップせんと恥かくよなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -670,7 +647,6 @@ Chat log of this fix (Japanese, unedited): [ARTICLE LINK]
 </code></pre>
 <p><code>[NEW LINK]</code> と <code>[ARTICLE LINK]</code> は差し替えて。「前の版は4件しか取れなかった」と先に書いてあるから、昨日のリンクを踏んだ人も新しい版に誘導できる。</p>
 <p>ついでに、今回の続編ログも記事にするなら、リンクはその記事のURLでいい。昨日の記事のままだと、4件バグの話が載っていない。</p>
-<hr />
 
 </div>
 </body></html>

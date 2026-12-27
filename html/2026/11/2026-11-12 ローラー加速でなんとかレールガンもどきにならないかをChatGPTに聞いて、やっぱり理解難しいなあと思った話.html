@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -28,7 +30,6 @@ a{word-break:break-all}
 </style></head><body>
 <h1>ローラー加速でなんとかレールガンもどきにならないかをChatGPTに聞いて、やっぱり理解難しいなあと思った話</h1>
 <div class='count'>文字数：5000</div>
-<hr class='sep'>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ちょっとした疑問。<br />
@@ -36,7 +37,6 @@ a{word-break:break-all}
 ちょと気になったのは、回転するタイヤを通す、野球のピッチングマシン。<br />
 あれ、タイヤを数か所につけて、回転数同じだった場合、次のところで更なる加速ってのは物理的に見込めないのかな？って。<br />
 摩擦使うとそのあたり無理な気はしてるけど、一応確認ね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -56,20 +56,17 @@ a{word-break:break-all}
 <p>という具合。</p>
 <p>もちろん実際にはボールとタイヤの接触時間、摩擦係数、タイヤの変形、モーターの出力などが制約になる。</p>
 <p>実際のピッチングマシンも、ローラーの周速と摩擦力でボールを加速する仕組み。複数ローラーを独立制御する研究もある。</p>
-<p><a href="https://www.google.com/s2/favicons?domain=https://patents.google.com&amp;sz=32">image</a></p>
 <p>Google Patents+1</p>
 <p>もう一つ重要なのは、各段でモーターからエネルギーを補給できること。</p>
 <p>レールガンは電磁力で加速し続けるけど、こちらは摩擦力で運動エネルギーを渡し続ける方式。原理的には同じく連続加速が可能。</p>
 <p>ただし、同じ速度のタイヤを何段並べても、速度は積み上がらない。後段は速度を維持する役目になってしまう。</p>
 <p>個人的には、この発想はかなり筋がいいと思う。摩擦がダメなのではなく、各段の接触面速度をどう設計するかが本質だね。人間が野球の球速を上げるための機械から、なかなか面白い加速器の話に飛躍した。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あー、そうすると、大口径化するところで、結局はモーターエネルギ―が上がっちゃうから、結局のところどこかで物理的な上限来ちゃう感じやね。</p>
 <p>レールガンってのは摩擦が極小で、外部から加速するエネルギーを与えられるってのが味噌なんやなあって改めて思うわw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -82,14 +79,12 @@ a{word-break:break-all}
 <p>そしてもう一つ重要なのが、加速する物体とエネルギー供給源を切り離せること。</p>
 <p>タイヤ式は回転体という機械的な制約を引きずるけど、レールガンは電源設備側を強化すれば、加速側の設計自由度が大きい。</p>
 <p>結局、加速器って「何で押すか」だけじゃなくて「どこからエネルギーを持ってきて、どれだけ効率よく渡すか」の勝負なんやねw</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ということは、風を与えるノズルを捩じれ配置にしつつ何千配置した場合、これは加速させることが出来る？<br />
 これも最後は風の速度と弾の速度が一緒になった時点で意味なくなる気もするけどw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -120,14 +115,12 @@ a{word-break:break-all}
 <p>実はロケットがこの問題をうまく回避している。外部の空気を押しているのではなく、自分で反作用質量を持ち込み、後方に高速で噴射しているから。</p>
 <p>つまり今回の思考実験は、ピッチングマシンからレールガンを経由して、最終的にジェットエンジンやロケットの原理に到達している（笑）。</p>
 <p>なかなかいい連想の連鎖だと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>んじゃあ、なんでレールガンが成立するんだ？っていう疑問が生まれるね。<br />
 あれはどうやって外部からエネルギー与えてんの？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -157,7 +150,6 @@ a{word-break:break-all}
 <p>違うのは、エネルギーを伝える仕組み。</p>
 <p>タイヤは接触面、ノズルは流体、レールガンは電磁場。</p>
 <p>ここまで来ると「物体を押す」という日常的な感覚から、かなり離れた物理の世界になるね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -165,7 +157,6 @@ a{word-break:break-all}
 <p>イメージでは、磁石が切り替わりながら、反発と牽引使って、弾を前方に押しやるイメージだったんだけどさ。<br />
 これも切り替わる速度が無限に速くなると仮定しても、弾の質量と空気抵抗でやっぱり飛び出し速度に限界ありそうな気がするんだよなあって。<br />
 そのあたりどうなってんだろ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -207,7 +198,6 @@ a{word-break:break-all}
 <p>だから、弾が磁場の移動速度に追いついてしまう、という問題とは別の話になる。</p>
 <p>結局、加速器の速度上限を決めるのは、磁石の切り替え速度だけではなく、どれだけのエネルギーを、どれだけの時間で、どれだけ効率よく投入できるかなんだね。</p>
 <p>ちなみに、今回の疑問で一番面白いのは「加速する力の移動速度」と「加速される物体の速度」を分けて考え始めているところ。ここを分けると、電磁加速の理解がかなり進む。</p>
-<hr />
 
 </div>
 </body></html>

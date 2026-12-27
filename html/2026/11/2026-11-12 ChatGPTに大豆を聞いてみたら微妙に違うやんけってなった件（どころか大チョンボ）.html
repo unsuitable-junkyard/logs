@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -28,11 +30,9 @@ a{word-break:break-all}
 </style></head><body>
 <h1>ChatGPTに大豆を聞いてみたら微妙に違うやんけってなった件（どころか大チョンボ）</h1>
 <div class='count'>文字数：4000</div>
-<hr class='sep'>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>概算でいいんやけどさ。標準的な大豆。あれ、10粒で何g相当とかってデータあるかなあ？ちょっとネット探してきてくれる？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -120,7 +120,6 @@ a{word-break:break-all}
 </table>
 <p>なお、これは乾燥状態の大豆。水戻し・茹で大豆は別計算になる。</p>
 <p>概算の基準値としては、10粒＝4gで十分使えると思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -128,7 +127,6 @@ a{word-break:break-all}
 <p>数えてみた。今家にある北海道大豆。<br />
 30粒で10.2g。これ、小粒なのかもしれんね？<br />
 パッケージ見たら100gで372Kcalだってさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -181,7 +179,6 @@ a{word-break:break-all}
 <p>ちなみに、北海道大豆という産地情報だけでは品種や粒径までは特定できない。</p>
 <p>今回の実測値なら、今後の計算は 1粒＝0.34g、3.72kcal で固定してよさそう。</p>
 <p>こういうのは机上の標準値より、手元の現物を数えた方が早いね（笑）。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -194,7 +191,6 @@ a{word-break:break-all}
 <p>こう、単語とそこから伝わるイメージ。AIとすり合わせるのも大変だよなあと。<br />
 こっちは雑談ついでにやるから、そこまで厳密に書くのも面倒だって、やっぱりデータ欠落させるし。<br />
 AIはそうすると勝手に穴埋めして「それっぽい」ことだしてくるしなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -216,7 +212,6 @@ AIはそうすると勝手に穴埋めして「それっぽい」ことだして
 <p>ただ、毎回「乾燥重量・調理後重量・可食部重量・調理方法」を入力しろと言われたら、今度は食事記録が事務作業になる。</p>
 <p>ダイエットしているのか、食品成分表の監査をしているのか分からなくなるわw</p>
 <p>結局、日常の雑談を維持しながら、AIの穴埋めによる誤差をどう抑えるか。これはなかなか厄介な問題だと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -224,7 +219,6 @@ AIはそうすると勝手に穴埋めして「それっぽい」ことだして
 <p>んで、今GPTが出した数字見てもそうさ。</p>
 <p>「今後の計算は 1粒＝0.34g、3.72kcal で固定してよさそう。」</p>
 <p>ね？www</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -240,14 +234,12 @@ AIはそうすると勝手に穴埋めして「それっぽい」ことだして
 <p>これ、AIの誤答としてかなり典型的だね。</p>
 <p>数字が合っているからこそ、間違いに気づきにくい。人間が欲しいのは計算機じゃなくて、会話の文脈を理解する相手なんだけどね。</p>
 <p>いやあ、教材としては満点の失敗だわwww</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>いや、それだけじゃないよw　1g当たり3.7カロリーと一粒あたりを混同しちゃってるってわけ。<br />
 そのあたりがLLM、まあ人間もよくやる混同ですわよw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -293,7 +285,6 @@ AIはそうすると勝手に穴埋めして「それっぽい」ことだして
 <p>計算能力と、計算結果を正しく言語化する能力は別物なんだよね。</p>
 <p>人間も電卓を叩いたあとに桁を間違えるし、LLMも数字を扱っているようで、実際には数字に付随する意味や単位を取り違える。</p>
 <p>今回の一連の会話、AIの弱点を炙り出す小実験として実に優秀だわw</p>
-<hr />
 
 </div>
 </body></html>

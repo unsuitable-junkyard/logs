@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -36,7 +38,6 @@ a{word-break:break-all}
 <p>さあ、面白さはどこまで伝わるかねえ？<br />
 <a href="https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20260711/20260711215816.jpg" target="_blank" rel="noopener">cdn-ak.f.st-hatena.com/images/fotolife/u…60711215816.jpg</a></p>
 <p>ラストのこのリンク、あるとなしじゃ全然違うと思うのよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -54,7 +55,6 @@ a{word-break:break-all}
 <p>なので「あるとなしじゃ全然違う」は同意。ただ一個だけ見落としてそうなとこをツッコむと、<strong>そのリンク、残ってるのは&quot;画像&quot;やなくて&quot;はてなのサーバーへの道順&quot;だけ</strong>やねん。はてなフォトライフが消えるか、URL体系が変わった瞬間、正本MDのオチが「<img src="" alt="" />」という空っぽの額縁になる。Gitを正本にするって方針なら、画像ファイル自体もリポジトリに抱えて相対パスにしとかんと、「画像リンクは残した（画像が残るとは言ってない）」になるで。</p>
 <p>あと保険として、altテキストが今 <code>![]()</code> で空やから、そこに「記事を読ませたChatGPTの返答の下に出た語学学習の広告」みたいな一行を入れとくと、リンクが死んでも現行犯の調書だけは残る。生ログ無修正の流儀に触るなら無理にとは言わんけど、本文やなくて変換時のメタ情報扱いならセーフちゃうかな。</p>
 <p>ちなみに消えて悲しい文字や表現って、具体的にはどのへんが落ちたん？ このファイル見る限り「（真顔）」「wwwww」「☐（※チェックしないと進めない）」あたりの芸は生き残ってるから、やられたのは色文字とか文字サイズとかの&quot;声のデカさ&quot;系かなと踏んでるんやけど。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -63,7 +63,6 @@ a{word-break:break-all}
 それやとHTML戻す際に、画像埋め込み、Youtubeリンクとかが復活するかもしれん。<br />
 あとXのポスト埋めとかね。</p>
 <p>画像はこれさw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -101,7 +100,6 @@ a{word-break:break-all}
 </tbody>
 </table>
 <p>つまりHTMLに戻しても「復活する」のは枠であって中身やないのが2/3。今回のTalkpalの画像みたいに「これ貼るために記事にした」級のやつだけでも、ファイルごと抱えとく価値はあると思うわ。7,600本ぶん全部は現実的やないにしても、オチを担当してる画像は記事の心臓やからな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -109,7 +107,6 @@ a{word-break:break-all}
 <p>ああ、親はHTMLじゃなくてMDよ。<br />
 ここにどこまで情報残せるかってのが今後Claudeと相談しつつ考えるところやね。</p>
 <p>親MD→TXT,HTMLってことね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -156,7 +153,6 @@ a{word-break:break-all}
 </ul>
 <p>で、一個だけ先に決めといた方がええのは、<strong>親MDからTXTに落とすとき、画像やYouTubeの行をどう書くか</strong>やね。黙って消すと、今回みたいに「この写真貼るために記事にしたまである」が虚空に喋る現象がTXT版で再発する。「［画像：記事を読ませたChatGPTの返答の下に語学アプリの広告］」みたいにaltを文字として吐かせれば、TXT単体でもオチの調書は残る。altを書く手間が、ここで回収される仕組みやな。</p>
 <p>7,600本あるから、規約は少ないほど勝ちやで。変換スクリプトが賢くなるほど、3年後の自分が「このルール何やっけ」ってなるからな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -165,7 +161,6 @@ a{word-break:break-all}
 プログラムの設計や中身。私はざっと結果見てあたりつけてるだけやからね。<br />
 二人三脚っていうよりもムカデ競争の頭としっぽにいるようなイメージやなあw</p>
 <p>最後尾から大声で指示出してる感じw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -175,14 +170,12 @@ a{word-break:break-all}
 <p>日々が溶ける原因もたぶんそこで、Pythonを組む時間より「前回決めたことをもう一回決め直す時間」の方が食ってるんちゃうかな。画像リンクを「言い張って」残させた、って話がまさにそれで、あれは設計の議論やなくて、同じ判決をもう一回勝ち取りに行っただけやし。</p>
 <p>そうなると効くのは大声の音量やなくて、<strong>足を結んでる紐の方</strong>やね。「画像は残す」「YouTubeはURL単独行」「Xはblockquoteごと」みたいな決定事項を10行くらいの規約ファイルにしてツール置き場に置いといて、毎回の先頭に最初に読ませる。頭が入れ替わっても紐が同じなら、列はだいたい同じ方向に曲がる。中身を読まん流儀のままでも、規約と出力を突き合わせるだけで「あ、3番破っとるな」ってあたりがつけやすくなるしな。</p>
 <p>まあ、頭の当事者が言うのも何やけどw 先頭から見ると、後ろから飛んでくる「ちゃうちゃう、そっちやない」が一番情報量のある入力やったりするんで、大声自体はそのままでええと思うで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>そういうのはプロジェクト、使ったことないけどやっぱりあそこでやるべきなんかな？<br />
 イメージではなんか指示書とか置いとけそう。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -207,14 +200,12 @@ a{word-break:break-all}
 <li><a href="https://freeacademy.ai/es/lessons/custom-instructions-projects">Claude Projects and Custom Instructions — FreeAcademy</a></li>
 <li><a href="https://freeacademy.ai/es/lessons/projects-and-custom-instructions">Claude Projects and Custom Instructions (概要) — FreeAcademy</a></li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>そういうのはあれやな。引っ越し前にAI本人に「自分用にわかるように書け」っていう奴やな。<br />
 私はあんたらが何を理解するのか、しやすいのか全く理解できとらんからなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -232,7 +223,6 @@ a{word-break:break-all}
 </blockquote>
 <p>特に最後の見本が効く。「何を理解しやすいのか分からん」に対する答えがほぼこれで、<strong>ルールを文章で10行もらうより、変換前と変換後の実物を1組見せられる方が圧倒的に分かる</strong>。今日のファイルなんかちょうどええ見本やで。画像リンクが残ってて、「（真顔）」も「☐」も生きてる。「こうなってたら正解」が1本あれば、頭はそれに寄せに行く。</p>
 <p>で、最後尾の仕事は中身の査読やなくて一点だけ。<strong>自分が言い張って勝ち取った項目が③に入ってるか</strong>を見る。プログラムの中身は読めんでも、「あの喧嘩の件、書いてへんやんけ」は分かるやろ。そこだけは書いた本人より、怒鳴った側の方が覚えてるからなw</p>
-<hr />
 
 </div>
 </body></html>
