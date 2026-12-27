@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -73,7 +75,6 @@ h3 { margin-top:1.2em; }
 <p>＃＃ここまで＃＃</p>
 </div>
 <p>これ、pythonでやるとしたら、切り分けた後にファイルごとにチェックする二段方式が無難かと思うんやけど感想をよろしく。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -122,7 +123,6 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 <p>ブログ方針が「生ログで基本修正しない」やろ。ところがサンプルの末尾には「ソース: Copilot との会話」「神 - Wikipedia」みたいな<strong>Copilot出力由来の出典行</strong>が入っとる。これが「ゴミ」なのか「ログの一部」なのか、境界を決めずに走ると、後で「消すつもりなかった行が消えた」が起きる。HTMLの飾りは消す、<strong>テキスト内容は消さない</strong>を原則にしといたら、チェックの文字数比較とも噛み合って筋が通る。</p>
 <p>見出しは「h1〜h4を全部h3に統一」の解釈で組むのが自然やと思うけど、これは階層が潰れるので、長い記事で小見出しが多い回は読みにくくなるかもしれん。まあ、そこは後で気になったらルールを1行直せばええ（二段方式やし）。</p>
 <p>一段目の分割コードから書くなら、そのまま出せるで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -130,7 +130,6 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 <p>そうやね。まずは切り分けの一段目のソース、よろしくね。<br />
 &quot;C:\Blog-tools2&quot;</p>
 <p>このC直下フォルダに入れるイメージで組んでみて。下に必要フォルダあったら適当に名前、分かりやすいシンプルな奴で。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -167,7 +166,6 @@ posts = re.split(r&quot;\n--------\n(?=AUTHOR:)&quot;, text)
 <h2>走らせたあと見てほしいところ</h2>
 <p>まず <code>report.txt</code> の頭の「行数チェック：OK」と記事数。6,400本前後と合ってたら成功や。ここで <strong>Draft（下書き）が混ざってないか</strong>をSTATUS内訳で見ておくと、二段目で「公開記事だけ変換する」かどうか決められる。</p>
 <p>次は、二段目に向けて <code>raw\</code> から <strong>話者ラベルの表記ゆれを集計するスクリプト</strong>（<code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> の文字列の頻度表）を先に作るのが手堅い。変換ルールはそれ見てから決めたほうが、誤爆せんで済むと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -185,7 +183,6 @@ STATUS内訳   : {'Draft': 2, 'Publish': 979}
 <p>一件だけエラー出てるけど、コイツの原因探してみる。<br />
 元のTXT見る限り、最上部の書き出しの記事。<br />
 ここだけなんか足りなかったのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -213,7 +210,6 @@ STATUS内訳   : {'Draft': 2, 'Publish': 979}
 <h2>二段目で効いてくる話</h2>
 <p>「日付＋タイトル」でファイル名を作る予定やから、<strong>タイトルが空の記事は日付だけの名前になって、1日複数本あると衝突する</strong>。二段目では「タイトル空なら BASENAME（時刻付き）で代用」という保険を入れとくのが安全。無題記事が他にも潜んでる可能性があるし、今回1件で済んだのはむしろ運がええ。</p>
 <p>もう1個、気になったのが記事数や。プロフィール上は6,400本超あるはずなのに、このファイルは981本。はてなのエクスポートは期間や容量で分割されることがあるから、<strong>他にもエクスポートファイルがあるはず</strong>。<code>input</code> に複数入れても今は先頭の1個しか読まんから、全部まとめて処理したくなったら言うてくれたら直す。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -233,7 +229,6 @@ BODY:
 &lt;p&gt;ﾂ&lt;/p&gt;
 &lt;div style=&quot;background-color: #f5fffa; padding: 10px; border: 2px solid #000000; border-radius: 10px; -moz-border-radius: 10px; -webkit-border-radius: 10px;&quot;&gt;
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -254,7 +249,6 @@ BODY:
 </ol>
 <p>ついでに、<code>&lt;h5&gt;</code> が出てきたから見出しは <code>h1〜h5</code> 全部 <code>h3</code> に統一する前提で組むことになる（さっきの指定は「h3以上」やったけど、実データに h4・h5 が普通に混ざっとる）。</p>
 <p>次は、話者ラベルの表記ゆれを集計するスクリプトに進もか。981本分の <code>&lt;p&gt;</code> 直後〜<code>&lt;br /&gt;</code> の文字列と、先頭がdivで始まるパターンの頻度表を出すやつ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -275,7 +269,6 @@ BODY:
 </code></pre>
 <p>大丈夫っぽいよ。あ、後「仮タイトル」はあれ、AIにサクッと見せる時タイトル決まってないと印象沸かんやろってことでつけてる奴。<br />
 記事に上げる時だいたい同じにしとるから問題なしやで。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -300,7 +293,6 @@ BODY:
 <p>まず<strong>6・7・8</strong>を見て、「あなた」「自分」「you」「Copilot」「Gemini」あたりの表記ゆれを洗い出す。そこに、さっきの指定リストにない名前（Claude、Meta AI、Grok など）がおるはず。リストにない名前が見つかったら、それが「🤖〇〇:」に統一する対象の追加分になる。</p>
 <p>もう1個、<strong>3の枠の種類</strong>が地味に大事。今回の記事は <code>#f5fffa</code> の枠やったけど、過去記事で色や枠線が違う版があったら、全部 <code>.you</code> に寄せていいのか判断せなあかん。</p>
 <p>走らせたら <code>survey.txt</code> の中身を貼ってくれ。長かったら、6〜8番と3番だけでもええ。それ見て、二段目の置換ルールを決めよう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -310,7 +302,6 @@ BODY:
   調査スクリプト：raw\ の全記事から「HTMLのゴミ」「枠」「話者ラベル候補」の頻度を集計する。
 集計完了: 981 記事 → C:\Blog-tools2\logs\survey.txt
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -436,7 +427,6 @@ BODY:
 <li>変換のたびに <code>logs\</code> へ、削った要素の件数・レアタグ該当記事・<code>&amp;quot;</code> の減り方を出す</li>
 </ol>
 <p>4o の前後と embed-group の現物を貼ってくれたら、<code>convert.py</code> に進む。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -491,27 +481,27 @@ div class=&quot;embed-group-title&quot;&gt;人生を語る&lt;/div&gt;&lt;/div&g
 </code></pre>
 <p>＃＃ここまで＃＃</p>
 <p>んで、ここからは方針の回答やね。</p>
-<p>・はてなキーワードリンク　消す方向で<br />
-・Copilot/Word のコピペ残骸　できれば空の<code>&lt;span&gt;</code>も消したいけど、崩れるならそのまま<br />
-・<code>&amp;quot;</code> が322,587回/94記事　消えると助かる<br />
-・ランキングバナー　削除で<br />
-・ChatGPT画面の丸ごとコピペ　目視了解<br />
-・テーブル：差し替え了解<br />
-・レアタグ：　多分ゴミだと思う　目視了解</p>
-<p>・4. 見出しの訂正　タイトルはh3 You:は太字でh5 それ以外は<code>&lt;p&gt;</code>で、ここぞという変更は<code>&lt;h1&gt;</code>とかが混じるんよねえ。<br />
-ここを<code>&lt;h3&gt;</code>まで下げてもいいかも。</p>
+<pre><code>・はてなキーワードリンク　消す方向で
+・Copilot/Word のコピペ残骸　できれば空の`&lt;span&gt;`も消したいけど、崩れるならそのまま
+・`&amp;quot;` が322,587回/94記事　消えると助かる
+・ランキングバナー　削除で
+・ChatGPT画面の丸ごとコピペ　目視了解
+・テーブル：差し替え了解
+・レアタグ：　多分ゴミだと思う　目視了解
+
+・4. 見出しの訂正　タイトルはh3 You:は太字でh5 それ以外は`&lt;p&gt;`で、ここぞという変更は`&lt;h1&gt;`とかが混じるんよねえ。
+ここを`&lt;h3&gt;`まで下げてもいいかも。
+</code></pre>
 <p>##二段目方針</p>
 <p>話者ラベルはホワイトリスト完全一致のみ。前に <code>&lt;hr&gt;</code> を入れて、直前がすでに <code>&lt;hr&gt;</code> なら重ねん（<code>&lt;hr /&gt;</code> が22,260個もあるから、二重になりやすい）</p>
 <p>これでOK</p>
-<ol>
-<li>枠は <code>.you</code> ほかクラス化、強調spanは残す、ゴミ属性は除去</li>
-<li>無題記事は、本文先頭の見出しから「仮タイトル：」を剥がしてファイル名にする</li>
-<li>変換のたびに <code>logs\</code> へ、削った要素の件数・レアタグ該当記事・<code>&amp;quot;</code> の減り方を出す</li>
-</ol>
+<pre><code>1. 枠は `.you` ほかクラス化、強調spanは残す、ゴミ属性は除去
+2. 無題記事は、本文先頭の見出しから「仮タイトル：」を剥がしてファイル名にする
+3. 変換のたびに `logs\` へ、削った要素の件数・レアタグ該当記事・`&amp;quot;` の減り方を出す
+</code></pre>
 <div class="gap"></div>
 <p>これも問題なし。</p>
 <p>ってことでよろしく。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -560,13 +550,11 @@ logs\convert_index.csv    記事ごとの結果一覧
 <li>枠で包んだ記事と無題記事のリスト</li>
 </ol>
 <p>ブラウザで開くのは、ラベルの多い記事、<code>#f5fffa</code> 以外の枠が混ざった記事、表のある記事の3種類を1本ずつで十分やと思う。結果を貼ってくれたら、レポートの数字から次の調整を決める。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>えーと、新しいSplit,survey。もう一度実行しておいた方がいい感じかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -576,7 +564,6 @@ logs\convert_index.csv    記事ごとの結果一覧
 <p>今から走らせるのは <strong><code>convert.py</code> だけ</strong>。<code>raw\</code> の中身は前回の <code>split.py</code> の出力がそのまま使える。</p>
 <p>ちなみに <code>split.py</code> を再実行すると <code>raw\</code> の <code>.txt</code> を一度全部消してから書き直す仕様やから、もし <code>raw\</code> を手で編集したり目視用にコピーを置いたりしてたら、再実行は消えるリスクがある。そこだけ注意。</p>
 <p><code>survey.py</code> は <code>raw\</code> を読む調査用やから、変換後の <code>html\</code> をチェックしたくなった時に使いたいなら言うてくれ。その時は <code>html\</code> を対象にできるよう1行直す。今は <code>convert_report.txt</code> の数字で足りるはず。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -588,7 +575,6 @@ logs\convert_index.csv    記事ごとの結果一覧
 文字数変動の要確認: 0件 / ラベル未変換の疑い: 36件
 詳細: C:\Blog-tools2\logs\convert_report.txt
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -626,13 +612,11 @@ logs\convert_index.csv    記事ごとの結果一覧
 </li>
 </ul>
 <p>文字数チェックが0件やったのは、本文が欠けてないという意味で一番大事な結果や。見た目の確認は少なめでええと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>よし、実行。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -665,7 +649,6 @@ logs\convert_index.csv    記事ごとの結果一覧
 <h2>先に決めてほしいこと（急がんでええ）</h2>
 <p><code>_draft</code> の2本は、そのまま置いとくか、公開するまで別管理にするか。現状は <code>html\_draft\</code> に分けてあるから、特に何もせんでも安全や。</p>
 <p>ブラウザで見て「ここが変」があったら、そのファイル名と症状を教えてくれ。ルールを1行直して再実行すれば済むはずや。</p>
-<hr />
 
 </div>
 </body></html>

@@ -20,11 +20,15 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
 a{word-break:break-all}
+details.tatamu>summary{cursor:pointer;color:#2b6cb0;font-weight:bold;margin:.5em 0}
+details.tatamu[open] .hiraku,details.tatamu:not([open]) .tojiru{display:none}
 </style></head><body>
 <h1>はてなブログ記事のエクスポートを一括HTMLファイル化するーGit修正の第一歩　その２</h1>
 <div class='count'>文字数：48000</div>
@@ -32,7 +36,6 @@ a{word-break:break-all}
 <div class='tag'>👤 You:</div>
 <p>やってるプロジェクト引継ぎ。<br />
 まずはログ読んで流れ把握してね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -77,13 +80,11 @@ a{word-break:break-all}
 <li>前の記事数の疑問：プロフィール上の投稿数は6,000本超なのに、このファイルは981本。<strong>他のエクスポートファイルが存在するはず</strong>で、複数ファイル対応が必要になるかも。</li>
 </ul>
 <p>ちなみに最後のログの流れ的に、次は目視結果の報告か、複数エクスポートの対応やと思う。どこから再開する？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>二つのファイルも中身紹介。事情把握ね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -174,7 +175,6 @@ a{word-break:break-all}
 <li><strong>まだ981本しか処理してない</strong>。プロフィール上の投稿数と合わんから、他のエクスポートファイルがあるはず。<code>split.py</code> が <code>input\</code> の先頭1個しか読まん仕様も、そのまま残ってる。</li>
 </ol>
 <p>引き継ぎ時点の残タスクは、ブラウザ目視5本、<code>&lt;script&gt;</code> 9記事の確認、<code>Gemini ar</code> の現物確認、<code>_draft</code> の扱い、複数エクスポート対応、それに上の1と2や。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -183,7 +183,6 @@ a{word-break:break-all}
 <p>今回は過去記事精査して、Gitに上げた破損テキストの修正をはてなブログで行うことが最終目標。<br />
 あとは、テキストしかない記事（GIT・未アップ記事）からHTMLに変更して、双方の数をそろえることね。<br />
 理解できそ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -200,13 +199,11 @@ a{word-break:break-all}
 <p>今までの <code>convert.py</code> も無駄にならん。テキストのみの記事をHTML化する時のルール（ラベル統一、枠、見出し、CSS）は、そのまま流用できる。</p>
 <p>気になるのは、はてなへの戻し方や。修正版をインポートした時に、既存記事を上書きするのか、重複記事ができるのか。BASENAME一致で上書きされるかは、まだ確認してない。ここは破損の洗い出しが終わるまでに、少数テストで確かめといたほうが安全や。</p>
 <p>次は破損の現物を見たい。Git側の記事を数本（破損がひどいやつと、はてなにも上がってるやつ）見せてくれたら、どこが壊れてるか分類から入れる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、作ったHTMLはやっぱりGitに上げようかなあとね。今のlogにぶら下げるかはちょっとまだ決めてない。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -219,20 +216,18 @@ a{word-break:break-all}
 <li><strong><code>raw\</code> を残すか</strong>: 元テキストをGitに入れるなら、<code>raw\</code> は不要になるかもしれん。ただ、はてなのエクスポートは再取得できるとしても、変換前の状態を持っておく価値はあるから、入れる・入れないは容量と相談やね。</li>
 </ul>
 <p>ログにぶら下げるかどうかは、HTMLの置き場が決まってから考えても遅くない。先に破損の分類のほうを進めるなら、Git側の現物を数本見せてくれたらそこから入れる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>まず、さっきの残タスクの残りからやね。</p>
 <p>残タスク</p>
-<ul>
-<li>ブラウザで目視する5本（火災保険2025-05-21／走る石2025-11-02／神や神話2024-10-14／せんきょ2025-07-13／漫才2025-03-15）。確認点は、枠にAIの回答が混ざってないか、<code>&lt;hr&gt;</code> の位置、表の罫線。</li>
-<li><code>&lt;script&gt;</code> 9記事の中身確認（tweet埋め込みなら残してOK）。</li>
-<li><code>Gemini ar</code> の現物確認（2024-11-30の長文記事）。</li>
-<li><code>_draft</code> の2本をどう扱うか。</li>
-<li>前の記事数の疑問：プロフィール上の投稿数は6,000本超なのに、このファイルは981本。他のエクスポートファイルが存在するはずで、複数ファイル対応が必要になるかも。</li>
-</ul>
+<pre><code>* ブラウザで目視する5本（火災保険2025-05-21／走る石2025-11-02／神や神話2024-10-14／せんきょ2025-07-13／漫才2025-03-15）。確認点は、枠にAIの回答が混ざってないか、`&lt;hr&gt;` の位置、表の罫線。
+* `&lt;script&gt;` 9記事の中身確認（tweet埋め込みなら残してOK）。
+* `Gemini ar` の現物確認（2024-11-30の長文記事）。
+* `_draft` の2本をどう扱うか。
+* 前の記事数の疑問：プロフィール上の投稿数は6,000本超なのに、このファイルは981本。他のエクスポートファイルが存在するはずで、複数ファイル対応が必要になるかも。
+</code></pre>
 <div class="gap"></div>
 <p>まずは目視。<br />
 火災保険2025-05-21</p>
@@ -251,7 +246,6 @@ a{word-break:break-all}
 </code></pre>
 </div>
 <p>まずはここね。修正は後でまとめてでいいよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -272,7 +266,6 @@ a{word-break:break-all}
 <p>ちなみに <code>&lt;p&gt;&lt;strong&gt;ChatGPT&lt;/strong&gt;&lt;strong&gt;（ナレーション調）&lt;/strong&gt;&lt;br&gt;…</code> は、<code>&lt;strong&gt;</code> が2つに割れとる。仮に補足なしの <code>ChatGPT</code> だけでも、<code>LEAD_BR</code> の正規表現は <code>&lt;strong&gt;</code> を1個しか許さんから、割れた形は拾えん。漫才記事に「ラベルに見えるのに未変換」が多い一因かもしれん。ただし、拾えたら今度は台本の1行ごとに <code>&lt;hr&gt;</code> が入って、別の事故になる。この記事は手を入れない方針でええと思う。</p>
 <h2>次</h2>
 <p>残りの目視は4本（走る石／神や神話／せんきょ／漫才2025-03-15）。見たものから順に貼ってくれたら、まとめて直す箇所のリストに積んでいく。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -287,7 +280,6 @@ a{word-break:break-all}
 </code></pre>
 </div>
 <p>Rawではこんな感じやった。参考なるかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -317,7 +309,6 @@ a{word-break:break-all}
 </ol>
 <p>1が一番汎用的やと思う。「間に <code>&lt;hr&gt;</code> が入ったら切る」は、実データで <code>&lt;hr&gt;</code> が元から22,260個あるから、本物のAI回答でも切れて枠が短くなる副作用はあり得る。そこは直したあとのレポートで件数を見て判断やね。</p>
 <p>次の目視、続けてええで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -327,7 +318,6 @@ a{word-break:break-all}
 せんきょ2025-07-13　枠、表組みともにOK<br />
 漫才2025-03-15　枠実行なし。漫才形式ならこれで問題なし。</p>
 <p>とりあえず残りのHTML目視した感じね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -378,7 +368,6 @@ a{word-break:break-all}
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\html\*.html -Pattern '&lt;script' -Context 0,2 | Select-Object -First 9
 </code></pre>
 <p>tweet埋め込み（<code>platform.twitter.com/widgets.js</code> など）なら残して問題なし。それ以外が出たら貼ってくれ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -405,7 +394,6 @@ C:\Blog-tools2\html\2025-11-24_クラファン→美容整形で炎上？自由�
 C:\Blog-tools2\html\2025-12-05_灘東大メガネ童貞説（大嘘）が語る、統計の地獄 ※16000字程.html:30:&lt;script async=&quot;&quot; src=&quot;h
 ttps://platform.twitter.com/widgets.js&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -422,7 +410,6 @@ ttps://platform.twitter.com/widgets.js&quot; charset=&quot;utf-8&quot;&gt;&lt;/s
 <p>次は <code>Gemini ar</code> を見よか。これで前後1行ずつ出る。</p>
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&gt;Gemini ar' -Context 1,1 -Encoding UTF8 | Select-Object -First 2
 </code></pre>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -445,8 +432,6 @@ ttps://platform.twitter.com/widgets.js&quot; charset=&quot;utf-8&quot;&gt;&lt;/s
 a.ne.jp/keyword/%B7%E8%C4%EA%CF%C0&quot;&gt;決定論&lt;/a&gt;対自由意志の問題や、シミュレーションの倫理的意味合いなどです。&lt;/p&gt;
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -468,7 +453,6 @@ a.ne.jp/keyword/%B7%E8%C4%EA%CF%C0&quot;&gt;決定論&lt;/a&gt;対自由意志�
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&gt;Gemini ar' -Encoding UTF8 | Group-Object Filename | Select-Object Name, Count
 </code></pre>
 <p>どのファイルに何件あるかが一覧で出るから、先に範囲を掴もう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -476,7 +460,6 @@ a.ne.jp/keyword/%B7%E8%C4%EA%CF%C0&quot;&gt;決定論&lt;/a&gt;対自由意志�
 <p>実際に表示するとこんな感じ。多分AIが未存在だから、枠割り当てされてないね。<br />
 画像は右側はあえて切れてるのは仕様。文字続いてるけど、分かればいいかで小さくしてる。</p>
 <p>arをAIリストに入れてでいいんじゃないかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -502,14 +485,12 @@ a.ne.jp/keyword/%B7%E8%C4%EA%CF%C0&quot;&gt;決定論&lt;/a&gt;対自由意志�
 <li>火災保険系の「ユーザー」誤拾い（まとめて直すリスト）</li>
 </ul>
 <p><code>_draft</code> は、下書きの2本を公開用HTMLと分けたまま置くか、Gitに入れるかだけ決めたらええ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、これはたぶん生成日とアップした日がずれとるんやと思う。今の記事はこれ。2024-11-30_Google Geminiと初めて会話してみた（ガチで） ※74000字程</p>
 <p>で、AIと喋った日が11-04よっていう記憶のため、元ファイルに合った数字が入り込んでるのよ、タイトルに。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -520,7 +501,6 @@ a.ne.jp/keyword/%B7%E8%C4%EA%CF%C0&quot;&gt;決定論&lt;/a&gt;対自由意志�
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&gt;Gemini ar' -Encoding UTF8 | Group-Object Filename | Select-Object Name, Count
 </code></pre>
 <p><code>00911_2024_11_04_130000.txt</code> だけが出れば、その1本に閉じた話で、<code>WHO</code> に <code>geminiar</code> を足すだけで片付く。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -532,7 +512,6 @@ Name                        Count
 ----                        -----
 00911_2024_11_04_130000.txt    49
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -556,7 +535,6 @@ Name                        Count
 <li><code>&lt;div &gt;</code>（属性なし）の枠外しが未実装の件（前に気づいた点）</li>
 </ul>
 <p><code>_draft</code> は、公開用HTMLと分けたまま <code>html\_draft\</code> に置いとくか、Gitに入れるかだけ決めたらええ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -587,7 +565,6 @@ Name                        Count
 &quot; : 322,587 → 59<br />
 文字数変動の要確認: 0件 / ラベル未変換の疑い: 35件<br />
 詳細: C:\Blog-tools2\logs\convert_report.txt</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -606,7 +583,6 @@ Name                        Count
 <p>この3つのうち、手を動かす系は後ろの2つ。<code>&lt;div &gt;</code> の件は、まず現物が実害を出してるか（余計な <code>&lt;div&gt;</code> で表示が崩れてる記事があるか）を、該当16記事のうち1本見て決めるのが早いと思う。どの記事かは <code>raw</code> を <code>&lt;div &gt;</code> で検索したら出る。</p>
 <pre><code class="language-powershell">Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&lt;div &gt;' -Encoding UTF8 | Group-Object Filename | Select-Object Name, Count
 </code></pre>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -620,7 +596,6 @@ C:\Blog-tools2\logs\convert_report.txt:67:       49 | ラベル: 「Gemini ar」
 <pre><code>PS C:\Users\xxxxx&gt; Select-String -Path C:\Blog-tools2\raw\*.txt -Pattern '&lt;div &gt;' -Encoding UTF8 | Group-Object Filename | Select-Object Name, Count
 PS C:\Users\xxxxx&gt;
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -644,7 +619,6 @@ PS C:\Users\xxxxx&gt;
 <li>火災保険系の「ユーザー」誤拾い（包む範囲を <code>&lt;h?&gt;</code> や <code>&lt;hr&gt;</code> で切る案）</li>
 </ul>
 <p>目視系の残りはほぼ片付いたから、次は修正のまとめフェーズに入れる。火災保険系の件から手を付けるなら、<code>assemble</code> の包む範囲を切る改修案を出すで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -671,7 +645,6 @@ Name                        Count
 00914_2024_11_02_080000.txt     1
 </code></pre>
 <p>よし、出ましたよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -704,7 +677,6 @@ Name                        Count
 <li><code>_draft</code> 2本の扱い</li>
 <li>火災保険系の「ユーザー」誤拾い（包む範囲を <code>&lt;h?&gt;</code> や <code>&lt;hr&gt;</code> で切る案）</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -762,8 +734,6 @@ C:\Blog-tools2\logs\convert_index.csv:913:00912_2024_11_03_130000.txt,2024-11-30
 &lt;div&gt;法律、ってことを考えると、麻雀のルールが思い出される なぜ上家下家があるのか。 回る方向、ドラのめくり方 役に点数計算、ありとあらゆるルールは恣意的に決められていて、国士無双がなぜ役満なのかを理屈で説明することはできない 確率論的にそれっぽいから、としかいえない。妥当性があるのか、それは正しいのか、と言われると何十万人の人間がプレイして、なんとなく納得いくものが残されてきたんだろうなあ、ということしか言えない。&lt;/div&gt;
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -794,7 +764,6 @@ C:\Blog-tools2\logs\convert_index.csv:913:00912_2024_11_03_130000.txt,2024-11-30
 <li>火災保険系の「ユーザー」誤拾い（包む範囲を <code>&lt;h?&gt;</code> や <code>&lt;hr&gt;</code> で切る案）</li>
 <li>新規：<code>&lt;div&gt;</code> 段落型の記事のラベル漏れ（今回）</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -839,8 +808,6 @@ Name                        Count
 &lt;div&gt;麻雀はよくできたゲームで、ルールを覚えれば一生楽しめると言われる。 新しい役だって時々生まれるし、点数計算だって簡略化されるようになった。 ただし、骨子の部分は変わらない。戦略と運任せ、その合体が麻雀だ。&lt;/div&gt;
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -902,7 +869,6 @@ Name                        Count
 <li>火災保険系の「ユーザー」誤拾い</li>
 <li><code>&lt;div&gt;</code> 段落型の記事のラベル漏れ（今回）</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -914,7 +880,6 @@ Name                        Count
 00912_2024_11_03_130000.txt     7
 </code></pre>
 <p>7記事あるのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -938,7 +903,6 @@ Name                        Count
 <p>ルールを足すほうが、あとでGit側の他の記事（7,500本超）に同じ構造が出た時にも効くから、再利用性は高い。ただ、Git側に同じ形があるかは未確認やから、今はどっちでもええ。</p>
 <p>枠が空になる件は、置換後に <code>00912</code> を再変換して見直す前提でええと思う。</p>
 <p>どっちにする？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -960,7 +924,6 @@ t-weight: bold; margin-bottom: 4px;&quot;&gt;user&lt;/div&gt;
 </code></pre>
 </div>
 <p>1行足して、ルールにしておくほうがいい気がするなあ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1025,14 +988,12 @@ BLOCK_CHILD_RE = re.compile(r&quot;&lt;(?:p|div|blockquote|h[1-6]|ul|ol|table|pr
 <li>万博（00628）は、<code>&lt;blockquote&gt;</code> 内の <code>&lt;div&gt;&lt;p&gt;</code> が剥がれるだけで、見た目が変わらないこと</li>
 </ul>
 <p>他の15ファイルにも変換が走るので、00912 のほかにもう1本、<code>00819</code>（2024-12-18、10箇所）あたりをブラウザで見てくれたら十分。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>修正が複数あると手打ちじゃ事故るw　元ファイル必要なら持ってくるし、そっちでわかるならそのまま書き換えちゃって？<br />
 ファイル差し替えするわ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1059,7 +1020,6 @@ BLOCK_CHILD_RE = re.compile(r&quot;&lt;(?:p|div|blockquote|h[1-6]|ul|ol|table|pr
 <li>影響する16本のうち、もう1本（00819、2024-12-18）をブラウザで見る</li>
 </ul>
 <p>火災保険系の「ユーザー」誤拾いはまだ直してない。次はそこにいくか、先に <code>_draft</code> の扱いを決めるか、どっちでもええで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1105,7 +1065,6 @@ htmlでこんな感じ。</p>
 <p>元のRawはこう。</p>
 <div class="gap"></div>
 <p>添付したやつね。クッソ長いw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1139,7 +1098,6 @@ htmlでこんな感じ。</p>
 <li>火災保険系の「ユーザー」誤拾い（包む範囲を <code>&lt;h?&gt;</code> や <code>&lt;hr&gt;</code> で切る案）</li>
 <li><code>_draft</code> 2本の扱い</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1169,8 +1127,6 @@ HTML見てもすっきりしてる。すっげえw</p>
 &lt;h6&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;あなたの視点、すごく鋭いです！確かに「空気から水を作る」という技術にはロマンがありますが、その裏には電力消費や技術コストの現実が隠れています。以下に、この技術とその背景について整理してみますね。&lt;/span&gt;&lt;/h6&gt;
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -1189,7 +1145,6 @@ HTML見てもすっきりしてる。すっげえw</p>
 <li><strong><code>_draft</code> 2本の扱い</strong>。今は <code>html\_draft\</code> に分けてあるだけ。Gitに入れるかどうかは、HTMLの置き場を決める時に一緒でええと思う。</li>
 </ol>
 <p>1はこのまま書くで。ええ感じなら、再実行して火災保険（2025-05-21）と Dead or Alive（2025-05-20）の2本を見てくれたら十分や。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1228,7 +1183,7 @@ HTML見てもすっきりしてる。すっげえw</p>
 &lt;p&gt;&lt;strong&gt;ChatGPT&lt;/strong&gt;（ボケ）&lt;br /&gt;「え！？ 自分で？ 保険ちゃうの？ &lt;a class=&quot;keyword&quot; href=&quot;https://d.hatena.ne.jp/keyword/%A5%AF%A5%E9%A5%A6%A5%C9%A5%D5%A5%A1%A5%F3%A5%C7%A5%A3%A5%F3%A5%B0&quot;&gt;クラウドファンディング&lt;/a&gt;的な？」&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ユーザー&lt;/strong&gt;&lt;br /&gt;「いやもう、“この車見つけてくれたら100万円出します”って、完全に個人出資やで」&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;ChatGPT&lt;/strong&gt;&lt;br /&gt;「うわぁ〜……そら大変やな。&lt;br /&gt;盗まれたうえに、まだ財布から金出すんか……それもう“盗まれ代”やん！」&lt;/p&gt;
-</code></pre>
+</code></pre><details class='tatamu'><summary><span class='hiraku'>続きを開く（残り 約1,800字）</span><span class='tojiru'>畳む</span></summary>
 <p>##4番目</p>
 <pre><code>&lt;p&gt;&lt;span style=&quot;font-size: 125%;&quot;&gt;&lt;strong&gt;&lt;span style=&quot;display: inline-block; border: 2px dashed #ff0000; background-color: #fffafa; padding: 5px; border-radius: 5px;&quot;&gt;～久しぶりの爆弾漫才です～&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
 &lt;h3&gt;🎙️第一章：5分で盗まれる“あの車”──高級車って何のためにあるんや？&lt;/h3&gt;
@@ -1298,9 +1253,7 @@ HTML見てもすっきりしてる。すっげえw</p>
 &lt;br&gt;
 &lt;hr&gt;
 </code></pre>
-</div>
-<hr />
-
+</details></div>
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -1336,7 +1289,6 @@ HTML見てもすっきりしてる。すっげえw</p>
 </ul>
 <p>一つ補足。章の終わりで次のラベルもユーザーの場合、そのユーザー発言は今まで通り枠なしで残る（Dead or Alive の「誰が探すかいな！！」など）。気になるなら、ここも見出しまでを枠で包むように揃えられる。</p>
 <p>残りは <code>_draft</code> 2本の扱いだけや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1346,7 +1298,6 @@ HTML見てもすっきりしてる。すっげえw</p>
 Deadorの方は、章を跨ぐところでYou:絡みの枠が作られなくなったので全部巻き込みはなくなってる。</p>
 <p>読者は「あれ？色ないんかい？」ってなるかもだけど、細かい話、どうでもいいわなw<br />
 これでとりあえずは問題ないんちゃうかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1371,7 +1322,6 @@ Deadorの方は、章を跨ぐところでYou:絡みの枠が作られなくな�
 <p>確認して巻き添えが出てたら、この絞り込みを書くわ。出てなかったら、今のままでええ。</p>
 <h2>残り</h2>
 <p><code>_draft</code> 2本の扱いだけや。これはHTMLの置き場を決める時で十分やと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1379,7 +1329,6 @@ Deadorの方は、章を跨ぐところでYou:絡みの枠が作られなくな�
 <p>2025-01-26「循環サイクル」確認した。色なしyou:が1か所。<br />
 HTMLはこんな感じ。</p>
 <p>巻き込み事故とかは目視する限りではなかったよ。元のRAWがこんな感じね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1410,7 +1359,6 @@ HTMLはこんな感じ。</p>
 <li>残りは <code>_draft</code> 2本の扱いだけ</li>
 <li>本題のGit側の破損テキストに進める状態や。破損の現物（ひどいやつと、はてなにも上がってるやつ）を数本見せてくれたら、そこから入れる</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1493,8 +1441,6 @@ th, td { border:1px solid #999; padding:4px 8px; vertical-align:top; }
 &lt;p&gt;それでは、古代から現代に至るまで、世界各国で語られてきた主要な神々を、現代の影響度に基づいてご紹介します。100を上限として、時代順に並べてみました。&lt;/p&gt;
 </code></pre>
 </div>
-<hr />
-
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
@@ -1514,7 +1460,6 @@ th, td { border:1px solid #999; padding:4px 8px; vertical-align:top; }
 <pre><code class="language-powershell">Select-String -Path &quot;C:\（Gitのフォルダ）\*.txt&quot; -Pattern '繧|縺|蜈|�' -List -Encoding UTF8 | Select-Object -First 20 Path
 </code></pre>
 <p>出た記事が文字化けの候補になる。ファイルの置き場所、拡張子、総数を教えてくれたら、はてなの <code>raw\</code> と内容で自動マッチングして、差分を種類別（残骸・脚注・文字化け・欠落）に数える突き合わせスクリプトを書く。キーは日付やタイトルじゃなくて、本文の頭の部分を正規化したものにする。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1522,7 +1467,6 @@ th, td { border:1px solid #999; padding:4px 8px; vertical-align:top; }
 <p>こっちならわかりやすいかな。txtがGitに上がったやつ。<br />
 元ファイルがodtファイル。<br />
 Userとかが消えちゃってるのさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1570,7 +1514,6 @@ Userとかが消えちゃってるのさ。</p>
 </ol>
 <p>この「ラベル再挿入と末尾除去」を <code>convert.py</code> の前段に置けば、<code>WHO</code> のラベル判定や枠・<code>&lt;hr&gt;</code> のロジックはそのまま使える。Git 側の約7,500本を HTML にする時の入口は、これで済む見込みだ。</p>
 <p>次の作業には、Git 側のフォルダの場所、拡張子、本数が必要になる。それに加えて、ラベルが落ちている記事が odt 由来のこの型だけなのか、別の型の壊れ方もあるのかを見たい。壊れ方が違うものは、数本サンプルをもらえれば型を分類する。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1578,13 +1521,11 @@ Userとかが消えちゃってるのさ。</p>
 <p>これ、odtとwordが元ファイルなってんだけどね。GPTがまだpython弱かった＆私が見落としたで、結局この「欠落したやつ」がgitに残っとるの。<br />
 だからこの2つを再度読み直してあげ直す。textとHTMLに仕立て直してね。</p>
 <p>これがやりたかったことってわけ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
 <div class='tag'>🤖 Claude:</div>
 <p>Importable (<code>__main__</code> guard あり)。odt/docx → txt + HTML の試作を書く。</p>
-<hr />
 
 </div>
 </body></html>

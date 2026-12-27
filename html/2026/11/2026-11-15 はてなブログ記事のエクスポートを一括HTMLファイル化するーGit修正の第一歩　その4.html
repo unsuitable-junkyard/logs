@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -72,7 +74,6 @@ a{word-break:break-all}
 <li>フランクな口調。ボケは勢いで出たときだけ拾う。過度な共感は不要</li>
 <li>ブログ記事の話は、会話の中で頻繁に持ち出さない</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -89,14 +90,12 @@ a{word-break:break-all}
 </ul>
 <p>MD2txt.pyの中身が見えないので、txt化は自前のスクリプトで代用するのが現実的です。ただ、470本と同じ出力に揃えたいなら、MD2txt.pyも一緒に添付してもらえると確実です。</p>
 <p>あとGit側のファイル名に全角スペース(U+3000)が混じる件は、実際のファイル名をリポジトリから貼ってもらえれば、空白の種類をそのまま合わせます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>LGBT.htmlはまだ、「自分に枠がない時代」のもの。<br />
 運営に質問した顛末.mdはサンプル用に。前回の製作物（最新）で、こんな感じを目指すのね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -125,7 +124,6 @@ a{word-break:break-all}
 <li>ファイル名の空白が半角か全角(U+3000)かは、アップロード時に <code>_</code> へ置き換わっていたので判別できませんでした。今回は半角で作ってあります。Gitの実際のファイル名が全角混じりなら、reuploader の <code>--dry</code> で「新規」と出るはずなので、その場合はリネームしてください。</li>
 </ul>
 <p>次は、Gitに上げる前に <code>--dry</code> で「上書き」と出るかの確認です。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -135,7 +133,6 @@ a{word-break:break-all}
 おそらく見分けはつきやすい（大体<code>&lt;h5&gt;</code>で囲ってる）から、あなた、youなどの表記ゆれ。<br />
 AIの名前なんかをあらかじめチェックしておくサーベイ。やっておいた方がいいかなあって。</p>
 <p>今までにチェックしてもらったやつ。参考になれば。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -167,7 +164,6 @@ AIの名前なんかをあらかじめチェックしておくサーベイ。や
 </ul>
 <p>WHO の表は txt2html.py の完全コピーです。txt2html 側で WHO を足したら、このスクリプトの表も同じに直してください。ずれると「未登録候補」の判定がずれます。</p>
 <p>結果の <code>survey_html.txt</code> を貼ってもらえれば、WHO に足す表記と、見出し以外の書き方の変換ルールを一緒に決めます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -181,7 +177,6 @@ AIの名前なんかをあらかじめチェックしておくサーベイ。や
 <p>日付的には、昨日の新しく作ったばかりのHTML（2024-10-2025-2月まで）以外に、今まで書き貯めてきたHTMLも入れてるんだけどね。</p>
 <p>C:\Blog-tools3\src html</p>
 <p>フォルダ、ここでいいんだよね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -199,7 +194,6 @@ AIの名前なんかをあらかじめチェックしておくサーベイ。や
 </ul>
 <p>新しいHTML（2024-10〜2025-02）と昔のHTMLを混ぜて入れてあるのは、むしろ好都合です。csv の <code>generator</code> 列と <code>signature</code> 列で、LibreOffice出力か手書きHTMLかが分かれて出ます。</p>
 <p>終わったら <code>survey_html.txt</code> と csv をまた貼ってください。見るのは4（表記ゆれ）、5a〜5c（WHOに無い候補）、9（少数派の型）です。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -221,7 +215,6 @@ AIの名前なんかをあらかじめチェックしておくサーベイ。や
 集計完了: 6,661 ファイル → logs\src_html\survey_html.txt<br />
 型の種類: 154 / ラベル無し: 162 / エラー: 0</p>
 <p>CSVの方はでかすぎるんちゃうかなあ？　AIではちょっと量多すぎだと思うw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -252,25 +245,23 @@ AIの名前なんかをあらかじめチェックしておくサーベイ。や
 <p>H4の <code>ユーザー（あなた）</code>、<code>AI（私）</code>、<code>ChatGPT（AI）</code>、<code>ユーザーの発言</code> / <code>AIの発言</code> は、約11ファイルにあり、題名は大半が <code>要約まとめ</code> です。<strong>発言ラベルではなく、要約記事内の小見出し</strong>とみて、ラベルには昇格させない方針を勧めます。昇格させると会話化してしまいます。</p>
 <p>あと、<code>you≠ai</code> の差が3以上あるファイルが456件あります。LibreOffice版は構造上ズレるので、変換後に You/AI の数を突き合わせる検算を入れると事故が減ります。</p>
 <p>次は、上の方針でWHO追加と変換スクリプト（H5本流＋コロン直結＋LibreOffice畳み込み）の下書きに入れます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ちょっと一個ずつ確認してくよ、量多いから。</p>
 <div class="gap"></div>
-<ol>
-<li>WHOに足すもの（ほぼ確定）</li>
-</ol>
-<ul>
-<li><code>4o:</code>（H5、100ファイル／120回）。ChatGPT-4oの発言ラベルで、これが一番デカいです。表示は <code>🤖ChatGPT-4o:</code> か <code>🤖ChatGPT:</code> に寄せるかのどちらか。</li>
-<li><code>ChatGPT（5.3）:</code>（3ファイル／10回）。<code>o1:</code> も1件あります。</li>
-<li>表記ゆれ：<code>Copilot::</code>（コロン2個）、<code>Chat GPT:</code>、<code>CHATGPT</code>、<code>GROK</code>、<code>MetaAI</code>、<code>Meta AI</code>。末尾が全角コロンの <code>：</code> も同様です。NFKCで正規化済みなので、辞書側は <code>copilot::</code> と <code>chatgpt</code> の空白除去だけ気にすれば足ります。</li>
-<li>絵文字つきの変種：<code>🎤ユーザー</code>、<code>🧍‍♂️あなた</code>、<code>🔹ChatGPT</code>、<code>🥇Grok</code> など。txt2html側で絵文字を落としてから照合しているので、登録は不要です。ただし <code>CANONICAL_LABELS_ONLY=True</code> の関係で、MD変換の段階で <code>👤You:</code> / <code>🤖〇〇:</code> に直しておく必要があります。</li>
-<li>ZWJつき絵文字（<code>🧍‍♂️</code>、<code>👨‍🦰</code>）は正規化で残る恐れがあります。ZWJ(U+200D)とVS16(U+FE0F)も落とす処理が要ります。</li>
-</ul>
-<div class="gap"></div>
-<p>これについて、こっちからの補足。基本は<code>&lt;h5&gt;</code>または<code>&lt;h6&gt;</code>に囲まれたAI名が「発言」である確率は高いはずで。んでもって、問題は重複する奴。2025の前半に多分多いと思う。</p>
+<pre><code>1. WHOに足すもの（ほぼ確定）
+
+* `4o:`（H5、100ファイル／120回）。ChatGPT-4oの発言ラベルで、これが一番デカいです。表示は `🤖ChatGPT-4o:` か `🤖ChatGPT:` に寄せるかのどちらか。
+* `ChatGPT（5.3）:`（3ファイル／10回）。`o1:` も1件あります。
+* 表記ゆれ：`Copilot::`（コロン2個）、`Chat GPT:`、`CHATGPT`、`GROK`、`MetaAI`、`Meta AI`。末尾が全角コロンの `：` も同様です。NFKCで正規化済みなので、辞書側は `copilot::` と `chatgpt` の空白除去だけ気にすれば足ります。
+* 絵文字つきの変種：`🎤ユーザー`、`🧍‍♂️あなた`、`🔹ChatGPT`、`🥇Grok` など。txt2html側で絵文字を落としてから照合しているので、登録は不要です。ただし `CANONICAL_LABELS_ONLY=True` の関係で、MD変換の段階で `👤You:` / `🤖〇〇:` に直しておく必要があります。
+* ZWJつき絵文字（`🧍‍♂️`、`👨‍🦰`）は正規化で残る恐れがあります。ZWJ(U+200D)とVS16(U+FE0F)も落とす処理が要ります。
+
+
+これについて、こっちからの補足。基本は`&lt;h5&gt;`または`&lt;h6&gt;`に囲まれたAI名が「発言」である確率は高いはずで。んでもって、問題は重複する奴。2025の前半に多分多いと思う。
+</code></pre>
 
 <div class='quote'><p>##サンプル会話##</p>
 <p>あなた:<br />
@@ -302,7 +293,6 @@ ChatGPT<br />
 &lt;p&gt;あー、なんでこんな目に合ってんだ&lt;/p&gt;
 </code></pre>
 <p>こういう奴を巻き込まずにどう判断するかっすよねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -336,7 +326,6 @@ ChatGPT<br />
 <h2>例外の単独行形式</h2>
 <p>LibreOffice版の一部（約47ファイル）は、h6が無く、AI側の名札が<strong>単独行の <code>ChatGPT</code> だけ</strong>です。ここでは単独行が本物のラベルです。このファイルでは、ユーザーのh5の直後にAI名だけの行が来た時だけ、ラベルとして拾います。このタイプだけは小芝居と区別しにくいので、変換後にYou/AIの数が合わないファイルを目視確認の枠に回します。</p>
 <p>次は、この判定ルールと4oの扱いをコードに落とします。4oは、ChatGPT-4oにして残す案と捨てる案のどちらにするかを決めてください。決めてもらえれば、そのまま書けます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -346,7 +335,6 @@ ChatGPT<br />
 <code>&lt;h6&gt;ChatGPT（5.3）:&lt;/h6&gt;</code></p>
 <p>こんな感じで一括変換してる記事もいくつかはあったはず。</p>
 <p>んで、文章の末尾の4o、消さなくてもいいよ？　モデル名も貴重な情報だからね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -359,7 +347,6 @@ ChatGPT<br />
 </ul>
 <p>今回の <code>&lt;h6&gt;ChatGPT（5.3）:&lt;/h6&gt;</code> のような一括変換記事は、この拡張でそのまま通ります。</p>
 <p>ついでに、サーベイの <code>H5</code> の未登録枠に、<code>Claudeの発言:</code>（3回）、<code>あなたの発言:</code>（3回）、<code>Claude発言</code>、<code>昨日のClaude発言:</code> が1ファイルずつありました。件数は少ないですが、これらも発言ラベルです。次の確認の時に、これらの扱いも出します。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -391,7 +378,6 @@ ChatGPT<br />
 <p>たとえばこれは「会話に模した話者がいない記事」、つまりただの「話者抜きの文章」なんですよねえ。</p>
 <p>これを話者扱いして🤖👤に変換すると都合が悪いわけですわ。</p>
 <p>まあ、さっきの話やと独立見るって言ってたし大丈夫やと思うんやけど念のためね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -411,7 +397,6 @@ ChatGPT<br />
 </ul>
 <h2>題名の「漫才」について</h2>
 <p>題名に「漫才」を含むのは34ファイルで、そのうち10ファイルは普通の <code>h5:ai</code>＋<code>h5:you</code> の構造でした。つまり、題名が漫才でも、中の構造はh5の会話ログ（漫才にしてほしいと頼んだログ）のことが多いです。題名だけでは判断せず、構造で判断します。そのほうが取りこぼしがありません。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -419,7 +404,6 @@ ChatGPT<br />
 <p>コロン直結のはとりあえずこんな形式ですね。<br />
 Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>文中のAI名を読んでるのかな？　ちょっとコロン直結ってのが見つけられんけど、肉眼ではね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -444,13 +428,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <h2>次にやること</h2>
 <p>上の2つのルール（空ブロックの読み飛ばし、li内の除外）を、<strong>サーベイ側にも入れて再集計</strong>できます。そうすると、「コロン直結 you 664回／244ファイル」「ai 523回／156ファイル」のうち、<code>li</code> の外にある（昇格の候補になりうる）数だけが残ります。その残りの数で、昇格ルールがいるかどうかを決められます。再集計すれば、もう肉眼で探さなくて済みます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>後はこっちからデータ見せたほうがいいのはある？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -472,7 +454,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ul>
 <h2>順番の提案</h2>
 <p>再集計用のサーベイ修正を先にやるので、まず1だけ待ってもらえれば大丈夫です。2〜4は、今のうちに1本ずつ貼ってもらっても進められます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -481,7 +462,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 目視監視に入れて、Manualフォルダで隔離ってのでいいんじゃない？</p>
 <div class="gap"></div>
 <p>阿修羅ガールは、コピペした過去記事、そのまま文章でオミットされてないから「you」が多く出てるのかな？って。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -509,14 +489,12 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <p>阿修羅ガールは3と4に引っかかりますが、中身を見たので、自動変換でOKとして通せます。こうして目視で通したものは、ファイル名リスト（許可リスト）にしておけば、次回から迷いません。</p>
 <p>あとは、再集計用のサーベイ修正（li内除外＋空ブロック読み飛ばし）の後に、隔離条件の件数を出します。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ラベル行＋改行形式（ai 107回、うち97回が3ファイルに集中）。その3ファイルのうち1本です。</p>
 <p>これだけどさ、ファイル名分かれば持ってくるけどわかりそう？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -530,13 +508,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <h2>先に言える見立て</h2>
 <p>ラベル行＋改行形式を含むファイルのうち、<strong>この形式だけで構成されている4本</strong>（ロス火事、盗難車、相続税の爆弾漫才の1本、ほか）は、題名に「漫才」が入っています。つまり、この形式は<strong>漫才台本の書き方</strong>とほぼ一致しています。これが確認できれば、<strong>「ラベル行＋改行は昇格しない（本文のまま）」</strong>で、ルールが確定します。</p>
 <p>1本目の <code>ロス火事　漫才化</code> を貼ってもらえれば、そこは判定できます。<code>AIプロレス全文</code> は、フォーマット混在の追加サンプルとして、余裕があれば見せてください。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>AIトークと漫才は事故るに決まってるよねえw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -562,7 +538,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li>4o、5.3のようなモデル名は残す。</li>
 </ul>
 <p>再集計用のサーベイ修正（li内除外＋空ブロック読み飛ばし）に入ります。その結果で、Manualの総数が出ます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -581,7 +556,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </code></pre>
 <p>このゴミみたいなHTMLがo1の回答なんだけど、一番初めの「秒推論済み」ってのが「🤖ChatGPT:」に変えても大丈夫かもしれん。<br />
 数があわないときは特にね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -601,13 +575,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>あなたの言う「数が合わないとき」の判定は、<strong>You と AI の数を突き合わせた結果、AIが少ないファイルだけ、この補完を有効にする</strong>と、さらに安全です。</p>
 <p>AIプロレス全文は、これで You 34／AI 34（補完後）に揃うので、<strong>自動変換OKの枠</strong>に入ります。</p>
 <p>サーベイの再集計には、「推論済みで始まるブロックが、AIラベル無しで出てくるファイル」の件数も足しておきます。その数が分かれば、このルールがコーパス全体で何ファイルに効くか分かります。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>大体出そろったかな？あと必要なものある？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -628,7 +600,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li><code>html2md_old.py</code> の下書き。先にサンプル7本（本流、LibreOffice、漫才台本、阿修羅ガール、AIプロレス、NHK台本）で検算します。</li>
 </ul>
 <p>先に1の方針だけ決めてもらえれば、並行して進められます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -643,7 +614,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <div class="gap"></div>
 <p>Manualフォルダの扱い：</p>
 <p>こっちは私が手動で「これはMDにそのままする」って決めた奴を放り込むと。怪しくてももう無視して進める強制制作って考えてもらったらいい。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -675,13 +645,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>こう解釈しました。<strong>Manualに入れたファイルは、確認用の関門を全部外して、強制的にMD化する</strong>。ラベルを付けるルール自体は、通常と同じです（h5/h6、と例外の単独行）。漫才台本やH3台本は、h5/h6が無いので、自然に<strong>ラベル無し</strong>で出ます。</p>
 <p>もし「Manualは、本物のh5ラベルも含めて、一切ラベルを付けない」という意味なら、切り替えスイッチ（<code>--manual-mode plain</code>）を付けられます。そこだけ違っていたら、教えてください。</p>
 <p>次は、サーベイの再集計と、<code>html2md_old.py</code> の下書きに入ります。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>えーと、今の追加情報に基づいてサーベイ書き直さなくても大丈夫？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -701,7 +669,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <h2>今のサーベイの扱い</h2>
 <p>今のサーベイ（<code>survey_html.py</code>）は、<strong>そのまま残してOK</strong>です。表記ゆれ（WHOへの追加）と、ラベルの形の分布を知る用途は、もう済んでいます。新しい情報が出ても、変換スクリプト側の <code>--dry</code> で拾えます。</p>
 <p>次は、<code>html2md_old.py</code> を書いて、サンプル7本で動作確認を始めます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -713,7 +680,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 &quot;C:\Blog-tools3\doc2md.py&quot;<br />
 &quot;C:\Blog-tools3\MD2txt.py&quot;</p>
 <p>次html2md_old.py作るのにoldってつけてるのは意味があるのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -726,13 +692,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ul>
 <p>名前の衝突はありません。前に作った <code>html2md_lgbt.py</code>（LGBTの記事専用）は、LibreOffice版のHTMLのノイズ処理（font/span、<code>&lt;span&gt;**&lt;/span&gt;</code> の太字復元）が入っています。新しい <code>html2md.py</code> は、その処理も引き継ぎます。つまり、LGBT用は、<strong>今回のものに吸収されて不要</strong>になります。念のため <code>C:\Blog-tools3</code> には置かず、参考として手元に残しておけば十分です。</p>
 <p>この名前で進めます。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>はい、じゃあ作成よろしく。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -768,14 +732,12 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li>Git側は一切変更しない。</li>
 </ul>
 <p>次は <code>--dry</code> の結果を貼ってもらえれば、manual候補の理由の内訳から閾値（|you-ai|≥3、同種連続≥6）の調整を見ていける。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>今回のtxt2htmlでhtmlの内容が変わるから、とかもう一度やり直したほうがいいんやろうか？ってちらっと思ったり。</p>
 <p>ぶっちゃけ5.3 とほとんど話してない気がするけどw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -785,7 +747,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>それと、HTMLはGitに上げてなくて、上げるのはtxtだけ。txtはMD2txtの出力やから、txt2htmlの修正はそもそも関係しない。つまり再生成するとしても、括弧つきラベルが入った記事だけの話になる。</p>
 <p>その該当記事を洗い出す方法も簡単で、<code>md out/</code> を <code>🤖.*（</code> でgrepすればいい。ほとんど話してないなら、ヒットはせいぜい数本やろ。数本なら、その分だけ手でtxt2htmlを回し直せば足りる。</p>
 <p>ついでに、html2md.py を <code>--dry</code> で回したあとに report.csv を見れば、5.3ラベルの有無も確認できる。実数は、その時に分かる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -793,7 +754,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <pre><code>python -I html2md.py --dry
 </code></pre>
 <p>実行してみたぜ。1分経つが、またブランクが瞬くばかりw　これも処理重いんやなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -801,7 +761,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>固まってはなくて、普通に処理中のはず。進捗を出す処理を入れてなかったのが悪い、すまん。</p>
 <p>こっちの環境で測ると1本あたり約0.06秒やった。6,661本なら単純計算で7分前後で、Windowsやと倍近くかかるかもしれん。もうちょい待てば終わるはず。</p>
 <p>進捗表示を足した版(100本ごとに「何本目・経過秒」を出す)を、さっきの <code>html2md.py</code> として置き直した。今の実行を待ってもええし、止めて差し替えて回し直してもええ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -826,7 +785,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 レポート: C:\Blog-tools3\logs_html2md
 </code></pre>
 <p>今回ファイル作られてないよね？　めっちゃ探したわw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -841,7 +799,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>完成版MDの見本は <code>👤You:</code> から始まってるから、この3498本は先頭にラベルが無いまま出ることになる。「先頭は自動で補わない」と決めたのは、先頭が別の物（前置き・台本の導入）の場合を警戒してたから。でも実際の数がこれなら、方針を変えたほうが良さそう。</p>
 <p>案は、最初のラベルがAI（ChatGPT）で、その前に本文があるなら、先頭に <code>👤You:</code> を補う。最初のラベルがYouなら補わない（前置きの可能性がある）。こうすると、3498本のうち大半が見本と同じ形で揃うはず。補った分はレポートに「先頭You補完」で記録する。この形でええなら入れるで。</p>
 <p>あと、<code>manual_candidates.txt</code> の理由の内訳を貼ってくれたら、閾値が妥当か一緒に見られる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -849,7 +806,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>あーこのあたりから、注釈、注意書き。前回の引き続き説明。仮タイトルってのが定番になってる。<br />
 単にログを張るってのから、ブログでの見せ方にこだわるようになってきてる時期やからね。</p>
 <p>んで、作成ファイルは、新しいフォルダ見落として「logフォルダの中」を探してたからやねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -864,13 +820,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <p>Manualフォルダに放り込む時の変換方式として、<code>--manual-mode plain</code> を足した（既定は今まで通りの <code>labels</code>）。plainにすると、ラベル付けを一切せず、元のh5の <code>ChatGPT:</code> 行はそのまま見出し(<code>###</code>)として残る。MD2txtを通すと「ChatGPT:」の文字だけが元の位置に残るので、1のグループにはこっちが向いてる。2のグループは通常の <code>labels</code> で出して、足りない分だけ手で補えばいい。</p>
 <p>差し替え版の <code>html2md.py</code> を置いた。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>えーと、まずはプレーンでやって、強制的に通すファイル選出してから、改めて本番で「ラベル付与」するってイメージでいいんかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -889,13 +843,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <p>前に出した <code>--manual-mode plain</code> は、この「2フォルダ方式」に置き換えた。1回の実行で両方扱えるし、フォルダを見れば振り分けが一目で分かる。差し替え版の <code>html2md.py</code> を置いたので、<code>Manual_plain\</code> は自分で作ってくれ（無くてもエラーにはならん）。</p>
 <p>迷ったら、まず <code>Manual\</code> に入れて出力を見て、ラベルが変やったら <code>Manual_plain\</code> に移す、でええと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、了解。ただの平文はこっちに行けっていうフォルダ作るってことね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -907,13 +859,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li>同じファイルを <code>Manual\</code> と <code>Manual_plain\</code> の両方に入れたら、あとに処理されるplain側の出力が <code>md out\</code> に残る。振り分けるときは、どっちか片方にだけ置いてな。</li>
 </ul>
 <p>フォルダ名は <code>Manual_plain</code>（アンダースコアつき、大文字小文字もこの通り）で、<code>html2md.py</code> と同じ場所に作ればええ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>よし、本番回したよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -926,14 +876,12 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li><strong>77本の振り分け</strong>: <code>Manual\</code> と <code>Manual_plain\</code> に入れて html2md.py をもう1回回す。この時、md out に追加で出力される。この3つは順不同でもいいけど、Gitと比べる前に77本が済んでると、D(Gitに無い)の中身が減って見やすい。</li>
 </ol>
 <p>先に 2 を回して、C(内容が違う)の一致率が低い順の上位を見せてくれれば、変換ルールの穴がまだ残ってないか分かる。一致率が極端に低いものは、ほぼ確実にHTML側の変換漏れか、構造の読み違いやから。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>今、MD2txt見たけどさ。、これフォルダ名md out C:\Blog-tools3\md out</p>
 <p>ここに新MDでとるから私がやるんじゃなくてClaude側で修正頼むわ。事故防止大事な。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -947,13 +895,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ul>
 <p>変換ロジック（<code>#</code> と <code>**</code> の除去）には一切触ってない。こっちで <code>md out</code> に1本置いて回し、<code>txt out</code> に出ることは確認した。</p>
 <p>それに合わせて、<code>compare_git.py</code> も既定の入力を <code>txt out</code> に変えたやつを同梱した。実行は <code>python -I compare_git.py --git &lt;Gitのローカルフォルダ&gt;</code> のままでいい。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ほんで二つほど開いてみたら事故ってたw　出だしがあなた：で、次から👤You:　これ、想定通り？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -963,13 +909,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>直し方は、記事の先頭（まだ何のラベルも出てない位置）にある、<code>あなた:</code> だけの1行を <code>👤You:</code> にすること。本文の途中に出てくる <code>あなた:</code> には触らない。サンプルで試すと、全文LGBTが You 52 → 53 になって、AI 53 とぴったり揃った。同じ型のずれが直るはず。</p>
 <p>ついでに、さっきの俺の読みも訂正する。先頭の無ラベル本文3,498本のうち、2026年の3,258本は注釈・仮タイトルのブロックやと言ったけど、2024〜2025年の分は、今回みたいな「先頭の <code>あなた:</code>」が混ざってる。直した版では、レポートの「先頭あなた:→Youラベル化」に件数が出るので、先頭無ラベル本文の数がその分減るはず。</p>
 <p>手順は同じで、差し替えた <code>html2md.py</code> で本番を回し直す（2分）。<code>md out\</code> は上書きされる。その後に <code>MD2txt.py</code> を回せば、<code>txt out\</code> も新しくなる。回し終わったら、「先頭あなた:→Youラベル化」の件数を教えてくれ。千単位でなければ、まだ別の型が残ってるかもしれん。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ざっくりサイズで年代違い選んでみた。　パッと見OKかな？　30程見てみたけどさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -987,14 +931,12 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>行頭が <code>You:</code> で始まるMDだけ名前が出る。<code>👤</code> が付いたのは <code>👤You:</code> で始まるからヒットしないので、素の <code>You:</code> だけが拾える。</p>
 <p><strong>「2026-10-04 戦闘機のミサイルの小さい翼の謎.html」を1本添付してくれ。</strong> それで原因が分かって、直せる。</p>
 <p>もう1つ、気づいたこと。2025-03-06 の Gemini の記事は、冒頭が <code>🤖ChatGPT:</code> になってる。ただ、これは変換の問題やなく、元HTMLの h5 が <code>ChatGPT:</code> やった、というだけに見える。変換が悪さした訳ではない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>並べてみると、すり抜けしとるっぽいね。<br />
 リストから変更漏れがあった？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1024,13 +966,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>注釈ブロックは先頭に残って、ラベルが付いた。本文の太字見出し(<code>**数字で見るとこうなる**</code>)はそのまま本文に残ってる。</p>
 <p><strong>副作用</strong>: <code>**</code> を無視するようになった分、これまで素通りしてた「太字のAI名の行」も検出されて、Manual候補が増える。サンプルでは、ロス火事の漫才（<code>**ChatGPT**</code> + 改行で台本）が新しくManual候補に入った。こっちは前に決めた方針どおり、漫才はManualで隔離するのが正解やから、むしろ良い方向。</p>
 <p>また本番を回し直してくれ（<code>md out\</code> は上書きされる）。ログの「manual候補」の数と、<code>manual_candidates.txt</code> を貼ってくれたら、増えた分の中身を一緒に見る。2026年の <code>you=0/ai=0</code> だった23本は、ほぼ全部が上の新しい読み方でラベル付きになるはず。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>html-2mdはファイル上書きして一新してくれるんだっけ？　確認ね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1045,13 +985,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </code></pre>
 <p><code>--clean</code> が消すのは <code>md out\</code> の <code>*.md</code> だけ。<code>Manual\</code> の元HTMLや、ログのフォルダには触らない。<code>--dry</code> と一緒に付けても、何も消さない（dryは書き出しも削除もしない）。</p>
 <p>MD2txt側の <code>txt out\</code> も同じ理屈で古いのが残る。MD2txtにも <code>--clean</code> があるので、<code>python -I MD2txt.py --clean</code> で回せば、<code>txt out\</code> の古いtxtも一掃される。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>こんな感じやねえ。で、えーとこのマニュアルのリストに従ってMDファイルをチェックして振り分けていけばいいんだっけ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1091,13 +1029,11 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <code>python -I html2md.py --clean</code> で再実行する（2分）。<code>logs_html2md\report.csv</code> を見て、You/AI数が変なものや、MDを開いて変なものだけを <code>Manual_plain\</code> に移し、もう1回回す。</p>
 <p>ラベル付きの記事（h5/h6が本物）を <code>Manual\</code> と <code>Manual_plain\</code> のどちらに入れるかで結果が変わる。h5/h6ラベルが元から無い記事は、どっちに入れても同じ平文になる。迷うのは2のグループだけやから、全部を1本ずつ確認する必要はない。</p>
 <p>最終的な正否は、後でGitと突き合わせて判断する。<code>compare_git.py</code> の C(内容が違う)の一致率が低いものを見れば、仕分けミスもそこで拾える。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>あ、マニュアルに入れるのはMDじゃなくてHTMLだっけ？　ちょっと混乱してきたぞ？w</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1117,7 +1053,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <p>だから、入れるのは「HTML」で、MDは回した結果として出てくるだけ。MDを見て仕分けるのは、1回回したあとの確認作業。仕分けるときの対象は、いつでも元のHTMLや。</p>
 <p>1つ注意。同じHTMLが <code>src html\</code> と <code>Manual\</code> の両方にあっても問題ない。保留されたものは、<code>src html\</code> からは出力されないので、<code>Manual\</code> 側の変換だけが <code>md out\</code> に残る。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1130,7 +1065,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>あなた</p>
 </div>
 <p>こんな感じになってるHTML　手直しでもいいんだけど、これ”あなた”はリストに入ってたっけ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1140,7 +1074,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>飾り（<code>＃＜</code> と <code>＞＃</code>）を剥がしてから判定するようにした。<code>＃＜あなた:</code> も <code>＃＜ChatGPT:</code> も <code>あなた:＞＃</code> も、ちゃんと話者ラベルとして通る。「＃＜ 食べる 4回目 要約まとめ」みたいな、ただの注釈行は、名前じゃないので今まで通り本文のまま。テスト用の短いHTMLでも、先頭の <code>＃＜あなた:</code> が <code>👤You:</code> になって、以降の <code>あなた</code> やChatGPTと同じ並びで出た。</p>
 <p>差し替え版の <code>html2md.py</code> を置いた。</p>
 <p>手直しが要るか迷ってるそのHTMLは、手で直さなくていい。次の本番で自動に通るか、通らなければManual候補に出る。ただ、先頭の1行が <code>＃＜あなた:</code> + 本文を同じ段落の改行でつないだ形なら、取りこぼす可能性がある。回した後にMDの冒頭が <code>👤You:</code> で始まってるか、1本だけ見てくれ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1150,7 +1083,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>貼り付けてるようにこれ「私が”私とGeminiの会話”をChatGPTに見せてるんだよねえ。<br />
 ところがなまじ<code>&lt;h5&gt;</code>でくくっちゃったから、枠が途中で終わってると。</p>
 <p>こういうのが手直し候補になるんかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1169,7 +1101,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 </ol>
 <p>直したHTMLは <code>Manual\</code> に入れる。h4に直したやつは、ラベルの整った状態で変換されるから、<code>Manual\</code> で回すのが良い。数が多くない間は、1のほうをおすすめする。</p>
 <p>差し替え版の <code>html2md.py</code> を置いたので、回し直す時はこれを使ってくれ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1177,7 +1108,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <p>問題があるってファイル見とるんやけどね。多分何らかの巻き込み事故でHTML消す際に巻き込んどるねこれ。</p>
 <p>元ファイルあるから、そっちから今移植中。<br />
 80個くらいやからしょうがないし、手作業でやるわ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1190,7 +1120,6 @@ Libre原因じゃないコロン直結（CSV）は二つ目の奴。</p>
 <li><strong>移植後のチェックは、レポートの you/ai の数だけ見れば足りる</strong>。<code>you</code> と <code>ai</code> が揃ってれば、まず問題ない。</li>
 </ul>
 <p>ここで貼ってもらった他のファイル（<code>R5HKXON</code>、<code>RXHDR7Y</code>）は、まだ開いてない。リストの該当ページを見れば足りそうやから、手作業が終わってから、もう一度 <code>--dry</code> の結果を貼ってくれたら、残りの中身を見る。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1213,7 +1142,6 @@ AIにはバイアスが存在する可能性があり、それは学習データ
 </code></pre>
 <p>これ、拾い損ねて注意に入ってる理由なんだと思う？</p>
 <p>ぱっと見交互に喋ってるけど<code>&lt;p&gt;</code>がいかんかったのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1241,14 +1169,12 @@ AIにバイアスがあるのか？
 </code></pre>
 <p>交互にラベルが付いた。気になるのは「思考プロセスを表示」の1行で、これはGeminiの画面のUI文言が混ざったもの。「生ログ」の方針に合わせて、消さずに残してる。いらんなら、HTML側で1行消すだけ。</p>
 <p>この記事のように、Gemini画面コピー系の「単独行ラベル」の保留は、HTMLを <code>Manual\</code> にコピーして回せば、きれいにラベル付きで出るはず。全部を <code>Manual\</code> に入れる前に、1本だけ試して仕上がりを見てくれ。差し替え版の <code>html2md.py</code> を置いた。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>Metaだけど、こっちが元本ね。html	you/ai差 8/5って。</p>
 <p>日付ついてるのが加工後ね。比べてどう？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1280,13 +1206,11 @@ AIにバイアスがあるのか？
 <li>262行目：<code>&lt;br&gt;&lt;div …&gt;&lt;h5&gt;あなた:&lt;/h5&gt;&lt;p&gt;&lt;/p&gt;</code> の1行を丸ごと消す。</li>
 </ul>
 <p>もう一つの選択肢として、元のログ（odt/docxやMeta AIの画面）が残ってるなら、そっちから移植したほうが確実や。262行目のあたりは、元々どういう会話やったか、HTMLだけでは断定できんからな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>手動修正。元ネタの時からミスってたからって事かあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1299,13 +1223,11 @@ AIにバイアスがあるのか？
 <li><strong>148行目と195行目</strong>: <code>&lt;h5&gt;Meta AI:&lt;/h5&gt;&lt;p&gt;</code> の直後に <code>&lt;p&gt;</code> が続いて空の段落ができてるけど、出力には影響してない。</li>
 </ul>
 <p>この記事はこれで完了。<code>src html\</code> の元ファイルに上書きしとけば、次の本番で自動で通る。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>このGeminiとのやり取りはうまく読めそうかなあ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1334,7 +1256,6 @@ AIにバイアスがあるのか？
 <p>AIが1つ多いのは、冒頭のGeminiの発言が、別の場所からの貼り付けで始まってるから。中身どおりで、ズレではない。</p>
 <p><strong>注意点</strong>: この分割は <code>Manual\</code> のときだけ効く。自動判定では、今まで通り「コロン直結あり → Manual候補」で保留される。本文中の「あなた：」で始まる行（AIがユーザー発言を引用してる場合など）を、勝手にラベル扱いするのを防ぐためや。<code>Manual\</code> に入れるのは、自分で見て「これは会話や」と判断した記事だけ、という前提になる。</p>
 <p>2026年の「AI査読」系（コロン直結が理由で保留されてた十数本）も、たぶん同じ形やから、<code>Manual\</code> に入れればまとめて読めるはず。差し替え版の <code>html2md.py</code> を置いた。自動側の判定はテストサンプルで変わってないことも確認した。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1342,7 +1263,6 @@ AIにバイアスがあるのか？
 <p>いまのところ、Meta、Geminiでよくこける印象があるなあ。<br />
 まあ、あっちは「読ませに行くところ」だからってのはあると思う。</p>
 <p>AIが複数出ると、順番とか絶対崩れるもんね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1356,7 +1276,6 @@ AIにバイアスがあるのか？
 <li><strong>h5が無い=最初から構造的な手がかりがゼロ</strong>：h5がある時はそこを軸に機械的に切れるけど、無いと「段落の形」からの推測になるから、崩れやすい。</li>
 </ol>
 <p>ChatGPTとClaudeは公式エクスポートのHTML構造がしっかりしてる（h5で区切られる）から、複数AIが出てきても構造さえ保たれてれば順番は崩れにくい。GeminiとMetaはそこが弱いから、複数AI絡みだとまさに「構造の継ぎ目」で事故る、という傾向かな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1367,7 +1286,6 @@ HTMLで、二カ所に分けるって言ってたマニュアルフォルダだ�
 <div class="gap"></div>
 <p>C:\Blog-tools3\manual</p>
 <p>このホルダ、すでにMDが入ってるわ？　多分別アプリで使ってるんだよ。どれかに入るよう指示出してなかったっけ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1386,13 +1304,11 @@ HTMLで、二カ所に分けるって言ってたマニュアルフォルダだ�
 --manual-plain 既定: C:\Blog-tools3\Manual_html_plain （旧 Manual_plain）
 </code></pre>
 <p>みたいに名前を分けて、doc2md.py用の<code>manual</code>には触らないようにする。今すぐ直してこっちのデフォルトを変えたファイルを用意するけど、それでいい？</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>うん、それでお願いね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1405,14 +1321,12 @@ HTMLで、二カ所に分けるって言ってたマニュアルフォルダだ�
 <p><code>--manual</code>のデフォルトを<code>Manual</code> → <code>Manual_html</code>、<code>--manual-plain</code>を<code>Manual_plain</code> → <code>Manual_html_plain</code>に変更した。ロジック自体はいじってなくて、フォルダ名だけ。</p>
 <p>今、既存の<code>C:\Blog-tools3\manual</code>に入ってるファイルは、もしこれが<code>doc2md.py</code>用の完成MD（手直し済み）なら、今のまま置いておいてOK。html2md.py側は次回から<code>Manual_html\</code>を新規に作って使う形になる。</p>
 <p>念のため確認やけど、<code>manual</code>フォルダの中身、中身を見た感じ「完成形のMD」っぽい？　それなら今回の原因（doc2md.py用の置き場に、html2md.py用のHTMLを入れようとしてた）で合ってるはず。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>manualフォルダは、確か作成されたMD→HTMLやる時に、そこにあるものは「弄らずに」HTMLにするっていう奴だったはず。<br />
 完成と言えば完成になるのかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1426,7 +1340,6 @@ HTMLで、二カ所に分けるって言ってたマニュアルフォルダだ�
 <li>次にtxt化・HTML化する時は、その手直し版がそのまま使われる</li>
 </ul>
 <p>という「人間の最終チェック済み＝これ以上doc2md.pyに触らせない版」という意味での完成。html2md.py側の<code>Manual_html\</code>（未変換のHTML、強制変換の入力）とは完全に別の工程・別の中身やから、名前を分けて正解やったね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1436,7 +1349,6 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
   ※ doc2md.py（別パイプライン）の manual\ とは別物。あそこは「完成MDの上書き置き場」で
 </code></pre>
 <p>稼働してるけど、なんかエラー出たね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1444,13 +1356,11 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
 <p>ごめん、これは私が足したコメントのせいや。さっき「前からある無害な警告」と言ったけど、16行目は今回追加した説明文で、<code>manual\ </code> のバックスラッシュをPythonがエスケープ文字として読もうとして警告を出してた。</p>
 <p>変換処理には影響なくて、今回の<code>--clean</code>はそのまま最後まで走って大丈夫。ただ将来のPythonでエラーになる書き方やから、消しておく。</p>
 <p>今走ってる<code>--clean</code>は止めずに最後まで回してOK。出てくるMDは、差し替え版で回した場合とまったく同じになる。次に回す時から新しい<code>html2md.py</code>に置き換えてくれれば、警告は出なくなるよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>結果こんな感じやね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1514,14 +1424,12 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
 <li><strong>英語翻訳文</strong>（2025-05-29の2本）：コロン直結17/24。翻訳だから話者ラベルが英語表記になってる可能性</li>
 </ul>
 <p>この4グループをまとめてフォルダに振り分けたら、残りは一桁になりそう。グループごとの判断材料が欲しければ、該当ファイルを何本か上げてくれたら中身見るよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>これ、manual_htmlとかに既に入れてる奴は相殺してる？<br />
 新たにリストに見ない奴もいて「ちょwww」ってなってるw　キリがねえ奴w</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1572,13 +1480,11 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
 <p>115 − 43（別AI名誤爆）− 34（Manual済みの居座り）= 38本。</p>
 <p>あと、<code>md out\</code>に前回できた<code>__1234.md</code>みたいなゴミ名のMDが5本残ってるはずやから、<code>--clean</code>付きで回せば消える。</p>
 <p>ちなみに、さっき候補リストから拾ったグループ分析は、34本のManual済みが混じってた前提やったから、残り38本はもっと絞れてるはず。回してみて残ったリスト見せてくれたら、また見るよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>これ、直せるって言ってなかったっけ、最初の＃＜の部分w　さっき同じ会話した気がw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1617,7 +1523,6 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
 </code></pre>
 <p>これはコロン付きやから本物のラベルと区別がつかん。82ターン中の2箇所やし、これを機械的に落とそうとすると本物の短い返事（「お、おう笑　やってみましょうか！」みたいなの）まで巻き込むから、手を出さんかった。MDで手直しするか、そのまま生ログとして残すか、好きな方で。</p>
 <p>ちなみにこの寸劇部分が、さっき閾値を3に上げた「別AI名連続」で<strong>4回</strong>とカウントされてる。つまりあの判定自体は無駄ではなくて、閾値が1だったのが問題やっただけ、という裏付けになった。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -1625,7 +1530,6 @@ C:\Blog-tools3\html2md.py:16: SyntaxWarning: &quot;\ &quot; is an invalid escape
 <p>あー、寸劇で普通に🤖AI:みたいな表記もありうるしなあ。</p>
 <p>HTMLやから、読み込んで、メモ帳で一括変換でもいいんじゃがw<br />
 もう数も見えてきたしね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1662,14 +1566,12 @@ ChatGPT：「慎重に評価しなきゃ…（ポリコレ7点）」
 <p>元は <code>ChatGPT（無料版）の評価は…</code> と <code>Copilot &amp; Gemini：「…」</code> という<strong>普通の文</strong>で、HTMLで段落が途中で割れてるだけ。だから単独行ラベルに見えてしまう。</p>
 <p>これ、「ラベル直後の本文が助詞や<code>&amp;</code>で始まってたらラベルじゃない」という判定は作れるけど、2箇所のために入れる価値は薄いと思う。元HTMLで段落の切れ目を繋ぐ（<code>&lt;/p&gt;\n&lt;p&gt;</code>を消す）のが確実で、メモ帳で2箇所やる方が早い。</p>
 <p>数が見えてきたってのは同感で、ここから先は個別の癖やから、コードで追うより手で直した方が早い領域に入ってる。回し直した時の候補リスト見せてくれたら、まだグループで潰せるやつが残ってるかは見るよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>さあ、さいどファイル手直しして、新しいpy回してみた。</p>
 <p>ファイル、マニュアルに避難させてるはずなのに、注意で出てないかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1779,14 +1681,12 @@ ChatGPT：「慎重に評価しなきゃ…（ポリコレ7点）」
 </table>
 <p>フレーム抽出の10本は、差が開いてるだけで構造は正常に読めてる（連続maxも4〜12）。単語を投げて返させる作業ログやろうから、<code>Manual_html\</code>に入れたら素通しで通る。10本まとめて片付く。</p>
 <p>ちなみに<code>you=0 ai=1</code>で auto 通ってる22本を念のため見たけど、記事本文が無ラベルで末尾にAI感想が1個付くパターンやから正常。あれは事故ってない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>このあたりは交互にやってる掛け合いなんやけどね。<br />
 GPTが<code>&lt;h6&gt;</code>でユーザーが<code>&lt;h5&gt;</code>やから変更行けるかなあって期待したんやけど。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1845,14 +1745,12 @@ ChatGPT: ええで！ なんやなんや？ まさか「おでんの具…
 </code></pre>
 <p>31箇所（治外法権16＋食料品15）直った。残りゼロも確認済み。回帰テストも全部変化なし。</p>
 <p>ちなみに、プロンプトテスト3回目と4回目には重複が無い。同じ日に作ってるのに書き方が違うのは、途中でコピーの仕方を変えたんやろね。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>で、確認だけどさ。このファイルに含まれるファイル名をチェックしろって意味だと思ってたんだけど、内容的にはあってる？</p>
 <p>manualに避難したらリストから消えるって思ってたんだわ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1918,13 +1816,11 @@ ChatGPT: ええで！ なんやなんや？ まさか「おでんの具…
 </tbody>
 </table>
 <p>これで20本。残り7本（Grok 2025年版、単独行ラベル系4本、単語を下ろす2本）は個別に中身見た方がええやつ。中身上げてくれたら見るよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>おかしいなあ、ここ2回、何回もコピーして移動してるはずなのに。実行途中で消えて無くなるとか、別フォルダ移動とかってことはないよね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1957,14 +1853,12 @@ ChatGPT: ええで！ なんやなんや？ まさか「おでんの具…
 </ol>
 <p>心当たりの一番濃いのは<strong>旧フォルダ</strong>。さっき<code>Manual</code>→<code>Manual_html</code>に名前変えたから、エクスプローラの履歴やショートカットが古い<code>Manual\</code>を指してると、入れても見に行かない。しかもそこはdoc2md.pyの<code>manual\</code>やから、html2md.pyからは完全に見えん。</p>
 <p>前回の実行では46本ちゃんと認識されてたから、仕組み自体は動いてる。どこかで入れ先がズレたか、同じ46本を入れ直してたかのどっちかやと思う。結果貼ってくれたら切り分けるよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>悲報：ゴミ箱に入っていた模様www</p>
 <p>何をどおしたらそうなるんやw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -1989,13 +1883,11 @@ ChatGPT: ええで！ なんやなんや？ まさか「おでんの具…
 <li>数が合ってたら <code>python -I html2md.py --clean</code></li>
 </ol>
 <p>2番で「保留リストのN本がManual_htmlに入ってる」と出たら、3番で候補リストがちゃんと減る。今度は消える前に確認できるはず。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>では、チェックお願いね。ダブりあればそいつを消します。あと移動も。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2083,7 +1975,6 @@ ChatGPT: ええで！ なんやなんや？ まさか「おでんの具…
 </ul>
 <p><strong>plain側の4本をどうするかは判断がいる。</strong> 漫才台本やからラベル無しでいい、という整理ならplainのままでOK。でも中身は「あなた」と「ChatGPT」の掛け合いやから、他の爆弾漫才（h5/h6があってauto通過した4本）と揃えるなら<code>Manual_html\</code>。揃えた方が、あとでtxt→HTMLに戻す時に表示が統一されると思う。</p>
 <p>まとめると移動は：plain→Manual_html が <strong>5本＋（漫才4本は要判断）</strong>、src→Manual_html が <strong>8本</strong>。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2174,7 +2065,6 @@ htmlに</p>
 &quot;C:\Blog-tools3\Manual_html_plain\2025-08-04 哲学分析サイトってのを見つけたから全力で遊ぶ　AI感想.html&quot;
 </code></pre>
 <p>変更後のファイルです。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2232,7 +2122,6 @@ htmlに</p>
 <p><strong>ついでに2点報告。</strong></p>
 <p>さっき入れた「ラベル+改行」の修正で、<code>Manual_html\</code>にある4本（大きい奴17、悲報大臣35、御用ドローン56、JSミル49）が<strong>ラベル付きで変換されるようになった</strong>。前はManual_htmlに入れてもラベル無しで出てたやつ。漫才4本はplainのままやから、言うとおりタグ無しで出る。</p>
 <p>もう1点、<strong>リネームの下流への影響</strong>。MDとtxtのファイル名はHTMLの名前を引き継ぐから、腐る通貨の2本は<code>compare_git.py</code>から見ると「新しいファイル2本」＋「Gitにある旧名のtxt 2本が行方不明」に見える。意図したリネームやから問題ないけど、比較結果にD判定（Git側にしか無い）で出てくるはずやから、その時に驚かんように。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2255,7 +2144,6 @@ htmlに</p>
 &quot;C:\Blog-tools3\Manual_html\2026-02-08 Geminiに語ってみる「腐る通貨（30年後）」のアイディア　その2.html&quot;</p>
 <p>・移動漏れ<br />
 &quot;C:\Blog-tools3\Manual_html_plain\2025-04-21 繰り返しにおける幸せの考察をアップするときのやり取り２　AIログ.html&quot;</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2279,7 +2167,6 @@ htmlに</p>
 </code></pre>
 <p>「フレーム　抽出」で検索したから、これだけ網に入ってない。日付違いの同じ記事で、you/ai数も1/6で同一。<code>2025-04-03 抜粋ログ</code>の方は別タイトルやからManual_htmlにあるままでOK。</p>
 <p>これを片付けたら<strong>manual候補は0</strong>。日付の突き合わせは、<code>compare_git.py</code>のA/B/C/D判定でまとめて出てくるから、そこで一気に見た方が楽やと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2295,7 +2182,6 @@ htmlに</p>
 <p>・Manual<br />
 &quot;C:\Blog-tools3\Manual_html\2025-04-03 単語を下ろす一時間、1000→62000　一時まとめ.html&quot;</p>
 <p>ファイルサイズも確認したうえで名前調整完了。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2350,7 +2236,6 @@ python -I MD2txt.py --clean
 python -I compare_git.py --git &lt;リポジトリのパス&gt;
 </code></pre>
 <p>日付の突き合わせは最後のcompare_gitでA/B/C/D判定にまとめて出るから、そこで一気に見るのが楽やと思う。元から作り直した分は、たぶんC判定（名前は同じで中身が違う）かD判定（Git側にしか無い）に固まって出てくる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2358,7 +2243,6 @@ python -I compare_git.py --git &lt;リポジトリのパス&gt;
 <p><code>python -I html2md.py --clean</code><br />
 　これやる前に何かやることあったっけ。<br />
 ちょっと麻痺してきたわwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2387,13 +2271,11 @@ python -I compare_git.py --git &lt;リポジトリのパス&gt;
 </code></pre>
 <p>6,600本書き出す前に2分で確認できるから、この順番がええと思う。今日はフォルダ移動が多かったし、ゴミ箱の件もあったしな。</p>
 <p>それ以外は何も要らん。<code>MD2txt.py</code>は前に直した版（<code>md out</code>→<code>txt out</code>）がそのまま使えるし、<code>md out\</code>の古いMDは<code>--clean</code>が消してくれる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>さあ、どうだろ。本番行ってよろしいか？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2482,14 +2364,12 @@ python -I MD2txt.py --clean
 python -I compare_git.py --git &lt;リポジトリのパス&gt;
 </code></pre>
 <p>6,662本書き出して、txtも同数。お疲れさん、ゴミ箱事件込みで長かったな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>リポジトリのパス　これ、参照行く形にできそうかな？　パスワードじゃなくて<a href="https://github.com/unsuitable-junkyard/logs">unsuitable-junkyard/logs: Preserving human thought patterns through AI dialogue logs. 5,000+ entries and growing.</a></p>
 <p>ここであっとる？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2510,7 +2390,6 @@ python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 </code></pre>
 <p><code>.txt</code>が並んでたらそのまま実行してOK。<code>.html</code>やったら言って。比較の対象を変えるか、<code>txt2html.py</code>を通してHTML同士で比べる形に直す。</p>
 <p>ちなみにcompare_git.pyの年の範囲は<code>[12][0-9][0-9][0-9]</code>やから、2030と2050のフォルダもちゃんと拾う。未来日付で何置いてるんかは知らんけど、取りこぼしはない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2531,7 +2410,6 @@ Updating files: 100% (7936/7936), done.
 C:\Blog-tools3&gt;python -I compare_git.py --git &quot;C:\Blog-tools3\gitlogs&quot;
 Git側 txt: 7916 本 / 名前が衝突: 1
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2570,7 +2448,6 @@ Git側 txt: 7916 本 / 名前が衝突: 1
 <p>もう動いてるから、たぶんこれ書いてる間に終わってる。</p>
 <p><strong>それより気になるのが<code>名前が衝突: 1</code>。</strong> Git側で、NFKC正規化＋空白除去して小文字化すると同じ名前になるtxtが2本ある。<code>logs_compare\git_name_collisions.txt</code>に出てるから、何と何が衝突したか見といて。全角半角か空白の違いで、同じ記事が二重に上がってる可能性がある。</p>
 <p>あと<strong>Git側7,916本 vs 新txt 6,662本</strong>で1,254本の差。D判定（Gitに無い）じゃなくて逆方向——「Gitにあるけど新txtに無い」分やね。compare_git.pyはこの方向を出さん作りになってる。2024年より前（2010/01、2012/09、2014〜2023）の記事がsrc htmlに入ってないとか、そういう話やと思うけど、必要なら逆方向のリストも出せるようにするよ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2581,7 +2458,6 @@ Git側 txt: 7916 本 / 名前が衝突: 1
 A 完全一致 0 / B ラベル行だけ違う 0 / C 内容が違う 6559 / D Gitに無い 103
 レポート: C:\Blog-tools3\logs_compare
 </code></pre>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2664,13 +2540,11 @@ A 完全一致 0 / B ラベル行だけ違う 0 / C 内容が違う 6559 / D Git
 2026-01-29 4象限で考える「税と資本と命令権と支配」の話　その1.txt   ← 半角の「1」
 </code></pre>
 <p>全角と半角の「1」違いで、同じ記事が2本上がってる。Git側の掃除案件。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>とりあえず、CMDの様子を。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2736,7 +2610,6 @@ Chat GPT:
 </code></pre>
 <p><strong>その結果次第で判断が要る。</strong> B2が大量に出たら、残る問題は「改行をGit側の形に戻すか、新しい形で統一するか」の一択。戻すならhtml2md.py側で、段落内の改行をどう扱うか変える必要がある。ただ元HTMLが<code>&lt;br/&gt;</code>で改行してるのか、ソースの折り返し（HTMLでは空白扱い）なのかで手が変わるから、そこは結果を見てから。</p>
 <p>Cに残った分が本当に中身の違いやから、そっちが本来見るべきリストになる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -2745,7 +2618,6 @@ Chat GPT:
 違ってるのは当たり前なんじゃねえの？</p>
 <p>名前が違う、人物ごとに---で区切りが出来る<br />
 反対に増えてる文字とかまで考えると、どこまで同じテキストあるっていうのかな？って。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2844,13 +2716,11 @@ Chat GPT:
 </code></pre>
 <p>みたいな形になるはず。C−がゼロなら「全部無傷で構造だけ直った」で作業完了。C−が出たら、そいつだけ中身を見る。</p>
 <p>5パターン全部を模擬データで通して、正しく振り分かることは確認済み。回し直してみて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>こんな感じかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -2904,14 +2774,12 @@ Chat GPT:
       うち 増減が両方向: K本
 </code></pre>
 <p>これで「3.4%短い」の正体がわかる。<code>--show 5</code>くらいにしたら、同じパターンが繰り返し出るか、ファイルごとにバラバラかも見える。繰り返しなら1箇所直せば6,438本全部片付く。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p><strong>これ</strong>　アスタリスク減るだけでも、結構軽量されんじゃね？<br />
 ##も剥がしたとか言ってたしさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -3019,7 +2887,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <li><strong>リスト記号 <code>-</code> vs <code>1.</code></strong>。元HTMLが<code>&lt;ol&gt;</code>やからhtml2md.pyは<code>1.</code>にしてる。Git側の<code>-</code>はAIが最初に書いた生テキスト。<strong>読者が見てたのは<code>&lt;ol&gt;</code>の方</strong>やから、今の<code>1.</code>が「表示されてたもの」に忠実とも言える</li>
 </ol>
 <p>1番は、<code>--strip-md</code>を外した状態で回し直してB2がどれだけ増えるか見てから。それで残った分が本当の改行問題や。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -3032,7 +2899,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <p>だから、元データがどこにもない場合にのみ「Gitのtxt」使ってMDを作るわけで。<br />
 だから現在Gitにtxtある以上、復元は容易なわけさ。</p>
 <p>３．今後Gitに上げるファイルはTXT中心で。これは特にMDに寄せる必要はないってわけ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -3084,7 +2950,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <p>これで「失われた時代」のどこに穴が空いてるかが一目でわかる。2024-10〜2025-12の行を見れば、txt→MD変換が必要な本数が出る。それ以前（2010〜2024-09）はそもそも今回の対象外やから、無視してええ分や。</p>
 <p>あと、さっきのMD2txt.pyの変更（<code>**</code>と<code>##</code>を残す）は<strong>Git合わせの理由やなく、txt2html.pyが<code>&lt;strong&gt;</code>に戻すのに必要やから</strong>という理由で残しといた方がええと思う。剥がすと太字が死ぬ。ただtxtがただの保管用で、HTMLはMDから作るなら、どっちでもええ。<code>--strip-md</code>で切り替わるから、必要になった時に選べばいい。</p>
 <p>次にやるべきは、Gitのtxt → MD の変換やね。<code>E_only_in_git.txt</code>の中から2024-10〜2025-12の分を拾って、txt2md的なものを通す流れになる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -3093,7 +2958,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 何ならこっちから流用したらいいのさ。そのためにずっと裏で準備してたわけ。<br />
 アカンかったらこっちからMD復元できんことないわなってさ。</p>
 <p>Gitに上げたのは「どこにも見当たらん！」って奴だけだからねえ。あくまでも「過去に上げた形跡がある」なら、どこかにデータないとおかしいっしょ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -3137,7 +3001,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <p>速度は実測して直した。1ファイルずつ照合すると1,357本で9.5分やったから、資産全部を1本に連結して1回で探す方式に変えて<strong>3分</strong>に落とした。結果は同じことを確認済み。</p>
 <p><code>--min-hit</code>は3箇所のうち何箇所当たれば「見つかった」とするかで、既定2。引用やテンプレで誤爆するようなら3に上げたらいい。逆に取りこぼすなら1に下げる。</p>
 <p>これで1,357本が「はてなから取れる分」「GPTから取れる分」「本当にGitしかない分」に割れる。最後の分だけが、Gitのtxt→MD変換が必要になる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -3145,7 +3008,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <p>さ、ちょっと作業方針も見えてきたところで、チャット引き継いで新しくやり直しますか。<br />
 このチャットも長くなったから何をするのか見失いがちだろうしねw</p>
 <p>引き継ぎのための情報、ちょっとまとめてもらっていいかな。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -3163,7 +3025,6 @@ HEAD_RE = re.compile(r&quot;^(#{1,6})\s+(.*?)...&quot;)                         
 <p>あと5章の冒頭に、次にやる5ステップを順番で書いてある。これだけ見れば再開できる形にした。</p>
 <p>新しいチャットでは、このファイルを貼って「C:\Blog-tools3の作業の続き」って言えば通じるはず。スクリプト本体も一緒に添付したら完璧やね。</p>
 <p>長かったな。ゴミ箱の件が今日のハイライトやったけどw</p>
-<hr />
 
 </div>
 </body></html>
