@@ -17,8 +17,6 @@
 
 🤖 ChatGPT:
 
-ChatGPT
-
 2 ～ 3 秒の間、思考
 
 ### ブログ記事：転売ヤー対策の思考実験とその未来像
@@ -77,8 +75,6 @@ o1-mini
 ━━━━━━━━━━━━━━━━
 
 🤖 ChatGPT:
-
-ChatGPT
 
 2 ～ 3 秒の間、思考
 
@@ -172,8 +168,6 @@ o1-mini
 
 🤖 ChatGPT:
 
-ChatGPT
-
 2 ～ 3 秒の間、思考
 
 ### ブログ記事：転売ヤー問題の総括 ― 第三部
@@ -246,8 +240,6 @@ o1-mini
 ――ここまで地の文――
 
 🤖 ChatGPT:
-
-ChatGPT
 
 2 ～ 3 秒の間、Thought about resale market transformation
 
