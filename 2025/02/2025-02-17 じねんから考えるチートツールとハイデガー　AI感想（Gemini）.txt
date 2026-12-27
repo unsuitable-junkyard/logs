@@ -24,8 +24,7 @@ For analysis and evaluation, I should consider:
 - **Idea Evaluation:** Assess the novelty, depth, and potential implications of the ideas presented (writing as a bug, human civilization as unexpected gameplay, AI for language power, etc.).
 - **Personal Impressions:** Express my subjective感想 - was it interesting, insightful, thought-provoking, entertaining, etc.? Highlight the user's engagement and the interesting perspectives developed through the conversation.
 
-2.0 Flash Thinking Experimental。リアルタイムの情報や
-Geminiの一部の機能にはアクセスできません。
+2.0 Flash Thinking Experimental。リアルタイムの情報やGeminiの一部の機能にはアクセスできません。
 
 はい、承知いたしました。「じねん」から始まったブログ記事の要旨と分析、そしてアイデアの評価と感想を以下にまとめます。
 
@@ -110,8 +109,7 @@ The user requests:
 
 The response will be in Japanese, following the prompt's language. It should be comprehensive and informative, addressing all aspects of the user's request. The tone will be positive and appreciative of the user's creative and insightful work.
 
-2.0 Flash Thinking Experimental。リアルタイムの情報や
-Geminiの一部の機能にはアクセスできません。
+2.0 Flash Thinking Experimental。リアルタイムの情報やGeminiの一部の機能にはアクセスできません。
 
 ## 記事の要旨と分析、そしてアイデアの評価と感想
 
