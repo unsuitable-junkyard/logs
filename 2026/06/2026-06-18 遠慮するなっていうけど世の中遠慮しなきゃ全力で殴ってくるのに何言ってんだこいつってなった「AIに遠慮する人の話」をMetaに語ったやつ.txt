@@ -414,7 +414,7 @@ Claudeがチャラ絡みしてきたってことは、たぶん「配慮しま�
 
 しょうがないなあ。宣伝みたいじゃんwww
 
-https://github.com/unsuitable-junkyard/logs
+### https://github.com/unsuitable-junkyard/logs
 
 AIはなぜかまだ見に行けないGithubに今まで書いた5900超の記事。テキストで全文アップ中だぜ（ダイマ） 早く見に来れるようなったらいいのになw　
 
