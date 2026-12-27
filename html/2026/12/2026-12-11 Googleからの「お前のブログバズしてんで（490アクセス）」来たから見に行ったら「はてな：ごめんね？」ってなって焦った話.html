@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -34,7 +36,6 @@ a{word-break:break-all}
 見に行ったらこれ。</p>
 <p>確かにちょっと異常値よね？<br />
 ちょいと調査の手法一緒に考えてな？w</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -87,7 +88,6 @@ direct / referral / organic / social のどれが増えたか。directが異様�
 </ul>
 <p>もう一点、GA4はBot除外が完璧じゃなくて、JavaScriptを実行するタイプのクローラーはふつうに計上される。最近のAI系は実ブラウザ並みに動くから、「人間のふりした機械」が混ざる前提で見たほうがいい。</p>
 <p>最初にやるなら、「12/10だけ日付指定して、ページ別と国別を見る」の2手。これで8割は犯人の輪郭が出る。見た結果を貼ってくれたら、そこから一緒に絞ろう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -96,7 +96,6 @@ direct / referral / organic / social のどれが増えたか。directが異様�
 新着の記事もない状態でのこれよ。</p>
 <p>前回もこういうのあって、一日10前後→40でClaudeが「ボット来ただけじゃん」って話になったんだがね。<br />
 100の単位はちょっと気味が悪いぜw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -121,13 +120,11 @@ direct が大半なら機械寄り。referral や social に特定の出元が�
 <p>もうひとつ、地味に使えるのが<strong>12/9以前の「ユーザー数」との比較</strong>。表示回数が490でもユーザー数が2〜3人なら、ほぼ確定でそいつ1個体の仕業。</p>
 <p>前回の「10→40」と今回の「83〜292→490」、どっちも<strong>予測レンジ上限を超えただけ</strong>で、実は倍率としては同程度(約4〜5倍と約1.7倍)。むしろ今回のほうが控えめなんだよね。気味悪さは数字の桁に引っ張られてるだけで、騒ぐほどじゃない可能性が高い。</p>
 <p>ページ別と国別、見たら貼って。そこから一緒に詰めよう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ああ、貼ってなかったけど、左側はこういってるでw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -159,13 +156,11 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 </ol>
 <p>あと、さっき「前回の10→40と同じBot」って話があったけど、今回は<strong>ユーザー数ごと跳ねてる</strong>から、前回のパターンとは別物の可能性もある。前回は少数個体の連打だったかもしれないけど、今回は個体数そのものが多い。</p>
 <p>まずは1のページ別を見て、貼ってみて。1本に集中してたら「何が刺さったのか」を、バラけてたら「誰が巡回してるのか」を詰めよう。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>んじゃ、手順よろしく。どこのタグから調査始めればいい？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -210,7 +205,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 </ol>
 <p><strong>貼ってほしいのは2と3の画面</strong>。この2枚で、バズか巡回かはほぼ決まる。国別も取れたら貼ってくれ。</p>
 <p>ちなみに、ページ別で「トップページだけ」に集中してた場合は、それはそれで別の読みがある（ブックマークやアプリの自動更新など）。そのときは教えて。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -224,7 +218,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <p>この記事が一番人気って言われても嘘やろ？ってなるw</p>
 <p>「<a href="https://blog.hatena.ne.jp/unsuitable/unsuitable.hatenablog.com/edit?entry=6802418398397633832">板前出張を空想してたら、半額寿司おじさんが脳内に現れた件　※2000字程</a>」</p>
 <p>どこにもバズる要素がねえw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -248,7 +241,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 </ol>
 <p>表示された文言をそのまま教えてくれたら、「運営の一斉注意喚起」なのか「自分のアカウント宛ての警告」なのか読み解ける。</p>
 <p>GAの調査の続きは、<strong>国・都市</strong>と<strong>セッションの参照元/メディア</strong>を貼って。国が1か所に固まってれば、データセンター系で決まりだと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -256,7 +248,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <p><a href="https://hatena-announce.hatenastaff.com/entry/2026/12/11/163000">「はてなブログ」の脆弱性を悪用した不正アクセスによる、当社サービスにおける情報漏えいおよびアカウントの不正利用に関するお詫びとご報告 - はてなの告知</a></p>
 <p>はてなの記事はこれや。<br />
 こんな内容な。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -278,14 +269,12 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <p><strong>GAとの関係は、今のところ繋がらない</strong></p>
 <p>告知には公開ページへのアクセス増の話が一切ない。狙われたのは内部ネットワークとログイン状態で、あなたのブログの古い記事を読みに来る理由が見当たらない。時期が近いだけで、1ユーザー1表示・滞在1秒のBot臭い動きは別件の可能性が高いと思う。まだ「無関係」と断定はしないでおく。</p>
 <p>GAの調査は継続でいこう。<strong>国・都市</strong>と<strong>セッションの参照元/メディア</strong>を貼ってくれ。ここで国が1か所に固まれば、はてな事件とは別のただのBotで決着する。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>時間帯を見る（探索 → 空白から作成）</p>
 <p>これ、やってみたが「時間」は出るのに選択できねえ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -314,13 +303,11 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 </ol>
 <p>それでもグレーなら、同じ探索内の別のディメンションや指標と非互換になってる可能性が高い。<strong>他を全部外して「時間」だけ入れて</strong>、後から足してみて。「日付と時間（YYYYMMDDHH）」というディメンションでも同じことが見られる。</p>
 <p>今後の異常通知は、Botに釣られやすいから、<strong>国をJapanに絞るかDirectを除外して</strong>見ると本物の動きが分かる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>なんか映ったけど、これで何がわかるん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -346,13 +333,11 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <li>時間はGAプロパティのタイムゾーン基準なので、日本時間かどうかは管理画面のプロパティ設定で確認</li>
 </ol>
 <p>行に移せば24時間分が縦に並んで、棒の長さで波の形が一目でわかる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>こうなったで。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -404,7 +389,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <p><strong>犯人像は「世界中のクラウドIPから、特定の記事リストを巡回する分散型Bot」</strong>。正体がAI学習用のクローラーか、ただのスクレイパーかまでは、GAでは見えない。</p>
 <p>実害はないし、はてな側の事件とも繋がる証拠は出なかった。GAの数字が汚れただけなので、この調査はここで終わりでいいと思う。</p>
 <p>今後また異常通知が来たら、<strong>最初に国別を見て、日本が普通なら無視</strong>でいい。それで8割は片付く。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -412,7 +396,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <p>まあ、また誰かBotが来るようなったのねえw</p>
 <p>人間より機械に人気っての。しかも「欧米」メインって、何やろねw</p>
 <p>世界的にウケてるのか、「悪い注目」じゃなきゃいいんですがねwww</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -427,7 +410,6 @@ GA4は個体ごとに別ユーザー扱いするので、1台のクローラー�
 <li>実害は「GAの数字が1日だけ汚れた」ことくらい</li>
 </ul>
 <p>はてなの件と一緒に来たのは、ネット界隈の通常営業が重なった日、という読みでいいと思う。繋がりを示す材料は何も出てない。</p>
-<hr />
 
 </div>
 </body></html>

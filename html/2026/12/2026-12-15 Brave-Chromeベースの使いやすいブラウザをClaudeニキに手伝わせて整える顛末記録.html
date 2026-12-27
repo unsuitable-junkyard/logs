@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -31,7 +33,6 @@ a{word-break:break-all}
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>Chromeベースのブラウザ,edge以外で使いやすい奴ってあったっけ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -57,13 +58,11 @@ a{word-break:break-all}
 </ul>
 <p>ちなみにこの手の「Chromium系」は、結局みんなGoogleが作ったエンジンの上に乗ってるので、「脱Google」目的なら実は同じ釣り堀で泳いでるだけ、というツッコミどころはある。本気で距離を置きたいならFirefoxとかSafariみたいな別エンジン組が本命になる。</p>
 <p>あと、ここ数年で各ブラウザの方針や開発状況はけっこう動いてるから、導入前に公式サイトで最新状況だけ見ておくと安心。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>今も動いてる無難な奴っていうとBraveあたりかな？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -76,13 +75,11 @@ a{word-break:break-all}
 <li><strong>有料版もある</strong>: 6月に「Brave Origin」という有料の簡素化版が正式リリースされた。通常版が有料化されたわけじゃないから、普通に使う分には無料版でOK。</li>
 </ul>
 <p>Chrome拡張もだいたいそのまま動くから、乗り換えコストは低い。ただ、Edgeを避けたい理由がGoogle依存への違和感なら、さっき言った通り中身はChromiumなので、そこだけは変わらない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ああ、ブラウザを分けて実験してみたい感じだからそこは大丈夫。アカウントごとにブラウザ分かれてる方が便利なこともあるっしょ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -101,13 +98,11 @@ a{word-break:break-all}
 <li><strong>ブックマークやパスワードの同期がバラバラ</strong>: ブラウザごとに同期の仕組みが別だから、片方にだけ保存したパスワードを後で探し回る羽目になりがち。パスワードはブラウザ外の管理ツールに寄せておくとだいぶ楽。</li>
 </ul>
 <p>実験として分けるなら、Braveを「雑に試す用」、既存のブラウザを「本命用」と役割を決めておくのが一番ストレス少ない。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ダウンロードリンクかWindowsアプリ。どっちが便利かねえ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -130,13 +125,11 @@ a{word-break:break-all}
 <li>コマンドが苦じゃなければ、<code>winget install --id Brave.Brave</code>の1行で入る。実験用に入れて、ダメなら消すという運用にはこれが一番早い。</li>
 </ul>
 <p>結論は、とりあえず試すだけならストア版が一番ラク。ただストア版と通常版で機能に差があるかは、今回調べた範囲では確認できなかった。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>PSでやる奴でいいね？　なんかPythonでPIPやってるのと似てる動きしてておもろいなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -155,14 +148,12 @@ a{word-break:break-all}
 <li><strong>中身</strong>: 実際にやってることは「公式のインストーラーを取ってきて自動で実行」。ストア版でも公式exeでもなく、第3の入り口ができる感じ。</li>
 </ul>
 <p>一番おもろいのは<code>upgrade --all</code>で、<strong>インストールしたアプリが全部更新される</strong>こと。Braveの実験のつもりが、ついでに他のアプリも更新されて環境がきれいになるという副作用がある。逆に、バージョンを固定してるアプリがあると一緒に更新されて困る場合もあるから、そこだけ注意。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>さて、次はコイツをBraveで動かす方法やね。ちょっと読んで内容確認して説明よろしく。<br />
 入れたのちょっと前やから全部忘れてるのさw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -199,14 +190,12 @@ a{word-break:break-all}
 <li>ついでに、<code>browse.html</code>が<code>&lt;all_urls&gt;</code>に公開されてる。他のサイトからこの拡張を入れてるかどうかを検知されうる設定で、実害は小さいけど地味に気持ち悪いポイント。</li>
 </ul>
 <p>ブラウザを分ける実験としては、「Brave＝エクスポート専用機」にするのは理にかなってる。ClaudeにログインしたBraveでだけ拡張を動かして、普段の環境は汚さない運用ができる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ああ、ここでこけてたんやなw　他のアカウントでは動いてたのにって悩んでたのよ。<br />
 ID入れるの忘れてたやｗ</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -219,14 +208,12 @@ ID入れるの忘れてたやｗ</p>
 <li>個人アカウントとチーム系のアカウントを使い分けてる → IDも別になる</li>
 </ul>
 <p>アカウントを切り替えながら使う運用なら、切り替えたらオプションのID確認、が癖になるとハマらない。Test Connectionが通れば、あとは普通にエクスポートできるはず。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>よし、ログもダウンロードできた。バージョンチェックするなら、これReadmeにGitリンクないよね？<br />
 わかる？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -248,7 +235,6 @@ ID入れるの忘れてたやｗ</p>
 <li>同名・似た名前の拡張が他にもいくつかある(Chromeウェブストア版など別作者のもの)。リポジトリのURLは、README本文の一致で当たりを付けただけだから、手元のコードと同じ作者かは断定できない。念のためリポジトリのファイル構成が手元のフォルダと同じか見比べておくと安心。</li>
 <li>「ログがダウンロードできた」なら今すぐ困ってはいない。急ぎじゃなければ、エクスポートが失敗し始めたタイミングで更新でも十分。</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -264,7 +250,6 @@ ID入れるの忘れてたやｗ</p>
 </ul>
 <div class="gap"></div>
 <p>放置っぽいね、ここも。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -286,7 +271,6 @@ ID入れるの忘れてたやｗ</p>
 <li>乗り換えると出力フォーマットが変わるはず。ブログ用に整えてる置換作業(「Human:」を「あなた：」に直す等)の手順が変わるかもしれないから、最初は1本だけ試し出力して見比べるのがおすすめ。</li>
 <li>複数アカウントでBraveを使うなら、Org ID不要の拡張の方が「入れ忘れで悩む」事故もなくなる。今回みたいに。</li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -294,7 +278,6 @@ ID入れるの忘れてたやｗ</p>
 <p>ま、壊れてからでいいやw<br />
 まえもClaudeの手借りて修正作業、他のjs弄ったこともあるしね。<br />
 そん時また考えようやw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -307,7 +290,6 @@ ID入れるの忘れてたやｗ</p>
 </ul>
 <p>内部APIを叩いてるタイプは、壊れ方が「何も起きない」「空のファイルが出る」みたいな静かなパターンになりがち。今回のOrg ID忘れと同じで、エラーが派手に出ないぶん、コンソールを見るのが近道になる。</p>
 <p>壊れたら、フォルダの中身と一緒に持ってきてくれれば見るよ。</p>
-<hr />
 
 </div>
 </body></html>
