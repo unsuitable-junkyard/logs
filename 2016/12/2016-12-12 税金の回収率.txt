@@ -15,7 +15,7 @@ GDPはそれぞれの国の経済の中で、どのくらいお金が動いた�
 
 グラフを作ってみた。
 
-![f:id:unsuitable:20161211173933p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20161211/20161211173933.png)
+![f:id:unsuitable:20161211173933p:plain](https://unsuitable-junkyard.github.io/logs/img/20161211173933.png)
 
 フィンランド・フランスなどのヨーロッパの高福祉国はやはり捕捉率も高い。
 この40年近くを40～50％の歳入。

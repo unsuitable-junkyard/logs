@@ -11,7 +11,7 @@
 誰か、他人の人生をサイコロを振った目に従って、設定を決めていくわけです。
 とはいえこのまんまではよく判らないので、画像を張ってみます。
 
-![f:id:unsuitable:20171223210618p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20171223/20171223210618.png)
+![f:id:unsuitable:20171223210618p:plain](https://unsuitable-junkyard.github.io/logs/img/20171223210618.png)
 
 左側にあるのが、作成された一人の人生。
 右側にあるのがデータテーブルです。
@@ -28,9 +28,9 @@
 自分も作ってみたい、って人に一応中身の関数を紹介します。
 
 
-![f:id:unsuitable:20171223211938p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20171223/20171223211938.png)
+![f:id:unsuitable:20171223211938p:plain](https://unsuitable-junkyard.github.io/logs/img/20171223211938.png)
 
-![f:id:unsuitable:20171223211208p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20171223/20171223211208.png)
+![f:id:unsuitable:20171223211208p:plain](https://unsuitable-junkyard.github.io/logs/img/20171223211208.png)
 
 RANDBETWEEN関数が、最小～最大を与えることで、乱数を発生させます。
 あとは右のテーブルから、該当する中身をvlookupで拾ってきて表示させると。

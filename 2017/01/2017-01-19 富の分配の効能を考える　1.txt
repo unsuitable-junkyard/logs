@@ -38,14 +38,14 @@
 
 まずは分析だ。上位八人の持っている資産の合計額を出そう。
 
-![f:id:unsuitable:20170119104038p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20170119/20170119104038.png)
+![f:id:unsuitable:20170119104038p:plain](https://unsuitable-junkyard.github.io/logs/img/20170119104038.png)
 
 面倒なので、１＄＝100円で計算をする。
 すると、総額で42兆円となる。日本の国家歳入とほぼ同じだね。
 
 さて、それでは貧困層は同じだけ持っているのだから、一人当たりの金額を出してみよう。
 
-![f:id:unsuitable:20170119104251p:plain](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20170119/20170119104251.png)
+![f:id:unsuitable:20170119104251p:plain](https://unsuitable-junkyard.github.io/logs/img/20170119104251.png)
 
 ワオ。一人当たり11800円となった。つまり、世界の貧困層は一人100＄ちょいしか持ってないってことだ。**日本人、マジ金持ちだね。**
 
