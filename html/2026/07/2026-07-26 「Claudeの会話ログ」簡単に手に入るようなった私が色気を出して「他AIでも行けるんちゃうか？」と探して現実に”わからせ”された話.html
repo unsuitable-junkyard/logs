@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -46,7 +48,6 @@ a{word-break:break-all}
 <p>結果このGitアプリがばっちりだったんだけどさ。Claude以外、GPT,MetaAI、Gemini、Copilot。<br />
 同様のアプリありそうか探してこれる？</p>
 <p>ポイントは「無料、オープンソース（できれば）、Markdownで、発言者が出る」を満たす感じね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -103,22 +104,22 @@ a{word-break:break-all}
 </tbody>
 </table>
 <p>MetaAIだけ露骨に扱い低いの、地味に「アカウント連携の闇」を感じるやつやな。査読実験のインフラとしては、TheBluCoderかrevivalstackの統合型を一本挟んで残り4社まとめてカバーする方が、MetaAI用に個別ツール探すより早い気がするで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>なるほど。まあ、Metaも他も本流じゃないからコピペで対応できるからとりあえずはしょうがないね。<br />
 統合型で無料だと</p>
-<p>ChatGPT・Gemini・Copilotは「マルチプラットフォーム統合型」が主戦場<br />
+
+<div class='quote'><p>ChatGPT・Gemini・Copilotは「マルチプラットフォーム統合型」が主戦場<br />
 Claudeみたいな単体特化OSSは少数派で、大半が&quot;全部乗せ&quot;型に収斂しとる：</p>
 <ul>
 <li>TheBluCoder/AI-chat-exporter：Gemini・Claude・ChatGPTに対応した強力なブラウザ非依存拡張機能。ES6アーキテクチャで拡張性重視、プライバシー優先設定あり。OSSでMarkdown対応、発言者ラベルも出る。本命候補の一つ。 <a href="https://github.com/TheBluCoder/AI-chat-exporter">GitHub</a></li>
 <li>revivalstack/ai-chat-exporter：ChatGPT・Claude・Copilot・Geminiに対応、Tampermonkeyベース。目次自動生成・YAMLフロントマター・リッチMarkdown整形付き。6,400本規模だと目次機能は地味にありがたいやつ。 <a href="https://github.com/revivalstack/ai-chat-exporter">GitHub</a></li>
 <li>rashidazarang/chatgpt-chat-exporter：ChatGPTとGoogle Geminiの会話をクリーンなMarkdown・HTML・PDFでエクスポート、忠実な発言者ラベル・コードブロック・表・数式を保持。インストール不要でブラウザ内完結。 <a href="https://github.com/rashidazarang/chatgpt-chat-exporter">GitHub</a></li>
 </ul>
+</div>
 <p>このあたり見てみればいいって感じ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -131,7 +132,6 @@ Claudeみたいな単体特化OSSは少数派で、大半が&quot;全部乗せ&q
 </ul>
 <p>Copilotまで欲しいなら<strong>revivalstack一択</strong>（3つの中で唯一Copilot対応）。導入の手間を最小にしたいなら rashidazarang。真ん中取るならTheBluCoder、って感じやな。</p>
 <p>ただ一点だけ気にしといたほうがええのは、この手のTampermonkey/拡張系はサイト側のDOM構造変更で普通に壊れる。socketteerのClaude版が「ソース公開されとる」の安心感あったのと同じ理由で、この3つも「最終更新日」と「Issue放置具合」だけは入れる前に見といた方がええで。revivalstackとrashidazarangは直近更新の形跡あったから今のところは大丈夫そうやけど。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -147,7 +147,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </div>
 <p>Tampermonkeyのところでインストールしろってとこまで来た。<br />
 これ、何をさせようとしとるか見当つく？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -161,13 +160,11 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>っていう、ページ内容を読んでファイル生成するだけのスクリプトってこと。サーバーに送信する記述がなければ動作はローカル完結のはず。</p>
 <p>ただし一点、これ<strong>GitHub上の元プロジェクトはrevivalstack/ai-chat-exporterやったのに、このインストール元はrevivalstack/chatgpt-exporterという別リポジトリ名</strong>になっとる。あと作者欄の「Refactored by Google Gemini」も気になるところで、これは「Geminiにリファクタリングさせた」という自己申告なだけで、第三者レビューが入った保証ではない。</p>
 <p>Tampermonkeyのユーザースクリプトは特性上、include先のページで動くJSがまるっと見える（＝ソースは読めば検証可能）から、インストール前に一度スクリプト本文をraw URLで開いて、fetchやXMLHttpRequestでどこか外部に送信してる記述がないかだけ目視confirmしとくのが安全弁になるで。せっかく「ソース公開されとる安心感」を条件にしてたんやから、ここで手ぇ抜くと本末転倒や。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ソース見たら11万字あるわw　さすがのClaudeもあかんやろ、この量はw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -181,13 +178,11 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </ol>
 <p>もしファイルをアップロードできるなら、こっちでgrep的に該当箇所だけ拾い出すこともできるで（全文を読むんじゃなくて、パターンマッチで危険ワード周辺だけ抜粋するイメージ）。それか、面倒ならブラウザの検索機能（Ctrl+F）でfetch(だけ探して、出てきた箇所のURL部分だけ確認する方が現実的かもしれん。</p>
 <p>11万字読み切る根性より、ピンポイントで怪しい箇所だけ潰す方が理にかなっとるわ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>とりあえずメモ帳のソース見たけど「fetch」ないらしいで？　カッコ外してもないってよ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -200,7 +195,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </ol>
 <p>この3つも全部ナシなら、「外部にデータ送る経路がスクリプト内に存在しない」とほぼ言い切れるレベルやで。11万字あっても、危険な処理は結局この数パターンの組み合わせでしか実現できひんから、キーワード検索だけで実質的な精査は終わる。</p>
 <p>ついでにXMLHttpRequestはnew XMLHttpRequestって書かれることが多いから、検索はXMLHttpRequestだけで拾えるはずや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -211,7 +205,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>// Trigger a re-evaluation of search filter if it was active</p>
 <p>atob(　なし</p>
 <p>これは…まあまあ大丈夫なラインかね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -224,7 +217,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </ul>
 <p>11万字の中に外部送信・難読化・動的コード実行の3大危険パターンが一つも無いってことは、「ページ内のDOM読んでローカルでMarkdown/JSON組み立ててダウンロードさせるだけ」という説明書き通りの動作をしてる可能性が高い。</p>
 <p>一応保険として、install後に一発試しに軽い会話でエクスポートしてみて、生成されたファイルの中身に見覚えのないURLやトラッキングっぽい文字列が混じってないかだけ確認しとくと完璧やな。それさえクリアすりゃ、あとは信じて使い倒して大丈夫やと思うで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -232,7 +224,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>サイト アクセス<br />
 アクセスした Web サイトのすべてのデータの読み取りと変更をこの拡張機能に許可します。</p>
 <p>あとはここを「特定のサイト」にして、AI各社限定にすればええな（猜疑心）</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -249,14 +240,12 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <li>（Grok対応謳ってるならgrok.comかx.comあたりも見とく必要あるかも）</li>
 </ul>
 <p>これで動作範囲が「AI各社のチャット画面だけ」に物理的に縛られる。11万字読ませた甲斐があったな、この最小権限の発想までセットでやっと「ちゃんと疑った」って言えるレベルやで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>拡張機能のここはどうなん？　オンにせんとあかん奴？</p>
 <p>ファイルの URL へのアクセスを許可する</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -265,7 +254,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>チャットのエクスポートはブラウザでclaude.aiとかchatgpt.comとかの<strong>ウェブページ</strong>を開いた状態で動く。ダウンロードされたMarkdownファイルを後でfile:///...で開いて中身をTampermonkeyに書き換えさせたい、みたいな特殊用途でもない限り、オンにする理由がゼロ。</p>
 <p>むしろここをオンにすると「ローカルディスク上のファイルを直接読み書きできる」権限まで拡張機能に渡すことになるから、さっきの「特定のサイト」に絞った努力と真逆の方向に穴を開けることになる。</p>
 <p>結論：<strong>オフのままで放置でOK</strong>。includeの5サイトだけ許可、ファイルURLアクセスはオフ、この2点セットが今回のベストな権限設定やな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -273,7 +261,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>試してみた。ClaudeとGPT。 エクスポーターに「今落とせるログ」ってのの数字が出ててさ。チャットを上下移動してスクロールさせると数が変わる。 これ、AI変えても一緒だから、やってるのは「描画されたテキストをMarkdownします」であって、昨日のアプリの｟全部持っていきます」ではないね。<br />
 今日は「Claudeの組織ID」聞かれんかったからおかしいなとは思ってたのさ。 しかも発言者の表記がされてないのもマイナス。<br />
 これならコピペと変わらんなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -285,14 +272,12 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </ul>
 <p>つまりこのツールは「<strong>手動スクロール＋コピペを自動化しただけ</strong>」で、昨日欲しがってた「一括・構造化・発言者付き」のエクスポートとは別物やったってことやな。看板に「Export」って書いてあっても、中身のレベル感は全然違う。</p>
 <p>Claude専用で使うなら、昨日見つけたsocketteer/Claude-Conversation-Exporterの方が正攻法。統合型は「複数プラットフォーム対応」を謳う代わりに、各サイトの一番深いAPIまでは踏み込まず「見えてる範囲を拾う」ローエンドな実装に寄りがちなんかもしれんな。広く浅くの典型パターンや。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 あなた:</div>
 <p>ってことは、残り二つ「導入の手間を最小にしたいなら rashidazarang。真ん中取るならTheBluCoder、って感じやな。」</p>
 <p>紹介してくれたこいつらも「その傾向」ってことで可能性高いのかね？　またがってできるってのはそういうことやろ氏。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -304,7 +289,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 </ul>
 <p>つまり<strong>対応サイト数の多さと実装の深さは大体トレードオフの関係</strong>にあるってことで、TheBluCoderもrashidazarangも「複数またいでる」時点で同じDOMスクレイピング方式である可能性がかなり高い。README読み返しても、&quot;scraper&quot;という単語がTheBluCoderの構成ファイル名（GeminiScraper.jsとか）にモロに出とったし、これは名前からして答え合わせ済みやったな。</p>
 <p>ただし発言者ラベルに関しては、DOM方式でもCSS構造がちゃんとしてれば拾えるはずやから、この2つはrevivalstackより多少マシな可能性は残る。ただ「組織API叩いて一括DL」レベルの網羅性は、単体特化ツール以外には期待せん方がええで。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -313,7 +297,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>このアプリ、落とすチャットの見出し（トークの開始位置）見えるのはありがたいから、まあ、コピペ範囲を目視できる意味ではありはあり。</p>
 <p>期待しすぎたって事やねえ。<br />
 普通の人、会話数十重ねること、あんまりないんやろうなw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -321,7 +304,6 @@ include <a href="https://chat.openai.com/*" target="_blank" rel="noopener">chat.
 <p>せやなw 「会話ログを6,400本規模で運用する」がそもそも母数として異常値やから、市場に転がってるツールは基本「たまに便利な会話をNotionに保存したい」くらいの需要にチューニングされとる。数十件どころか数件〜数十件が&quot;ヘビーユーザー&quot;扱いの世界やろ、これ。</p>
 <p>でも「コピペ範囲を目視できる」の再評価は的確な着地点やと思うで。見出しで区切りが可視化される分、手動コピペの「どこからどこまでが1トークか分からん問題」は解決しとるわけで、完全自動化じゃなくても<strong>作業の見通しが良くなる</strong>だけで十分ツールとしての価値はある。</p>
 <p>結局Claudeメインなら、本命はsocketteer版で一括処理、統合型ツールは「他社との比較・査読実験用に単発で拾いたい時の補助」くらいの立ち位置に落ち着きそうやな。役割分担としては悪くない組み合わせやと思うで。</p>
-<hr />
 
 </div>
 <div class='turn none'>
