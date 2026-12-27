@@ -20,7 +20,9 @@ h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
 hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
 .quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
 .gap{height:1.5em}
-pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
 code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
@@ -32,7 +34,6 @@ a{word-break:break-all}
 <div class='tag'>👤 You:</div>
 <p>入院中に浮かんだアイディアなんだけどさ。地図アプリって山ほどあるっしょ？<br />
 加盟店とか、使えるポイントとかで、表示するようなやつ。あれってテンプレ的にシステム組まれるようになって価格ってこなれてきてるのかな？って。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -50,7 +51,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>つまり、箱は安く作れるけど、中身（データの鮮度）を維持するコストが本体。アプリが山ほどあるのも、箱が作りやすいから乱立してるだけで、中身で勝ってるやつは少ないはず。</p>
 <p>ここでちょっと面白いのは、既存の「使える店マップ」って、だいたい決済事業者が自社の加盟店を出してるだけなんよね。PayPayもd払いも楽天も各自バラバラ。ユーザー目線で欲しいのは「今自分が持ってるポイント全部で、ここなら何が使えるか」の横断やのに、それをやるには各社のデータを握らなあかん。技術じゃなくて<strong>データの殴打権</strong>の問題になってるのが、こなれ度が頭打ちな理由やと思う。</p>
 <p>ちなみに、アイディアの方向性は「横断検索」「自分の持ちポイント登録で絞り込み」「使えない店を消す」のどれ寄りやったん？</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -60,7 +60,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 駐車場と連携してるとポイントアップ（使用料高くなる）。つまり、利用者は月数百円か数千円か、回数チャージしつつ、加盟トイレに駆け込めるってわけさ。</p>
 <p>んで利用回数に基づいて分配金が支払われるってわけ。50％くらいが本部の取り分で、実際に使われなければ本部はその分支払金が浮くから、リターンが増えるってわけさ。</p>
 <p>コンビニとかでもほら、無料トイレにうんざりしてるっぽいし意外と商機あると思わん？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -86,7 +85,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p><strong>逆に、ここは強い</strong><br />
 緊急度が高いから<strong>価格弾力性が低い</strong>。漏れそうな時に「300円は高い」と言う人はおらん。だから会員制より、会員番号なしの「その場で300円払ってQR解錠」を入口にして、リピーターを月額に誘導する方が筋がいいと思う。インバウンドのトイレ難民も、この入口なら取れる。</p>
 <p>駐車場連携も、車でトイレ探してる人は駐車とセットで金を落とすから理にかなってる。トイレの殴打権はこっち側にある、って構図やな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -95,7 +93,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 彼らは地域の無料トイレ知悉しとるけどさ。これって「ただ乗り」しとるわけでしょ？<br />
 会社ごとに締め出されたら、業務費として会社から引っ張れるんじゃね？ってことなわけ。</p>
 <p>で、あとトイレに関してはコンビニでもオーナー権限強いはずよ？　自分ところのトイレは使わせないっていうコンビニ、実際にあるからそのあたりは本部もそこまで言えないんちゃうかなあ。あれ負担デカいはずやしさ。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -114,7 +111,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 ドライバーは無料トイレを知ってるから困ってない。困ってないから会社に言わない。会社から見ると問題が存在してない。締め出しが本格化するまでは需要が顕在化せん。売り込む相手は運行管理者か安全衛生担当で、トークは「今、御社のドライバーは他人の店に無断で借りてます」の可視化になると思う。</p>
 <p><strong>さらに、最初の地図アプリの話に戻ってくる</strong><br />
 俺は「加盟店データの鮮度維持が泥沼」って言うたけど、ドライバーの頭の中にある「ここは綺麗」「ここは今は貸してくれん」の知識がまさにその鮮度データやん。使えた/使えなかったを報告させれば、彼らがデータの更新係になる。ただ乗りしてた連中が、一番の情報源に化ける。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -123,7 +119,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 そういう細かな現状確認はやっぱりこの手のサービスの肝になるやろねえ。<br />
 あと、「現在使用中」とか「4人待ち」とかさ。端末に読ませた順にアプリアップデートされたら「緊急時」に神扱いされると思うw</p>
 <p>地味だけどこういう機能いるやろ？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -134,7 +129,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>クレーム経路も、店側に「今日は使えません」の臨時閉鎖ボタンを持たせとくと、クレームが来る前に潰せる。ただ、クレームが入る頃には本人は漏れかけとるから、事後の折り返しより<strong>事前に嘘を出さない設計</strong>の方が効く。</p>
 <p>もう一個、「4人待ち」って表示された時の絶望を拾えるかが神扱いの分かれ目。欲しいのは一番近い店やなくて<strong>一番早く出せる店</strong>やから、距離と待ち人数を足して「ここより隣の店の方が早い」を出せたら、Google Mapsにも勝てる。</p>
 <p>ちなみに「緊急」ボタンは作った瞬間に全員が押して形骸化するやつやで。優先搭乗と一緒で、緊急枠を有料にするのは一番儲かるけど一番叩かれる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -142,7 +136,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>緊急ボタンを押すと「最寄り」に番号チャージされて「予約」兼発動やねw　その代わり500円ー1000円くらいは払ってもらわんとなあw<br />
 退室時に「終わったよ」をやらんと、延々チャージ（60分）とかにしておけば、みんな忘れないんちゃう？<br />
 つまり時間ごとに料金変わっていくわけさ。レジ支払いみたいなものかね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -160,7 +153,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 コンビニのレジ前で行列してる横で「トイレ代お願いします」は地獄やし、店員の手間が増えたら加盟店が降りる。チャージ残高から自動で引く形にしたら、店は何もせんでええ。</p>
 <p><strong>60分の長居は課金より見守りが先</strong><br />
 個室で倒れてる可能性があるから、60分を超えたら店に通知が飛ぶ設計にしとくこと。時間ログがあるから見つけられるのは、加盟店にとってもリスク対策として売りになる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -168,7 +160,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>ああ、「レジ支払い」は例えやね。イメージでは「入室」とロック、ロック解除と退室あたりがセンサーになるんやろうけど、そのあたり、どれくらいコストかかるかわからんからまあ、ゆるゆるでもいい気がする。<br />
 少なくともコード読ませんと解除しないロックは最低限必要やろ？　出る時に中のリーダーに見せたら「ロック解除」でもいいかもね。</p>
 <p>外側、内側にそれぞれ「解除読み込みリーダー」があってオートロックされるイメージやね。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -184,14 +175,12 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <li><strong>第3段階</strong>: 開閉センサーを足して、退室を自動検知</li>
 </ul>
 <p>電気錠を最初から全店に入れようとすると、設備投資で本部が死ぬ。ソフトだけで始めて、需要が見えた店から鍵を足す方が、50%取り分のモデルとも相性がええ。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>AIやなあw　妄想ビジネス、始まってもないのに「閉じこもり」心配するとはwww<br />
 そういうのは金出したフランチャイズのオーナーがガチればいい話で、ブレストの時はどうでもいいもんでしょうよw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -199,14 +188,12 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>始まってもない事業の安全管理を、頼まれてもないのに先に詰め始めるAI、たしかに一番いらん役回りやったわw 事業計画書のリスク欄を先に埋めるやつは、ブレストの席では嫌われる。</p>
 <p>しかもそれ、FCの本質をそのまま言い当ててる。<strong>本部は仕組みとブランドを売って、事故と設備の責任はオーナーが持つ</strong>。50%取り分で設備は店持ち、閉じ込めのリスクはオーナー持ち、というのは、FCとして一番きれいな形やん。本部は何もせんのに儲かる構造になっとる。</p>
 <p>ということは、このアライアンス、本部の本業は実は<strong>アプリと会員管理だけ</strong>やな。トイレそのものは1個も持たん。地図アプリが乱立するなら、トイレの在庫を持たずに「使える権利」だけを売る、民泊のAirbnbみたいな形になる。トイレ界のAirbnb、と言うたら資金は集まりそうやけど、実態は「人の家のトイレ貸します」やから、途端に面白くなるな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>で、ポイントはこれで「ユーザーのトイレ行動」データが手に入るわけやなw　大小便の回数。どこに売れるんやろなあwww<br />
 意外とGoogle…それともAppleの健康管理部門が興味持つかもしれんでw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -222,7 +209,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 </ul>
 <p>Apple側の目線やと、本命は<strong>睡眠データとの合体</strong>やな。夜中に起きたのがトイレのせいやったと分かるだけで、睡眠の精度が一段上がる。</p>
 <p>ただ、個人の排泄ログをそのまま売った日に会員が全員解約するから、売るのは匿名の集計だけにして、個人にはむしろ<strong>「あなたの腸レポート」を返す</strong>方が儲かると思う。健康診断の前に見せるだけで月額の付加価値になる。売るより見せる方が会員が増えるパターンやな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -231,7 +217,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 なんか「このアプリに許可します」にチェック入れて、自分から漏らし始める気がしまっせw　トイレだけになwww</p>
 <p>日本だと男性用は朝顔あるからたぶんそっちだと安価に貸せると思うけどねえ。<br />
 男女差別っていうなら、女性用朝顔開発すればいいんじゃね？ってねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -245,14 +230,12 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 </ul>
 <p>で、差別問題は<strong>設備で価格を分ける</strong>ことで消せる。男女で値段を分けるんやなくて「個室プラン」「小便器プラン」と呼べば、誰でも選べる。女性が小便器プランを選べんのは物理的な話で、レディースデーと同じ構造や。</p>
 <p>ちなみに女性用朝顔、<strong>世界で何回も商品化されてる</strong>んよ。発想自体は誰でも思いつくけど、普及はほとんどしてない。女性は小用でも個室を好む人が多いし、衣服の都合もあるから、「作ったけど売れなかった」が歴史になってる。ということは、設備のコスト構造の差は男女差じゃなくて、需要の差やな。</p>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>せやろ？　男でも大便器で落ち着いて小用したい奴もおるやろしねえ。ま、時間で「2分以内は安いモード」とかで充分やと思うけどね。回転数上がるんやからさ。<br />
 で、大か小か、そこまで精密データ追及する必要、あるやろか（真顔）　どっちもってことだってあるわけやしねw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -266,7 +249,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 </ul>
 <p>健康データとして本当に欲しいのも、大小の種別より<strong>回数、時間帯、先週との差</strong>のはずやな。夜中の回数が急に増えたとか、朝の滞在時間がじわじわ延びてるとか。変化が分かれば、中身は分からんでも十分意味がある。</p>
 <p>2分モードの唯一の弱点は、緊急時に「2分以内」と急かされること。切り替え時に30秒くらいの猶予を持たせるか、緊急ボタンで入った人は最初の5分を固定料金にしとけば、焦りの罠は避けられる。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -275,7 +257,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 あんな感じで最初の2分だと70円、そこから1分ごとに20円加算、そんなイメージさw<br />
 タクシーでもよくあるやん。そういう感じかな？</p>
 <p>で、ユーザーの過去データを使えば「そいつの占有予測時間」も精度上がるから待ち時間予測もしやすくなるってわけw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -291,7 +272,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 </ul>
 <p>予測が個人化されるほど、朝の長い人、夜は短い人、みたいな癖まで拾える。待つ側からしたら、前の人が朝のあの人やと分かった瞬間に別の店へ走れるわけで、さっきの「一番早く出せる店」にも直結する。</p>
 <p>ちなみに加算の分配比率は調整つまみになる。初乗り分を店に厚く、加算分を薄めにすれば「回転重視」、逆なら「長居歓迎」。店ごとの方針に合わせて出せるのも、FCっぽくてええと思う。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -300,7 +280,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 そういうので値段変わったっていいわけさ。</p>
 <p>イオンモールとかが「イオンカード会員様、一日1階トイレ無料とか。アプリで1500円購入でトイレサービスとかね。<br />
 あの規模になると事故も増えるだろうから、緊急時用の後払いトイレ（出る時に申告して、係員向かう）とかもいるかもだけど、まあそれは私が考えることじゃねえなあw</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -314,7 +293,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 </ul>
 <p>ここまで来ると、トイレは商品というより<strong>アプリの常用化装置</strong>やな。</p>
 <p>緊急時の後払いは、「それは私が考えることじゃねえ」で正解やと思うw ただ、イオンカード会員なら会員番号にカードが紐づいてるから、出る時に申告してその場で課金、は自然に成立する。非会員は前払い、会員は後払いで、会員になる動機がもう1個増える。</p>
-<hr />
 
 </div>
 <div class='turn user'>
@@ -322,7 +300,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <p>ってわけで、ざっくりビジネスモデルとしてはどうかねえ？<br />
 そこらの地図アプリよりは金にしやすいかもよ？　というか有料トイレある諸外国ならこれもうさっさとやってる奴やろうしな。<br />
 予約＆予測時間あたりが新しいアイディアってとこかね？</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -354,14 +331,12 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <li><a href="https://prtimes.jp/main/html/rd/p/000000001.000182005.html">Restpass 実証実験の拡大 (PR TIMES)</a></li>
 <li><a href="https://www.city.saitama.lg.jp/001/010/015/099/008/p132944.html">令和8年度スマートシティさいたまモデル推進事業 選定事業4 (さいたま市)</a></li>
 </ul>
-<hr />
 
 </div>
 <div class='turn user'>
 <div class='tag'>👤 You:</div>
 <p>ま、入院中の思い付きとしてはまずまずの遊びネタなったんちゃうかなw<br />
 ってわけで振り返りまとめ、よろしくねー。</p>
-<hr />
 
 </div>
 <div class='turn main'>
@@ -445,7 +420,6 @@ Google Maps Platform、Mapbox、MapLibre（オープンソース）＋OpenStreet
 <li><a href="https://prtimes.jp/main/html/rd/p/000000001.000182005.html">Restpass 実証実験の拡大 (PR TIMES)</a></li>
 <li><a href="https://www.city.saitama.lg.jp/001/010/015/099/008/p132944.html">さいたま市 選定事業4 (RestPass)</a></li>
 </ul>
-<hr />
 
 </div>
 </body></html>

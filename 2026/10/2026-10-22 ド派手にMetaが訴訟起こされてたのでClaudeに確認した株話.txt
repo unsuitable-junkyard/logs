@@ -10,8 +10,6 @@
 
 この記事読めそう？　無理なら貼るわ。
 
----
-
 ━━━━━━━━━━━━━━━━
 
 🤖 Claude:
@@ -35,8 +33,6 @@
 
 Sources: [Forbes JAPAN](https://forbesjapan.com/articles/detail/106995)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -45,8 +41,6 @@ Sources: [Forbes JAPAN](https://forbesjapan.com/articles/detail/106995)
 
 なんて言うか、なんで州が訴えてるのかとかさ。アメリカの裁判が雑に思えてくるわけねえw
 「おいお前、四半期で12兆円儲けたのか？　3割よこせ」みたいに見えるでしょ？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -83,8 +77,6 @@ Sources:
 - [Source NM](https://sourcenm.com/2026/03/23/new-mexico-meta-make-closing-arguments-to-jury-over-case-alleging-harm-to-states-youth/)
 - [Forbes JAPAN](https://forbesjapan.com/articles/detail/106995)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -95,8 +87,6 @@ Sources:
 ニューメキシコ：勝負に出て勝って「今から値切り交渉始まる」　金額は34.5億ドルー400億ドルのどこか
 
 これ、国家のすることなんやろか？wwwww
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -119,8 +109,6 @@ Sources:
 - [Courthouse News](https://www.courthousenews.com/articles/facebook-faced-with-massive-penalties-after-new-mexico-privacy-verdict)
 - [Forbes JAPAN](https://forbesjapan.com/articles/detail/106995)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -129,8 +117,6 @@ Sources:
 何やろ、便宜的には違うかもなんやけど「公」の判断で行う集合体で、その地域では最上位の法律を制定できる存在、やからねえ？
 
 これ、やりすぎたら「NM」はMetaのサービス配信しませんっていう「おま国」ならぬ「おま州」が起きてもおかしくないよね？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -163,8 +149,6 @@ Sources:
 - [TechCrunch](https://techcrunch.com/2023/07/03/pornhub-blocks-access-in-mississippi-virginia-and-utah-amid-changing-laws/)
 - [Route Fifty](https://www.route-fifty.com/digital-government/2025/08/bluesky-blocks-access-mississippi-citing-free-speech-and-privacy-concerns-over-age-verification-law/407680/)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -175,8 +159,6 @@ Sources:
 
 私が気になるのは「被害を被った住民」の算出もガバ。その賠償の行く末が州ってのがイミフなんですわよw
 代行訴訟よりもえぐいことなってないかい？
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -210,8 +192,6 @@ Sources:
 - [Boston Globe](https://www.bostonglobe.com/2026/08/07/nation/meta-ordered-pay-567-million-new-mexico-child-safety-case/)
 - [The Next Web](https://thenextweb.com/news/meta-new-mexico-jury-cambridge-analytica-verdict)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -221,8 +201,6 @@ Sources:
 
 こういうものってさ「是正勧告」したうえで、それでも尚さんから巨額の罰金ってのはまだわかるんやけどさ。
 何だろ、IT各社、特にGoogle,MSFT,Metaはフルボッコでよく燃えてるイメージあるわあw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -254,8 +232,6 @@ Sources:
 - [Tech Economy](https://techeconomy.ng/eu-slaps-apple-meta-with-797-million-fines)
 - [Forbes JAPAN](https://forbesjapan.com/articles/detail/106995)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -264,8 +240,6 @@ Sources:
 EULAなんてまともに読んどるやつおりゅ？って言いたくなるのは事実。
 
 でも、やっぱり州が巨額の金額得るのはちょっともやっとくるぜw
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -291,8 +265,6 @@ Sources:
 - [Fox News（AP報道）](https://www.foxnews.com/politics/report-says-anti-smoking-programs-underfunded-despite-tobacco-settlement)
 - [American Lung Association](https://www.lung.org/blog/who-benefit-tobacco-settlement)
 
----
-
 ━━━━━━━━━━━━━━━━
 
 👤 You:
@@ -300,8 +272,6 @@ Sources:
 タバコの賠償は草w　２０６０：１１８＝2.6%ってさ。それ、結局「お金欲しかっただけですぅ！！」って財源に溶かしとるやんけwwwww
 
 政治のいつもの光景よなあw　日本だけちゃうかったんや！！
-
----
 
 ━━━━━━━━━━━━━━━━
 
@@ -323,5 +293,3 @@ Sources:
 - [California Healthline](https://californiahealthline.org/morning-breakout/american-lung-association-report-finds-states-using-settlement-money-for-budget-deficits)
 - [KFF Health News](https://kffhealthnews.org/morning-breakout/dr00034062)
 - [Scientific American](https://www.scientificamerican.com/blog/news-blog/tobacco-settlement-money-squandered-2008-11-18/)
-
----
