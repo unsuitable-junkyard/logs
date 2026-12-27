@@ -745,13 +745,11 @@ elif median_age >= 40:
 
 ### 🇯🇵 日本の政治家の平均年齢
 
-日本の国会議員の平均年齢は約55歳前後で推移していますが、政党によっては60歳を超える場合もあります。特に与党や長期政権を担う政党では、高齢の議員が多くを占めています。また、地方議会でも高齢化が進んでおり、町村議会では60歳以上の議員が8割を超えるケースも報告されています
-。[NACTVA](https://www.nactva.gr.jp/html/research/pdf/remuneration_01_2.pdf?utm_source=chatgpt.com)
+日本の国会議員の平均年齢は約55歳前後で推移していますが、政党によっては60歳を超える場合もあります。特に与党や長期政権を担う政党では、高齢の議員が多くを占めています。また、地方議会でも高齢化が進んでおり、町村議会では60歳以上の議員が8割を超えるケースも報告されています。[NACTVA](https://www.nactva.gr.jp/html/research/pdf/remuneration_01_2.pdf?utm_source=chatgpt.com)
 
 ### 🇺🇸 アメリカの政治家の平均年齢
 
-アメリカでも同様の傾向が見られます。2025年時点で、下院議員の中央値は57.5歳、上院議員の中央値は64.7歳と報告されています
-。特に上院では高齢の議員が多く、80歳を超える議員も珍しくありません。このような高齢化は、若年層との価値観や政策の優先順位の違いを生み、政治の硬直化や世代間の断絶を招いていると指摘されています。[Pew Research Center](https://www.pewresearch.org/short-reads/2025/01/16/age-and-generation-in-the-119th-congress-somewhat-younger-with-fewer-boomers-and-more-gen-xers/?utm_source=chatgpt.com)
+アメリカでも同様の傾向が見られます。2025年時点で、下院議員の中央値は57.5歳、上院議員の中央値は64.7歳と報告されています。特に上院では高齢の議員が多く、80歳を超える議員も珍しくありません。このような高齢化は、若年層との価値観や政策の優先順位の違いを生み、政治の硬直化や世代間の断絶を招いていると指摘されています。[Pew Research Center](https://www.pewresearch.org/short-reads/2025/01/16/age-and-generation-in-the-119th-congress-somewhat-younger-with-fewer-boomers-and-more-gen-xers/?utm_source=chatgpt.com)
 
 ### 📺 メディアや他の分野との比較
 

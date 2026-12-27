@@ -493,9 +493,7 @@ ICチップがないと信用されないように変化していく中。表面
 それはもう**「顔だけ必死にメイクしたゾンビ」**のようで――
 
 - 推しキャラを貼り付け、
--
-
-A network error occurred. Please check your connection and try again. If this issue persists please contact us through our help center at [help.openai.com](https://help.openai.com/).
+- A network error occurred. Please check your connection and try again. If this issue persists please contact us through our help center at [help.openai.com](https://help.openai.com/).
 
 再試行
 
