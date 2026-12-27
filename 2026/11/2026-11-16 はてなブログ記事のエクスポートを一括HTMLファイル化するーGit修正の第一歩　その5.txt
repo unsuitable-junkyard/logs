@@ -1889,7 +1889,7 @@ python -I hatena2md.py --clean
 **ChatGPTにこの記事読ませたらこんな返しをしてきた件**
 この写真貼るために記事にしたまである。
 
-![](https://cdn-ak.f.st-hatena.com/images/fotolife/u/unsuitable/20260711/20260711215816.jpg)
+![](https://unsuitable-junkyard.github.io/logs/img/20260711215816.jpg)
 
 **ChatGPT:「AIで言語を学ぼう！！」**
 
