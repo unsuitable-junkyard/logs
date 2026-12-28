@@ -1,6 +1,6 @@
 ### インフレとマネーの話2
 
-　文字数：16000
+　文字数：17000
 
 ━━━━━━━━━━━━━━━━
 
@@ -228,6 +228,14 @@ o1
 人口の変化、米と金価格、労働者の日当と、日本酒の価格。
 あなたは、この変化から何を読み取るか、期待できますね。
 
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120001.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120002.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120003.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120004.png)
+
 ━━━━━━━━━━━━━━━━
 
 🤖 ChatGPT:
@@ -410,6 +418,14 @@ o1
 
 こちらも続きの物価変動グラフですね。すべて先ほど同様「初任給をコメ価格で割り戻し」したうえでの現在比較価値ってイメージです。
 うな重も、電車代も、学費も今とそんなに違わない気がするんですよね。
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120005.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120006.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120007.png)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250114120008.png)
 
 ━━━━━━━━━━━━━━━━
 

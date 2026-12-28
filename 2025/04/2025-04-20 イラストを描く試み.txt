@@ -310,6 +310,8 @@ AIが城壁の中で必死に生成してるのに、外から「うーん、ち
 
 画像が作成されました
 
+![](https://unsuitable-junkyard.github.io/logs/img/20250420120001.jpg)
+
 この画像を評価
 
 ━━━━━━━━━━━━━━━━
@@ -939,6 +941,8 @@ Yes。
 🤖 ChatGPT:
 
 画像が作成されました
+
+![](https://unsuitable-junkyard.github.io/logs/img/20250420120002.jpg)
 
 この画像を評価
 

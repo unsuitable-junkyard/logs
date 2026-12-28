@@ -1,6 +1,6 @@
 ### 急に思いついたんで年の瀬に「美女とおっさん」を三つの召喚陣から呼んでみる遊びをしてみた件（AIの性癖暴露）　その１
 
-　文字数：14000
+　文字数：15000
 
 ━━━━━━━━━━━━━━━━
 
@@ -36,6 +36,10 @@
 👤 あなた:
 
 プロンプトは共通。全部「無料版」で試してみた。 まずはプロンプト。そしてGPT画像を張っていくよ。 次の条件で絵を出力してください。 アニメ調 男性 中年 疲れた感じ 容姿は普通よりもやや「モテなさそうな感じ」 溜息をついてそうなイメージ
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120001.jpg)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120002.jpg)
 
 ━━━━━━━━━━━━━━━━
 
@@ -107,6 +111,10 @@ GPT（無料版）は：
 👤 あなた:
 
 さあ、つぎはGeminiですよ。ぶっちゃけ驚いた。さあGPT感想はいかに？
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120003.jpg)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120004.jpg)
 
 ━━━━━━━━━━━━━━━━
 
@@ -195,6 +203,10 @@ GrokはAI界のイーロン枠、**笑いに振り切るか、バグか、はた
 👤 あなた:
 
 さあ、ラストはGrokだ。あそこは指示すると２枚作製（ただし違い少ない）だから、差は少ないね。
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120005.jpg)
+
+![](https://unsuitable-junkyard.github.io/logs/img/20251230120006.jpg)
 
 ━━━━━━━━━━━━━━━━
 
