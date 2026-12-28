@@ -27,6 +27,7 @@ code{background:#f4f4f4}
 table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
 img{max-width:100%}
 a{word-break:break-all}
+img[src^="https://unsuitable-junkyard.github.io/logs/img/"]{max-width:min(480px,100%);height:auto}
 </style></head><body>
 <h1>「あんこ」で人生を考えてみる</h1>
 <div class='count'>文字数：2000</div>
@@ -35,7 +36,7 @@ a{word-break:break-all}
 <p>よく、<strong>自分の人生をここが足りない。アレがあったらと嘆く声を見かけます</strong>が、今回は他人の人生を追体験する「あんこ式人生ジェネレータ」を作ってみました。</p>
 <p>誰か、他人の人生をサイコロを振った目に従って、設定を決めていくわけです。<br />
 とはいえこのまんまではよく判らないので、画像を張ってみます。</p>
-<p><img src="https://unsuitable-junkyard.github.io/logs/img/20171223210618.png" alt="f:id:unsuitable:20171223210618p:plain" /></p>
+<p><a class="e" href="https://unsuitable-junkyard.github.io/logs/img/20171223210618.png" target="_blank" rel="noopener"><img src="https://unsuitable-junkyard.github.io/logs/img/20171223210618.png" alt="f:id:unsuitable:20171223210618p:plain" /></a></p>
 <p>左側にあるのが、作成された一人の人生。<br />
 右側にあるのがデータテーブルです。<br />
 乱数を割り当てて、人物を自動作成する仕組みになっています。</p>
@@ -47,8 +48,8 @@ a{word-break:break-all}
 <p>せっかくの高スペックも、ライフイベントの前には台無しでした。</p>
 <p>自分も作ってみたい、って人に一応中身の関数を紹介します。</p>
 <div class="gap"></div>
-<p><img src="https://unsuitable-junkyard.github.io/logs/img/20171223211938.png" alt="f:id:unsuitable:20171223211938p:plain" /></p>
-<p><img src="https://unsuitable-junkyard.github.io/logs/img/20171223211208.png" alt="f:id:unsuitable:20171223211208p:plain" /></p>
+<p><a class="e" href="https://unsuitable-junkyard.github.io/logs/img/20171223211938.png" target="_blank" rel="noopener"><img src="https://unsuitable-junkyard.github.io/logs/img/20171223211938.png" alt="f:id:unsuitable:20171223211938p:plain" /></a></p>
+<p><a class="e" href="https://unsuitable-junkyard.github.io/logs/img/20171223211208.png" target="_blank" rel="noopener"><img src="https://unsuitable-junkyard.github.io/logs/img/20171223211208.png" alt="f:id:unsuitable:20171223211208p:plain" /></a></p>
 <p>RANDBETWEEN関数が、最小～最大を与えることで、乱数を発生させます。<br />
 あとは右のテーブルから、該当する中身をvlookupで拾ってきて表示させると。<br />
 C8,D8は、現代にはないかな、と思われる項目を振り替えています。</p>
