@@ -1,0 +1,43 @@
+### 文章さがし (Bunsho Sagashi / "Text Hunt")ダウンロードFAQ
+
+　文字数：900
+
+━━━━━━━━━━━━━━━━
+
+　リンク元はここ：https://github.com/unsuitable-junkyard/bunsho-sagashi
+
+# ダウンロードFAQ
+
+### まず、ここを押すだけ
+[ZIPをダウンロード](https://github.com/unsuitable-junkyard/bunsho-sagashi/archive/refs/heads/main.zip)
+
+### Q. GitHubの画面から落とすには？
+ファイル一覧の右上にある緑色の「<> Code」ボタンを押して、
+一番下の「Download ZIP」。
+緑のCodeボタンを押し、一番下のDownload ZIPを選ぶ
+　※写真1
+
+![](https://unsuitable-junkyard.github.io/logs/img/20261230120002.jpg)
+
+Gitもアカウントもいりません。
+
+### Q. どこに落ちた？
+たいていは「ダウンロード」フォルダの `bunsho-sagashi-main.zip` です。
+
+### Q. ZIPの中の起動.batを押したら動かない
+先に右クリック →「すべて展開」。ZIPを覗いたまま実行してはいけません。
+展開先は「ドキュメント」などに。`Program Files` の中はNGです。
+
+### Q. 黒い画面に「Python 3.11 or later is required」と出た
+https://www.python.org/downloads/ から Python を入れてください。
+インストーラに「Add python.exe to PATH」があればチェックを。
+入れたら、もう一度 `起動.bat` をダブルクリック。
+
+### Q. Windowsが警告を出してきた
+ネットから落としたbatファイルには警告が出ることがあります。
+入手元がこのページだと確認できたら、「詳細情報」→「実行」、
+または「実行」を選んでください。
+
+### Q. 新しい版にしたい
+ZIPを落とし直して、別のフォルダに展開してください。
+古いフォルダは、新しい方が動くのを確かめるまで消さないこと。
