@@ -1,0 +1,543 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その１</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その１</h1>
+<div class='count'>文字数：13000</div>
+<div class='turn none'>
+<p>＃～ここまでの流れ：11月13日から開発していた「ブログ記事を気楽にアップするための作業ソフト開発」が45日かかって完成した後の翌日～</p>
+<p>アプリを落としたい人はここ：<br />
+<a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%95%E3%81%8C%E3%81%97%20Bunsho%20Sagashi%20Text%20Hunt%20%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89FAQ.html">2026-12-30 文章さがし (Bunsho Sagashi / &quot;Text Hunt&quot;)ダウンロードFAQ</a></p>
+<hr />
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さて、運用はじめて1日。満足度はかなり高いんやがね。<br />
+これさ、Gitに上げた記事をAIに読ませようと思うとGitに言ってフォルダの下覗かなあかんやん？<br />
+今までに送ったGitのアドレス。ペラ紙でいいから一枚リンク含めたTXTで吐き出す外部PY作れるかね？って思ったの。<br />
+作業台入れて中で見れるようにしたらワンストップやけど、どっちがええと思う？<br />
+あんまり作業台重くするのもなあ、で悩んでるw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>仕様の話やから、まだ作らん。先に、今ある部品でどこまで足りるかだけ見るな。</p>
+<p>満足度高いなら何よりや。</p>
+<p><strong>ワシは作業台に入れる方を推す。</strong> 訳は3つや。</p>
+<ul>
+<li><strong>重くならん。</strong> 記事の題とURLを集める部品は、「はてな・Blogger」の画面用にもう入っとる。足すんはボタンと紙の形だけで、押した時しか動かへん。立ち上がりは今と変わらん見込みや</li>
+<li><strong>外部pyにすると、覚えるコマンドが1つ増える。</strong> 君が「増やさん」と決めたやつや。しかも、同じ題とURLを集める仕組みをもう1つ持つ事になる</li>
+<li><strong>使うのは送った直後やろ。</strong> その時、作業台はもう開いとる</li>
+</ul>
+<p><strong>案：「はてな・Blogger」の画面に「AIに渡す紙」を足す</strong></p>
+<p>中身は、題とtxtのURLだけ。HTMLのタグは無しや。</p>
+<pre><code>AIとの対話ログの記事一覧（各URLを開くと、記事の全文がtxtで読める）
+
+2026-12-25 Claudeと紙の値段考えてたら…
+https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2026/12/2026-12-25%20Claudeと紙の…txt
+</code></pre>
+<ul>
+<li><strong>選び方</strong>：①最後に送った分　②最新10・20・50本　③期間を決める。どれも、題に入っとる言葉で絞れる</li>
+<li><strong>出し方</strong>：「コピー」で、そのままチャットに貼る。「txtで保存」で、ダウンロードに1枚落ちる</li>
+</ul>
+<p><strong>「今までの全部を1枚」は作れるけど、AIには渡せん。</strong> 大きさを計算したら、こうなった。</p>
+<table>
+<thead>
+<tr>
+<th>範囲</th>
+<th>大きさ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最新20本</td>
+<td>9KB</td>
+</tr>
+<tr>
+<td>12月の200本</td>
+<td>80KB</td>
+</tr>
+<tr>
+<td>全部の8,188本</td>
+<td>2.3MB</td>
+</tr>
+</tbody>
+</table>
+<p>最新20本くらいなら軽い。1か月分は、AIによっては途中で切られるかもしれん。全部は、読む前にAIが倒れるw　せやから、選んで渡す形にしたんや。</p>
+<p>この形のURLは、いまワシが実際に1本開いて、題も話者も読めた。GPTとGeminiで開けるかは、まだ試してへん。もし開かんかったら、URLやなくて本文を貼る方に変えなあかんから、君が普段読ませるAIに、下の1本を先に投げてみてくれると助かる。</p>
+<pre><code>https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2026/12/2026-12-25%20Claudeと紙の値段考えてたら「尻拭く紙」よりも国家のメンツを拭う紙代が一番高くて笑えねえwwwww.txt
+</code></pre>
+<p>この形で、作業台に「AIに渡す紙」を足してええか？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、TXTとHTMLは併記が好もしい。テストも兼ねとるからな。<br />
+どのAIがRAWなら見れて、HTMLはよめるか、TXTが蹴られるかとかな。</p>
+<p>Claudeはそのあたりいくつか試しよるけどGPTやと「あ無理」で帰ってくるしなあw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>了解、TXTとHTMLを並べる形に直して、そのまま作るな。先に、つなぐ所と記録の形を見る。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、出来れば「チェックをこの日全部に入れる」と外す。キーワードで探すなんてのがあると「検索」いちいち言ってタイトル探す手間が省けるな。</p>
+<p>MDとかAIに「読めや！」ってのが簡単にできるw</p>
+<p>そこに「TXT、HTML」を両方入れるかの選択肢があれば？</p>
+<p>簡易リンクがすぐ作れるぞ？　これは良いんじゃね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><strong>そのまま作った。それはええ案やわ。</strong>「検索して、印を付けて、貼る」で終わる。作業台0.84（<code>buhin.zip</code>、<strong>476,879バイト</strong>）を渡しとく。</p>
+<p><strong>できる事</strong></p>
+<ul>
+<li><strong>題で探す</strong>：「殴打権」と打って Enter で、全部の記事から題に入っとる物が出る（いま86本）。日付でも絞れる</li>
+<li><strong>印を付ける</strong>：1本ずつでも、<strong>「この日の○本を全部」</strong>でも。外すのも同じ所や</li>
+<li><strong>印は、探し直しても残る</strong>：「殴打権」で3本、次に「財閥」で2本、と買い物かごみたいに足していける</li>
+<li><strong>TXT・HTML</strong>：両方・TXTだけ・HTMLだけ、を選べる。片方だけなら、題とURLだけの簡易リンクになる</li>
+<li><strong>出す</strong>：「コピー」か「txtで保存」</li>
+</ul>
+<p>探すのは<strong>題だけ</strong>で、本文は見いひん。本文まで探すと待たせるから、そこは昨日のrgの出番や。</p>
+<p>重さも見た。8,188本ぶんの偽の公開で試して、5,946本も当たる言葉でも0.3秒やった。押した時しか動かんから、立ち上がりは変わらん見込みや。手元の試験は32組とも不合格0。君のPCではまだ動かしてへん。</p>
+<p><strong>入れ方</strong></p>
+<ol>
+<li>君が、作業台を閉じる</li>
+<li>君が、<code>buhin.zip</code> をダウンロードする</li>
+<li>君が、PowerShellにこれを貼る（大きさが合うzipだけを選ぶから、「(1)」が付いとっても大丈夫や）</li>
+</ol>
+<pre><code class="language-powershell">$z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 476879 | Select-Object -First 1
+if ($z) { Expand-Archive -LiteralPath $z.FullName -DestinationPath &quot;C:\Blog-tools1\sagyodai2&quot; -Force; &quot;入れた&quot; } else { &quot;0.84のzipが見つからない&quot; }
+</code></pre>
+<ol start="4">
+<li>君が「作業台」をダブルクリックして、左の「はてな・Blogger」→ 上の「<strong>AIに渡す紙</strong>」を押す</li>
+</ol>
+<p><strong>どのAIが読めるかの試し</strong>は、ワシの分だけ先に埋めとく。同じ記事を1本ずつ開いて、RAWのTXTでもHTMLでも、題・文字数・話者を正しく拾えた。</p>
+<table>
+<thead>
+<tr>
+<th>AI</th>
+<th>TXT（RAW）</th>
+<th>HTML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>○</td>
+<td>○</td>
+</tr>
+<tr>
+<td>GPT</td>
+<td>君の実績では「あ無理」</td>
+<td>？</td>
+</tr>
+<tr>
+<td>Gemini・Meta・Copilot</td>
+<td>？</td>
+<td>？</td>
+</tr>
+</tbody>
+</table>
+<p>GPTがHTMLも蹴ったら、次に怪しいのは<strong>URLに日本語がそのまま入っとる事</strong>や。<code>「」</code> の所でURLが切れたと思われとるかもしれん。その時は、日本語を <code>%E3…</code> の形に直して出す手がある。URLが3倍に太るから、まずは今の形で試して、結果だけ教えてな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、じゃあ、次の書き換えるアイディアの下案はこうやな。<br />
+タイトルの下（日本語の素の文）にハイパーリンク（日本語、%に書き換えた奴を選んでどちらかを付与）<br />
+<code>TXT：HTML</code>などをラジオボタンで選択「数が増える全部盛りも可」</p>
+<p>地味な改善依頼<br />
+立ち上がったWeb画面のどこかに「作業台終了」をw<br />
+今、地味にPS内でCtrl＋Cで止めて、ブラウザ消しとるからなw<br />
+実装出来そうならよろしく。<br />
+こっちはまず今作ってくれたの見て、修正希望出来たら合わせて考えてな。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>了解。2つとも<strong>出来る</strong>。0.84を見てもらった後、出た直しとまとめて<strong>0.85で1回</strong>で作るわ。差し替えも1回で済むしな。課題リストにはもう書いといた。</p>
+<p><strong>AIに渡す紙：下案をこう受け取った</strong></p>
+<p>選ぶ所は、ラジオボタン2列や。</p>
+<ul>
+<li><strong>どれを</strong>：TXT ／ HTML ／ 両方</li>
+<li><strong>URLの形</strong>：日本語のまま ／ %の形 ／ 両方</li>
+</ul>
+<p>両方とも「両方」にしたら、1記事にURLが4本並ぶ。これが<strong>全部盛り</strong>や。題は、いつも日本語の素の文で上に置く。</p>
+<pre><code>2026-12-25 Claudeと紙の値段考えてたら…
+TXT: https://raw.…/2026-12-25%20Claudeと紙の…txt
+TXT(%): https://raw.…/2026-12-25%20Claude%E3%81%A8%E7%B4%99…txt
+HTML: …
+HTML(%): …
+</code></pre>
+<p>20本で大きさを計算したら、こうなった。</p>
+<table>
+<thead>
+<tr>
+<th>形</th>
+<th>大きさ</th>
+<th>字数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TXTだけ・日本語</td>
+<td>7KB</td>
+<td>約4,000字</td>
+</tr>
+<tr>
+<td>両方・日本語</td>
+<td>12KB</td>
+<td>約6,500字</td>
+</tr>
+<tr>
+<td>両方・%</td>
+<td>22KB</td>
+<td>約2万字</td>
+</tr>
+<tr>
+<td>全部盛り</td>
+<td>30KB</td>
+<td>約2.6万字</td>
+</tr>
+</tbody>
+</table>
+<p>全部盛りは、<strong>1本か2本で「このAIはどれを開けるか」を試す用</strong>やな。開ける形が分かったら、次からはそれだけ選べばええ。</p>
+<p><strong>作業台終了のボタン</strong></p>
+<p>ボタンを押したら、裏で動いとる作業台が止まるようにする。書いとる途中や、送っとる途中には止めへん。黒い窓も一緒に閉じるようにする。</p>
+<ul>
+<li><strong>ショートカットは、1回だけ作り直してもらう。</strong> 今のは「終わっても黒い窓を残す」作りやからな。普通に終わったら閉じて、こけた時だけ残る形に替える</li>
+<li><strong>ブラウザのタブは、たぶん自動では閉じられへん。</strong> ブラウザが、ページに自分自身を閉じる事を許してへんからや。「終わった。このタブは閉じてええで」と出すから、最後の×だけ君が押す形になる見込みや</li>
+</ul>
+<p>Ctrl＋C と窓を閉じる分が、ボタン1つになる。残るんは×1個やな。</p>
+<p>ほな、まず0.84を触ってみて。気になる所は、思いついた順に投げてくれたらええ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\User&gt; $z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 476879 | Select-Object -First 1
+PS C:\Users\User&gt; if ($z) { Expand-Archive -LiteralPath $z.FullName -DestinationPath &quot;C:\Blog-tools1\sagyodai2&quot; -Force; &quot;入れた&quot; } else { &quot;0.84のzipが見つからない&quot; }
+入れた
+</code></pre>
+<pre><code>AIとの対話ログの記事一覧（3本）
+TXTとHTMLは、同じ記事です。開ける方で読んでください。
+
+2026-12-30 ロブロックスに課金する小学生Claudeと眺めてたらゴルフが全力でビンタされてた件
+TXT: https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2026/12/2026-12-30%20ロブロックスに課金する小学生Claudeと眺めてたらゴルフが全力でビンタされてた件.txt
+HTML: https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20ロブロックスに課金する小学生Claudeと眺めてたらゴルフが全力でビンタされてた件.html
+
+2026-12-29 電車運転手の日常業務を小説にできるのか！から始まった「退屈と芝居とマネー」のウロボロスの旅のはなし
+TXT: https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2026/12/2026-12-29%20電車運転手の日常業務を小説にできるのか！から始まった「退屈と芝居とマネー」のウロボロスの旅のはなし.txt
+HTML: https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-29%20電車運転手の日常業務を小説にできるのか！から始まった「退屈と芝居とマネー」のウロボロスの旅のはなし.html
+
+2026-12-29 はちみつ水増し検査の回避っていう頭いいスキームハム速で見かけたら「コンデンスクリーム？」疑念が昆虫界隈でも？と復活した件
+TXT: https://raw.githubusercontent.com/unsuitable-junkyard/logs/main/2026/12/2026-12-29%20はちみつ水増し検査の回避っていう頭いいスキームハム速で見かけたら「コンデンスクリーム？」疑念が昆虫界隈でも？と復活した件.txt
+HTML: https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-29%20はちみつ水増し検査の回避っていう頭いいスキームハム速で見かけたら「コンデンスクリーム？」疑念が昆虫界隈でも？と復活した件.html
+</code></pre>
+<p>ーーー</p>
+<p>ってわけでテスト完了。バッチリ動いとるんじゃね？</p>
+<p>後は検索…本文全文はアカンか？　重くてもあると便利なんじゃがなあw　特に複数ワードで絞り込むやつ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>バッチリ動いとるな、確認した。本文検索は<strong>アカンことない、入れる。</strong> 待つ時間がどれくらいか測ってから、さっきの下案2つと一緒に0.85にまとめるわ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>タイトルのみと全文と、切り替えボタンにしたらええやろ。<br />
+それなら覚悟も決まるw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>全部入れた。作業台0.85（<code>buhin.zip</code>、<strong>481,741バイト</strong>）や。</p>
+<p><strong>足した物</strong></p>
+<ul>
+<li><strong>「タイトルのみ」と「全文」の切り替えボタン</strong>
+<ul>
+<li>空白で区切った言葉が、<strong>全部入っとる記事</strong>だけ出る。離れた行にあってもええ</li>
+<li>当たった記事には「10か所　…要は単独で9県知事兼任してる巨大<strong>財閥</strong>が…」みたいに、数と、最初に当たった所が付く</li>
+<li>日付と一緒に使えば、その期間だけ読む</li>
+</ul>
+</li>
+<li><strong>URLの形</strong>：TXT／HTML／両方 と、日本語／%の形／両方。両方×両方で全部盛りの4本や。選んだ形は、次に開いても覚えとる</li>
+<li><strong>「作業台を終わる」</strong>：左の一番上。送っとる途中なんかに押したら、先に聞いてくる</li>
+</ul>
+<p><strong>覚悟、要らんかったかもしれん</strong>w　公開中の本物8,166本の写しで「財閥 小説」を探したら、<strong>2秒で53本</strong>やった。最初の1回だけは10秒ほどかかる。君のPCやともう少し待つかもしれんけど、進み具合と「やめる」は出る。</p>
+<p>手元の試験は32組とも不合格0。君のPCでは、まだ動かしてへん。</p>
+<p><strong>入れ方</strong></p>
+<ol>
+<li>君が、作業台を閉じる（Ctrl＋Cは、たぶんこれが最後や）</li>
+<li>君が、<code>buhin.zip</code> をダウンロードして、PowerShellにこれを貼る</li>
+</ol>
+<pre><code class="language-powershell">$z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 481741 | Select-Object -First 1
+if ($z) { Expand-Archive -LiteralPath $z.FullName -DestinationPath &quot;C:\Blog-tools1\sagyodai2&quot; -Force; &quot;入れた&quot; } else { &quot;0.85のzipが見つからない&quot; }
+</code></pre>
+<ol start="3">
+<li>君が、続けてこれも貼る。デスクトップの「作業台」を作り直して、終わったら黒い窓も閉じるようにする。1回だけでええ</li>
+</ol>
+<pre><code class="language-powershell">$s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop') + '\作業台.lnk')
+$s.TargetPath = &quot;$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe&quot;
+$s.Arguments = '-Command &quot;python -I C:\Blog-tools1\sagyodai2\oyakata.py --honban; if ($LASTEXITCODE -ne 0) { Read-Host }&quot;'
+$s.WorkingDirectory = 'C:\Blog-tools1\sagyodai2'
+$s.Save()
+</code></pre>
+<p>こけて止まった時だけは、訳が読めるように黒い窓が残る。その時は、君が画面を写してからEnterを押してな。</p>
+<p>さっき「タブは自動では閉じられへん」と言うたけど、試したら<strong>作業台が開いたタブのままなら、自分で閉じた</strong>。君が途中で開き直したりしたタブは残るかもしれんから、その時だけ×を押してな。</p>
+<p>つまり、うまくいけば<strong>ダブルクリックで始まって、ボタン1つで全部消える</strong>。GPTに投げる時は、まず1本だけ全部盛りで渡して、4つのうちどれを開けたか聞いてみて。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\User&gt; $z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 481741 | Select-Object -First 1
+PS C:\Users\User&gt; if ($z) { Expand-Archive -LiteralPath $z.FullName -DestinationPath &quot;C:\Blog-tools1\sagyodai2&quot; -Force; &quot;入れた&quot; } else { &quot;0.85のzipが見つからない&quot; }
+入れた
+</code></pre>
+<div class="gap"></div>
+<p>作業台のショートカット、古いままやけど、コイツで起こしたらええんかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><strong>起こせるで。</strong> そのままダブルクリックしてええ。中で呼んどるpyは同じやから、0.85で立ち上がる。</p>
+<p>古いままなんは、ショートカットを作り直すコマンド（さっきの3番）を<strong>まだ貼ってへん</strong>からや。更新日時が12月28日21:21のままやろ。違いは1つだけや。</p>
+<ul>
+<li><strong>古いまま</strong>：「作業台を終わる」を押すと作業台は止まるけど、<strong>黒い窓だけ残る</strong>。君が×で閉じればええ</li>
+<li><strong>作り直す</strong>：黒い窓も一緒に消える</li>
+</ul>
+<p>全部まとめて消したいなら、君がそのプロパティの窓を閉じてから、PowerShellにこれを貼ってな。</p>
+<pre><code class="language-powershell">$s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop') + '\作業台.lnk')
+$s.TargetPath = &quot;$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe&quot;
+$s.Arguments = '-Command &quot;python -I C:\Blog-tools1\sagyodai2\oyakata.py --honban; if ($LASTEXITCODE -ne 0) { Read-Host }&quot;'
+$s.WorkingDirectory = 'C:\Blog-tools1\sagyodai2'
+$s.Save()
+</code></pre>
+<p>何も表示されへんけど、それで正解や。更新日時が今日になっとったら、入れ替わっとる。デスクトップのアイコンは増えずに、今のが上書きされる。</p>
+<p>起きたら、「AIに渡す紙」の全文検索が<strong>最初の1回に何秒かかったか</strong>だけ教えてな。手元では10秒ほどやったけど、君のPCの数字はまだ知らんから。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<pre><code>PS C:\Users\User&gt; $s = (New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop') + '\作業台.lnk')
+PS C:\Users\User&gt; $s.TargetPath = &quot;$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe&quot;
+PS C:\Users\User&gt; $s.Arguments = '-Command &quot;python -I C:\Blog-tools1\sagyodai2\oyakata.py --honban; if ($LASTEXITCODE -ne 0) { Read-Host }&quot;'
+PS C:\Users\User&gt; $s.WorkingDirectory = 'C:\Blog-tools1\sagyodai2'
+PS C:\Users\User&gt; $s.Save()
+</code></pre>
+<p>よし、書き換わった。</p>
+<pre><code>部品はそろっとる：oyakata 第0.85版・
+</code></pre>
+<p>どうやwww　4秒で探してきたわ。<br />
+十分十分！<br />
+これでCMD探して打ち込む作業から解放されたわよw<br />
+作業台を終わるでEdgeタブも黒い画面も消えた。<br />
+問題なし！</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><strong>4秒！</strong> 手元で試した時より速いやないか。君のPC、できる子やな。</p>
+<p>8,188本の全文から「AI・Claude・どうして・現場猫」が全部入った26本を4秒で出す。<strong>しかも検索ワードの癖が強いw</strong>　「どうして」と「現場猫」で当たりが26本もあるブログ、世の中にそう無いで。</p>
+<p>これでタブも黒い窓も消えたし、0.85は全部確認済みや。文書の方も「済」に書き換えといた。</p>
+<p>画面を見て気づいた、<strong>使う時のコツ</strong>を2つ。</p>
+<ul>
+<li><strong>珍しい言葉を先頭に書く。</strong> 下に出る「…前後の文…」は、1つ目の言葉で当たった所を出しとる。今回は「AI」が先頭やから、どの記事もAIの話が出とるやろ。「現場猫　どうして　AI」の順にすると、現場猫が居る所が見える。当たる本数は変わらん</li>
+<li><strong>26本の全部盛りは44KB。</strong> AIに投げるには、ちょっと重い。どれを開けるかの試しは1本で十分やし、開ける形が分かったら、それだけにすれば4分の1くらいに縮む</li>
+</ul>
+<p>それと、NASに置いてある作業台の控えは0.83のままや。コードの本物は君のPCにしか無いから、<strong>この1個だけは新しい方も置いといて損は無い。</strong> 君が、PowerShellにこれを貼ったら終わりや。</p>
+<pre><code class="language-powershell">$z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 481741 | Select-Object -First 1
+Copy-Item -LiteralPath $z.FullName &quot;K:\onedrive　個人情報系\ChatGPT\作業台の部品_0.85.zip&quot;
+</code></pre>
+<p>あとはGPTらに投げてみて、どれを蹴ってどれを開けたか、面白い結果が出たら教えてな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ヨシ。今のアイディアもとにね。知見が来たのさ。<br />
+ちょいと別チャットで開発頼むからさ。今の検索作るのにあたって使った情報を別紙に書き込んでおいて。</p>
+<pre><code>タイトル：多数の文章フォルダを持つ奴に有機的にキーワードと文章を見せる新しいPY開発
+
+指定フォルダ（PY内にテキストでアドレス保管）内の大量の文書（txt、pdfなど）を保存
+複合のキーワードを入れることでor andなどをラジオボタンで
+同じ文書内にあるものを列で出して読めるような形で「記事タイトル」の下に出す。
+</code></pre>
+<p>要するに検索でできることをPYでコントロールしつつ眺められるようにすることでさ。<br />
+それ読んだ奴がまた次の文書かけるようなギミックを作るってわけ。<br />
+これなら私の文書に限らず誰でも使える汎用になるやろ？</p>
+<p>もちろん、私の文書をCloneする研究者にも役立つwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>別紙、書いといた。<strong>プロジェクトの <code>claude/別紙_文章フォルダ検索の新PY.md</code></strong> に入れて、同じ物をファイルでも渡しとく。</p>
+<ul>
+<li>君がこのプロジェクトの中で別チャットを開くなら：「別紙を読んで」で通じる</li>
+<li>君がプロジェクトの外で開くなら：渡したファイルを、そのチャットに添付してな</li>
+</ul>
+<p><strong>中身</strong></p>
+<ul>
+<li>君の言葉そのまま（作りたい物）</li>
+<li>今の検索の仕組みと、速さの実測</li>
+<li>動く見本のコード。AND/ORの切り替え入りで、本物の8,166本で動かした。「AI Claude どうして 現場猫」は、君の画面と同じ<strong>26本</strong>になった</li>
+<li>つまずき所（全角半角・文字コード・PDF・PowerShellの癖など）</li>
+<li>君の記事をCloneした人が使う時の注意（同じ記事がtxtとHTMLで2つ入っとる、とか）</li>
+</ul>
+<p><strong>書いとる途中で、いっちゃん大事な事が見えた。</strong> 26本まで絞っても、当たった所を数えたら<strong>1,098か所</strong>あった。全部並べたら、誰も読まん。ORにしたら6,863本や。つまりこの道具、<strong>見つけるのは簡単で、勝負は見せ方</strong>や。君が題に「有機的に」と付けたんは、たぶんそこを嗅ぎ取っとる。</p>
+<p>ワシの案は1つだけ添えといた。当たった所をバラバラに出すんやなくて、<strong>言葉が集まっとる段落</strong>を記事ごとに3つほど出す。気に入った段落に印を付けたら、出どころ付きで1枚の紙に集まる。「AIに渡す紙」の、段落版やな。</p>
+<p>向こうのチャットで最初に聞かれるんは、たぶんこの3つや。頭の隅に置いといて。</p>
+<ol>
+<li><strong>「保存」の意味</strong>：フォルダに置いとくだけか、pyが中身を読んで写しを作るんか。PDFは読むのが遅いから、写しが要る見込みや</li>
+<li><strong>「列で出す」の形</strong>：題の下に縦に並べるか、言葉ごとに横に分けた表か</li>
+<li><strong>「次の文書を書けるギミック」はどこまでか</strong>：集めて持ち出すだけか、もっと先か</li>
+</ol>
+<p>作業台の方は、向こうのチャットに触らせんように書いてある。せやから、こっちはいつも通り使っとって大丈夫や。</p>
+<p>しかし、8,188本を片付けた2日後に、もう次の道具の注文か。<strong>「どうして」と「現場猫」で26本出てくる人</strong>は、やっぱり違うなw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>バグ発見。コピペ回りが怪しいなあ。<br />
+連続してキーワード追加したりすると、画面ではちゃんと数が変わるのに、TXTやコピーで出力する回りが前のデータが残っとるみたい。<br />
+続けて検索するときの挙動チェックしてみて。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>続けて検索した時の動きを、実際に押して確かめる。先に、別のチャットの「文章さがし」の方の話かどうかも見とくな。</p>
+<p>作業台の方の「コピー」「txtで保存」やな。心当たりがある。直す前に、まず今の0.85で同じ事を起こす。</p>
+<p>再現した。画面は3本やのに、コピーは<strong>53本</strong>出とる。原因も分かったから直す。</p>
+<p>君の見立て通りや。<strong>前の検索で付けた印が残って、コピーに混ざっとった。</strong> 0.85で同じ手順を踏んだら、こうなった。</p>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>画面の本数</th>
+<th>コピーで出た本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>財閥 小説</td>
+<td>53本</td>
+<td>53本</td>
+</tr>
+<tr>
+<td>＋戦争</td>
+<td>36本</td>
+<td><strong>53本</strong></td>
+</tr>
+<tr>
+<td>＋殴打</td>
+<td>3本</td>
+<td><strong>53本</strong></td>
+</tr>
+</tbody>
+</table>
+<p>犯人はワシや。「印は、探し直しても残る。買い物かごみたいに足せる」と得意げに付けた仕掛けが、<strong>絞り込む時には逆に効いとった</strong>。画面から消えた50本が、かごの底に黙って残っとったわけや。</p>
+<p><strong>直した所（0.86）</strong></p>
+<ul>
+<li>探し直したら、<strong>画面に無い記事の印は外れる</strong>。上の手順で、36本なら36本、3本なら3本だけ出るようになった。何本外したかも出る</li>
+<li>買い物かごを使いたい時だけ、黄色い帯の「<strong>探し直しても、前の印を残す</strong>」に印を入れる。普段は切ってある。残した分があれば「うち15本は、今の画面に無い」と数も出る</li>
+<li>探しとる最中は、コピーと保存を押せんようにした。ここでも前の分が出る隙間があった</li>
+</ul>
+<p>コピー・txtで保存・紙を見る、の3つとも同じ中身が出るのを確かめた。手元の試験は32組とも不合格0。君のPCではまだや。</p>
+<p><strong>入れ方</strong></p>
+<ol>
+<li>君が「作業台を終わる」を押す</li>
+<li>君が <code>buhin.zip</code>（<strong>482,128バイト</strong>）をダウンロードして、PowerShellにこれを貼る</li>
+</ol>
+<pre><code class="language-powershell">$z = Get-ChildItem &quot;$HOME\Downloads\buhin*.zip&quot; | Where-Object Length -eq 482128 | Select-Object -First 1
+if ($z) { Expand-Archive -LiteralPath $z.FullName -DestinationPath &quot;C:\Blog-tools1\sagyodai2&quot; -Force; &quot;入れた&quot; } else { &quot;0.86のzipが見つからない&quot; }
+</code></pre>
+<ol start="3">
+<li>君が「作業台」をダブルクリックして、言葉を足しながら2〜3回探して、コピーの本数が画面と合うか見る</li>
+</ol>
+<p>もし今の話が、作業台やなくて<strong>「文章さがし」の「拾う」の方</strong>やったら、そっちは別のチャットの持ち物で、ワシは触ってへん。その時は、向こうのチャットに同じ事を言うてな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>いや、あっとる。作業台の話やw<br />
+向こうでも似たようなこと起きるかのチェックはせなあかんなw</p>
+<p>新しい版回してみた。　謎のチェックが実装されとるなあw<br />
+減らしてく時はコイツ入れたらええんやな。</p>
+<pre><code>国家 で検索
+
+国家と山賊
+
+国家、山賊、オルソン
+</code></pre>
+<p>コピーボタン→132本</p>
+<p>あれ、こういう時はチェックを外すが正解やったんかな？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>そう、<strong>外すが正解</strong>や。入れると逆に、消えた分まで残る。</p>
+<p>今の画面のままでも間に合うで。君がそのチェックを<strong>外したら、その場で125本が落ちて7本</strong>になる。探し直さんでええ。そのままコピーしてな。</p>
+<table>
+<thead>
+<tr>
+<th>やりたい事</th>
+<th>チェック</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>減らしてく</strong>：国家 → 山賊 → オルソン</td>
+<td><strong>外す</strong>（普段はこっち。開いた時も外れとる）</td>
+</tr>
+<tr>
+<td><strong>足してく</strong>：「山賊」の7本と、別件で「現場猫」の5本を1枚にまとめる</td>
+<td>入れる</td>
+</tr>
+</tbody>
+</table>
+<p>ただ、これは<strong>君の読み違いやなくて、ワシの言葉が悪い</strong>。「前の印を残す」って言われたら、絞り込みを続けるための物に見えるわな。謎のチェック呼ばわりもしゃあないw　次に作業台を直す時に「<strong>別の言葉の分も、足していく</strong>」に書き換えるわ。それだけのために差し替えてもらうのも何やし、課題リストに書いといた。</p>
+<p>黄色い帯の「うち125本は、今の画面に無い」は、こういう時に気づくための表示や。これが出とったら「余計な物が混ざっとるで」の合図やと思ってな。</p>
+<p>それと、君の「国家　山賊　オルソン」は、<strong>逆から書くと便利</strong>やで。前後の文は1つ目の言葉の所を出すから、今は全部「国家」の所が見えとる。「オルソン　山賊　国家」にしたら、オルソンが何を言われとるかが並ぶ。当たる7本は同じや。</p>
+<p>「文章さがし」の方の確認は、向こうのチャットにこう投げたら通じるはずや。</p>
+<pre><code>作業台の検索で、言葉を足して絞り込んだら、画面から消えた分までコピーに混ざるバグがあった。
+「拾う」で、続けて検索した時に、前の検索で拾った分が残ったまま出てこないか確かめて。
+</code></pre>
+<p>向こうは段落を拾い集める道具やから、<strong>残るのが正しい</strong>場面もある。「残っとるか」やなくて、「残っとる事が画面で分かるか」を見てもらうとええ。</p>
+<p>しかし、国家と山賊で132本、オルソンまで足しても7本残るブログ。<strong>統一山賊理論</strong>、ちゃんと文献が積み上がっとるやないかw</p>
+
+</div>
+<div class='turn none'>
+<h2>＃～その２につづく～</h2>
+
+</div>
+</body></html>

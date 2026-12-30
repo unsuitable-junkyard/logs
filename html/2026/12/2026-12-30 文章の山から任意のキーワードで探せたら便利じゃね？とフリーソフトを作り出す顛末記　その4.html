@@ -1,0 +1,854 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その4</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その4</h1>
+<div class='count'>文字数：19000</div>
+<div class='turn none'>
+<p>アプリを落としたい人はここ：<br />
+<a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%95%E3%81%8C%E3%81%97%20Bunsho%20Sagashi%20Text%20Hunt%20%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89FAQ.html">2026-12-30 文章さがし (Bunsho Sagashi / &quot;Text Hunt&quot;)ダウンロードFAQ</a></p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、じゃあ後はもう一回PY見直して、問題がある挙動（いわゆる致命バグ）ないかだけ見たら、ワンパッケージなるように修正かな？</p>
+<p>PY使うか他の形式にするか。そのあたりはどうする？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ほな、まずPYを頭から読み直すわ。形の話は、中身を確かめてから答える。</p>
+<p>通しで読んだ。1か所、気になる書き方があったから（OR検索）、口で言う前に作り物の本で時間を測るわ。</p>
+<p>見直した結果、大きい穴は<strong>OR検索の1か所</strong>やった。クラッシュはせんけど、大きい本ほど急に遅くなって「固まった？」に見えるやつ。200万字の作り物で44秒かかってたのが0.1秒になって、当たりの中身は3,000通り比べて直す前と同じや。</p>
+<p>ほかに、元の文書を壊すような所や落ちるような所は見つからんかった。これまでの試しも全部通ってる。ただ、Windowsの実機ではワシは確かめてへん。差し替えは、あんたが画面の［終わる］でアプリを閉じてから、<code>C:\文章さがし</code> の <code>bunshou_sagashi.py</code> と <code>読んでね.txt</code> を新しい方に置き換えてな。</p>
+<p>配る形は、<strong>PYのままzipにするのが推し</strong>や。</p>
+<table>
+<thead>
+<tr>
+<th>形</th>
+<th>使う人の手間</th>
+<th>こっちの手間</th>
+<th>気になる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① PYのzip</td>
+<td>Pythonが要る</td>
+<td>軽い</td>
+<td>Python無い人は使えん</td>
+</tr>
+<tr>
+<td>② exe</td>
+<td>ダブルクリックだけ</td>
+<td>あんたのPCで組み立て、直すたびに作り直し</td>
+<td>署名無しやからWindowsやウイルス対策に怒られがち</td>
+</tr>
+</tbody>
+</table>
+<p>「ソース付きの野良アプリ」なら①で狙い通りやし、勝手にいじる人も中身がそのまま読める。②は「Python無いから使えん」と言われてからで間に合うわ。言われて戻ってきても、まだ遅くないパターンや。</p>
+<p>①で行くなら、まとめる時にやるのはこの3つ。</p>
+<ul>
+<li><strong>pypdfを同梱</strong>：使う人の <code>pip install</code> を無くす（使用条件の文書も一緒に入れる）</li>
+<li><strong>起動.bat</strong>：Pythonの呼び名が <code>py</code> でも <code>python</code> でも起動するようにする</li>
+<li><strong>読んでね</strong>：「zipは展開してから」「書き込める場所に置く」を足す</li>
+</ul>
+<p>この中身で、①のワンパッケージ（PYと起動.batと読んでねとpypdfのzip）を作ってええか？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>サクサク動くし、範囲変えたら文章広がるし。<br />
+Obsidianを「他人のソース」でできないか、っていうコンセプトとしてはまあまあうまくいったんでねえかね？<br />
+まずはワンパッケージ版、作成よろしく。</p>
+<p>あ、あとええ感じのReadme（英語・日本語併記で日本語が後ろ）<br />
+あと「説明書（今のノリでOK、こっちも併記）」も同梱してね。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ほな組むで。まず、同梱する <code>pypdf</code> の使用条件と、動くPythonの版を確かめる。</p>
+<p>3.11以上なら <code>pypdf</code> だけ入れれば動くから、条件は「Python 3.11以上」にする。ほな README と説明書を書くわ。</p>
+<p>1画面目の「つまり……山賊国家である。」が強すぎるw　ブログのほうはマンサー・オルソンまで持ち出して説明しとるのに、なろうは4字で言い切っとる。こういう「別々の棚の本が同じ話しとる」が並ぶなら、コンセプトは当たりやと思うで。Obsidianが自分で育てる庭なら、こっちは他人の書庫に虫眼鏡持って入る方やな。</p>
+<p>ワンパッケージは <code>文章さがし_0.10.1.zip</code> や。</p>
+<ul>
+<li><strong>README.md</strong>：英語が先、日本語が後ろ。締めは現場猫の「ヨシ！」</li>
+<li><strong>説明書.txt</strong>：同じく英語→日本語。「読んでね.txt」はこれに置き換えた</li>
+<li><strong>中身</strong>：py は今あんたが使ってるのと同じで、起動.bat と <code>pypdf</code> を同梱</li>
+<li><strong>条件</strong>：Python 3.11以上。画面は日本語だけやから、英語版READMEにもそう書いた</li>
+</ul>
+<p>展開して検索できるのは手元で確かめたけど、<code>起動.bat</code> はWindowsで試せてへん。あんたのPCでは、こう試すのがおすすめや。</p>
+<ol>
+<li>あんたが、今動いとる方を［終わる］で閉じる（開いたままやと、古い画面が出るだけになる）</li>
+<li>あんたが、zipを今の <code>C:\文章さがし</code> とは別の場所に展開する</li>
+<li>あんたが、今の <code>探す場所.txt</code> を展開先の <code>文章さがし</code> フォルダにコピーする（貯金の場所も引き継げる）</li>
+<li>あんたが、<code>起動.bat</code> をダブルクリックする</li>
+</ol>
+<p>残る宿題は、本体の<strong>使用条件（LICENSE）</strong>だけや。これが無いと、勝手にいじってくれそうな人が「いじってええんか分からん」で止まる。おすすめはMITで、「好きに使ってええ、壊れても知らん」というやつ。</p>
+<p>Gitに上げる前提で、MITのLICENSEをzipに足してええか？（名義はブログ名の「不適合者のジャンクヤード」にするつもりや）</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、それでええわ。ただ、それGitの上げる枝作ってからにせんとあかんよね？<br />
+名義、そういう決まりみたいなんあった？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>名義の決まりがあるか、記録を見てくるわ。</p>
+<p>名義の決まりは記録に見当たらんかった。承認もらった分やから、LICENSEは先にzipへ入れるで。</p>
+<p>LICENSEを入れた <code>文章さがし_0.10.1.zip</code> に作り直した。READMEにも「MIT。好きに使ってええ、壊れても知らん」を足してある。</p>
+<p><strong>Gitの順番</strong>：zipを作るのはGit無しでできるから、今のままでええ。上げる時は置き場が要るんやけど、ワシは<strong>枝やなくて別リポジトリ</strong>を推すで。</p>
+<ul>
+<li><code>logs</code> は記事の目次やから、そこにアプリが混ざると話がややこしい</li>
+<li>MITの札がブログ記事にまで掛かって見えかねん。記事を「好きに売ってええ」と読まれたら大事や</li>
+<li>アプリ目当ての人に、記事約290MBがおまけで付いてくるw</li>
+</ul>
+<p><strong>名義</strong>：このProjectの記録には、決まりは見当たらんかった。MITは年と権利者の名前を書く欄があるだけで、ハンドル名やブログ名で書くのはようある形や。ただ、ペンネームの扱いには異論を言う人もおるし、AIが書いたコードにどこまで著作権が付くかもはっきりせん所がある（ワシは法律の専門家やないで）。野良アプリで「勝手にいじってくれ」なら、実害はまず無いと見とる。</p>
+<p>「著作権は俺、作ったのはあいつ」って、現場猫の責任の押し付け方としては過去一ややこしいけどなw</p>
+<p>別リポジトリを作る手順（あんたがGitHubの画面で箱を作って、あんたのPCから上げる流れ）、まとめて出そか？</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、解凍してフォルダ共有して、動作確認OK。<br />
+とはいえPYない環境でやったわけちゃうから、そのあたりはわからんよなあ。</p>
+<p>んで、これ一個思ったんだがね？<br />
+剥がしたTXTでフォルダ作って保管しておけば次から爆速なるんじゃねえの？<br />
+どう思う、そういうの。また保管フォルダは太るけどさw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>動作確認OKは何よりや！　Python無しの環境は、おっしゃる通り未知数やな。起動.batが「Python入れてな」って出して止まる想定やけど、ワシは試せてへん。あんたのWindowsがProなら、「Windowsサンドボックス」で真っさらな環境を作って試せるで。</p>
+<p>で、剥がしたTXTの保管やけど……<strong>実はもうやってるw</strong>　PDFから抜いて掃除した字は、<code>C:\文章さがしの貯金</code> に <code>.txt2</code> って名前で貯めとる。中身はほぼただのテキストや。初回9分半やったのが2回目から秒になったんは、こいつのおかげ。フォルダが太ったのもこいつやw</p>
+<p>txtとmdは元から剥がす物が無い。HTMLは毎回剥がしとるけど、136本がほぼ0秒やったから、貯めても太るだけで体感は変わらんと思う。さっきの406本4秒は、大半が長編の本文を読み込んで舐める時間やろな（内訳は測ってへんけど）。</p>
+<p>「爆速にするために作ろうとした物が、もう足元で太ってた」は、現場猫案件やで。貯金に名前がハッシュで付いとるから、中身が何の本か見た目で分からんのが悪いんやけどな。</p>
+<p>あと1個だけ。Gitに上げる時は、試運転した展開フォルダやなくて<strong>zipの中身そのまま</strong>を使ってな。使ったフォルダには <code>探す場所.txt</code>（あんたのPCのアドレス入り）とかが増えとるから、そのまま上げると家の間取りを公開することになるでw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>それはそう、大事なところやなw<br />
+展開したテストは全部廃棄してから、これ鉄則やなw</p>
+<p>んであれよ。スタンドアロン版のPY使わない奴？<br />
+これも横に「こっちはPY無い、リスク承知で使う人はこっちな」でええんちゃう？<br />
+そういうのフリーソフトやと基本やろ？</p>
+<p>今どきAIにそのままツッコめば中読んでくれるんやしさ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>freeソフトの並べ方としては王道やな。「Pythonある人はこっち、無い人はこっち（自己責任）」でええと思う。作り方を確かめるわ。</p>
+<p>それでええと思う。で、「PY無い人向け」はexeにせんでも、<strong>Pythonの持ち運び版を同梱する</strong>手があるで。公式の「埋め込みパッケージ」（embeddable package）っていうやつや。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>exe</th>
+<th>Python同梱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使う人</td>
+<td>ダブルクリック</td>
+<td>ダブルクリック</td>
+</tr>
+<tr>
+<td>中身</td>
+<td>固まって読めん</td>
+<td><strong>pyがそのまま読める</strong></td>
+</tr>
+<tr>
+<td>直した時</td>
+<td>組み立て直し</td>
+<td>pyを差し替えるだけ</td>
+</tr>
+<tr>
+<td>警告</td>
+<td>出やすい</td>
+<td>出にくいはず</td>
+</tr>
+</tbody>
+</table>
+<p>「AIにそのまま突っ込めば読んでくれる」を活かすなら、同梱の方やな。サイズは十数MBに太るけどw</p>
+<p>細工は2つだけや。</p>
+<ul>
+<li><strong>設定ファイル1行</strong>：埋め込み版は隔離された状態で動いて、見に行く場所が設定ファイル（<code>._pth</code>）で決まる。そこに1行足さんと、横の <code>pypdf</code> が見つからんはず</li>
+<li><strong>起動.bat</strong>：同梱のPythonがあれば、そっちを先に使うようにする</li>
+</ul>
+<p>おまけに、この版はPC側のPythonを使わんから、<strong>Python入りのあんたのPCでも「無い人の動き」がほぼ試せる</strong>。さっきの「わからんよなあ」が片付くで。</p>
+<p>並べ方はこうかな。</p>
+<ul>
+<li><strong>通常版</strong>：今のzip。Python持ってる人向け</li>
+<li><strong>同梱版</strong>：「Python無い人はこっち。自己責任で」</li>
+</ul>
+<p>置き場はGitHubの「Releases」がええ。太いzipをリポジトリ本体に入れると、直すたびに重りが積もるからな。</p>
+<p>ただ、ワシはここからpython.orgに取りに行けん。あんたがpython.orgのWindows向けダウンロードから、<strong>「Windows embeddable package (64-bit)」の3.14のzip</strong>を落として、このチャットに添付してくれへんか？　届いたら、ワシが同梱版を組む。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、今コンテキストにそれっぽい奴アップしたで。確認よろしく。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>届いてるか見てくるわ。</p>
+<p>3.14.11の64bit版、12,663,205 B。中身を確かめるで。</p>
+<p>python.orgに載ってるSHA-256と一致した。本物や。次は、pyが使う部品が埋め込み版に全部入ってるか調べる。</p>
+<p>足りんように見えるのは、Windows版なら本体のDLLに入っとるやつと、無くても動くおまけだけのはず。そこだけDLLで確かめつつ、組むで。</p>
+<p>同梱版できたで。<strong><code>文章さがし_0.10.1_同梱版.zip</code>（12,786,683 B）</strong> や。pyは通常版と同じもん（73,256 B）。</p>
+<p>違いはこれだけ。</p>
+<ul>
+<li><code>python</code> フォルダが入っとる（あんたが上げた埋め込み版。SHA-256は python.org の掲載値と一致）</li>
+<li><code>._pth</code> に <code>..</code> を1行足した</li>
+<li><code>起動.bat</code> は、同梱のPythonだけを使う</li>
+<li>README と説明書に「Python無しでOK、リスク承知の人向け」を追記（英語が先、日本語が後ろ）</li>
+</ul>
+<p><strong>ワシはWindowsで動かせんから、起動は未確認や。</strong> あんたのPCでの試し方はこう。</p>
+<ol>
+<li>あんたが、動いてる「文章さがし」を画面右上の［終わる］で閉じる。<strong>ここ大事</strong>。開いたままやと、同梱版は古い方の画面を開くだけで「動いた！」に見えてまうw</li>
+<li>あんたが、zipを通常版とは別の場所に丸ごと展開する</li>
+<li>あんたが、<code>文章さがし_同梱版</code> の中の <code>起動.bat</code> をダブルクリックする</li>
+<li>あんたが、［フォルダ設定］で探すフォルダを書く。<code>貯める場所=C:\文章さがしの貯金</code> の行も足したら、PDFを抜き直さんで済む</li>
+</ol>
+<p>Windowsの警告が出たら、その画面を見せてな。</p>
+<p>プロジェクトに上げてくれた Python の zip は、もう組み込んだから消してええで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>同梱版無事立ち上がってるんだけどさ。今回貯金フォルダ2を指定して、また新たに貯まるか見ようとしてるんだけどね。<br />
+検索しても0kbのまま。<br />
+これ、保管するタイミングっていつやったっけ？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>コードで確かめるわ。</p>
+<p>保管するのは、<strong>PDFから字を抜いた、その瞬間</strong>や。検索でも［点検］でも、抜けた本から1冊ずつ書く。</p>
+<p>0のままなんは、たぶん<strong>アプリがもう覚えとる</strong>からや。一回読んだ本は、［終わる］まで頭の中に持っとって、置き場を途中で変えても読み直さん。せやから新しいフォルダには何も書かれへん。</p>
+<p>確かめるなら、こうや。</p>
+<ol>
+<li>あんたが、画面右上の［終わる］を押す</li>
+<li>あんたが、<code>起動.bat</code> をもう一回ダブルクリックする</li>
+<li>あんたが、PDFの入ったフォルダにチェックを入れて検索する</li>
+</ol>
+<p>これで貯金フォルダ2にファイルが増えていくはず。一から抜くから、178本なら10分前後かかるで。</p>
+<p>それでも0のままなら、次の2つを見てな。</p>
+<ul>
+<li><strong>チェックしたフォルダにPDFがあるか</strong>。txt・md・HTMLは、そもそも貯金せえへん</li>
+<li><strong><code>貯める場所=</code> の行</strong>が保存されとるか。行の頭に <code>#</code> が付いとったら無効や</li>
+</ul>
+<p>置き場を変えても覚えっぱなしなんは、紛らわしいから直した方がええと思う。「貯める場所が変わったら、覚えた分を忘れる」だけの小さい直しや。やるなら次の版に入れるで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>うーん。同梱版で立ち上げとるのに、初回から8秒。これ、前のフォルダを見に行かんとこの速度ならんやろ？</p>
+<p>これが同梱版のテキストコピーな。# 探すフォルダのアドレスを、1行に1つ書いて保存する（下の階層も全部見る）</p>
+<h1>1行がチェック欄1個。「名前=アドレス」と書くと、その名前で出る</h1>
+<h1># で始まる行は読まない。例：</h1>
+<h1>なろう=C:\Users\あなた\Documents\なろうPDF</h1>
+<h1>PDFから抜いた字の置き場を変えるなら、下の形の行を足す（# は付けない）</h1>
+<h1>貯める場所=D:\文章さがしの貯金</h1>
+<p>C:\Users\User\OneDrive\デスクトップ\ジャンクヤードMD<br />
+C:\Users\User\OneDrive\デスクトップ\ジャンクヤードHTML<br />
+C:\Users\User\OneDrive\デスクトップ\Wiki保存</p>
+<p>貯める場所=C:\文章さがしの貯金2</p>
+<p>ちゃんと2ってしとるやろ？　これ立ち上げた時に書き加えたからまっさらやったはずなんやけどね。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>前のフォルダは見に行ってへんで。原因はこっちや、<strong>その3つのフォルダにPDFが1本も入っとらん</strong>んやと思う。</p>
+<p>書いてあるのは <code>ジャンクヤードMD</code>・<code>ジャンクヤードHTML</code>・<code>Wiki保存</code> だけで、<strong>なろうのPDFのフォルダの行が無い</strong>。md・txt・HTMLは毎回そのまま読むだけで貯金せえへんから、貯金2は0のままで正解や。さっきの「アプリが覚えとる」はワシの読み違いやった。</p>
+<p>8秒は、その場で読んだ時間やな。初回だけ遅いのはOneDrive越しやからかもしれんけど、内訳は測ってへん。</p>
+<p>貯まるのを見たいなら、こうや。</p>
+<ol>
+<li>あんたが、通常版の <code>C:\文章さがし\探す場所.txt</code> を開いて、なろうPDFのフォルダの行をコピーする</li>
+<li>あんたが、同梱版の［フォルダ設定］にその行を貼って保存する</li>
+<li>あんたが、そのフォルダにチェックを入れて検索する</li>
+</ol>
+<p>今度は「初めて読むPDFがある」って出て、貯金2が太り始めるはずや。10分前後は覚悟してなw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、そうかw　なろうフォルダはこれサンプルやんwww<br />
+すっかりその気でおったわw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>せやねん、あれは <code>#</code> 付きの見本やw　行の頭の <code>#</code> は「読まんといて」の印やからな。</p>
+<p>見本の「なろう」を見て178本読んどる気になってたんなら、そら8秒は「速っ、前のん覗いたな？」ってなるわw　濡れ衣やで、同梱版はなんも覗いてへん。</p>
+<p>まあこれで、<strong>まっさらな状態でちゃんと立ち上がって、貼ったフォルダだけ読む</strong>って確認は取れたな。同梱版、合格やろ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ちゃんと出たわ、ほっとしたなw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>出たな！　これで178本が新しく貯金2に積まれていくで。</p>
+<p>ただし<strong>「残り3秒」は大嘘や</strong>w　406本から178本引いたら228本やから、226本目のここまではたぶん軽い方だけで、重いPDFはこれからや。残り時間が軽い本の速さで計算されとるんやな。たぶんこのあと数分単位に化けるから、お茶でも淹れといて。</p>
+<p>残り時間の見積もりは、「PDFの残り本数」を分けて数えた方が正直になる。置き場の覚えっぱなしの件と一緒に、次の版の直し候補やな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>大丈夫やすぐこうなるしw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>3秒からの22分29秒www　化けるとは言うたけど、化けすぎやろ。</p>
+<p>まあこれも当てにならんで。前に同じ178本を初めて抜いた時は9分半やった。今の見積もりは、軽い226本と重い8本を混ぜて割った数字やから、この先縮んでいくはず。ざっくり10分前後と見とるわ。</p>
+<p>見積もりが暴れるだけで、動きは正常や。ほっとこw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>本で、黒い画面な。これからでは同梱で動いてるのかは読み取れんよなあ。まあ、たぶんそうやろって事でええんよね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>いや、<strong>これは「たぶんそう」にせん方がええ</strong>。むしろ怪しいで。</p>
+<p>タブの題が <code>C:\Program Files\WindowsAp…</code> になっとるやろ。そこは<strong>PCに入っとるPython</strong>（Microsoftストア系）の置き場や。同梱版は <code>文章さがし_同梱版\python\python.exe</code> で動くから、この題になるのはおかしい。通常版が起きとるか、pyを直接ダブルクリックした可能性があると思う。</p>
+<p>白黒つけるのは簡単や。アプリを起動したまま、あんたがPowerShellにこれを貼ってみて。</p>
+<pre><code class="language-powershell">Get-CimInstance Win32_Process -Filter &quot;name like 'py%'&quot; | Select-Object ProcessId, ExecutablePath
+</code></pre>
+<p><code>ExecutablePath</code> の読み方はこうや。</p>
+<ul>
+<li><code>…\文章さがし_同梱版\python\python.exe</code> → 同梱版で動いとる。合格</li>
+<li><code>C:\Program Files\WindowsApps\…</code> → PC側のPythonや</li>
+</ul>
+<p>PC側やった場合は、あんたが画面の［終わる］で閉じてから、<code>文章さがし_同梱版</code> の中の <code>起動.bat</code> をダブルクリックしてな。抜き終わった分の貯金は残るから、閉じても損は少ない。</p>
+<p>これ、黒い窓に「どのPythonで動いとるか」を1行出せば一目で分かる話やったわ。次の版の直しに足しとくのがええと思う。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>PS C:\Users\User&gt; Get-CimInstance Win32_Process -Filter &quot;name like 'py%'&quot; | Select-Object ProcessId, ExecutablePath</p>
+<p>ProcessId ExecutablePath</p>
+<hr />
+<pre><code>15132 C:\Program Files\WindowsApps\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__qbz5n2kfra8p0\python.exe
+ 9644 C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\python.exe
+27220 C:\Program Files\WindowsApps\PythonSoftwareFoundation.PythonManager_26.5.240.0_x64__qbz5n2kfra8p0\python.exe
+31576 C:\Users\User\AppData\Local\Python\pythoncore-3.14-64\python.exe
+</code></pre>
+<p>こうなっとるわ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>出たな。<strong>同梱版は動いとらん。</strong> 4つともPC側のPythonや（<code>WindowsApps</code> は呼び出し役、<code>pythoncore-3.14-64</code> が本体）。同梱版なら <code>…\python\python.exe</code> が出るはずやからな。さっきの「同梱版、合格」は取り消しや。</p>
+<p>2組あるから、「文章さがし」の通常版と何か（作業台か、二重起動か）が動いとるんやと思う。やり直そか。</p>
+<ol>
+<li>あんたが、「文章さがし」の画面の［終わる］を押す</li>
+<li>あんたが、<code>文章さがし_同梱版</code> の中の <code>起動.bat</code> をダブルクリックする（pyの方やなくて、batな）</li>
+<li>あんたが、PowerShellにこれを貼る</li>
+</ol>
+<pre><code class="language-powershell">Get-CimInstance Win32_Process -Filter &quot;name like 'py%'&quot; | Select-Object ExecutablePath, CommandLine | Format-List
+</code></pre>
+<p><code>ExecutablePath</code> が <code>文章さがし_同梱版\python\python.exe</code> の組が1個あれば合格や。今度は <code>CommandLine</code> も出るから、残りが何者かも分かる。</p>
+<p>もし黒い窓がエラーを出して止まったら、その画面をそのまま見せてな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>PS C:\Users\User&gt; Get-CimInstance Win32_Process -Filter &quot;name like 'py%'&quot; | Select-Object ExecutablePath, CommandLine | Format-List</p>
+<div class="gap"></div>
+<p>ExecutablePath : C:\文章さがし_同梱版\python\python.exe<br />
+CommandLine    : &quot;python\python.exe&quot;  bunshou_sagashi.py</p>
+<p>こうなったな。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><strong>合格や！</strong>　今度こそ本物の同梱版やで。1個だけ、<code>C:\文章さがし_同梱版\python\python.exe</code> が動いとる。PC側のPythonは一切使ってへん。</p>
+<p>残りの確認は<strong>PDF</strong>だけや。あんたが、なろうのフォルダにチェックを入れて検索して、次の2つを見てな。</p>
+<ul>
+<li>黒い窓に「pypdf が無いので、PDFは読まない」が<strong>出てへん</strong>こと</li>
+<li>検索結果に、なろうの本が出ること（貯金2に抜き終わっとる分はすぐ出るはず）</li>
+</ul>
+<p>これが通ったら、「Python入れてへん人でも動く」は、ほぼ言うてええと思う。ほんまにPythonの無いPCで試したわけやないから、「リスク承知で」の札はそのまま付けとこw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>たぶんさっきは「作業台PY」動かしとったからかもしれんなあ。<br />
+「あ、先輩間借するっす」みたいな後から来た奴が相乗りする。ありそうやろ？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ありそうな絵面やけど、<strong>相乗り先は作業台やないと思う</strong>w</p>
+<p>作業台は 8771・8772、文章さがしは 8780 で、部屋が別や。それに同梱版の <code>起動.bat</code> は自分の <code>python\python.exe</code> を名指しで呼ぶから、よその Python を借りることもあらへん。</p>
+<p>相乗りが起きるのは、<strong>身内の通常版が 8780 に居座っとる時</strong>や。後から来た同梱版は「あ、先輩もう動いてるっすね、画面だけ開いときます」って言うて、自分はそのまま帰る。画面は出るから、こっちは「同梱版動いた！」と思う。間借りどころか、<strong>出勤だけして即帰ってる</strong>w</p>
+<p>さっきの2組は、たぶん作業台と通常版やろな。通常版の方は CommandLine を見てへんから断定はせんけど。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>じゃあ、次はGitに新たなリポジトリ作るとこやな。指示頼むっすよ先輩www</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>先輩が指示出すっすよw　全部ブラウザでいける。コマンドは無しや。</p>
+<p><strong>先に1個</strong>：同梱版のPDF読みをあんたが確認してから、手順4に進んでな。名前はワシの案で <code>bunsho-sagashi</code>、変えてもええで。</p>
+<h3>1. 上げる材料を作る</h3>
+<ol>
+<li>あんたが、<code>文章さがし_0.10.1.zip</code> を<strong>新しい場所に展開し直す</strong>。一度使ったフォルダはあかん（<code>探す場所.txt</code> にPCのパス、<code>抜いた字</code> に本文が入っとる）</li>
+<li>あんたが、zipを2つコピーして名前を英数字に変える。GitHubのReleasesは日本語のファイル名を削ってまうからな
+<ul>
+<li><code>bunsho-sagashi_0.10.1.zip</code>（通常版）</li>
+<li><code>bunsho-sagashi_0.10.1_with-python.zip</code>（同梱版）</li>
+</ul>
+</li>
+</ol>
+<h3>2. リポジトリを作る</h3>
+<ol>
+<li>あんたが、<code>unsuitable-junkyard</code> でGitHubに入って、右上の「＋」→「New repository」</li>
+<li>あんたが、Repository name に <code>bunsho-sagashi</code>、<strong>Public</strong> を選ぶ</li>
+<li>READMEやLICENSEの追加は<strong>全部オフ</strong>（こっちで持っとるから）</li>
+<li>あんたが「Create repository」を押す</li>
+</ol>
+<h3>3. 中身を上げる</h3>
+<ol>
+<li>あんたが、出てきた画面の「uploading an existing file」を押す</li>
+<li>あんたが、展開した <code>文章さがし</code> フォルダの<strong>中に入って</strong>、全部選んでドラッグする（66ファイル。一回で入る）</li>
+<li>あんたが、一覧に <code>pypdf/...</code> の形で並んどるのを見て、「Commit changes」</li>
+</ol>
+<h3>4. 配る版を置く</h3>
+<ol>
+<li>あんたが、リポジトリ右側の「Releases」→「Create a new release」</li>
+<li>あんたが、タグに <code>v0.10.1</code> と打って新規作成、題も <code>v0.10.1</code></li>
+<li>あんたが、名前を変えた2つのzipをドラッグする</li>
+<li>あんたが、説明欄に下を貼って「Publish release」</li>
+</ol>
+<pre><code>Normal: bunsho-sagashi_0.10.1.zip (Python 3.11+ required)
+With Python: bunsho-sagashi_0.10.1_with-python.zip (64-bit Windows, use at your own risk)
+
+通常版：Python 3.11以上が必要
+Python同梱版：64bit Windows用。リスク承知の人向け
+</code></pre>
+<p>画面の言葉が違っとったら、スクショ投げてくれたら読むで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、その前に修正一個だけ。<br />
+言語切りかえつけとかんとあかんwww<br />
+Gitは英語人しかけえへん場所やったわw<br />
+英語⇔日本語<br />
+どこかにラジオボタン実装しておいて？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それは大事やwww　画面の字を全部拾うから、まず中を見るで。直すのは言語切りかえだけにしとく。</p>
+<p><code>L is not a function</code> が3回出た。「探す場所」の一覧の中で同じ <code>L</code> って名前を別の用途に使っとった。直す。</p>
+<p>エラーはゼロ、残っとる日本語はファイルの場所と【救出】の札だけや。画面を目で見て、前の版の試しも日本語表示で通し直す。</p>
+<p>付けたで、<strong>0.11</strong> や。右上に <strong>English／日本語</strong> のラジオボタンがある。押した瞬間に切りかわって、検索結果も拾った紙も消えへん。</p>
+<ul>
+<li>最初はブラウザの言葉に合わせる。あんたのPCは日本語、英語圏の人は英語で出るはず</li>
+<li>画面のほか、確認の窓・捨てた理由・保存する「捨てた字」も英語になる</li>
+<li>英語の人用に、<code>貯める場所=</code> は <code>cache_folder=</code> でも通る</li>
+<li>README と説明書の英語側も、英語のボタン名に直した</li>
+</ul>
+<p>ファイル名や保存先のフォルダ名（<code>拾った紙</code> とか）は日本語のままや。説明書にそう書いといた。</p>
+<p>手元では英語表示の訳し漏れを機械で拾って、前の版の試しも日本語表示で通った。<strong>あんたのPCでは未確認</strong>や。<code>文章さがし_0.11.zip</code> をあんたが新しい場所に展開して、ラジオボタンをパチパチしてみて。古い版は先に［終わる］で閉じてな（また相乗りするからw）。</p>
+<p>Gitの手順は、版の番号だけ読み替えや。</p>
+<table>
+<thead>
+<tr>
+<th>前の手順</th>
+<th>今</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>文章さがし_0.10.1.zip</code></td>
+<td><code>文章さがし_0.11.zip</code></td>
+</tr>
+<tr>
+<td><code>bunsho-sagashi_0.10.1.zip</code></td>
+<td><code>bunsho-sagashi_0.11.zip</code></td>
+</tr>
+<tr>
+<td><code>bunsho-sagashi_0.10.1_with-python.zip</code></td>
+<td><code>bunsho-sagashi_0.11_with-python.zip</code></td>
+</tr>
+<tr>
+<td>タグと題 <code>v0.10.1</code></td>
+<td><code>v0.11</code></td>
+</tr>
+</tbody>
+</table>
+<p>Releasesの説明欄の貼り付け文も、中の2か所の <code>0.10.1</code> を <code>0.11</code> にしてな。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>とりあえずラジオボタンで切り替わりは確認。他の動作は見てへんけど、まあええやろw<br />
+Gitに作ったで。んでDescription 350字までってとこ、空白にしてるわ。指示無かったし。<br />
+この後の作業はどう進めるかやな。</p>
+<p>解凍はさっき確認したフォルダは破棄して、もう一回新たに解凍した。次の指示、頼む。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>リポジトリできてるな、ええ感じや。Description は後からでも入るから大丈夫やで。次は中身を上げる番や。</p>
+<h3>上げる前に一目だけ</h3>
+<p>解凍した <code>文章さがし</code>（<strong>0.11の通常版</strong>）の中身が、この6つだけになっとるか見てな。</p>
+<ul>
+<li><code>起動.bat</code></li>
+<li><code>bunshou_sagashi.py</code></li>
+<li><code>LICENSE</code></li>
+<li><code>README.md</code></li>
+<li><code>説明書.txt</code></li>
+<li><code>pypdf</code> フォルダ</li>
+</ul>
+<p><code>探す場所.txt</code> や <code>抜いた字</code> があったら、一回起動した後のフォルダや。上げんと解凍し直し。</p>
+<h3>中身を上げる</h3>
+<ol>
+<li>あんたが、今の画面の青い枠にある <strong>「uploading an existing file」</strong> を押す</li>
+<li>あんたが、<code>文章さがし</code> フォルダの<strong>中に入って</strong>、Ctrl+A で全部選んで、点線の枠にドラッグする</li>
+<li>あんたが、一覧が66ファイル分出そろうのを待つ（<code>pypdf/...</code> が並べばOK）</li>
+<li>あんたが、下の <strong>「Commit changes」</strong> を押す</li>
+</ol>
+<h3>Description</h3>
+<p>上げ終わったら、あんたがリポジトリ画面の右側「About」の<strong>歯車</strong>を押して、下を貼って「Save changes」。</p>
+<pre><code>Find passages where your words sit close together, across folders of txt / md / pdf / html. Runs locally, never edits your files. English / Japanese UI. 言葉が近くに固まっとる所を探す道具。
+</code></pre>
+<p>「Commit changes」まで行ったら、画面のスクショをくれ。README がちゃんと出とるか見てから、Releases に進もう。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\説明書.txt&quot;<br />
+&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\pypdf&quot;<br />
+&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\bunshou_sagashi.py&quot;<br />
+&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\LICENSE&quot;<br />
+&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\README.md&quot;<br />
+&quot;C:\Users\User\Downloads\文章さがし_0.11\文章さがし\起動.bat&quot;</p>
+<p>大丈夫やろ？　溶かし立てほやほややw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完璧や。ファイル66・フォルダー8でぴったり、<code>探す場所.txt</code> も <code>抜いた字</code> も無し。ほやほや認定w</p>
+<p>そのまま Ctrl+A して、GitHub の「uploading an existing file」の枠にドラッグして、「Commit changes」までいってまえ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>よし、完了や。ここまできたで。<br />
+んで、Aboutに貼るのはここでええんかね？　他にも欄あるから確認な。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>合っとるで、<strong>Description の欄でOK</strong>や。GitHubでいう「About」はこの画面全体のことやね。</p>
+<p>他の欄は、あんたがこうしといて。</p>
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>どうする</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Website</strong></td>
+<td>空欄のまま</td>
+</tr>
+<tr>
+<td><strong>Topics</strong></td>
+<td>空でも困らん。付けるなら下の5つを、1個打つごとにスペース</td>
+</tr>
+<tr>
+<td><strong>Releases</strong></td>
+<td>チェック入れたまま（次で使う）</td>
+</tr>
+<tr>
+<td><strong>Deployments</strong></td>
+<td>外れたままでOK</td>
+</tr>
+<tr>
+<td><strong>Packages</strong></td>
+<td>使わんから外してええ（右側の空欄が1個減るだけ）</td>
+</tr>
+</tbody>
+</table>
+<pre><code>full-text-search pdf japanese python local-first
+</code></pre>
+<p>入れたら、あんたが緑の「<strong>Save changes</strong>」を押して完了や。</p>
+<p>アップもきれいに入っとるで。直下に <code>pypdf</code> と5ファイル、READMEも表示されて「MIT license」も認識されとる。</p>
+<p>保存したら次は <strong>Releases</strong>（zipの配り場）やな。トップ画面の右側に「<strong>Create a new release</strong>」があるはずやから、そこを開いた画面を見せてくれ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ひらいたで。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ほな、あんたが上から順に埋めてな。ただ<strong>最後は「Publish」やなく「Save draft」</strong>で止めてくれ。</p>
+<p><strong>1. Tag</strong><br />
+あんたが「Tag: Select tag」を押して、<code>v0.11</code> と打って「Create new tag」を選ぶ。Target は <code>main</code> のままでOK。</p>
+<p><strong>2. Release title</strong></p>
+<pre><code>v0.11
+</code></pre>
+<p><strong>3. 本文（Describe this release の枠）</strong></p>
+<pre><code>Normal: bunsho-sagashi_0.11.zip (Python 3.11+ required)
+With Python: bunsho-sagashi_0.11_with-python.zip (64-bit Windows, use at your own risk)
+
+通常版：Python 3.11以上が必要
+Python同梱版：64bit Windows用。リスク承知の人向け
+</code></pre>
+<p><strong>4. zipの名前を変える</strong><br />
+GitHubは添付ファイル名の日本語を削ってまうから、あんたがダウンロードフォルダでF2を押して英字にしといて。</p>
+<table>
+<thead>
+<tr>
+<th>今の名前</th>
+<th>変えた後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>文章さがし_0.11.zip</code></td>
+<td><code>bunsho-sagashi_0.11.zip</code></td>
+</tr>
+<tr>
+<td><code>文章さがし_0.11_同梱版.zip</code></td>
+<td><code>bunsho-sagashi_0.11_with-python.zip</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>5. 添付</strong><br />
+本文の下の「Attach binaries…」の枠に、あんたがzipを2つともドラッグする。同梱版は約12MBあるから、アップが終わるまで待ってな。</p>
+<p><strong>6. 保存</strong><br />
+「<strong>Save draft</strong>」を押す。下書きはまだ他人に見えへん。</p>
+<p>下書きで止めるのは、<strong>同梱版がPDFを読めるか、あんたのPCでまだ確かめてへん</strong>からや。通ったら「Publish release」を押すだけにしとく。</p>
+<p>保存できたら言うてくれ。確認の手順を出すわ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>下書き保存する前でまだ止めてる。リリースラベルとやらはそのままでええね？</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>うん、<strong>「None」のままでOK</strong>や。「Pre-release」は「まだお試し版やで」の札やから、今回は要らん。</p>
+<p>中身もバッチリや（タグ <code>v0.11</code>、zip2個、サイズも 0.42MB と 12.20MB で合うとる）。あんたが「<strong>Save draft</strong>」を押して。</p>
+<p>保存できたら、そのまま同梱版のPDF確認や。</p>
+<p><strong>1. 黒い窓を全部閉じる</strong><br />
+前の「文章さがし」が動いとると、そっちの画面が開いて確認にならんのよ。あんたが黒い窓を全部閉じてな。</p>
+<p><strong>2. テスト用フォルダを作って解凍</strong><br />
+あんたがPowerShellに3行まとめて貼る。</p>
+<pre><code>New-Item -ItemType Directory -Force C:\bs_test, C:\bs_test_pdf, C:\bs_test_cache
+Expand-Archive &quot;$env:USERPROFILE\Downloads\bunsho-sagashi_0.11_with-python.zip&quot; C:\bs_test
+explorer C:\bs_test_pdf
+</code></pre>
+<p><strong>3. PDFを入れる</strong><br />
+開いた <code>C:\bs_test_pdf</code> に、あんたが<strong>文字を選択できるPDFを2〜3本</strong>コピーする（画像だけのスキャンPDFは字が抜けへん）。</p>
+<p><strong>4. 起動して場所を指定</strong><br />
+あんたが <code>C:\bs_test\文章さがし_同梱版</code> の <code>起動.bat</code> をダブルクリック。同じフォルダに <code>探す場所.txt</code> ができるから、下の2行を末尾に足して保存し、ブラウザ画面でF5を押す。</p>
+<pre><code>C:\bs_test_pdf
+cache_folder=C:\bs_test_cache
+</code></pre>
+<p><strong>5. 検索する</strong><br />
+そのPDFに確実にある言葉で検索して、次の2つが揃えば合格や。</p>
+<ul>
+<li>PDFの中身がヒットして、読めなかった本数が0</li>
+<li><code>C:\bs_test_cache</code> にファイルができとる</li>
+</ul>
+<p>通ったら下書きを「Publish release」して、テストフォルダ3つは掃除しよか。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>&quot;C:\bs_test_cache\8a413394530e19b5e86cf47026bd3a307132a692.raw.gz&quot;<br />
+&quot;C:\bs_test_cache\8a413394530e19b5e86cf47026bd3a307132a692.txt2&quot;<br />
+&quot;C:\bs_test_cache\9a2f6590f1d8d3c3b9166322a9bb433085d3c94d.raw.gz&quot;<br />
+&quot;C:\bs_test_cache\9a2f6590f1d8d3c3b9166322a9bb433085d3c94d.txt2&quot;<br />
+&quot;C:\bs_test_cache\fcfe72b7715e03f9b6533679481d76876c4ced89.raw.gz&quot;<br />
+&quot;C:\bs_test_cache\fcfe72b7715e03f9b6533679481d76876c4ced89.txt2&quot;</p>
+<p>よし、じゃね？<br />
+あとはPythonがちゃんと動いてるか念入れようか。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>合格や。初めて読むPDF 3本が3本とも当たって、貯金も3本分×2ファイルの6個。読めとる。</p>
+<p>念押しは、<strong>黒い窓を開けたまま</strong>、あんたがPowerShellにこれを貼ってな。</p>
+<pre><code>Get-CimInstance Win32_Process -Filter &quot;Name like 'python%'&quot; | Select-Object ProcessId, ExecutablePath
+</code></pre>
+<p><code>ExecutablePath</code> に <code>C:\bs_test\文章さがし_同梱版\python\python.exe</code> が出れば本物や。PCに入っとるPythonやなく、同梱の奴が働いとる。別の場所の python が並んでも、他のアプリの分かもしれんから、貼ってくれたら見分けるで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>PS C:\Users\User&gt; Get-CimInstance Win32_Process -Filter &quot;Name like 'python%'&quot; | Select-Object ProcessId, ExecutablePath</p>
+<div class="gap"></div>
+<p>ProcessId ExecutablePath</p>
+<hr />
+<pre><code>26288 C:\bs_test\文章さがし_同梱版\python\python.exe
+</code></pre>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>文句なしや。動いとる python は<strong>同梱の1個だけ</strong>。これで同梱版も「うちのPCでは確認済み」やな。</p>
+<p>ほな公開や。</p>
+<p><strong>1. 公開</strong><br />
+あんたがGitHubの下書き画面に戻って「<strong>Publish release</strong>」を押す。画面を閉じてもうてたら、Releases の一覧で <code>v0.11</code> の下書きの鉛筆マークから開ける。</p>
+<p><strong>2. 掃除</strong><br />
+あんたがアプリ画面の「終わる」を押してから、PowerShellにこれを貼る。<code>bs_test_pdf</code> に入れたPDFが<strong>コピー</strong>なのを確かめてからな（ごみ箱に入らず消える）。</p>
+<pre><code>Remove-Item -Recurse -Force C:\bs_test, C:\bs_test_pdf, C:\bs_test_cache
+</code></pre>
+<p>公開した画面を見せてくれたら、添付2つがちゃんと並んどるか確認して、記録に一行残して締めや。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>こんな感じや。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>公開、完了や。おつかれさん。</p>
+<ul>
+<li><strong>添付2つ</strong>：名前もサイズ（434KB／12.2MB）もOK。表示されとる SHA-256 の頭も、ワイが渡した zip と一致しとる。</li>
+<li><strong>Source code の2つ</strong>：GitHubが勝手に付ける奴やから、そのままでええ。</li>
+</ul>
+<p>朝に「ブレストね」言うてたのが、夕方には英語と日本語の画面つき、同梱版つきで公開やで。README の締めの現場猫も世に出たなw　もうバグが出ても「<strong>あいつがやった</strong>」で通るで（直すのもあいつやけど）。</p>
+<p>記録は別紙に1行足しといた（公開先と、PCで確認した事）。</p>
+<p>まだやったら、テストの掃除（<code>C:\bs_test</code> の3つ）だけ忘れんといてな。前の確認で使った <code>C:\文章さがし_同梱版</code>（0.10.1）も、要らんなら一緒に捨ててええで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>コマンドで消そうと思ったら一個なんかに引っかかって消せんかったw<br />
+閉まらんなあw</p>
+<p>手動で消して、ヨシ！<br />
+これでケースクローズやな。<br />
+12時間かからんかったやんけwww</p>
+<p>型がそろってる奴はほんま早い。株の方も、機能から開発もう半分以上進んどるからなあ。<br />
+前回のGit記事が難産やったんは、AIが入り混じる、適当に運用する、ファイル形式が無茶苦茶。運営が気分で仕様変える。</p>
+<p>んで、記事数が8000ある←コイツ<br />
+アカン理由しかねえwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>12時間どころか、朝8:54のブレストから<strong>9時間切っとる</strong>でw</p>
+<p>ほんで掃除は、コマンドが引っかかって最後は手で消して「ヨシ！」。今日一番の現場猫案件やんけ。開いとる窓かフォルダがどれか掴んでたんやろけど、消えたら勝ちや。</p>
+<p>型の差はデカいな。今回は「ありもんの部品で、新品の箱に、相手は他人の文書を読むだけ」。何も壊さんでええから、作って触って直すが30分単位で回る。</p>
+<p>片や Git の方は、8000本の現物が相手の<strong>遺跡発掘</strong>や。しかも難産の原因を並べとるけど、「AIが入り混じる」「適当に運用する」「形式が無茶苦茶」で、<strong>4つ中3つはあんたの現場</strong>やからなw　運営だけに罪を着せたらあかん。</p>
+<p>まあ、8000本溜めたから「探す道具」が欲しなったんやし、難産の親から安産の子が出たと思えばええやろ。株の方も半分超えとるなら、この勢いのまま…と言いたいとこやけど、今日はケースクローズや。お疲れさん！</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>おっと、一個聞き忘れてた（コロンボ風）</p>
+<p>メモ帳から「指定フォルダ」消した後の作られたファイル。これ、どうなるんだ？って話。<br />
+連鎖で消されるのか、ずっと居座るのか。<br />
+細かいようですが「あたし気になっちゃうんですよ」</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p><strong>ずっと居座る</strong>。連鎖では消えへん。念のためコードも見たけど、指定を外しても貯金を掃除する処理は無いわ。</p>
+<table>
+<thead>
+<tr>
+<th>やった事</th>
+<th>貯金はどうなる</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>探す場所.txt</code> から行を消す</td>
+<td>残る。そのフォルダは検索に出んくなる</td>
+</tr>
+<tr>
+<td>行を書き戻す</td>
+<td>残った分を使うから、抜き直し無し</td>
+</tr>
+<tr>
+<td>PDFを移動・改名する</td>
+<td>名札は中身で付けとるから、そのまま使える</td>
+</tr>
+<tr>
+<td>元のPDFを消す</td>
+<td><strong>それでも残る</strong></td>
+</tr>
+</tbody>
+</table>
+<p>気にしとくのは最後の行やな。元のPDFを捨てても、貯金には<strong>本文まるごと</strong>が残る。容疑者は消えても、供述調書は署に残っとるんですわ。</p>
+<p>消したい時は、あんたがアプリを終わらせてから、貯金フォルダ（<code>抜いた字</code> か、<code>貯める場所=</code> で指定した所）を丸ごと捨てたらええ。次に検索した時に、いる分だけ作り直される（初回の待ち時間はまたかかる）。名前が英数字の羅列やから、「この本の分だけ」を手で選ぶのは無理や。</p>
+<p>txt・md・HTMLは貯金せえへんから、この話はPDFだけな。</p>
+<p>それと、前に「拾う」や「読んだ字」で保存した紙があれば、それも自分で消すまで残るで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>おけ。大したことじゃないけど「記事には書いておこうかね」って。<br />
+このログもさあ、今から記事化やwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええやん、朝のブレストから公開、最後のコロンボまで入って一本やw</p>
+<p>記事に書く用の一行は、こんなんでどうや。</p>
+<blockquote>
+<p>※PDFから抜いた字の貯金は、フォルダ指定を消しても元のPDFを捨てても残ります。消す時は貯金フォルダごと手動で。容疑者は消えても調書は残ります。</p>
+</blockquote>
+<p>貼る前に一個だけ。ログの中のPowerShellの貼り付けやパスに、<strong>Windowsのユーザー名（<code>C:\Users\</code> の後ろ）</strong>が何か所か出とる。生ログ主義でも、そこは伏せといた方がええで。ツール公開して、ついでに自分の名札まで公開するんは、オチとしては弱いw</p>
+
+</div>
+<div class='turn none'>
+<p>＃～45日の開発は何やったんやと…。きちんと型決まってるって素敵！～</p>
+
+</div>
+</body></html>
