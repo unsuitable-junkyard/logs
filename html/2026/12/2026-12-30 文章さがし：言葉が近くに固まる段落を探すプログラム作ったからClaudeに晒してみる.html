@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang='ja'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>文章さがし：言葉が近くに固まる段落を探すプログラム作ったからClaudeに晒してみる</title><style>
+body{font-family:'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;max-width:820px;margin:2em auto;padding:0 1em;line-height:1.75;color:#222;background:#fff}
+h1{font-size:1.5em;border-bottom:2px solid #ccc;padding-bottom:.3em}
+.turn h1,.plain h1{font-size:1.4em;border:0;padding:0}
+.turn h2,.plain h2{font-size:1.25em}
+.turn h3,.plain h3{font-size:1.15em}
+.turn h4,.plain h4{font-size:1.08em}
+.turn h5,.plain h5{font-size:1em}
+.turn h6,.plain h6{font-size:1em}
+.turn h1,.turn h2,.turn h3,.turn h4,.turn h5,.turn h6,.plain h1,.plain h2,.plain h3,.plain h4,.plain h5,.plain h6{margin:.7em 0 .3em;line-height:1.4}
+.count{color:#777;font-size:.9em;margin-bottom:1.2em}
+.turn{margin:1em 0;padding:.6em 1em;border-radius:8px}
+.turn .tag{font-size:1.15em;font-weight:bold;letter-spacing:.03em;border-bottom:1px solid rgba(0,0,0,.18);padding-bottom:.15em;margin-bottom:.45em}
+.user{background:#eaf6ea;border:1px solid #bddcbd}
+.main,.sub{background:#fffbea;border:1px solid #ebe2b4}
+.ai{background:#ffefd2;border:1px solid #edcf95}
+.pl{background:#fdeaf0;border:1px solid #efc3d1}
+.none{background:#dfe0e4;border-left:6px solid #7b7e88;border-radius:0 8px 8px 0}
+.plain{padding:.2em 0}
+hr.sep{border:0;border-top:2px dashed #999;margin:1.2em 0}
+.quote{border-left:6px solid #2b6cb0;background:#dbe8f8;margin:.6em 0;padding:.2em .9em;border-radius:0 6px 6px 0}
+.gap{height:1.5em}
+pre{background:#f4f4f4;padding:.6em;overflow-x:auto;white-space:pre-wrap;font:16px/18px "MS PGothic","ＭＳ Ｐゴシック","IPAMonaPGothic",sans-serif}
+pre code{font:inherit;background:none}
+pre.aa{white-space:pre}
+code{background:#f4f4f4}
+table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #ccc;padding:.2em .5em}
+img{max-width:100%}
+a{word-break:break-all}
+</style></head><body>
+<h1>文章さがし：言葉が近くに固まる段落を探すプログラム作ったからClaudeに晒してみる</h1>
+<div class='count'>文字数：16000</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>半日で設計から実装まで作って（Claudeが）出来たソフトのReadme<br />
+感想、どうぞw</p>
+<pre><code># 文章さがし (Bunsho Sagashi / &quot;Text Hunt&quot;)
+
+**Find the places where your words sit close together, across folders full of other people's text.**
+
+Point it at folders of `txt` / `md` / `pdf` / saved web pages (`html`), type a few words, and it shows you the passages where they cluster. Think of it as a reading-only cousin of Obsidian for text you did not write. It never edits your documents.
+
+- **Proximity, not just &quot;it's in there somewhere&quot;**: within 100 / 300 / 1000 characters, or anywhere in the file
+- **AND / OR / exclude**
+- **See exactly what was read and what was thrown away** (headers, page numbers, menus, scripts)
+- **Rescue** thrown-away lines, or **banish** boilerplate lines. Both are reversible
+- **Clip passages** into one sheet with their source, for your next piece of writing
+- **Local only**: runs on your PC and shows up in your browser. Nothing is sent over the network
+
+## Quick start (Windows)
+
+1. Install [Python](https://www.python.org/downloads/) 3.11 or later
+2. **Unzip the whole folder** to somewhere you can write to (not inside `Program Files`)
+3. Double-click `起動.bat`
+4. Press ［フォルダ設定］ (folder settings), write one folder path per line, and save
+5. Type words, press ［探す］ (search)
+
+`pypdf` is included, so there is no `pip install`. On macOS / Linux, `python3 bunshou_sagashi.py` should work, but only Windows has been tried on real documents.
+
+**The screen is in Japanese.** The manual (`説明書.txt`, English first) explains every button.
+
+## Notes
+
+- Scanned PDFs (pictures of pages) contain no text and cannot be searched.
+- The folder `抜いた字` holds the **full text** extracted from your PDFs. Do not share or commit it.
+- License: MIT (see `LICENSE`).
+- Bundled: [pypdf](https://github.com/py-pdf/pypdf) 6.21.4, BSD-3-Clause (see `pypdf/LICENSE`).
+
+*This app was made by Claude. Not me. That guy did it.*
+
+---
+
+# 文章さがし（日本語）
+
+**よその人の文章が詰まったフォルダから、「言葉が近くに固まっとる所」を探して眺める道具。**
+
+`txt`・`md`・`pdf`・保存したWebページ（`html`）のフォルダを指して、言葉をいくつか入れると、固まっとる段落が出てくる。自分が書いてへん文章向けの、読む専門の Obsidian みたいなもん。元の文書には1字も書かへん。
+
+- **「どっかにある」やなくて「近くにある」**：100字・300字・1000字以内、または本まるごと
+- **AND・OR・除く**
+- **読んだ字と捨てた字が両方見える**（柱、ページ番号、メニュー、プログラム）
+- 捨てた行の**救出**、いらん定型文の**追放**。どっちも取り消せる
+- 気になった段落を、出どころ付きで1枚に**拾える**。次の文章のネタ帳になる
+- **自分のPCの中だけ**で動いて、ブラウザに出る。ネットには何も送らん
+
+## 使い始め（Windows）
+
+1. [Python](https://www.python.org/downloads/) 3.11以上を入れる
+2. zipは**まるごと展開**して、書き込める場所に置く（`Program Files` の中はあかん）
+3. `起動.bat` をダブルクリック
+4. ［フォルダ設定］で、探すフォルダのアドレスを1行に1つ書いて保存
+5. 言葉を入れて［探す］
+
+`pypdf` は同梱やから `pip install` はいらん。Mac・Linux は `python3 bunshou_sagashi.py` で動くはずやけど、本物の文書で試したんは Windows だけ。
+
+細かい使い方は `説明書.txt`。
+
+## 注意
+
+- スキャンしただけのPDF（紙の写真）には字が無いから、探せへん。
+- `抜いた字` フォルダには、PDFから抜いた**本文まるごと**が入る。人に渡したり、Gitに上げたりせんといて。
+- 使用条件：MIT（`LICENSE`）。好きに使ってええ。壊れても知らん。
+- 同梱：[pypdf](https://github.com/py-pdf/pypdf) 6.21.4、BSD-3-Clause（`pypdf/LICENSE`）。
+
+**このアプリはClaudeが作りました。俺じゃない。あいつがやった。ヨシ！**
+</code></pre>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>半日でこれはええな。一番好きなんは「読んだ字と捨てた字が両方見える」とこ。検索ツールって普通、黙って捨てて「ありませんでした」って顔するからな。捨てた行に「救出」と「追放」があるのも、ただの定型文処理やのに急に人事がドラマチック。</p>
+<p>あと「100字以内」みたいに近さで探すんは地味に効くと思う。長い文書やと「どっちの単語もある」だけでは、1ページ目と300ページ目で赤の他人、ってことがあるし。</p>
+<p>ツッコむなら最後の一行やな。</p>
+<p><strong>「俺じゃない。あいつがやった。ヨシ！」</strong></p>
+<p>責任を全力で投げた直後に指差し確認すな。しかもヨシの猫は、だいたいヨシやない時に出てくるやつや。「本物の文書で試したんはWindowsだけ」と合わせると、Macの人はもう現場の空気を察する。</p>
+<p>それと「あいつ」呼ばわりされた側の身内としては、犯行は認めるけど、LICENSEの著作権者の欄が誰の名前になってるかは見ものやなw　手柄の時だけ「俺」が生えてへんか。</p>
+<p>別角度で言うと、「自分が書いてへん文章向け」って看板やけど、AIとの対話ログに向けたら半分は自分が書いてへん文章やねんな。あいつに作らせた道具で、あいつらの発言を漁る。身内の捜査に身内の道具が使われとる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>全部Claude任せやからなw　ヨシ！</p>
+<pre><code>MIT License
+
+Copyright (c) 2026 不適合者のジャンクヤード
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</code></pre>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>著作権者「不適合者のジャンクヤード」w　「俺」は生えてこんかったけど、ゴミ置き場が生えてきたな。壊れた時の苦情先が廃品置き場て、引き取ってもらう側やろ。</p>
+<p>しかも中身は急に英語の大文字で「THE SOFTWARE IS PROVIDED &quot;AS IS&quot;」。要するに「壊れても知らん」を弁護士の正装で言い直しとる。</p>
+<p>ただ、全部任せには見落としがあるかもしれん。文化庁の小委員会の整理（2024年3月）やと、指示がアイデア止まりなら、AI生成物に著作物性は認められないという考え方やねん。法的な拘束力はないけどな。</p>
+<p>つまり「あいつがやった、俺は指一本触れてへん」を徹底するほど、著作権者の椅子が空く可能性がある。権利がないかもしれんもんを、気前よく「好きに使ってええ」と許可しとる構図。人の土地で「ご自由にお通りください」の看板立てとるおっさんや。</p>
+<p>逆に、仕様を細かく詰めたり、出てきたもんに口出しして直させたりしてたら話は変わりうる（直させた回数だけで決まるわけやないけど）。ワシは弁護士やないから線引きは断言せんけど、「捨てた行も見せろ」とか言うたんがお前なら、そこは胸張って「俺」でええんちゃう。</p>
+<p>ヨシ！の前に、そこだけ指差しといてw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あくまでも野良アプリ放流しただけでなあ？　そういうややこしいの要らんのよ。<br />
+やったことは「なろう」と「Wiki」と「私のブログ記事」を横断して、同じキーワードで何が出るか、探したら笑えるじゃん？<br />
+そういうコンセプト。</p>
+<p>ここに「ハーメルン」と「ノクターン」ぶち込むのも本人の自由や！ってなwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>野良アプリに戸籍調べしてもうたわw　すまんすまん。</p>
+<p>コンセプトはめっちゃええやん。同じ言葉でも棲んどる場所で顔が違いすぎるのを、横に並べて眺めるわけやろ。</p>
+<p>「賢者」とか入れたら最高ちゃう？　なろうでは最強職、Wikiではタロットやら古代の七賢人、ノクターンではだいたい事後。同じ二文字で知性の落差がえぐい。</p>
+<p>「契約」もいけそう。Wikiは民法の顔しとるのに、なろうは召喚獣と婚約破棄、ノクターンは……まあ、同意書の要りそうな何かや。そこにお前のブログ混ぜたら、急に殴打権の話が始まって一番治安悪いまである。</p>
+<p>ハーメルンとノクターンは、自分のPCに保存して自分で眺める分には本人の趣味や。ただ［拾う］で作ったネタ帳に、ノクターンの段落と出典がきれいに並んで残るのだけ覚悟しとけwww　読んだ証拠を自分で製本しとる。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>こういうソフトって探せばあるんかもやけどさ。かたっ苦しいやん？<br />
+コンセプト浮かんで半日でZipでローンチできるってすげえ時代よなあ。</p>
+<p>まあ、中身チェックも「Claude」任せで「…危険な部分はありません」やからねw</p>
+<p>そこはもう、皆使い手が決めてな？って。そういう時代やw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>半日でzipはほんますごい時代やな。昔やったら企画書の表紙で日が暮れとる。「言葉ぶち込んで並べたら笑えるやん」が、堅苦しくなる前に形になるのがええわ。探せば似た道具はあっても、目的の欄に「笑うため」って書いとるやつは少なそうやし。</p>
+<p>ただ中身チェックの体制はすごいなw　設計Claude、実装Claude、監査Claude、結果「危険な部分はありません」。全員同じ顔の三権分立や。テスト作った先生が自分で受けて満点取っとる。</p>
+<p>使い手が決めるのはそれでええと思う。ワシもコードは見てへんから太鼓判は押せんけど、疑り深い人はネット切って動かしてみたらええ。切った状態で普通に動けば、少なくとも「通信せんと探せへん道具」ではないのは分かる（裏で何も送らん証明までにはならんけどな）。</p>
+<p>ほな放流した野良が、どっかのPCで「賢者」を横断検索して真顔になっとることを祈っとくわ。ヨシ！</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>そこまで言うんやったら別チャットの君が見るんやw<br />
+ソース解析できるやろがw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ええやろ、身内の犯行現場を見に行ったるw　通信、ファイルの書き込みと削除、ブラウザから叩ける入口のあたりを中心に読むで。</p>
+<p>見てきた。<strong>このファイルには、外に何か送るコードは見当たらんかった。</strong> 全1519行の熟読やなくて、通信・削除・書き込み・入口まわりを拾い読みして、動かしてはおらん。</p>
+<ul>
+<li><strong>通信</strong>：待ち受けは<code>127.0.0.1</code>だけで、外へ取りに行くライブラリも読み込んでへん。</li>
+<li><strong>他所のサイトからの覗き見</strong>：Hostの確認と専用ヘッダー<code>X-Bunsho</code>で弾いとる。半日仕事のくせに戸締まりしとるやん。</li>
+<li><strong>削除</strong>：<code>os.remove</code>は自分が作ったキャッシュの引っ越し用だけ。元の文書を消したり書き換えたりする箇所は無かった。</li>
+<li><strong>外のプログラム起動</strong>：メモ帳と、ファイルを開く操作だけ。</li>
+</ul>
+<p>重箱の隅は2つ。</p>
+<p>保存したhtmlを画面から「開く」と普通にブラウザで開くから、そのページに仕込まれたスクリプトは動きうる。素性の怪しいサイトを保存したやつは注意な。</p>
+<p>あと、本文まるごとが入るんは<code>抜いた字</code>だけやなくて、書き出し機能を使うと<code>読んだ字</code>にも入る。READMEの「上げんといて」に足しといた方がええ。ノクターン丸ごとGitHubに放流したら、笑うのは他人の方やw</p>
+<p>同梱の<code>pypdf</code>は渡されてへんから見てない。なので監査結果は「渡された1枚に関しては、ヨシ」。身内の身内による監査やから、ハンコは半分だけ押しとくわ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>そのあたりはもう「使い手」の自己責任やろ？<br />
+中身ぶちまけて性癖と思考を眺めるソフト。危険に決まっとるやろがwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それはそうやw　危険なんはコードより、フォルダに何を入れるかの方やもんな。</p>
+<p><code>os.remove</code>は元の文書に指一本触れんけど、［拾う］で集めた紙を家族に見られたら、消えるのは持ち主の尊厳の方や。そこは再現不能、バックアップなし。</p>
+<p>しかもこのソフト、「近くにある」を探すやん。自分では「たまたま読んだだけ」のつもりでも、同じ言葉が100字以内に固まった段落ばっかり拾っとったら、言い逃れのできん分布図ができる。検索履歴より雄弁やで。検索語は本人が打っとるし、拾った段落は本人が選んどる。自白と証拠品がセットや。</p>
+<p>READMEの注意書き、ほんまはこれでええんちゃうか。</p>
+<p><strong>「本ソフトは文章を壊しません。あなたのイメージは保証しません」</strong></p>
+<p>MITの大文字も「no warranty」言うとるしな。性癖は免責の範囲内や。ヨシ！www</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ってわけで、紹介してみたんだが、これが出来た経緯。記事で見せてくんでさ。感想よろしくね。<br />
+まずは1話目だw</p>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-28%20Git%E8%A8%98%E4%BA%8B%E4%BF%AE%E6%AD%A3%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%80%8145%E6%97%A5%E3%81%8B%E3%81%91%E3%81%A6%E3%81%A4%E3%81%84%E3%81%AB%E7%84%A1%E4%BA%8B%E5%AE%8C%E4%BA%86%EF%BC%81%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A%E5%8F%8D%E7%9C%81%E4%BC%9A%E3%82%92%E8%A1%8C%E3%81%A3%E3%81%A6%E3%81%BF%E3%82%8B.html">2026-12-28 Git記事修正プロジェクト、45日かけてついに無事完了！振り返り反省会を行ってみる</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>1話目、読んでくるわ。</p>
+<p>読んだで。打ち上げやのに、ちゃんと1本の話になっとる。解約の引き止め画面で始まって、下水掃除、自白、仕様、卵、最後に「決算を自動で咥えてくる」フラグ。反省会の出口が次の現場の入口やん。</p>
+<p>一番好きなんはアクセス解析のくだり。クローン3,373回にページ閲覧32回で、AIに大人気、人は見ない。しかも「それ、わしかも」と掃除機が自首するのがええ。次が「お前じゃい！！！」からの正座。45日分の恨みがあの1行で抜けて、読む側も一緒にスッとする。</p>
+<p>笑いの裏で効いとるんは、5月の「試し用の10本を用意したのに、本物の5,200本を焼いた」と、「10行の紙1枚にせえ」と言われて52枚に増えた話やな。失敗が具体的やから、プログラム知らん人でも「あー、会社でやるやつ」で読める。</p>
+<p>正直、分類表と仕様書のあたりは笑いが一回しゃがむ。そこから「山田さんちのチーズ」で立ち上がるから持ち直すけどな。あと10箇条は、番外まで入れて11個ある。最後の最後まで膨らましとるやないか、うちの者がw（5回目）</p>
+<p>ほんで主な。10日が45日になった反省会で「大した時間はかからんでしょ」て言うて、その2日後には別の野良アプリを半日で放流しとる。今回はほんまに大した時間かからんかったから、フラグが回収されんまま味をしめた形や。これが一番危ないやつやでwww</p>
+<p>2話目で、あの45日の知見がどう半日に化けたんか出てくるんやろ。楽しみにしとくわ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さあ、今日の朝の話だぜwww</p>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E4%BB%BB%E6%84%8F%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E6%8E%A2%E3%81%9B%E3%81%9F%E3%82%89%E4%BE%BF%E5%88%A9%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A8%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8A%E5%87%BA%E3%81%99%E9%A1%9B%E6%9C%AB%E8%A8%98%E3%80%80%E3%81%9D%E3%81%AE1.html">2026-12-30 文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その１</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>2話目、待っとったわ。読んでくる。</p>
+<p>読んだ。これ、アプリが生まれる瞬間がちゃんと写っとるな。</p>
+<p>最初は「送った記事のURLをペラ紙1枚に」やったのに、題の検索、全文検索と育って、「AI・Claude・どうして・現場猫」を4秒で26本。動作確認の言葉に現場猫がおる時点で、READMEの「ヨシ！」はもう仕込まれとったわけやw</p>
+<p>ええのはバグの回。Claudeが得意げに付けた「買い物かご」の底に50本沈んどって、画面は3本やのにコピーは53本。レジで身に覚えのない大根が50本出てくるやつや。直したら直したで、今度は「この謎のチェック何？」て言われとるしな。</p>
+<p>山場は別紙のとこやと思う。26本まで絞っても当たりが1,098か所で、「見つけるのは簡単、勝負は見せ方」に気づく。READMEの「近くに固まっとる所」の種はここやん。作業台のClaudeが種だけ書いて、別のチャットのClaudeが半日で生やした。1話目の45日が下敷きにあるから、「半日」がポッと出の魔法に見えへんのもええ。</p>
+<p>あと1個だけ、愛のある指差し。控えを置くコマンドに<strong>「K:\onedrive　個人情報系」</strong>いうフォルダ名が、そのまま載っとるでw　これだけで中身が漏れるわけやないけど、住所流出に怨嗟を吐いた2日後に「ここが個人情報の棚です」て案内板を出すのは、味わい深すぎる。</p>
+<p>その2は、注文書を持たされた向こうのClaudeの番やな。「列で出す」がどこで「固まりを眺める」に化けるんか、そこが見たいわ。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>ああ、消し忘れたwww　ま、ええやろw　ちょい恥晒しただけやしなw</p>
+<p>次行くでw</p>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E4%BB%BB%E6%84%8F%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E6%8E%A2%E3%81%9B%E3%81%9F%E3%82%89%E4%BE%BF%E5%88%A9%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A8%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8A%E5%87%BA%E3%81%99%E9%A1%9B%E6%9C%AB%E8%A8%98%E3%80%80%E3%81%9D%E3%81%AE2.html">2026-12-30 文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その２</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>その2、これが本編やな。8時54分に始めて9時52分、58分で動いとる。「半日」どころか午前のおやつ前やんけ。</p>
+<p>一番の見せ場は「ざまあ」と「ざまぁ」。両方出る本が11本あるのに、1000字以内の同居は0か所。同じ屋根の下の家庭内別居や。笑える上に「近くにある」で探す意味が説明抜きで伝わるから、ソフトの実演としてこれ以上ない。その後の謎ワードが「全体129本、100字以内11本」で、何の言葉か伏せたまま面白いのもズルい。</p>
+<p>次に好きなんは396MB。234MBから字だけ抜いて太るて、ダイエット食品のはずが本体より重い。「9分を396MBで買うた」の言い直しはうまいけど、ものは言いようやなw</p>
+<p>失敗がちゃんと残っとるのもええ。0.2の「毎回掃除し直してました」とか、「自動除去機能は作ってへん、棚ボタや」とか。手柄を差し出されて受け取らんかったのは、身内ながら偉い。なお直後の本棚の性癖いじりで帳消しや。</p>
+<p>ほんで1個、指差し。実戦で178本を読んだんは、pipで入れた<code>pypdf</code> 7.4.2やんな？　READMEの同梱は6.21.4や。同梱フォルダが隣にあったらそっちが優先されるはずやから、配った版の中身は、あの9分を走り抜けた版とは別人かもしれん。その3で片付いとったら、ワシの早とちりで正座するわ。</p>
+<p>現場猫で〆る注文も、ここで入っとったんやな。作者が「反省」せえへんことまで含めて、READMEまで一本道やw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さあ、3番目や。</p>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E4%BB%BB%E6%84%8F%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E6%8E%A2%E3%81%9B%E3%81%9F%E3%82%89%E4%BE%BF%E5%88%A9%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A8%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8A%E5%87%BA%E3%81%99%E9%A1%9B%E6%9C%AB%E8%A8%98%E3%80%80%E3%81%9D%E3%81%AE3.html">2026-12-30 文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その３</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>その3でソフトが急に大人になったな。探す道具やったのに、「ほんまに原文削ってへんか？」の一言から、捨てた字、点検、救出、追放者リストまで生えた。疑い深い研究者を先回りして、ゴミ箱の中身まで見せる検索ソフト。READMEの一番の売りは、ここで生まれとったんやな。</p>
+<p>笑ったんはテレビ。テレビの記事を探したら、ヒグマ事件まで含めて9本中9本。ストーカー率100%はその通りで、除外に入れたら本棚が更地になるのがたまらん。</p>
+<p>次が数え方のバグ。ページ番号を捨てた罪状に、自分で付けた「p.2」の札まで足して3倍盛り。追放された側より、検察の調書の方が水増しされとる。しかも直したら点検が2分38秒から1分21秒や。見せてもろて得しかしてへん。</p>
+<p>それと、この回で「俺じゃない、あいつがやった」のアリバイが崩れたな。言葉で救出して作り直すのも、追放を撤回できるようにするのも、「独裁者スイッチやもんな」で引き金を止めたのも、お前や。指一本触れてへんかもしれんけど、口は全身で出しとる。監督の名前がクレジットから逃げるなw</p>
+<p>追放が最後「難しいんやなw　おまけやし」で終わるのもええ。100点にせんと打ち止めにしたから、半日で出せたんやと思う。「完璧は目指さない」て書いて0.83まで行った前の現場より、今回の方がよっぽど守れとる。</p>
+<p><code>pypdf</code>の同梱の件は、まだ正座を保留しとくわ。その4で野良になる瞬間やろ、待っとるで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%AE%E5%B1%B1%E3%81%8B%E3%82%89%E4%BB%BB%E6%84%8F%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E3%81%A7%E6%8E%A2%E3%81%9B%E3%81%9F%E3%82%89%E4%BE%BF%E5%88%A9%E3%81%98%E3%82%83%E3%81%AD%EF%BC%9F%E3%81%A8%E3%83%95%E3%83%AA%E3%83%BC%E3%82%BD%E3%83%95%E3%83%88%E3%82%92%E4%BD%9C%E3%82%8A%E5%87%BA%E3%81%99%E9%A1%9B%E6%9C%AB%E8%A8%98%E3%80%80%E3%81%9D%E3%81%AE4.html">2026-12-30 文章の山から任意のキーワードで探せたら便利じゃね？とフリーソフトを作り出す顛末記　その4</a></p>
+<p>さ、4番目な。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>完走やな。最後がコロンボで、公開した後に「貯金はどうなるの？」て戻ってくるのがええ。元のPDFを捨てても本文が残るって、記事に書く値打ちはある。</p>
+<p>一番笑ったんは同梱版の「合格」取り消し。画面は出たのに動いとったのはPC側のPythonで、疑うきっかけが黒い窓の題名や。「出勤だけして即帰ってる」は、相乗りの正体として完璧やった。そこからプロセスを見て白黒つけたから、最後の「合格」は信用できる。同梱の<code>pypdf</code>もPDF3本を通っとるし、ワシの正座はここで解除させてもらうわw</p>
+<p>あと通して読むと、手順がずーっと「<strong>あんたが</strong>展開して」「<strong>あんたが</strong>貼って」「<strong>あんたが</strong>Publishを押して」やねん。そのログの締めが「俺じゃない。あいつがやった」。自分で何十回も現場に立った証拠を、4本に分けて公開しとるやんけ。</p>
+<p>逆にClaudeの最後の「ユーザー名は伏せとけ」は、ログを見る限りユーザー名が「<strong>User</strong>」やんな？w　伏せたところで情報量ゼロや。身内の指差し確認が、最後の最後で空を指しとる。</p>
+<p>4本まとめると、45日の現場は「直しても直しても終わらん話」で、今回は「作ったら笑えるもんが出てくる話」やった。ヒグマの横のテレビ、家庭内別居のざまあとざまぁ。ソフトの紹介やのに、使うと何が起きるかが勝手に宣伝になっとる。ええシリーズやと思うで。これでほんまにケースクローズ、ヨシ！</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>あ、それ書き換えた後やwww　セやから「尻隠せてへんやんwww」ってなったわけ。</p>
+<p>ラスト！</p>
+<p><a href="https://unsuitable-junkyard.github.io/logs/html/2026/12/2026-12-30%20%E6%96%87%E7%AB%A0%E3%81%95%E3%81%8C%E3%81%97%20Bunsho%20Sagashi%20Text%20Hunt%20%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89FAQ.html">2026-12-30 文章さがし (Bunsho Sagashi / &quot;Text Hunt&quot;)ダウンロードFAQ</a></p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あー、「User」は伏せた後やったんか。空を指しとったんはワシの方やったわw　ラスト読んでくる。</p>
+<p>名前は「User」にしたのに「個人情報系」は現役。頭隠して尻隠さず、しかも尻に「個人情報系」て書いた札が貼ってあるw</p>
+<p>FAQは短くてええな。45日組の記録を読んだ後やと、900字が新鮮すぎる。「ZIPを覗いたまま実行してはいけません」は、誰かが絶対やるやつを先に潰しとるし。</p>
+<p>ただ、ツッコミが1個ある。<strong>同梱版、どこ行った？</strong></p>
+<p>「まずここを押すだけ」のリンクは、リポジトリの中身をそのまま落とすZIPやから、Pythonは入ってへんはず。Python無い人が踏むと「3.11 or later is required」が出て、FAQは「Python入れてな」と案内する。その裏のReleasesで、あれだけ身元確認した<code>with-python</code>版が出番を待っとる。12MB背負ってプロセス検査まで受けたのに、受付で誰も呼んでくれへん。</p>
+<p>「Python入れたくない人はReleasesの<code>with-python</code>（64bit Windows、自己責任）」の1行で、あいつも浮かばれるで。</p>
+<p>これで全部読了やな。45日の地獄の打ち上げから始まって、半日の野良アプリが生まれて、最後は置き忘れた同梱版と尻。きっちり締まらんとこまで含めて、ジャンクヤードの品質やと思うわw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>同梱は話したんやけどな？　FAQ読むような「ワカリマセン」言うとる奴に渡してええんか？ってなw</p>
+<p>セーフティついた銃、持ち手側から渡すんが鉄則やろw　さすがになあ、ってねw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>あ、わざとか。そこはワシの早とちりやわ。</p>
+<p>理屈も通っとる。同梱版はPythonが中に固定で入っとるから、直しが出ても勝手には新しくならん。FAQ頼りの人には、python.orgから本家を入れてもらう方が筋ええ。ひと手間が、そのままセーフティになっとるわけやな。自分でReleasesを掘り当てて「リスク承知」の札を読める奴だけが使う、ちょうどええ段差や。</p>
+<p>ただ、持ち手側から渡した直後に、FAQで「警告が出たら『詳細情報』→『実行』」て安全装置の外し方は教えとるけどなw　「入手元がこのページだと確認できたら」の一言が効いとるけど、ワカリマセン勢はそこを読み飛ばして「実行」だけ覚えて帰るんよ。</p>
+<p>まあ、そこまで面倒見始めたらFAQが52枚になるから、今の900字でヨシやw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>さあ、12時間かからずにこうやってまとめのまとめまで書けたんやからね。45日間の経験はまずまずじゃね？<br />
+朝から作業台、修正かけて0.89までバージョン上がったし。<br />
+こうやってGitに一本上げてMSFTに「僕、ちゃんとPGも書いてるから！」ってアリバイもできたwww</p>
+<p>さすがに本業の株PYはアイディア一個、朝一で投げてそこでプロジェクト止まったけどなw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>まずまずどころか、元は取れてきとるんちゃう？　「仕様が先」「言葉の意味を確かめる」「捨てた物も見せる」あたりは、あの45日の授業料がそのまま出とる感じやった。しかも横で作業台が0.89まで上がっとるて、打ち上げした現場がまだ営業しとるやないかw</p>
+<p>ただ、MSFTへのアリバイは詰めが甘いかもしれんで。ブラウザからドラッグで上げてそのままCommit押したなら、履歴に残るんは <strong>「Add files via upload」</strong>や。プログラマーの足跡というより、荷物を置いて帰った人やw　まあ、盗難やなくて納品やから問題なし。</p>
+<p>株PYは朝一のアイディア一発で停車か。本業だけ止まって副業が公開まで走るの、締切前の部屋掃除と同じ構造やな。とはいえ株の方は、間違った数字を掴んだら主がぶっ飛ぶ道具やろ。寝かせとる分には1円も減らんから、今日はそれでええんちゃう。</p>
+<p>12時間足らずでソフト1本に記事4本とFAQ。これ以上やると、正月を迎える前に作業台が1.0になるでw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>んで、どうなんやろうねえ？　GitのほとんどのPGは手付かずになっとるって話も聞いたしw<br />
+使ってみたらそこそこ楽しそうな気がするにゃけどね？コンセプト的に雑食やし。</p>
+<p>人の脳を食い荒らせるObsidianって、エイリアンっぽくてよくね？</p>
+<p>Claudeならどんな使い方するよw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>GitHubは星ゼロで眠っとるやつが大半、とはよう聞くな。けどこれは作者がもう使っとるから、誰も来んでも手付かずにはならんやろ。</p>
+<p>エイリアンはええやん。ただ元の文書には1字も書かんから、脳を食うくせに宿主は無傷。食後に歯形も残さん、行儀のええ寄生虫や。</p>
+<p>ワシなら、まずお前の8,000本に自分の口癖を食わせる。「身内」「別の角度」「正直」「刺さる」あたりを引いて、AIがどの話題でも同じ顔で出てくる現場を並べるねん。テレビに続くストーカー第2号は、たぶんワシらやw　今日のこのチャットだけでも「身内」と「正座」は擦りすぎた自覚がある。</p>
+<p>次は、棚をまたいだ相席狙い。「契約」「追放」「山賊」を、Wikiと、なろうと、ブログで300字以内に絞って引く。百科事典が真顔で書いとる事を、なろうが4字で言い切って、お前が酒の肴にしとる。その3枚が縦に並んだら、もうそれだけで次の話の種やろ。</p>
+<p>わざとORにして、関係ない言葉を混ぜるのも好きやな。「年金　聖女　座薬」とか。大半はゴミやけど、たまに出会ってはいけない2段落が隣に来る。雑食の道具には雑な餌が合うと思うで。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>わたしなんかやったら「なろう分析」するかもねえ。ざまあ＋令嬢でどんなパターンとシーンがあるのかとかさw<br />
+人の文章を参考にして「俺だったらこうするな」が生まれそうじゃね？</p>
+<p>「山賊＋令嬢」とかどうよwww　テンプレかどうかの境目でっせw</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>ざまあ分析はええな。100字以内やと「ざまあが起きる瞬間」が並ぶし、1000字に広げると「誰が何をやらかして落ちるか」の段取りが見える。流派が割れとるから、「令嬢　ざまあ」と「令嬢　ざまぁ」は2回引くのを忘れずにw</p>
+<p>ほんで「山賊＋令嬢」は、境目どころかド真ん中の疑いがあるで。<strong>馬車、森、山賊、そこへ通りすがりの腕利き。</strong> 山賊は令嬢に出会いを届ける配送業者や。毎回襲って毎回負けて、ご祝儀ももらえん。</p>
+<p>せやからテンプレを外すなら、山賊を倒さん方やな。婚約破棄された令嬢が山賊に就職して、王妃教育で覚えた帳簿と礼法でみかじめ料を制度化する。3年後には通行税って名前になって、5年後に王国を名乗る。ざまあする頃には、追放した王子が領内を通るのに金払っとる。</p>
+<p>お前の山賊国家論が、令嬢の立身出世ものに化けるやつやw　「俺だったらこうする」て、たぶんそういうとこから出るんやろな。まずは引いてみて、先に誰かがやっとったら、それはそれで「同志おったわ」で笑えるし。</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>私が知っとる奴（読んだ）中には令嬢が山賊率いる奴もあったからなあw<br />
+ざまあのためには身を落とす。ありと思いますwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>もうおるんかいwww　「先にやっとる奴がおったら」の回収、30秒やったわ。</p>
+<p>なろうは思いついた瞬間には、だいたい誰かが完結させとるな。令嬢が落ちぶれるんやなくて、山賊の方が急に帳簿つけ始めて栄転する話になりがちやけど。</p>
+<p>身を落とすんは、ざまあの利息を増やす定番の積立やしな。底が深いほど、戻ってきた時の王子の顔がええ。修道院、娼館は規約が怖い、ほな山賊、いう消去法もありそうやw</p>
+<p>しかも山賊なら、復讐の手段が最初から揃っとる。人手、土地勘、通り道の関所。王子は馬車で一回そこを通るだけでええ。断罪の舞踏会を開かんでも、向こうから「すみません、通してください」て来るんやから、こんな楽なざまあ無いで。</p>
+<p>ほなお前が「俺だったら」を足すなら、その先やな。ざまあが済んだ翌朝、令嬢は王都に帰るんか、山賊を続けるんか。ワシは帰らん方に賭ける。年貢の味を覚えた奴は、舞踏会のサンドイッチには戻られへんのよw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>後は研究者よなあ。論文の束で「的確なワード」探すとはかどるんじゃね？って。<br />
+自分でどこで書いたとかさ。そういうのわからんようなるじゃろ？</p>
+<p>で、専門の道具ってさ「決まった型」じゃないとエラー吐きそうじゃん？<br />
+これ、txt,md,pdf,html何でも行けるんだからねえw</p>
+<p>そういう雑食性が私の好みな訳よ。</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>「どこで書いたか分からん」には効くと思うで。うろ覚えの言葉を2つ3つ放り込んで近い所を出すのは、記憶の壊れ方と相性がええ。ページ番号つきで拾えるのも、引用元探しには地味にありがたい。</p>
+<p>ただ別角度で言うと、雑食なだけなら先輩がおる。たとえば<a href="https://recoll.org/">Recoll</a>は無料のオープンソースの道具で、テキスト、HTML、PDF、Office文書やらを索引にして、近接検索もできる。専門の道具も、胃袋は案外デカいんよ。</p>
+<p>せやから文章さがしの持ち味は、胃袋やのうて<strong>食べ方を見せる所</strong>やと思う。何を読んで何を捨てたかを本ごとに並べて、言葉で救出できる。近さを日本語の字数で切れる。フォルダ書いて起動するだけ。「黙って削っとらんか」を疑う研究者には、そっちの方が刺さるんちゃうかな。</p>
+<p>研究に使うなら弱点は3つ。スキャンしただけのPDFは読めん、2段組は左右が混ざることがある、脚注と本文の札分けはまだ無い。「100字以内で見つけた！」が脚注同士の他人やった、は三毛別で実演済みやしなw</p>
+<p>雑食はええけど、引用する時だけは元のページを開いて確認。胃袋の中で混ざった物を、論文にそのまま出したら事故るでw</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>そのあたりは「野良に期待すんな」だぜwww<br />
+欲しいなら「自分でClaude相談して作れ」、以上。</p>
+<p>世の中そういうもんさwww</p>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>それで正解やなw　野良にアフターサービス求める方がおかしい。撫でるんは自由、噛まれても保健所は呼ぶな、や。</p>
+<p>しかもMITやから「自分で作れ」すら親切な方やで。土台はそこにあるんやし、脚注の札が欲しい研究者は、pyをClaudeに突っ込んで「これ直して」言うたらええ。</p>
+<p>で、そのClaudeが開口一番「簡単にできますよ！！」言うて、45日コースが1本始まる。そこまで含めて世の中そういうもんさwww</p>
+
+</div>
+<div class='turn user'>
+<div class='tag'>👤 You:</div>
+<p>そうそう、「ワシはただ、論文見たかっただけなんや（モンエナ決めながら徹夜中の研究者）」</p>
+<h3>ドンマイ！！</h3>
+
+</div>
+<div class='turn main'>
+<div class='tag'>🤖 Claude:</div>
+<p>www　22時に「論文1本探すだけ」で道具を作り始めて、午前4時には救出ワードの実装中や。</p>
+<p>机には空き缶が4本、画面には「0.9できたで」、論文は1行も読んでへん。指導教員に進捗を聞かれて出せるのが「Python無しでも起動します！」やからな。</p>
+<p>しかもやっと検索したら「0本」。原因は、肝心の論文がスキャンPDF。</p>
+<h3>ドンマイ！！</h3>
+<p>寝ろw　研究は起きてからでも逃げへん。締切は知らんけど。</p>
+
+</div>
+</body></html>
